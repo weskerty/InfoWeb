@@ -22,12 +22,13 @@ Esta vulnerabilidad se hizo publica y grupos criminales aprovecharon para atacar
 
 
 
+
 ### Que hacer ahora
 Actualizar tu telefono si es que tiene una nueva version de iOS, si no hay no tenes nada mas que hacer, Esos dispositivos aun siguen funcionando. El problema es que Apple decide hasta donde llegan: hay iPhones que no pueden pasar al iOS mas nuevo y no se les puede instalar otro sistema. 
 
 Generan Chatarra artificial: un telefono funcional que depende de la voluntad de una empresa para seguir siendo seguro. Que tu proxima compra no sea un producto de Apple, Samsung u otra marca que no ofrezca forma de cambiar el sistema operativo.
 
-Otra alternativa es instalar los bloqueadores de Publicidad, hoy esto es UNA NECESIDAD. Si te interesa pasa a leer <a href="#web/media/web/Blogs/Tutoriales/NM=u1e73ed63ed-ID=N1XUQLBN-NB=Vivir sin Publicidad.md">➡️ este Blog ⬅️</a>
+Otra alternativa es instalar los bloqueadores de Publicidad, hoy esto es UNA NECESIDAD. Si te interesa pasa a leer <a href="#web/Blogs/Tutoriales/NM=u1e73ed63ed-ID=N1XUQLBN-NB=Vivir sin Publicidad.md">➡️ este Blog ⬅️</a>
  
 @grids grid-cols-2 gap-4 items-center
 @grid
@@ -48,6 +49,6 @@ Hace falta regulacion, pero mientras tanto elige equipos que al menos permitan d
 La lista ordena las marcas por categoria: Apple y Samsung estan en Evitar a toda costa, Fairphone, Google, Sony u OnePlus requieren pasos extra para el desbloqueo y otras marcas estan en lista buena, son libres para cambiar el sistema facilmente.
 
 
-En caso de que tu telefono no pueda cambiarse el sistema, aun puedes reutilizarlo de otras maneras, pasa a leer <a href="#web/media/web/Blogs/Ambiente/NM=u1e73ed63ed-ID=TZT7XT6Y-NB=Dar Nuevo uso a Dispositivos Viejos.md">➡️Este Blog⬅️</a>
+En caso de que tu telefono no pueda cambiarse el sistema, aun puedes reutilizarlo de otras maneras, pasa a leer <a href="#web/Blogs/Ambiente/NM=u1e73ed63ed-ID=TZT7XT6Y-NB=Dar Nuevo uso a Dispositivos Viejos.md">➡️Este Blog⬅️</a>
 
 <!--FE=2026-12-02T13:26:13.880Z-->
