@@ -86,83 +86,91 @@
 }
 .mc-skin a{color:#9fd3ff;text-decoration:none}
 .mc-skin a:hover{text-decoration:underline}
+
+/* ===== Botones de descarga (glass, sin blur) ===== */
+.mch-dl{margin:0 0 14px}
+.mch-dl-label{margin:0 0 10px;font-size:.88em;color:rgba(255,255,255,.5)}
+.mch-dl-row{display:flex;flex-wrap:wrap;gap:12px}
+
+.mch-dl .mch-btn{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;gap:14px;
+  padding:12px 24px 12px 20px;border-radius:999px;
+  color:#fff;text-decoration:none;font-family:inherit;
+  -webkit-tap-highlight-color:transparent;
+  background:linear-gradient(180deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.07) 100%);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.45),
+    inset 0 -1px 0 rgba(255,255,255,.06),
+    inset 0 0 18px rgba(255,255,255,.05),
+    0 8px 24px rgba(0,0,0,.25);
+  transition:transform .2s cubic-bezier(.2,.8,.2,1), background .2s ease, box-shadow .2s ease;
+}
+/* brillo curvo superior */
+.mch-dl .mch-btn::before{
+  content:"";position:absolute;left:8%;right:8%;top:0;height:48%;
+  border-radius:0 0 999px 999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0));
+  pointer-events:none;
+}
+.mch-dl .mch-btn:hover{
+  transform:translateY(-2px) scale(1.02);
+  background:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.10) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.6),
+    inset 0 -1px 0 rgba(255,255,255,.08),
+    inset 0 0 22px rgba(255,255,255,.08),
+    0 12px 30px rgba(0,0,0,.3);
+}
+.mch-dl .mch-btn:active{transform:scale(.98)}
+.mch-dl .mch-btn:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:3px}
+
+/* logos sueltos, sin círculo */
+.mch-dl .mch-logo{position:relative;flex:none;width:36px;height:36px;transition:transform .2s ease, filter .2s ease}
+.mch-dl .mch-btn:hover .mch-logo{transform:scale(1.08)}
+.mch-dl .mch-pc .mch-logo{filter:drop-shadow(0 0 8px rgba(111,177,255,.55))}
+.mch-dl .mch-and .mch-logo{filter:drop-shadow(0 0 8px rgba(61,220,132,.55))}
+.mch-dl .mch-pc:hover .mch-logo{filter:drop-shadow(0 0 12px rgba(111,177,255,.85))}
+.mch-dl .mch-and:hover .mch-logo{filter:drop-shadow(0 0 12px rgba(61,220,132,.85))}
+
+.mch-dl .mch-txt{display:flex;flex-direction:column;line-height:1.15;position:relative}
+.mch-dl .mch-txt small{font-size:.68em;opacity:.65;font-weight:400;letter-spacing:.02em}
+.mch-dl .mch-txt b{font-size:1em;font-weight:600;letter-spacing:-.01em}
+
+.mch-dl .mch-arrow{width:16px;height:16px;opacity:.55;margin-left:2px;position:relative;transition:transform .2s ease,opacity .2s ease}
+.mch-dl .mch-btn:hover .mch-arrow{opacity:.9;transform:translateY(2px)}
+
+@media (prefers-reduced-motion:reduce){
+  .mch-dl .mch-btn,.mch-dl .mch-logo,.mch-dl .mch-arrow{transition:none}
+  .mch-dl .mch-btn:hover{transform:none}
+}
+
+@keyframes mc-sk{0%{background-position:200%}100%{background-position:-200%}}
 </style>
 
 <h1 style="margin:0 0 6px;font-size:1.4em;font-weight:700;color:#fff">⛏️ Servidores Minecraft Paraguay</h1>
-<p style="margin:0 0 14px;font-size:.88em;color:rgba(255,255,255,.45)">Copia la IP y Unete a los Mundos.</p>
-
-<style>
-  .mch-dl{margin:0 0 14px}
-  .mch-dl-label{margin:0 0 10px;font-size:.88em;color:rgba(255,255,255,.5)}
-  .mch-dl-row{display:flex;flex-wrap:wrap;gap:12px}
-
-  .mch-btn{
-    position:relative;overflow:hidden;
-    display:inline-flex;align-items:center;gap:14px;
-    padding:12px 24px 12px 20px;border-radius:999px;
-    color:#fff;text-decoration:none;font-family:inherit;
-    background:linear-gradient(180deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.07) 100%);
-    border:1px solid rgba(255,255,255,.18);
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,.45),
-      inset 0 -1px 0 rgba(255,255,255,.06),
-      inset 0 0 18px rgba(255,255,255,.05),
-      0 8px 24px rgba(0,0,0,.25);
-    transition:transform .2s cubic-bezier(.2,.8,.2,1), background .2s ease, box-shadow .2s ease;
-  }
-  /* brillo curvo superior */
-  .mch-btn::before{
-    content:"";position:absolute;left:8%;right:8%;top:0;height:48%;
-    border-radius:0 0 999px 999px;
-    background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0));
-    pointer-events:none;
-  }
-  .mch-btn:hover{
-    transform:translateY(-2px) scale(1.02);
-    background:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.10) 100%);
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,.6),
-      inset 0 -1px 0 rgba(255,255,255,.08),
-      inset 0 0 22px rgba(255,255,255,.08),
-      0 12px 30px rgba(0,0,0,.3);
-  }
-  .mch-btn:active{transform:scale(.98)}
-
-  /* logos sueltos, sin círculo */
-  .mch-logo{position:relative;flex:none;width:36px;height:36px;transition:transform .2s ease, filter .2s ease}
-  .mch-btn:hover .mch-logo{transform:scale(1.08)}
-  .mch-pc .mch-logo{filter:drop-shadow(0 0 8px rgba(111,177,255,.55))}
-  .mch-and .mch-logo{filter:drop-shadow(0 0 8px rgba(61,220,132,.55))}
-  .mch-pc:hover .mch-logo{filter:drop-shadow(0 0 12px rgba(111,177,255,.85))}
-  .mch-and:hover .mch-logo{filter:drop-shadow(0 0 12px rgba(61,220,132,.85))}
-
-  .mch-txt{display:flex;flex-direction:column;line-height:1.15;position:relative}
-  .mch-txt small{font-size:.68em;opacity:.65;font-weight:400;letter-spacing:.02em}
-  .mch-txt b{font-size:1em;font-weight:600;letter-spacing:-.01em}
-
-  .mch-arrow{width:16px;height:16px;opacity:.55;margin-left:2px;position:relative;transition:transform .2s ease,opacity .2s ease}
-  .mch-btn:hover .mch-arrow{opacity:.9;transform:translateY(2px)}
-</style>
+<p style="margin:0 0 14px;font-size:.88em;color:rgba(255,255,255,.45)">Copia la IP y Únete a los Mundos.</p>
 
 <div class="mch-dl">
-  <p class="mch-dl-label">Descarga MC Horizont desde aquí:</p>
+  <p class="mch-dl-label">Descarga MC Horizon desde aquí:</p>
   <div class="mch-dl-row">
 
-    <a class="mch-btn mch-pc" href="https://playhorizon.dev/es" target="_blank" rel="noopener">
-      <svg class="mch-logo" viewBox="0 0 24 24" fill="none" stroke="#6FB1FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <a class="mch-btn mch-pc" href="https://playhorizon.dev/es" target="_blank" rel="noopener noreferrer">
+      <svg class="mch-logo" viewBox="0 0 24 24" fill="none" stroke="#6FB1FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="2" y="3" width="20" height="14" rx="2.5" fill="rgba(111,177,255,.18)"/>
         <path d="M8 21h8M12 17v4"/>
       </svg>
       <span class="mch-txt"><small>Descargar para</small><b>PC</b></span>
-      <svg class="mch-arrow" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg>
+      <svg class="mch-arrow" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg>
     </a>
 
-    <a class="mch-btn mch-and" href="https://github.com/GoyDevv/Horizon-Android/releases/download/v1.0.1/Horizon-Android-v1.0.1-arm64-v8a.apk" target="_blank" rel="noopener">
-      <svg class="mch-logo" viewBox="0 0 24 24" fill="#3DDC84">
+    <a class="mch-btn mch-and" href="https://github.com/GoyDevv/Horizon-Android/releases/download/v1.0.1/Horizon-Android-v1.0.1-arm64-v8a.apk" target="_blank" rel="noopener noreferrer">
+      <svg class="mch-logo" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true">
         <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/>
       </svg>
       <span class="mch-txt"><small>Descargar APK · v1.0.1</small><b>Android</b></span>
-      <svg class="mch-arrow" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg>
+      <svg class="mch-arrow" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg>
     </a>
 
   </div>
@@ -176,11 +184,6 @@
   Para ver Skins desactiva <strong style="color:rgba(255,255,255,.7)">"Permitir solo Aspectos seguros"</strong> en Config General.
   Descargar skins: <a href="https://es.namemc.com/minecraft-skins/random" target="_blank" rel="noopener noreferrer">namemc.com ↗️</a>
 </div>
-
-
-<style>
-@keyframes mc-sk{0%{background-position:200%}100%{background-position:-200%}}
-</style>
 
 <script>
 (function(){
@@ -207,7 +210,9 @@ function MC_FB1(t,ok){
   const a=document.createElement('textarea');
   a.value=t;a.style.position='fixed';a.style.opacity=0;
   document.body.appendChild(a);a.select();
-  try{document.execCommand('copy');ok();}catch(e){}
+  try{
+    if(document.execCommand('copy'))ok();
+  }catch(e){}
   a.remove();
 }
 function MC_CP1(b){
@@ -231,7 +236,9 @@ function mkCard(s){
   if(isB){
     const uri=`minecraft:?addExternalServer=${sanitizeURI(s.name)}|${s.url}:${s.port}`;
     acts+=`<a class="mc-bbtn" href="${uri}"><img src="${ICON_B}" alt="">Añadir en Bedrock</a>`;
-  }  div.innerHTML=`<div class="mc-head">
+  }
+
+  div.innerHTML=`<div class="mc-head">
     ${s.img?`<img class="mc-thumb" src="${encodeURI(s.img)}" alt="" onerror="this.style.display='none'">`:''}
     <div class="mc-hinfo">
       <div class="mc-name">${esc(s.name)}</div>
@@ -261,6 +268,5 @@ fetch(JSON_URL)
 })();
 </script>
 
-<a href="web/paginas/AgregarPublico.html" class="back-button"> Subir Peticion ➡️</a>
+<a href="web/paginas/AgregarPublico.html" class="back-button">Subir Petición ➡️</a>
 <a href="web/paginas/apps.html" class="back-button">← Volver a Aplicaciones</a>
-
