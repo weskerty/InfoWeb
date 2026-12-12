@@ -27,14 +27,12 @@
 .qg-ov{position:absolute;inset:0;width:100%;height:100%;border-radius:14px;pointer-events:none}
 .QG_O1{order:1;margin:0}
 .QG_C1 .qr-ac{justify-content:flex-start}
-.QG_LB{display:block;margin:0 0 6px;color:var(--RD_F2);font-size:.88rem}
-#qg-t{width:100%}
 .qg-dg{padding:10px 14px;border:1px solid var(--RD_L);border-radius:12px;color:var(--RD_F2);font-size:.82rem;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
 .qg-dg:empty{display:none}
 .qg-row{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3.2em;align-items:center;gap:2px 10px;margin:14px 0 0}
 .qg-row label{color:var(--RD_F2);font-size:.88rem}
 .qg-row :is(input,select){width:100%}
-.qg-row select{grid-column:2/-1}
+.qg-row select,#qg-fs input{grid-column:2/-1}
 .qg-row span{color:var(--RD_MF);font-size:.82rem;text-align:right;font-variant-numeric:tabular-nums}
 .qg-row small{grid-column:1/-1;color:var(--RD_MF);font-size:.78rem;line-height:1.4}
 #qg:not(.QG_HI) .QG_IM{display:none}
@@ -80,9 +78,9 @@
 </div>
 </div>
 <div class="QG_C1">
-<label class="QG_LB" for="qg-t">Texto o enlace</label>
-<input id="qg-t" type="text" placeholder="https://..." autocomplete="off">
-<div class="qg-row"><label for="qg-k">Tipo</label><select id="qg-k"><option value="qr">QR (lo lee cualquier camara)</option><option value="az">Aztec (mas correccion)</option></select></div>
+<div class="qg-row"><label for="qg-tt">Tipo</label><select id="qg-tt"></select></div>
+<div id="qg-fs"></div>
+<div class="qg-row"><label for="qg-k">Formato</label><select id="qg-k"><option value="qr">QR (lo lee cualquier camara)</option><option value="az">Aztec (mas correccion)</option></select></div>
 <div class="qr-ac">
 <button id="qg-ib">🖼 Imagen o video</button>
 <button id="qg-rb" style="display:none">🗑 Quitar</button>
@@ -536,7 +534,7 @@
 
   async function QD_RUN(){
     if(!QG_M){QS_T('Escribi algo primero');return;}
-    const M=QG_M,n=M.n,q=M.q,W=Math.min(qgc.width,1024),cell=W/(n+q*2),txt=$('qg-t').value.trim(),tb=$('qg-tb');
+    const M=QG_M,n=M.n,q=M.q,W=Math.min(qgc.width,1024),cell=W/(n+q*2),txt=QG_TX(),tb=$('qg-tb');
     tb.disabled=true;dg.textContent='Analizando...';
     try{
       const wc=document.createElement('canvas');wc.width=wc.height=W;
@@ -599,6 +597,40 @@
     tb.disabled=false;
   }
 
+  const QG_ES=s=>s.replace(/[\\;,:"]/g,'\\$&');
+  const QG_EV=s=>s.replace(/[\\;,]/g,'\\$&');
+  const QG_NU=s=>s.replace(/\D/g,'').replace(/^00/,'').replace(/^0(?!800)(?=\d{7})|^(?=9\d{8}$)/,'595');
+  const QG_TL=s=>{const d=QG_NU(s);return d.length>6&&d[0]!=='0'?'+'+d:d;};
+  const QG_NF=['Numero','type="tel" placeholder="0981123456"','Con 0 adelante se toma como Paraguay (595). De otro pais, con su codigo'];
+  const QG_CF=['Correo','type="email" placeholder="nombre@gmail.com"'];
+  const QG_TY={
+    en:['Enlace',[['Enlace','type="url" placeholder="https://..."']],u=>u&&(/^[a-z][a-z\d+-]*:|\s/i.test(u)?u:'https://'+u)],
+    tx:['Texto',[['Texto','']],t=>t],
+    wi:['WiFi',[['Red','placeholder="Nombre del WiFi" autocapitalize="none"'],['Clave','placeholder="Vacia si no tiene" autocapitalize="none"']],(r,c)=>r&&`WIFI:T:${c?'WPA':'nopass'};S:${QG_ES(r)};${c?`P:${QG_ES(c)};`:''};`],
+    wa:['WhatsApp',[QG_NF],n=>(n=QG_NU(n))&&'https://wa.me/'+n],
+    te:['Telefono',[QG_NF],n=>(n=QG_TL(n))&&'tel:'+n],
+    co:['Correo',[QG_CF],c=>c&&'mailto:'+c],
+    ct:['Contacto',[['Nombre',''],QG_NF,QG_CF,['Empresa','']],(n,t,c,e)=>n&&['BEGIN:VCARD','VERSION:3.0','N:;'+QG_EV(n)+';;;','FN:'+QG_EV(n),t&&'TEL:'+QG_TL(t),c&&'EMAIL:'+c,e&&'ORG:'+QG_EV(e),'END:VCARD'].filter(Boolean).join('\n')],
+    ub:['Ubicacion',[['Lugar','placeholder="Direccion, coordenadas o enlace de Maps"']],l=>l&&(/^https?:/i.test(l)?l:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(l))]
+  };
+  $('qg-tt').innerHTML=Object.entries(QG_TY).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+  $('qg-fs').innerHTML=Object.entries(QG_TY).map(([k,v])=>`<div id="qg-f-${k}"${k==='en'?'':' hidden'}>${v[1].map(([l,a,d],i)=>`<div class="qg-row"><label for="qg-f-${k}${i}">${l}</label><input id="qg-f-${k}${i}" autocomplete="off" ${a}>${d?`<small>${d}</small>`:''}</div>`).join('')}</div>`).join('');
+
+  function QG_TX(){
+    const k=$('qg-tt').value;
+    return QG_TY[k][2](...[...$('qg-f-'+k).querySelectorAll('input')].map(i=>i.value.trim()));
+  }
+
+  function QG_TT(){
+    for(const k in QG_TY)$('qg-f-'+k).hidden=k!==$('qg-tt').value;
+    QG_U1();
+  }
+
+  function QG_PF(k,v){
+    $('qg-tt').value=k;$('qg-f-'+k+0).value=v;
+    QG_TT();
+  }
+
   async function QG_LQ(){
     if(window.qrcode)return;
     await QS_LS(QGL);await QS_LS(QGU);
@@ -607,7 +639,7 @@
   function QG_U1(){
     clearTimeout(QG_TO);
     QG_TO=setTimeout(async()=>{
-      const k=++QG_K,t=$('qg-t').value.trim();
+      const k=++QG_K,t=QG_TX();
       ['mn','mx','gh','th','sa','ae'].forEach(i=>{$('qg-'+i+'-l').textContent=$('qg-'+i).value+'%';});
       $('qg-sd-l').textContent=$('qg-sd').value+'x';
       $('qg-qz-l').textContent=$('qg-qz').value;
@@ -769,7 +801,7 @@
     idle.style.display='none';sa.style.display='none';ra.style.display='none';
     qg.style.display='';
     QS_ST('Crear QR');
-    if(QG_PD){const f=QG_PD;QG_PD=null;if(!$('qg-t').value.trim())$('qg-t').value=QG_HOME;QG_IM1(f);}
+    if(QG_PD){const f=QG_PD;QG_PD=null;if(!QG_TX())QG_PF('en',QG_HOME);QG_IM1(f);}
     QG_U1();
   }
 
@@ -801,7 +833,8 @@
 
   $('qg-ab').onclick=QG_ON;
   $('qg-bk').onclick=QG_OFF;
-  $('qg-t').addEventListener('input',QG_U1);
+  $('qg-tt').onchange=QG_TT;
+  $('qg-fs').oninput=QG_U1;
   ['qg-k','qg-ae','qg-af','qg-v','qg-e','qg-sh','qg-mn','qg-mx','qg-gh','qg-th','qg-sa','qg-co','qg-px','qg-sd','qg-ix','qg-iy','qg-iz','qg-ir','qg-iw','qg-ih','qg-tm','qg-qz'].forEach(id=>{
     $(id).addEventListener('input',QG_U1);
   });
@@ -858,8 +891,7 @@
       if(!t)return;
       await caches.delete('share-pending');
       await QG_ON();
-      $('qg-t').value=t;
-      QG_U1();
+      QG_PF(/^https?:\/\/\S+$/i.test(t)?'en':'tx',t);
     }catch{}
   })();
 })();

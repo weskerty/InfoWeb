@@ -197,7 +197,7 @@
   const AP=JSON.parse(MA&&window.__APP?.cfg()||'{}'),AP_V='2.2',AP_O=MA&&/CheAgana\//.test(navigator.userAgent)&&(AP.v||'').localeCompare(AP_V,'en',{numeric:true})<0;
   const MU=!MA||!!AP.au;
   const VID_MAX=MA?Math.min(10,MAX_SECONDS):MAX_SECONDS,VID_FPS=MAX_FPS,AU_S=MA?9.9:VID_MAX,MAXFR=Math.ceil(VID_MAX*VID_FPS),THM=512;
-  const SK_MX=6,GAP=8,PG_FALLBACK=6,TG_W=75;
+  const SK_MX=MA?30:6,GAP=8,PG_FALLBACK=6,TG_W=75;
   const ITEM=innerWidth<480?86:120;
   const MAX_SZ=20*1024*1024,DIM=512,TARGET=900*1024,AU_MX=700*1024,LA=490*1024,LS=95*1024;
   const PB={t:TARGET,st:TARGET,s:1,max:MAX_SECONDS},PA={t:LA,st:LS,s:0,max:Math.min(10,MAX_SECONDS)};
