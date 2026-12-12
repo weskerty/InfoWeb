@@ -53,12 +53,6 @@
 #SK_EP{white-space:pre-line}
 .SK_DG{width:min(440px,calc(100vw - 32px));text-align:center}
 .SK_PD[open]{display:flex;flex-direction:column;align-items:center;gap:12px}
-.SK_PD.SK_RETRY{box-sizing:border-box;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto}
-.SK_PD.SK_RETRY>*{box-sizing:border-box;min-width:0;max-width:100%}
-.SK_PD.SK_RETRY>img,.SK_PD.SK_RETRY>canvas,.SK_PD.SK_RETRY>.sc-pbar-w{display:none!important}
-#SK_SEND_REC .SK_DF{flex-wrap:wrap}
-#SK_SEND_REC .SK_DF>button{min-width:0;max-width:100%;white-space:normal}
-#SK_SEND_MSG{margin:0;white-space:normal}
 .SK_DG>button[data-x]{margin-bottom:6px}
 #SK_EC,#SK_EO,#SK_EM,.SK_DF,#SK_EP{clear:both}
 .SK_NB{display:inline-block;min-width:22px;padding:0 6px;border-radius:11px;background:var(--RD_M);font-size:.8rem;line-height:22px}
@@ -130,7 +124,7 @@
 <div id="sk-pg" class="PG1"></div>
 <div id="SK_MORE" class="sk-more" role="status" aria-live="polite" hidden></div>
 <p class="SK_KL"><a href="https://klipy.com/" target="_blank" rel="noopener"><img src="web/adjuntos/Stickers_para_WhatsApp/KLIPY.svg" width="120" height="20" alt="Powered by KLIPY"></a></p>
-<p class="SK_NT" id="SK_DA">Descarga la App Creadora de Stickers<br><a class="RD_B1" href="web/js/lib/Binarios/CheAgana.apk" target="_blank" rel="noopener" download>⬇️ Descargar la app</a></p>
+<p class="SK_NT" id="SK_DA">Descarga la App Creadora de Stickers<br><a class="RD_B1" href="web/js/lib/Binarios/CheAgana.apk" data-apk target="_blank" rel="noopener" download>⬇️ Descargar la app</a></p>
 </section>
 <section id="SK_P" hidden>
 <p class="SK_TX">Subi fotos, GIF o videos y elegi un tramo de hasta <span data-sk-seconds>30</span>s en Recortar, o elegi stickers en Buscar.</p>
@@ -150,7 +144,7 @@
 </div>
 <dialog id="SK_ER" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p id="SK_EP" role="alert"></p></dialog>
 <dialog id="SK_GD" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p>✅ Listo</p><a id="SK_GW" class="RD_B1 GL_C lk-wa" href="#" target="_blank" rel="noopener">Entrar al Grupo</a><p>y Envia esto:<br><button type="button" id="SK_GC" class="RD_B1"></button></p></dialog>
-<dialog id="SK_AP" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p id="SK_AT"></p><p id="SK_AX" class="SK_TX" hidden></p><p id="SK_AM" hidden>Primero instala la app Che😻Agana</p><div class="SK_DF"><a id="SK_AL" class="RD_B1" href="web/js/lib/Binarios/CheAgana.apk" target="_blank" rel="noopener" download>⬇️ Descargar la app</a><button type="button" id="SK_AO" class="RD_B1 GL_C">📲 Abrir la app</button></div></dialog>
+<dialog id="SK_AP" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p id="SK_AT"></p><p id="SK_AX" class="SK_TX" hidden></p><p id="SK_AM" hidden>Primero instala la app Che😻Agana</p><div class="SK_DF"><a id="SK_AL" class="RD_B1" href="web/js/lib/Binarios/CheAgana.apk" data-apk target="_blank" rel="noopener" download>⬇️ Descargar la app</a><button type="button" id="SK_AO" class="RD_B1 GL_C">📲 Abrir la app</button></div></dialog>
 <dialog id="SK_DG" class="DX1 SK_DG">
 <button data-x="1" aria-label="Cancelar">✕</button>
 <div id="SK_EC" hidden>
@@ -191,16 +185,18 @@
 </div>
 <div class="SK_DF"><button type="button" id="SK_DC">Cancelar</button><button type="button" id="SK_DK">✅ Listo</button></div>
 </dialog>
-<dialog id="SK_PD" class="SK_PD"><img id="sc-ck" class="wait-anim" alt=""><canvas id="sc-lv" class="sc-lv" width="256" height="256"></canvas><div id="sc-prog-lbl"></div><p id="SK_JH" class="SK_TX" hidden>Para mas velocidad usa un navegador con JIT</p><div class="sc-pbar-w"><div class="sc-pbar" id="sc-pbar"></div></div><div id="SK_SEND_REC" hidden><p id="SK_SEND_MSG" class="SK_TX" role="status"></p><div class="SK_DF"><button type="button" id="SK_SEND_RETRY">Reintentar verificacion</button><button type="button" id="SK_SEND_CANCEL">Volver al pack</button></div></div></dialog>
+<dialog id="SK_PD" class="SK_PD"><img id="sc-ck" class="wait-anim" alt=""><canvas id="sc-lv" class="sc-lv" width="256" height="256"></canvas><div id="sc-prog-lbl"></div><p id="SK_JH" class="SK_TX" hidden>Para mas velocidad usa un navegador con JIT</p><div class="sc-pbar-w"><div class="sc-pbar" id="sc-pbar"></div></div></dialog>
 </div>
 
 <script>
 (function(){
-  const ADS=true,MU=true,KY='gCkt49niqCB9S2nlTLshWVfj8DOHunjpQCc8dAhJaxWhWfeZfvKVMmhvA9LeGR4W';
+  const ADS=true,KY='gCkt49niqCB9S2nlTLshWVfj8DOHunjpQCc8dAhJaxWhWfeZfvKVMmhvA9LeGR4W';
   const MAX_SECONDS=10,MAX_FPS=15;
   const KL_PAGE_SIZE=50,KL_KEEP_PAGES=6;
   const MA=window.__AN1==='webview';
-  const VID_MAX=MA?Math.min(10,MAX_SECONDS):MAX_SECONDS,VID_FPS=MAX_FPS,AU_S=VID_MAX,MAXFR=Math.ceil(VID_MAX*VID_FPS),THM=512;
+  const AP=JSON.parse(MA&&window.__APP?.cfg()||'{}'),AP_V='2.2',AP_O=MA&&/CheAgana\//.test(navigator.userAgent)&&(AP.v||'').localeCompare(AP_V,'en',{numeric:true})<0;
+  const MU=!MA||!!AP.au;
+  const VID_MAX=MA?Math.min(10,MAX_SECONDS):MAX_SECONDS,VID_FPS=MAX_FPS,AU_S=MA?9.9:VID_MAX,MAXFR=Math.ceil(VID_MAX*VID_FPS),THM=512;
   const SK_MX=6,GAP=8,PG_FALLBACK=6,TG_W=75;
   const ITEM=innerWidth<480?86:120;
   const MAX_SZ=20*1024*1024,DIM=512,TARGET=900*1024,AU_MX=700*1024,LA=490*1024,LS=95*1024;
@@ -731,7 +727,7 @@
       if(it.isVid){const s=document.createElement('span');s.className='SK_BG';s.textContent='🎬';f.append(s);}
       const x=BT_1('✕','Quitar','sc-rm');x.onclick=()=>PK_RM(it);d.append(x);
       const t=document.createElement('div');t.className='SK_TO';
-      [['c','✂️','Recortar',!!it.crop||!!it.trim],['o','🖼️','Imagen',it.ov.length>0],['m','🎵','Sonido',!!it.au]].filter(x=>MU&&!MA||x[0]!=='m').forEach(([md,ic,lb,on])=>{
+      [['c','✂️','Recortar',!!it.crop||!!it.trim],['o','🖼️','Imagen',it.ov.length>0],['m','🎵','Sonido',!!it.au]].filter(x=>MU||x[0]!=='m').forEach(([md,ic,lb,on])=>{
         const b=BT_1(ic+' '+lb+(on?' ✅':''),lb);b.setAttribute('aria-pressed',on);b.disabled=!!it.loading||!!IMP_PENDING;b.onclick=()=>ED_O(it,md);t.append(b);
       });
       d.append(t);L.append(d);
@@ -1033,7 +1029,7 @@
     clearTimeout(s.timer);s.timer=0;s.tail=true;s.tailElapsed=Math.max(0,Math.min(e.range.d,Number(elapsed)||0));s.tailAt=performance.now();s.a.pause();
   }
   function CR_SOUND_OPEN(e){
-    if(MA||!MU||!e.it.au?.f)return;
+    if(!MU||!e.it.au?.f)return;
     const spec={...e.it.au},original=!!e.it.isVid&&!!(spec.v||spec.f===e.it.file),f=original?e.it.file:spec.f;
     if(!f)return;
     const a=document.createElement('audio'),url=URL.createObjectURL(f),s={a,url,spec,original,active:false,closed:false,unavailable:false,warning:''};
@@ -2369,35 +2365,40 @@
   }
   const AP_M3='La app Che😻Agana necesita al menos 3 stickers compatibles';
   async function AP_1(items){
-    const o=[];
+    const o=[],ab=[];let nA=0;
     const fits=async(b,k)=>!!b&&!!k&&k.w===DIM&&k.h===DIM&&b.size<=(k.a?LA:LS)&&(!k.a||await AN_META(b,'webp_anim').then(m=>m.ok&&m.du<=PA.max+1e-8).catch(()=>false));
     items.forEach(it=>{delete it.fx;delete it.fxOv;});
+    if(MU)for(let i=0;i<items.length;i++){
+      const it=items[i];if(GONE)return;
+      if(it.au&&(it.file||ID_OK)){ab[i]=await AU_2(it.au);if(!ab[i]&&!(it.au.v&&it.au.noTrack))nA++;}
+    }
     for(let i=0;i<items.length;i++){
       const it=items[i];setProg(Math.round(i/items.length*80),'Preparando...');
       let b=it.o,k=b?await WI_1(b):null;
       if(!await fits(b,k)){try{b=await EX_1(it,p=>setProg(Math.round((i+p)/items.length*80)),PA);}catch{b=null;}k=b?await WI_1(b):null;}
       if(k?.a&&!await fits(b,k)){b=await FX_1(it,it.ov,PA).catch(()=>null);k=b?await WI_1(b):null;}
-      if(await fits(b,k))o.push({b,a:k.a});
+      if(await fits(b,k))o.push({b,a:k.a,au:ab[i]});
     }
     if(GONE)return;
     if(o.some(x=>x.a)&&o.some(x=>!x.a))for(const x of o)if(!x.a){x.b=await D2_1(x.b).catch(()=>null);x.a=true;}
-    const z=o.filter(x=>x.b).map((x,i)=>({n:(x.a?'animados/':'estaticos/')+N3(i+1)+'.webp',b:x.b}));
+    const z=o.filter(x=>x.b).map((x,i)=>({n:(x.a?'animados/':'estaticos/')+N3(i+1)+'.webp',b:x.b,au:x.au}));
     if(z.length<3){ER_D1(AP_M3);return;}
-    await WV_1(z,items.length-z.length,items.filter(it=>it.fx).length,items.reduce((n,it)=>n+(it.fxOv||0),0));
+    const nX=items.filter(it=>it.fx).length,nXO=items.reduce((n,it)=>n+(it.fxOv||0),0);
+    await WV_1(z,items.length-z.length,[nX&&nX+' salieron fijos',nXO&&nXO+' capas perdieron la animacion',nA&&nA+' sin sonido'].filter(Boolean));
   }
-  async function WV_1(z,om,fx,fxOv=0,rt=0){
-    const zb=await ZP_1(z),b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(zb);});
+  async function WV_1(z,om,tx,rt=0){
+    const zb=await ZP_1(z.flatMap(x=>x.au?[x,{n:x.n.replace('.webp','.opus'),b:x.au}]:[x])),b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(zb);});
     if(GONE)return;
     const t=$('SK_AT');
     APD.querySelector('.SK_DF').hidden=true;$('SK_AM').hidden=true;
-    $('SK_AX').hidden=!om&&!fx&&!fxOv;$('SK_AX').textContent=[om?om+' no entran en el pack':'',fx?fx+' salieron fijos':'',fxOv?fxOv+' capas perdieron la animacion':''].filter(Boolean).join('\n');
+    $('SK_AX').hidden=!om&&!tx.length;$('SK_AX').textContent=(om?[om+' no entran en el pack',...tx]:tx).join('\n');
     t.textContent='📲 Agregando a WhatsApp...';
     if(!APD.open)APD.showModal();
     window.__CS.onmessage=e=>{
       const d=String(e.data||'');
       if(d.startsWith('R:err:')){
-        const n=d.match(/\d{3}\.webp/)?.[0],l=z.filter(x=>!n||!x.n.endsWith(n)),q=!rt&&l.length<z.length;
-        if(q&&l.length>2)WV_1(l,om+1,fx,fxOv,1);else{$('SK_AX').hidden=true;t.textContent=q?AP_M3:'Error, Prueba de Nuevo';}
+        const n=d.match(/\d{3}\.webp/)?.[0],l=z.filter(x=>!n||!x.n.endsWith(n)),q=!(rt&1)&&l.length<z.length;
+        if(q&&l.length>2)WV_1(l,om+1,tx,rt|1);else if(!n&&!(rt&2)&&z.some(x=>x.au))WV_1(z.map(x=>({n:x.n,b:x.b})),om,[...tx,'Va sin sonido: WhatsApp no lo acepto'],rt|2);else{$('SK_AX').hidden=true;t.textContent=q?AP_M3:'Error, Prueba de Nuevo';}
         return;
       }
       if(d==='R:ok')setTimeout(()=>{if(APD.open&&t.textContent.startsWith('✅'))APD.close();},2000);
@@ -2407,7 +2408,7 @@
   }
   function SA_1(m){
     if(GONE)return;
-    $('SK_AT').textContent=m||'😿 Servidor saturado. Usa la app Che😻Agana para cargar los stickers a WhatsApp (sin sonido).';
+    $('SK_AT').textContent=m||'😿 Servidor saturado. Usa la app Che😻Agana para cargar los stickers a WhatsApp.';
     $('SK_AX').hidden=true;$('SK_AM').hidden=true;APD.querySelector('.SK_DF').hidden=false;$('SK_AL').classList.remove('SK_LT');
     $('SK_AO').onclick=AI_1;
     if(!APD.open)APD.showModal();
@@ -2418,28 +2419,13 @@
     location.href='cheagana://open';
     setTimeout(()=>{window.removeEventListener('blur',h);document.removeEventListener('visibilitychange',h);if(f||GONE)return;$('SK_AM').hidden=false;const a=$('SK_AL');a.classList.remove('SK_LT');void a.offsetWidth;a.classList.add('SK_LT');},2000);
   }
-  const SEND_REC=$('SK_SEND_REC'),SEND_MSG=$('SK_SEND_MSG'),SEND_RETRY=$('SK_SEND_RETRY'),SEND_CANCEL=$('SK_SEND_CANCEL');
-  function SEND_CLEAR_UI(){PD.classList.remove('SK_RETRY');SEND_REC.hidden=true;SEND_MSG.textContent='';}
   function SEND_DROP(op=SEND_OP){
-    if(!op)return;const own=SEND_OP===op;if(own)SEND_OP=null;
-    const wake=op.wait;op.wait=null;op.form=null;op.items=[];wake?.(false);
-    if(own&&!GONE)SEND_CLEAR_UI();
+    if(!op)return;if(SEND_OP===op)SEND_OP=null;
+    op.form=null;op.items=[];
   }
-  function SEND_WAIT(op,error){
-    if(GONE||SEND_OP!==op)return Promise.resolve(false);
-    PD.classList.add('SK_RETRY');SEND_REC.hidden=false;
-    setProg(85,'El paquete esta preparado');SEND_MSG.textContent=error.message+' Tus archivos siguen en el pack.';
-    return new Promise(resolve=>{op.wait=resolve;});
-  }
-  function SEND_RESUME(retry){const op=SEND_OP;if(!op?.wait)return;const wake=op.wait;op.wait=null;SEND_CLEAR_UI();wake(retry);}
-  SEND_RETRY.onclick=()=>SEND_RESUME(true);SEND_CANCEL.onclick=()=>SEND_RESUME(false);
-  async function SEND_TRY(op){
-    if(GONE||SEND_OP!==op)throw SE_1('cancel','');
-    return SEND_POST(op.form,{},op);
-  }
-  function PD_O(l){SEND_CLEAR_UI();setProg(0,l);if(!PD.open)PD.showModal();document.body.style.overflow='hidden';}
-  function PD_C(){SEND_CLEAR_UI();if(PD.open)PD.close();document.body.style.overflow='';}
-  PD.addEventListener('cancel',e=>{e.preventDefault();if(SEND_OP?.wait)SEND_RESUME(false);});
+  function PD_O(l){setProg(0,l);if(!PD.open)PD.showModal();document.body.style.overflow='hidden';}
+  function PD_C(){if(PD.open)PD.close();document.body.style.overflow='';}
+  PD.addEventListener('cancel',e=>e.preventDefault());
 
   $('sk-cf').onclick=async()=>{
     if(!P.length||PD.open||DG.open||SEND_OP||IMP_PENDING||KF_TASK.size||ED_W)return;
@@ -2449,7 +2435,7 @@
     KH_1(items);
     let nA=0,nF=0,nX=0,nXO=0;
     if(MA){if(!window.__CS){PD_C();SA_1('Abri esta pagina desde la app Che😻Agana para cargar los stickers a WhatsApp.');return;}try{await AP_1(items);}catch(e){ER_D1('Error Stickers '+e.message);}finally{if(!GONE)PD_C();}return;}
-    const op={items,form:null,wait:null};SEND_OP=op;let form=null;
+    const op={items,form:null};SEND_OP=op;let form=null;
     try{
       if(!await DS_1()){if(!GONE)SA_1();return;}
       if(GONE||SEND_OP!==op)return;
@@ -2475,7 +2461,7 @@
       if(nF===items.length)throw new Error('conversion');
       if(urls.length)form.append('urls',JSON.stringify(urls));
       if(dg.length)form.append('dg',(navigator.deviceMemory||'?')+'GB '+(navigator.hardwareConcurrency||'?')+'n preparados='+String(items.length-nF)+'/'+items.length+' sin_audio='+nA+' fijos='+nX+' capas_fijas='+nXO+' | '+dg.join(' | '));
-      let jr=await SEND_TRY(op);if(GONE||SEND_OP!==op)return;
+      let jr=await SEND_POST(form,{},op);if(GONE||SEND_OP!==op)return;
       op.form=null;form=null;
       const {sid,w}=jr||{};
       if(!SD_RX.test(sid||''))throw SE_1('response','El servidor respondio sin un identificador valido. No se reenvio automaticamente.');
@@ -2629,6 +2615,8 @@
     FF_R1();
   },{once:true});
 
+  document.querySelectorAll('#SK1 [data-apk],#SK_AL').forEach(a=>{a.href=(MA?'http://cheagana.com/':'')+'web/js/lib/Binarios/CheAgana.apk?v='+AP_V;if(MA)a.removeAttribute('download');});
+  if(AP_O){SA_1('✨ Nueva version '+AP_V+' de la app: stickers con sonido');$('SK_AO').hidden=true;}
   TL_1().then(()=>window.TS0()).catch(()=>{});
 
   if(MA){document.querySelector('#SK_TB button[data-t=t]').hidden=true;$('SK_DA').hidden=true;if(WS_OK)FF_L1().catch(()=>{});}
