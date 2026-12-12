@@ -194,7 +194,7 @@
   const MAX_SECONDS=10,MAX_FPS=15;
   const KL_PAGE_SIZE=50,KL_KEEP_PAGES=6;
   const MA=window.__AN1==='webview';
-  const AP=JSON.parse(MA&&window.__APP?.cfg()||'{}'),AP_V='2.2',AP_O=MA&&/CheAgana\//.test(navigator.userAgent)&&(AP.v||'').localeCompare(AP_V,'en',{numeric:true})<0;
+  const AP=JSON.parse(MA&&window.__APP?.cfg()||'{}'),AP_V='2.2',AP_D='2.3',AP_O=MA&&/CheAgana\//.test(navigator.userAgent)&&(AP.v||'').localeCompare(AP_V,'en',{numeric:true})<0;
   const MU=!MA||!!AP.au;
   const VID_MAX=MA?Math.min(10,MAX_SECONDS):MAX_SECONDS,VID_FPS=MAX_FPS,AU_S=MA?9.9:VID_MAX,MAXFR=Math.ceil(VID_MAX*VID_FPS),THM=512;
   const SK_MX=MA?30:6,GAP=8,PG_FALLBACK=6,TG_W=75;
@@ -204,7 +204,7 @@
   const ID_OK=typeof ImageDecoder!=='undefined';
   const WS_OK=(()=>{try{return new WebAssembly.Module(new Uint8Array([0,97,115,109,1,0,0,0]))instanceof WebAssembly.Module;}catch{return false;}})();
   const SD_RX=/^[a-f0-9]{12}$/;
-  let JL=WS_OK?0:1,JA=JL;
+  let JL=WS_OK||AP.ff?0:1,JA=JL;
   const JH_T='. Activa JIT en este sitio o usa otro navegador';
   function JL_1(e,v){if(v?JL:JA)return;const t=String(e?.message||e);if((window.WebAssembly&&e instanceof WebAssembly.RuntimeError)||/WebAssembly|wasm|out of bounds|unreachable/i.test(t)){if(v)JL=1;else JA=1;$('SK_JH').hidden=false;}}
   const $=id=>document.getElementById(id);
@@ -1398,12 +1398,22 @@
   };
 
   let FFQ=Promise.resolve();
-  function FF_JOB(fn){const p=FFQ.catch(()=>{}).then(()=>{if(GONE)throw new Error('salida');return fn();});FFQ=p.catch(()=>{});return p;}
+  const NF_S=new Set();let FFS=null;
+  const FF_S1=()=>FFS||=(window[AP.ff?'FF2':'FF1']?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='web/js/lib/'+(AP.ff?'FFApp':'FFmpeg')+'.js';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('ffmpeg'));};document.head.appendChild(s);})).catch(e=>{FFS=null;throw e;});
+  async function NF_JOB(fn){
+    await FF_S1();if(GONE)throw new Error('salida');
+    const f=window.FF2();NF_S.add(f);
+    try{return await fn(()=>f);}finally{f.terminate();NF_S.delete(f);}
+  }
+  function FF_JOB(fn,s){
+    if(AP.ff&&!s)return NF_JOB(fn);
+    const p=FFQ.catch(()=>{}).then(()=>{if(GONE)throw new Error('salida');return AP.ff?NF_JOB(fn):fn(FF_L1);});FFQ=p.catch(()=>{});return p;
+  }
 
   function FF_L1(){
     if(GONE)return Promise.reject(new Error('salida'));
     if(FFP)return FFP;
-    FFP=(window.FF1?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='web/js/lib/FFmpeg.js';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('ffmpeg'));};document.head.appendChild(s);})).then(()=>window.FF1());
+    FFP=FF_S1().then(()=>window.FF1());
     FFP.catch(()=>{FFP=null;});
     return FFP;
   }
@@ -1711,7 +1721,7 @@
         if(vm)try{current=await vm.bitmap(at);if(closed||GONE){current.close();current=null;throw new Error('salida');}return current;}catch(e){vm.close();vm=null;if(GONE||closed)throw e;}
                                                                           
         ff0=ff;
-        if(!mounted){if(mem){await ff.writeFile(mp,new Uint8Array(await it.file.arrayBuffer()));mounted=true;if(closed||GONE){mounted=false;await ff.deleteFile(mp).catch(()=>{});throw new Error('salida');}}else{await ff.createDir(root).catch(()=>{});await ff.mount(window.FFmpegWASM.FFFSType.WORKERFS,{files:[it.file]},root);mounted=true;if(closed||GONE){mounted=false;await ff.unmount(root).catch(()=>{});throw new Error('salida');}}}
+        if(!mounted){if(mem){await ff.writeFile(mp,new Uint8Array(await it.file.arrayBuffer()));mounted=true;if(closed||GONE){mounted=false;await ff.deleteFile(mp).catch(()=>{});throw new Error('salida');}}else{await ff.createDir(root).catch(()=>{});await ff.mount('WORKERFS',{files:[it.file]},root);mounted=true;if(closed||GONE){mounted=false;await ff.unmount(root).catch(()=>{});throw new Error('salida');}}}
         try{
           for(const begin of new Set([Math.max(0,at-.5),0])){
             if(closed||GONE)throw new Error('salida');
@@ -1738,7 +1748,7 @@
   async function RAW_SINK(ff,expected,forceMemory=false){
     let dir=null,handle=null,writer=null,fileName='',mounted=false,closing=null,closed=false,count=0;
     const names=[],root='/skraw';
-    const sink={mode:'memory',budget:RAW_BUDGET(),
+    const sink={mode:AP.ff?'app':'memory',budget:RAW_BUDGET(),
       async write(data){
         if(closed||GONE)throw new Error('salida');
         if(writer)try{await writer.write(data);}catch(e){throw RAW_ERROR(e);}
@@ -1747,7 +1757,7 @@
       },
       async seal(fps,size){
         if(closed||GONE)throw new Error('salida');
-        if(writer){await writer.close();writer=null;if(closed||GONE)throw new Error('salida');const file=await handle.getFile();await ff.createDir(root).catch(()=>{});await ff.mount(window.FFmpegWASM.FFFSType.WORKERFS,{files:[file]},root);mounted=true;if(closed||GONE){mounted=false;await ff.unmount(root).catch(()=>{});throw new Error('salida');}
+        if(writer){await writer.close();writer=null;if(closed||GONE)throw new Error('salida');const file=await handle.getFile();await ff.createDir(root).catch(()=>{});await ff.mount('WORKERFS',{files:[file]},root);mounted=true;if(closed||GONE){mounted=false;await ff.unmount(root).catch(()=>{});throw new Error('salida');}
           return ['-f','rawvideo','-framerate',String(fps),'-pixel_format','rgba','-video_size',size+'x'+size,'-i',root+'/'+file.name];}
         return ['-f','image2','-framerate',String(fps),'-pixel_format','rgba','-video_size',size+'x'+size,'-c:v','rawvideo','-i','i%06d.raw'];
       },
@@ -1764,7 +1774,7 @@
     };
     RAW_ACTIVE.add(sink);
                                                                                   
-    if(!forceMemory&&!RAW_BLOCKED&&expected>32*1024*1024&&navigator.storage?.getDirectory)try{
+    if(!AP.ff&&!forceMemory&&!RAW_BLOCKED&&expected>32*1024*1024&&navigator.storage?.getDirectory)try{
       const estimate=await navigator.storage.estimate?.();
       if(estimate?.quota&&estimate.quota-(estimate.usage||0)<expected*1.15)throw new Error('espacio');
       dir=await(await navigator.storage.getDirectory()).getDirectoryHandle('sk-stickers-tmp',{create:true});
@@ -1788,8 +1798,8 @@
     const L=[[fps,50],[fps,30],[Math.min(fps,12),22],[Math.min(fps,10),10],[Math.min(fps,10),1]].filter((x,j,a)=>!j||x[0]!==a[j-1][0]||x[1]!==a[j-1][1]);
     return [...L.map(x=>[...x,DIM]),...(pf.s?L.map(x=>[...x,256]):[])];
   }
-  async function WB_E1(it,base,ovs,fps,onp,pf,forceMemory=false){return FF_JOB(async()=>{
-    const ff=await FF_L1(),c=document.createElement('canvas');c.width=c.height=DIM;
+  async function WB_E1(it,base,ovs,fps,onp,pf,forceMemory=false){return FF_JOB(async L=>{
+    const ff=await L(),c=document.createElement('canvas');c.width=c.height=DIM;
     const ctx=c.getContext('2d',{willReadFrequently:true}),lv=$('sc-lv'),ckEl=$('sc-ck'),lctx=lv.getContext('2d');
     const baseDur=base.dur||0,overlayDur=ovs.reduce((m,o)=>Math.max(m,o.an?.dur||0),0);
     const dur=Math.min(pf.max||VID_MAX,VID_MAX,baseDur||overlayDur||1/VID_FPS);
@@ -1801,7 +1811,7 @@
       sink=await RAW_SINK(ff,Math.ceil(dur*fps-1e-8)*DIM*DIM*4,forceMemory);
                                                                                     
                                                                                        
-      const bounded=sink.mode==='memory'||!!navigator.deviceMemory&&navigator.deviceMemory<=2;
+      const bounded=!AP.ff&&(sink.mode==='memory'||!!navigator.deviceMemory&&navigator.deviceMemory<=2);
       if(bounded&&Math.ceil(dur*fps-1e-8)*size*size*4>sink.budget){
         size=256;fps=Math.max(1,Math.min(fps,Math.floor(sink.budget/(size*size*4*dur))));
       }
@@ -1838,7 +1848,7 @@
       ff.off('log',log);await sink?.close();await ff.deleteFile('o.webp').catch(()=>{});
       c.width=c.height=1;lv.style.display='none';ckEl.style.display='';
     }
-  });}
+  },1);}
 
   function AN_F1(a){
     if(!a)return;
@@ -1898,9 +1908,10 @@
     return relevant(text)||!relevant(previous)?take:previous;
   }
   async function VD_DIRECT(it,onp,pf){
-    if(!it.isVid||it.ov?.length)throw new Error('video directo no aplicable');
-    if(!Number.isFinite(it.du)||it.du<=0)throw new Error('duracion de video desconocida');
-    const cut=TRIM_1(it),fps=VID_FPS,st=WB_STEPS(fps,pf);cut.d=Math.min(cut.d,pf.max||VID_MAX);
+    const an=it.isVid?null:await AN_META(it.file,it.isAnim),du=an?an.du:it.du;
+    if(it.ov?.length||an&&an.times.length<2)throw new Error('video directo no aplicable');
+    if(!Number.isFinite(du)||du<=0)throw new Error('duracion de video desconocida');
+    const cut=TRIM_1(it,du),fps=an?AN_FPS(an.times.filter(t=>t>cut.s&&t<cut.s+cut.d).map(t=>t-cut.s),cut.d):VID_FPS,st=WB_STEPS(fps,pf);cut.d=Math.min(cut.d,pf.max||VID_MAX);
     const filters=['scale='+THM+':'+THM+':force_original_aspect_ratio=decrease'],cd=it.crop;
     if(cd){
       if(![cd.x,cd.y,cd.w,cd.h,cd.sw,cd.sh].every(Number.isFinite)||cd.sw<=0||cd.sh<=0||cd.w<=0||cd.h<=0)throw new Error('recorte de video invalido');
@@ -1912,7 +1923,7 @@
     }
     filters.push('scale='+DIM+':'+DIM+':flags=bilinear','setsar=1');
     return FM_1(it.file,async(ff,p)=>{
-      const name='vdirect.webp';let out=null,lm='',vc='',stage=0,last=0,full=false,probing=false,firstPTS=NaN;
+      const name='vdirect.webp';let out=null,lm='',vc='',stage=0,last=0,full=!!an,probing=false,firstPTS=NaN;
       const log=({message})=>{
         lm=FF_LOG_LINE(lm,message);
         if(!vc){const mv=/Stream #\d+:\d+[^:]*: Video: ([a-z0-9_]+)/i.exec(message);if(mv)vc=mv[1];}
@@ -1926,7 +1937,7 @@
       ff.on('log',log);ff.on('progress',progress);
       try{
         const begin=Math.max(0,cut.s-.5),offset=cut.s-begin;
-        if(begin>0){
+        if(begin>0&&!full){
                                                                                            
                                                                                       
           probing=true;
@@ -1946,7 +1957,7 @@
             if(f!==fps)vf.push('fps='+f);
             if(z!==DIM)vf.push('scale='+z+':'+z);
             await ff.deleteFile(name).catch(()=>{});lm='';
-            const code=await ff.exec(['-ss',String(begin),'-t',String(offset+cut.d),'-i',p,'-map','0:v:0','-an','-sn','-dn','-map_metadata','-1','-t',String(cut.d),'-vf',vf.join(','),'-frames:v',String(Math.max(1,Math.ceil(cut.d*f-1e-8))),'-c:v','libwebp','-f','webp','-quality',String(q),'-loop','0','-y',name]);
+            const code=await ff.exec([...(an?[]:['-ss',String(begin)]),'-t',String(offset+cut.d),'-i',p,'-map','0:v:0','-an','-sn','-dn','-map_metadata','-1','-t',String(cut.d),'-vf',vf.join(','),'-frames:v',String(Math.max(1,Math.ceil(cut.d*f-1e-8))),'-c:v',an?'libwebp_anim':'libwebp','-f','webp','-quality',String(q),'-loop','0','-y',name]);
             if(code!==0)throw new Error('webp directo '+code+(vc?' ['+vc+'] ':' ')+lm);
             try{const data=await ff.readFile(name);if(data.byteLength>12)out=data;}catch{}
             if(out){if(begin===0&&cut.s>.5)full=true;break;}
@@ -1968,7 +1979,7 @@
   const FM_MEMORY=new WeakSet();
   const FM_LIMIT=()=>Math.max(MAX_SZ,RAW_BUDGET());
   const FM_READ_ERROR=e=>e?.name==='NotReadableError'||/NotReadableError|FileReaderSync.*readAsArrayBuffer|readAsArrayBuffer.*FileReaderSync/i.test(String(e?.message||e));
-  async function FM_1(f,fn){return FF_JOB(async()=>{
+  async function FM_1(f,fn){return FF_JOB(async L=>{
     const allowed=Number.isFinite(f?.size)&&f.size>0&&f.size<=FM_LIMIT();
     let memory=allowed&&FM_MEMORY.has(f);
     for(let attempt=0;attempt<2;attempt++){
@@ -1976,7 +1987,7 @@
       let ff=null,mounted=false,written=false,retry=false;
       const path=memory?'/sk-input'+(/\.[a-z0-9]{1,8}$/i.exec(f.name||'')?.[0]||'.bin'):'/vc/'+f.name;
       try{
-        ff=await FF_L1();
+        ff=await L();
         if(memory){
           const data=new Uint8Array(await f.arrayBuffer());
           if(GONE)throw new Error('salida');
@@ -1984,7 +1995,7 @@
           written=true;await ff.writeFile(path,data);
         }else{
           await ff.createDir('/vc').catch(()=>{});
-          await ff.mount(window.FFmpegWASM.FFFSType.WORKERFS,{files:[f]},'/vc');mounted=true;
+          await ff.mount('WORKERFS',{files:[f]},'/vc');mounted=true;
         }
         if(GONE)throw new Error('salida');
         return await fn(ff,path);
@@ -1999,7 +2010,7 @@
       }
     }
   });}
-  function FF_R1(){if(FFP){FFP.then(f=>f.terminate()).catch(()=>{});FFP=null;}}
+  function FF_R1(){if(GONE)NF_S.forEach(f=>f.terminate());if(FFP){FFP.then(f=>f.terminate()).catch(()=>{});FFP=null;}}
 
   function FV_1(f,n,s=0,d=VID_MAX){
     s=Math.max(0,Number(s)||0);d=Math.max(.001,Math.min(VID_MAX,Number(d)||VID_MAX));
@@ -2039,8 +2050,8 @@
 
 
 
-  async function PW_1(b,pf){return FF_JOB(async()=>{
-    const ff=await FF_L1();let o=null;
+  async function PW_1(b,pf){return FF_JOB(async L=>{
+    const ff=await L();let o=null;
     try{
       await ff.writeFile('p.png',new Uint8Array(await b.arrayBuffer()));
       for(const q of [90,75,60,45,30]){await ff.exec(['-i','p.png','-c:v','libwebp','-quality',String(q),'-y','p.webp']);o=await ff.readFile('p.webp');if(o.byteLength<=pf.st)break;}
@@ -2135,7 +2146,7 @@
     if((it.isVid||it.isAnim)&&cap<VID_MAX){const cut=TRIM_1(it);it={...it,trim:{s:cut.s,d:Math.min(cap,cut.d)}};}
     if(!it.isVid&&it.isWebp&&it.w===DIM&&it.h===DIM&&it.file.size<=(it.isAnim?pf.t:pf.st)&&!it.crop&&!it.ov.length&&await AN_PASS(it))return it.file;
     if(JL&&(it.isVid||it.isAnim)){const ov=await OV_P1(it.ov,lg);try{return await NV_1(it,ov,pf,onp,lg);}finally{if(it.fx)original.fx=it.fx;original.fxOv=ov.filter(o=>o.lost).length;for(const o of ov)await AN_F1(o.an);}}
-    if(!forceMemory&&it.isVid&&!it.ov.length)try{return await VD_DIRECT(it,onp,pf);}catch(e){if(GONE)throw e;JL_1(e,1);FF_R1();lg?.('direct:'+DG_1(e)+await DG_I(it,e));}
+    if(!forceMemory&&(it.isVid||AP.ff&&it.isAnim)&&!it.ov.length)try{return await VD_DIRECT(it,onp,pf);}catch(e){if(GONE)throw e;JL_1(e,1);FF_R1();lg?.('direct:'+DG_1(e)+await DG_I(it,e));}
     let base=null,ovs=[],retried=false;
     try{
       if(it.isVid)base=await VD_STREAM(it);
@@ -2274,8 +2285,8 @@
     }
     const {pcm,sr}=a.pc;
     if(m)return AU_N(pcm,sr);
-    return FF_JOB(async()=>{
-      const ff=await FF_L1();
+    return FF_JOB(async L=>{
+      const ff=await L();
       try{
         await ff.writeFile('a.pcm',new Uint8Array(pcm.buffer,pcm.byteOffset,pcm.byteLength));
         for(const rate of [48,32,24,16]){
@@ -2340,8 +2351,8 @@
     if(s==='VP8L'){const v=(d[21]|d[22]<<8|d[23]<<16|d[24]<<24)>>>0;return{w:(v&16383)+1,h:((v>>>14)&16383)+1,a:false};}
     return{w:0,h:0,a:false};
   }
-  async function D2_1(b){return FF_JOB(async()=>{
-    const ff=await FF_L1(),img=await IMG_L1(b),c=document.createElement('canvas');c.width=DIM;c.height=DIM;
+  async function D2_1(b){return FF_JOB(async L=>{
+    const ff=await L(),img=await IMG_L1(b),c=document.createElement('canvas');c.width=DIM;c.height=DIM;
     const x=c.getContext('2d');
     try{
       for(let k=0;k<2;k++){x.clearRect(0,0,DIM,DIM);x.drawImage(img,0,0,DIM,DIM);if(k){const q=x.getImageData(0,0,1,1).data;x.fillStyle='rgb('+(255-q[0])+','+(255-q[1])+','+(255-q[2])+')';x.fillRect(0,0,1,1);}await ff.writeFile('d'+k+'.png',new Uint8Array(await(await new Promise(r=>c.toBlob(r,'image/png'))).arrayBuffer()));}
@@ -2368,20 +2379,20 @@
     const o=[],ab=[];let nA=0;
     const fits=async(b,k)=>!!b&&!!k&&k.w===DIM&&k.h===DIM&&b.size<=(k.a?LA:LS)&&(!k.a||await AN_META(b,'webp_anim').then(m=>m.ok&&m.du<=PA.max+1e-8).catch(()=>false));
     items.forEach(it=>{delete it.fx;delete it.fxOv;});
-    if(MU)for(let i=0;i<items.length;i++){
-      const it=items[i];if(GONE)return;
-      if(it.au&&(it.file||ID_OK)){ab[i]=await AU_2(it.au);if(!ab[i]&&!(it.au.v&&it.au.noTrack))nA++;}
-    }
-    for(let i=0;i<items.length;i++){
-      const it=items[i];setProg(Math.round(i/items.length*80),'Preparando...');
+    const pl=f=>{let nx=0;return Promise.all(Array.from({length:AP.ff||1},async()=>{for(let i;(i=nx++)<items.length&&!GONE;)await f(items[i],i);}));};
+    const pg=items.map(()=>0),sp=(i,p)=>{pg[i]=p;setProg(Math.round(pg.reduce((a,x)=>a+x,0)/items.length*80));};
+    if(MU)await pl(async(it,i)=>{if(it.au&&(it.file||ID_OK)){ab[i]=await AU_2(it.au);if(!ab[i]&&!(it.au.v&&it.au.noTrack))nA++;}});
+    setProg(0,'Preparando...');
+    await pl(async(it,i)=>{
       let b=it.o,k=b?await WI_1(b):null;
-      if(!await fits(b,k)){try{b=await EX_1(it,p=>setProg(Math.round((i+p)/items.length*80)),PA);}catch{b=null;}k=b?await WI_1(b):null;}
+      if(!await fits(b,k)){try{b=await EX_1(it,p=>sp(i,p),PA);}catch{b=null;}k=b?await WI_1(b):null;}
       if(k?.a&&!await fits(b,k)){b=await FX_1(it,it.ov,PA).catch(()=>null);k=b?await WI_1(b):null;}
-      if(await fits(b,k))o.push({b,a:k.a,au:ab[i]});
-    }
+      if(await fits(b,k))o[i]={b,a:k.a,au:ab[i]};
+      sp(i,1);
+    });
     if(GONE)return;
-    if(o.some(x=>x.a)&&o.some(x=>!x.a))for(const x of o)if(!x.a){x.b=await D2_1(x.b).catch(()=>null);x.a=true;}
-    const z=o.filter(x=>x.b).map((x,i)=>({n:(x.a?'animados/':'estaticos/')+N3(i+1)+'.webp',b:x.b,au:x.au}));
+    if(o.some(x=>x.a)&&o.some(x=>!x.a))for(const x of o)if(x&&!x.a){x.b=await D2_1(x.b).catch(()=>null);x.a=true;}
+    const z=o.filter(x=>x?.b).map((x,i)=>({n:(x.a?'animados/':'estaticos/')+N3(i+1)+'.webp',b:x.b,au:x.au}));
     if(z.length<3){ER_D1(AP_M3);return;}
     const nX=items.filter(it=>it.fx).length,nXO=items.reduce((n,it)=>n+(it.fxOv||0),0);
     await WV_1(z,items.length-z.length,[nX&&nX+' salieron fijos',nXO&&nXO+' capas perdieron la animacion',nA&&nA+' sin sonido'].filter(Boolean));
@@ -2434,7 +2445,7 @@
     PD_O('Procesando...');
     KH_1(items);
     let nA=0,nF=0,nX=0,nXO=0;
-    if(MA){if(!window.__CS){PD_C();SA_1('Abri esta pagina desde la app Che😻Agana para cargar los stickers a WhatsApp.');return;}try{await AP_1(items);}catch(e){ER_D1('Error Stickers '+e.message);}finally{if(!GONE)PD_C();}return;}
+    if(MA){if(!window.__CS){PD_C();SA_1('Abri esta pagina desde la app Che😻Agana para cargar los stickers a WhatsApp.');return;}window.__CS.postMessage('S:1');try{await AP_1(items);}catch(e){ER_D1('Error Stickers '+e.message);}finally{window.__CS.postMessage('S:0');if(!GONE)PD_C();}return;}
     const op={items,form:null};SEND_OP=op;let form=null;
     try{
       if(!await DS_1()){if(!GONE)SA_1();return;}
@@ -2615,11 +2626,11 @@
     FF_R1();
   },{once:true});
 
-  document.querySelectorAll('#SK1 [data-apk],#SK_AL').forEach(a=>{a.href=(MA?'http://cheagana.com/':'')+'web/js/lib/Binarios/CheAgana.apk?v='+AP_V;if(MA)a.removeAttribute('download');});
-  if(AP_O){SA_1('✨ Nueva version '+AP_V+' de la app: stickers con sonido');$('SK_AO').hidden=true;}
+  document.querySelectorAll('#SK1 [data-apk],#SK_AL').forEach(a=>{a.href=(MA?'http://cheagana.com/':'')+'web/js/lib/Binarios/CheAgana.apk?v='+AP_D;if(MA)a.removeAttribute('download');});
+  if(AP_O){SA_1('✨ Nueva version '+AP_D+' de la app: stickers con sonido');$('SK_AO').hidden=true;}
   TL_1().then(()=>window.TS0()).catch(()=>{});
 
-  if(MA){document.querySelector('#SK_TB button[data-t=t]').hidden=true;$('SK_DA').hidden=true;if(WS_OK)FF_L1().catch(()=>{});}
+  if(MA){document.querySelector('#SK_TB button[data-t=t]').hidden=true;$('SK_DA').hidden=true;if(WS_OK&&!AP.ff)FF_L1().catch(()=>{});}
   doFetch('');
   (async()=>{
     try{
