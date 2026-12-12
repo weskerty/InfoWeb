@@ -124,7 +124,7 @@
 <div id="sk-pg" class="PG1"></div>
 <div id="SK_MORE" class="sk-more" role="status" aria-live="polite" hidden></div>
 <p class="SK_KL"><a href="https://klipy.com/" target="_blank" rel="noopener"><img src="web/adjuntos/Stickers_para_WhatsApp/KLIPY.svg" width="120" height="20" alt="Powered by KLIPY"></a></p>
-<p class="SK_NT" id="SK_DA">Descarga la App Creadora de Stickers<br><a class="RD_B1" href="web/js/lib/Binarios/CheAgana.apk" data-apk target="_blank" rel="noopener" download>⬇️ Descargar la app</a></p>
+<p class="SK_NT" id="SK_DA">Descarga la App Creadora de Stickers<br><a class="RD_B1" href="web/js/lib/Binarios/CheAgana.apk" data-apk target="_blank" rel="noopener" download>⬇️ Descargar la app</a><br><a href="web/js/lib/Binarios/LICENSE.txt" target="_blank" rel="noopener">Usa FFmpeg (LGPL): licencias y codigo fuente</a></p>
 </section>
 <section id="SK_P" hidden>
 <p class="SK_TX">Subi fotos, GIF o videos y elegi un tramo de hasta <span data-sk-seconds>30</span>s en Recortar, o elegi stickers en Buscar.</p>
