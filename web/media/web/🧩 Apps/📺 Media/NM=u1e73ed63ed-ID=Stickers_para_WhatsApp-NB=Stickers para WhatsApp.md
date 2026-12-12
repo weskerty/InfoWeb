@@ -194,7 +194,7 @@
   const MAX_SECONDS=10,MAX_FPS=15;
   const KL_PAGE_SIZE=50,KL_KEEP_PAGES=6;
   const MA=window.__AN1==='webview';
-  const AP=JSON.parse(MA&&window.__APP?.cfg()||'{}'),AP_V='2.2',AP_D='2.3',AP_O=MA&&/CheAgana\//.test(navigator.userAgent)&&(AP.v||'').localeCompare(AP_V,'en',{numeric:true})<0;
+  const AP=JSON.parse(MA&&window.__APP?.cfg()||'{}'),AP_V='2.2',AP_D='2.4',AP_O=MA&&/CheAgana\//.test(navigator.userAgent)&&(AP.v||'').localeCompare(AP_V,'en',{numeric:true})<0;
   const MU=!MA||!!AP.au;
   const VID_MAX=MA?Math.min(10,MAX_SECONDS):MAX_SECONDS,VID_FPS=MAX_FPS,AU_S=MA?9.9:VID_MAX,MAXFR=Math.ceil(VID_MAX*VID_FPS),THM=512;
   const SK_MX=MA?30:6,GAP=8,PG_FALLBACK=6,TG_W=75;

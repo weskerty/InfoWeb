@@ -68,9 +68,9 @@ body.low-perf .wp-dl{backdrop-filter:none}
 
 <script>
 (function(){
-  const CD=10000;
+  const CD=10000,PG=12,LM='Limite de busquedas, proba en unos minutos';
   let WA='';
-  let R=[],TP=1,pg=1,CQ='',cdEnd=0,cdRaf=null,_sac=null;
+  let R=[],TP=1,AP=1,pg=0,CQ='',cdEnd=0,cdRaf=null,_sac=null,MB=null;
   let WM=window.innerHeight>window.innerWidth?'v':'h';
   const _busy=new WeakSet();
 
@@ -92,11 +92,12 @@ body.low-perf .wp-dl{backdrop-filter:none}
   function ST(m){if(stEl)stEl.textContent=m;}
 
   function setMode(m){
+    if(CQ&&m===WM)return;
     WM=m;
     gEl.classList.toggle('wp-v',m==='v');
     mhEl.classList.toggle('wp-ma',m==='h');
     mvEl.classList.toggle('wp-ma',m==='v');
-    if(CQ){cdEnd=0;doSearch(CQ,pg);}
+    if(CQ){cdEnd=0;doSearch(CQ);}
   }
 
   function startCD(){
@@ -114,52 +115,85 @@ body.low-perf .wp-dl{backdrop-filter:none}
     cdRaf=requestAnimationFrame(tick);
   }
 
-  function renderPG(){
-    if(!window.GridFit){GF1().then(g=>{if(g)renderPG()});return}
-    if(!SW)SW=GridFit.SW1(gEl,{n:()=>TP,p:()=>pg-1,go:i=>doSearch(CQ,i+1)});
-    GridFit.PN1(pgEl,pg-1,TP,i=>doSearch(CQ,i+1));
+  const PN=()=>Math.ceil(R.length/PG),SL=i=>R.slice(i*PG,i*PG+PG);
+
+  function NV(){
+    if(!window.GridFit){GF1().then(g=>{if(g)NV()});return}
+    if(!SW){SW=GridFit.SW1(gEl,{n:PN,p:()=>pg,go:RP,fill:(el,i)=>el.append(...SL(i).map(IT1))});SW.pre();}
+    GridFit.PN1(pgEl,pg,PN(),i=>RP(i));
   }
 
-  function render(items){
-    gEl.innerHTML='';ST('');
-    if(!items.length){ST('Sin resultados');return;}
-    items.forEach(item=>{
-      const d=document.createElement('div');d.className='wp-it';
-      const img=document.createElement('img');
-      img.className='wp-th';
-      img.src=item.thumb;img.alt=item.alt;img.loading='lazy';
-      const at=document.createElement('div');at.className='wp-attr';
-      const lk=document.createElement('a');
-      lk.href=item.userUrl;lk.target='_blank';lk.rel='noopener noreferrer';
-      lk.textContent='📷 '+item.user+' · '+(item.src||'');
-      lk.style.cssText='color:inherit;text-decoration:none';
-      lk.onclick=e=>e.stopPropagation();
-      at.appendChild(lk);
-      const dl=document.createElement('div');dl.className='wp-dl';
-      dl.innerHTML=WA?`<img src="${WA}">`:'';
-      d.append(img,at,dl);
-      d.onclick=()=>dlImg(item,dl);
-      gEl.appendChild(d);
-    });
-    renderPG();
-    wrap.scrollIntoView({behavior:'smooth',block:'start'});
+  function IT1(item){
+    const d=document.createElement('div');d.className='wp-it';
+    const img=document.createElement('img');
+    img.className='wp-th';
+    img.src=item.thumb;img.alt=item.alt;
+    const at=document.createElement('div');at.className='wp-attr';
+    const lk=document.createElement('a');
+    lk.href=item.userUrl;lk.target='_blank';lk.rel='noopener noreferrer';
+    lk.textContent='📷 '+item.user+' · '+(item.src||'');
+    lk.style.cssText='color:inherit;text-decoration:none';
+    lk.onclick=e=>e.stopPropagation();
+    at.appendChild(lk);
+    const dl=document.createElement('div');dl.className='wp-dl';
+    dl.innerHTML=WA?`<img src="${WA}">`:'';
+    d.append(img,at,dl);
+    d.onclick=()=>dlImg(item,dl);
+    return d;
   }
 
-  async function doSearch(q,p){
-    if(_sac){_sac.abort();_sac=null;}
-    _sac=new AbortController();
-    pg=p;CQ=q;ST('');
+  function RP(i,sw){
+    if(i>=PN())return;
+    const d=Math.sign(i-pg);
+    pg=i;
+    gEl.replaceChildren(...SL(i).map(IT1));
+    NV();
+    if(i>=PN()-2)MORE();
+    if(sw)return;
+    if(SW)SW.pre();
+    gEl.style.setProperty('--d',d*24+'px');
+    gEl.classList.remove('AN1');void gEl.offsetWidth;gEl.classList.add('AN1');
+    if(d)wrap.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  async function GET(p,signal){
+    const r=await fetch('/api/wallpaper?q='+encodeURIComponent(CQ)+'&page='+p+'&ori='+WM,{signal});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok&&!d.fb)throw new Error(r.status);
+    d.results=d.results||[];
+    return d;
+  }
+
+  async function MORE(){
+    const ac=_sac,n=PN();
+    if(!ac||MB===ac||AP>=TP)return;
+    MB=ac;
+    const d=await GET(AP+1,ac.signal).catch(()=>null);
+    if(ac!==_sac)return;
+    MB=null;
+    if(!d||d.fb){if(pg===PN()-1)toast(d?LM:'Error al cargar mas');return;}
+    AP++;TP=d.results.length?d.total_pages||1:AP;
+    R.push(...d.results);
+    gEl.append(...SL(pg).slice(gEl.children.length).map(IT1));
+    NV();
+    if(SW&&pg===n-1)SW.pre();
+    if(pg===PN()-1)MORE();
+  }
+
+  async function doSearch(q){
+    if(_sac)_sac.abort();
+    const ac=_sac=new AbortController();
+    R=[];AP=1;pg=0;CQ=q;ST('');
     gEl.innerHTML=`<div class="sk-searching">${WA?`<img src="${WA}">`:''}<span>Buscando...</span></div>`;
     pgEl.innerHTML='';
     try{
-      const r=await fetch('/api/wallpaper?q='+encodeURIComponent(q)+'&page='+p+'&ori='+WM,{signal:_sac.signal});
-      const d=await r.json().catch(()=>({}));
-      if(!r.ok&&!d.fb)throw new Error(r.status);
-      R=d.results||[];TP=d.fb?1:d.total_pages||1;
-      render(R);
-      if(d.fb)(R.length?toast:ST)('Limite de busquedas, proba en unos minutos');
+      const d=await GET(1,ac.signal);
+      if(ac!==_sac)return;
+      R=d.results;TP=d.fb?1:d.total_pages||1;
+      if(R.length)RP(0);else{gEl.innerHTML='';ST('Sin resultados');}
+      if(d.fb)(R.length?toast:ST)(LM);
     }catch(e){
-      if(e.name==='AbortError')return;
+      if(ac!==_sac||e.name==='AbortError')return;
       gEl.innerHTML='';ST('Error: '+e.message);
     }
   }
@@ -193,7 +227,7 @@ body.low-perf .wp-dl{backdrop-filter:none}
     if(Date.now()<cdEnd)return;
     const q=qEl.value.trim();if(!q)return;
     document.querySelectorAll('.wp-cat').forEach(b=>b.classList.remove('wp-ca'));
-    startCD();doSearch(q,1);
+    startCD();doSearch(q);
   }
 
   mhEl.onclick=()=>setMode('h');
@@ -207,7 +241,7 @@ body.low-perf .wp-dl{backdrop-filter:none}
       document.querySelectorAll('.wp-cat').forEach(b=>b.classList.remove('wp-ca'));
       btn.classList.add('wp-ca');
       qEl.value=btn.dataset.q;
-      cdEnd=0;startCD();doSearch(btn.dataset.q,1);
+      cdEnd=0;startCD();doSearch(btn.dataset.q);
     };
   });
 
@@ -222,7 +256,7 @@ body.low-perf .wp-dl{backdrop-filter:none}
   },{once:true});
 
   setMode(WM);
-  doSearch('naturaleza',1);
+  doSearch('naturaleza');
 })();
 </script>
 
