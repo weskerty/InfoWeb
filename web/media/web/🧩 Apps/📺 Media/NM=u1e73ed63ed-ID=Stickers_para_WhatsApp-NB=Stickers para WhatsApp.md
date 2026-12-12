@@ -1424,11 +1424,11 @@
     if(AN_MC.has(file))return AN_MC.get(file);
     const task=(async()=>{
       const b=new Uint8Array(await file.arrayBuffer()),times=[],durations=[];
-      let du=0;
+      let du=0,mn=1;
       const need=(p,n)=>{if(p<0||n<0||p+n>b.length)throw new Error('animacion incompleta');};
       const str=(p,n)=>{need(p,n);return String.fromCharCode(...b.subarray(p,p+n));};
       const u32=p=>{need(p,4);return (b[p]|b[p+1]<<8|b[p+2]<<16|b[p+3]<<24)>>>0;};
-      const add=d=>{d=d>0?d:.1;times.push(du);durations.push(d);du+=d;};
+      const add=d=>{mn=Math.min(mn,d);d=d>0?d:.1;times.push(du);durations.push(d);du+=d;};
       if(str(0,4)==='GIF8'){
         need(0,13);
         let p=13,delay=.1;
@@ -1464,7 +1464,7 @@
         }
       }else throw new Error('animacion no compatible');
       if(!times.length||!isFinite(du)||du<=0)throw new Error('animacion sin fotogramas');
-      return {du,times,durations};
+      return {du,times,durations,ok:times.length>1&&mn>=.008};
     })();
     AN_MC.set(file,task);task.catch(()=>AN_MC.delete(file));return task;
   }
@@ -2367,31 +2367,42 @@
     const z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,fs.length,true);z.setUint16(10,fs.length,true);z.setUint32(12,c.reduce((a,x)=>a+x.byteLength,0),true);z.setUint32(16,o,true);
     return new Blob([...p,...c,z],{type:'application/zip'});
   }
+  const AP_M3='La app Che😻Agana necesita al menos 3 stickers compatibles';
   async function AP_1(items){
     const o=[];
-    const fits=async(b,k)=>!!b&&!!k&&k.w===DIM&&k.h===DIM&&b.size<=(k.a?LA:LS)&&(!k.a||await AN_META(b,'webp_anim').then(m=>m.du<=PA.max+1e-8).catch(()=>false));
+    const fits=async(b,k)=>!!b&&!!k&&k.w===DIM&&k.h===DIM&&b.size<=(k.a?LA:LS)&&(!k.a||await AN_META(b,'webp_anim').then(m=>m.ok&&m.du<=PA.max+1e-8).catch(()=>false));
     items.forEach(it=>{delete it.fx;delete it.fxOv;});
     for(let i=0;i<items.length;i++){
       const it=items[i];setProg(Math.round(i/items.length*80),'Preparando...');
       let b=it.o,k=b?await WI_1(b):null;
       if(!await fits(b,k)){try{b=await EX_1(it,p=>setProg(Math.round((i+p)/items.length*80)),PA);}catch{b=null;}k=b?await WI_1(b):null;}
+      if(k?.a&&!await fits(b,k)){b=await FX_1(it,it.ov,PA).catch(()=>null);k=b?await WI_1(b):null;}
       if(await fits(b,k))o.push({b,a:k.a});
     }
     if(GONE)return;
     if(o.some(x=>x.a)&&o.some(x=>!x.a))for(const x of o)if(!x.a){x.b=await D2_1(x.b).catch(()=>null);x.a=true;}
     const z=o.filter(x=>x.b).map((x,i)=>({n:(x.a?'animados/':'estaticos/')+N3(i+1)+'.webp',b:x.b}));
-    if(z.length<3){ER_D1('La app Che😻Agana necesita al menos 3 stickers compatibles');return;}
-    WV_1(await ZP_1(z),items.length-z.length,items.filter(it=>it.fx).length,items.reduce((n,it)=>n+(it.fxOv||0),0));
+    if(z.length<3){ER_D1(AP_M3);return;}
+    await WV_1(z,items.length-z.length,items.filter(it=>it.fx).length,items.reduce((n,it)=>n+(it.fxOv||0),0));
   }
-  async function WV_1(zb,om,fx,fxOv=0){
-    const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(zb);});
+  async function WV_1(z,om,fx,fxOv=0,rt=0){
+    const zb=await ZP_1(z),b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(zb);});
     if(GONE)return;
     const t=$('SK_AT');
     APD.querySelector('.SK_DF').hidden=true;$('SK_AM').hidden=true;
     $('SK_AX').hidden=!om&&!fx&&!fxOv;$('SK_AX').textContent=[om?om+' no entran en el pack':'',fx?fx+' salieron fijos':'',fxOv?fxOv+' capas perdieron la animacion':''].filter(Boolean).join('\n');
     t.textContent='📲 Agregando a WhatsApp...';
     if(!APD.open)APD.showModal();
-    window.__CS.onmessage=e=>{const d=String(e.data||'');if(d==='R:ok')setTimeout(()=>{if(APD.open&&t.textContent.startsWith('✅'))APD.close();},2000);t.textContent=d==='R:ok'?'✅ Agregado a WhatsApp':d==='R:cancel'?'No se agrego':d.startsWith('R:err:')?'WhatsApp rechazo el pack: '+d.slice(6):d.startsWith('R:x:')?'Error Che😻Agana '+d.slice(4):t.textContent;};
+    window.__CS.onmessage=e=>{
+      const d=String(e.data||'');
+      if(d.startsWith('R:err:')){
+        const n=d.match(/\d{3}\.webp/)?.[0],l=z.filter(x=>!n||!x.n.endsWith(n)),q=!rt&&l.length<z.length;
+        if(q&&l.length>2)WV_1(l,om+1,fx,fxOv,1);else{$('SK_AX').hidden=true;t.textContent=q?AP_M3:'Error, Prueba de Nuevo';}
+        return;
+      }
+      if(d==='R:ok')setTimeout(()=>{if(APD.open&&t.textContent.startsWith('✅'))APD.close();},2000);
+      t.textContent=d==='R:ok'?'✅ Agregado a WhatsApp':d==='R:cancel'?'No se agrego':d.startsWith('R:x:')?'Error Che😻Agana '+d.slice(4):t.textContent;
+    };
     window.__CS.postMessage('Z:'+b64);
   }
   function SA_1(m){
