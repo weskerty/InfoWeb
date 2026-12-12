@@ -145,6 +145,7 @@
 <dialog id="SK_ER" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p id="SK_EP" role="alert"></p></dialog>
 <dialog id="SK_GD" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p>✅ Listo</p><a id="SK_GW" class="RD_B1 GL_C lk-wa" href="#" target="_blank" rel="noopener">Entrar al Grupo</a><p>y Envia esto:<br><button type="button" id="SK_GC" class="RD_B1"></button></p></dialog>
 <dialog id="SK_AP" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p id="SK_AT"></p><p id="SK_AX" class="SK_TX" hidden></p><p id="SK_AM" hidden>Primero instala la app Che😻Agana</p><div class="SK_DF"><a id="SK_AL" class="RD_B1" href="web/js/lib/Binarios/CheAgana.apk" data-apk target="_blank" rel="noopener" download>⬇️ Descargar la app</a><button type="button" id="SK_AO" class="RD_B1 GL_C">📲 Abrir la app</button></div></dialog>
+<dialog id="SK_CG" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><form method="dialog"><p><label for="SK_CA">Autor de tus packs</label></p><input type="text" id="SK_CA" maxlength="40" placeholder="✨CheAgana.com✨" autocomplete="off"><p class="SK_TX">Asi aparece en WhatsApp</p><div class="SK_DF"><button>✅ Guardar</button></div></form></dialog>
 <dialog id="SK_DG" class="DX1 SK_DG">
 <button data-x="1" aria-label="Cancelar">✕</button>
 <div id="SK_EC" hidden>
@@ -193,7 +194,7 @@
   const ADS=true,KY='gCkt49niqCB9S2nlTLshWVfj8DOHunjpQCc8dAhJaxWhWfeZfvKVMmhvA9LeGR4W';
   const MAX_SECONDS=10,MAX_FPS=15;
   const KL_PAGE_SIZE=50,KL_KEEP_PAGES=6;
-  const MA=window.__AN1==='webview';
+  const MA=/CheAgana\//.test(navigator.userAgent);
   const AP=JSON.parse(MA&&window.__APP?.cfg()||'{}'),AP_V='2.4',AP_O=MA&&/CheAgana\//.test(navigator.userAgent)&&(AP.v||'').localeCompare(AP_V,'en',{numeric:true})<0;
   const MU=true;
   const VID_MAX=MA?Math.min(10,MAX_SECONDS):MAX_SECONDS,VID_FPS=MAX_FPS,AU_S=MA?9.9:VID_MAX,MAXFR=Math.ceil(VID_MAX*VID_FPS),THM=512;
@@ -271,6 +272,14 @@
   }
   ERD.querySelector('[data-x]').onclick=()=>ERD.close();
   GD.querySelector('[data-x]').onclick=()=>GD.close();
+  if(AP.pa){
+    const d=$('SK_CG'),b=document.createElement('button');
+    b.className='_nb r';b.textContent='⚙️';b.setAttribute('aria-label','Autor de tus packs');
+    b.onclick=()=>{$('SK_CA').value=localStorage.SK_NA||'';d.showModal();};
+    d.querySelector('[data-x]').onclick=()=>d.close();
+    d.querySelector('form').onsubmit=()=>{localStorage.SK_NA=$('SK_CA').value.trim();};
+    document.getElementById('content').prepend(b);
+  }
   const APD=$('SK_AP');APD.querySelector('[data-x]').onclick=()=>APD.close();
   function setProg(p,l){pBar.style.width=p+'%';if(l!=null)pLbl.textContent=l;if(JL||JA)$('SK_JH').hidden=false;}
   function getCID(){try{let id=localStorage.getItem('sk_cid');if(!id){id=crypto.randomUUID();localStorage.setItem('sk_cid',id);}return id;}catch{return 'anon';}}
@@ -2415,6 +2424,7 @@
       if(d==='R:ok')setTimeout(()=>{if(APD.open&&t.textContent.startsWith('✅'))APD.close();},2000);
       t.textContent=d==='R:ok'?'✅ Agregado a WhatsApp':d==='R:cancel'?'No se agrego':d.startsWith('R:x:')?'Error Che😻Agana '+d.slice(4):t.textContent;
     };
+    if(AP.pa)window.__CS.postMessage('A:'+(localStorage.SK_NA||''));
     window.__CS.postMessage('Z:'+b64);
   }
   function SA_1(m){
