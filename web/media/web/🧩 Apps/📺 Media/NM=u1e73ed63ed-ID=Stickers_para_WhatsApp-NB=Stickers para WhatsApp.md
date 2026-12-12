@@ -194,8 +194,8 @@
   const MAX_SECONDS=10,MAX_FPS=15;
   const KL_PAGE_SIZE=50,KL_KEEP_PAGES=6;
   const MA=window.__AN1==='webview';
-  const AP=JSON.parse(MA&&window.__APP?.cfg()||'{}'),AP_V='2.2',AP_D='2.4',AP_O=MA&&/CheAgana\//.test(navigator.userAgent)&&(AP.v||'').localeCompare(AP_V,'en',{numeric:true})<0;
-  const MU=!MA||!!AP.au;
+  const AP=JSON.parse(MA&&window.__APP?.cfg()||'{}'),AP_V='2.4',AP_O=MA&&/CheAgana\//.test(navigator.userAgent)&&(AP.v||'').localeCompare(AP_V,'en',{numeric:true})<0;
+  const MU=true;
   const VID_MAX=MA?Math.min(10,MAX_SECONDS):MAX_SECONDS,VID_FPS=MAX_FPS,AU_S=MA?9.9:VID_MAX,MAXFR=Math.ceil(VID_MAX*VID_FPS),THM=512;
   const SK_MX=MA?30:6,GAP=8,PG_FALLBACK=6,TG_W=75;
   const ITEM=innerWidth<480?86:120;
@@ -2626,8 +2626,8 @@
     FF_R1();
   },{once:true});
 
-  document.querySelectorAll('#SK1 [data-apk],#SK_AL').forEach(a=>{a.href=(MA?'http://cheagana.com/':'')+'web/js/lib/Binarios/CheAgana.apk?v='+AP_D;if(MA)a.removeAttribute('download');});
-  if(AP_O){SA_1('✨ Nueva version '+AP_D+' de la app: stickers con sonido');$('SK_AO').hidden=true;}
+  document.querySelectorAll('#SK1 [data-apk],#SK_AL').forEach(a=>{a.href=(MA?'http://cheagana.com/':'')+'web/js/lib/Binarios/CheAgana.apk?v='+AP_V;if(MA)a.removeAttribute('download');});
+  if(AP_O){SA_1('✨ Nueva version '+AP_V+' de la app: prepara los stickers mucho mas rapido');$('SK_AO').hidden=true;}
   TL_1().then(()=>window.TS0()).catch(()=>{});
 
   if(MA){document.querySelector('#SK_TB button[data-t=t]').hidden=true;$('SK_DA').hidden=true;if(WS_OK&&!AP.ff)FF_L1().catch(()=>{});}
