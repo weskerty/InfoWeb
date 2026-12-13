@@ -2,8 +2,8 @@
 <style>
 .DT1{text-align:center}
 .DT1 [hidden]{display:none!important}
-.DT1 form{display:flex;gap:8px;max-width:640px;margin:0 auto 12px}
-.DT1 form input{flex:1;min-width:0;margin:0}
+#DT_F{display:flex;gap:8px;max-width:640px;margin:0 auto 12px}
+#DT_F input{flex:1;min-width:0;margin:0}
 .DT1 .BS1{justify-content:center}
 .DT1 .DT_N{color:var(--RD_MF);font-size:.85rem;margin:0 0 14px}
 .DT1 .BMD1{max-width:760px;margin:0 auto 8px;cursor:pointer}
@@ -23,6 +23,7 @@
 .DT_M>*{width:100%;height:100%;object-fit:contain;display:block;margin:0;border-radius:0}
 .DT_M>.wait-anim{position:absolute;inset:0;margin:auto;width:56px;height:56px}
 #DT_W img{margin:0 auto 8px}
+#DT_KT{width:100%;resize:vertical;font:12px/1.4 monospace;white-space:pre;overflow:auto}
 </style>
 <h2 class="NB_TT">⬇️ Descarga Todo</h2>
 <div id="DT_X" hidden>
@@ -41,6 +42,7 @@
 <p class="DT_N">Se guarda en Descargas y sigue aunque minimices la app. ¿Tu telefono la cierra igual? Desde una PC, toca Anti-Kill en <a href="#web/🧩 Apps/💚 Android/NM=u1e73ed63ed-ID=Gestor_Android_Apps-NB=Gestor Android - Apps&amp;+.html">Gestor Android</a>.</p>
 </div>
 <dialog class="DX1" id="DT_G"><button data-x="1" aria-label="Cerrar">✕</button><div class="DT_M" id="DT_GM"></div><h3 id="DT_GT"></h3><p class="DT_N" id="DT_GI"></p><div class="DT_T" id="DT_GB"></div></dialog>
+<dialog class="DX1" id="DT_K"><button data-x="1" aria-label="Cerrar">✕</button><form method="dialog"><p><label for="DT_KT">🍪 Cookies</label></p><textarea id="DT_KT" rows="6" placeholder="Pega aqui tu cookies.txt (formato Netscape)" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="DT_KE" role="status"></p><p class="DT_N">Para bajar lo que solo ves con tu cuenta. Se guardan solo en este telefono. Son tu sesion abierta: usa una cuenta secundaria.</p><div class="DT_T"><button>✅ Guardar</button><button type="button" id="DT_KB">🗑️ Borrar</button></div></form></dialog>
 </div>
 
 <script>
@@ -67,7 +69,7 @@ const im=e=>yi(e.u)?'https://i.ytimg.com/vi/'+yi(e.u)+'/mqdefault.jpg':/^https:/
 const dr=u=>{try{return DR.test(decodeURIComponent(new URL(u).pathname))}catch{return false}};
 const nm=u=>{try{return!yi(u)&&decodeURIComponent(new URL(u).pathname.split('/').filter(Boolean).pop()||'').replace(/[-_]+/g,' ')||u}catch{return u}};
 const sub=e=>[e.l?'🔴 En vivo':e.d?tm(e.d):'',e.a,e.v?Intl.NumberFormat('es',{notation:'compact'}).format(e.v)+' vistas':''].filter(Boolean).join(' · ');
-const run=async(q,l)=>{await window.__AP1;let r,m='';const c=window.CA1('DLA','dla',q,o=>{if('r' in o)r=o.r;else if(o.e)m=o.e;else l?.(o)});c.r=c.fin.then(x=>{if(r===undefined)throw new Error(m||(x==='137'?'cancelado':'codigo '+x));return r});c.r.catch(()=>{});return c};
+const run=async(q,l)=>{await window.__AP1;let r,m='';const c=window.CA1('DLA','dla',q,o=>{if('r' in o)r=o.r;else if(o.e)m=o.e;else l?.(o)});c.r=c.fin.then(x=>{if(r===undefined)throw new Error(/--cookies|sign in|log ?in\b/i.test(m)?'Pide iniciar sesion. Agrega tus cookies en ⚙️':m||(x==='137'?'cancelado':'codigo '+x));return r});c.r.catch(()=>{});return c};
 
 const lk=t=>el('a',{href:'#',textContent:t,onclick:e=>{e.preventDefault();e.stopPropagation();window.IN1('intent:#Intent;action=android.intent.action.VIEW_DOWNLOADS;end').catch(()=>alert('Error Descargas'))}});
 function JD(){
@@ -190,6 +192,19 @@ const CS=e=>{if(DG.open&&e.detail?.DT!==VI?.k)DG.close()};
 document.addEventListener('contentState',CS);
 document.addEventListener('contentUnload',()=>{GONE=1;G.d=()=>{};SB?.cortar();if(DG.open)DG.close();document.removeEventListener('contentState',CS)},{once:true});
 
+const KD=$('DT_K'),KT=$('DT_KT'),KE=m=>{$('DT_KE').textContent=m};
+const KC=async c=>{
+  KE('...');
+  try{const r=await(await run({o:'c',c})).r;if(c)KT.value='';$('DT_KB').hidden=!r.length;KE(r.length?'✅ Cargadas: '+r.slice(0,6).join(', ')+(r.length>6?' y '+(r.length-6)+' mas':''):'Sin cookies')}catch(e){KE('⚠️ Error Cookies: '+e.message)}
+};
+{
+  const b=el('button',{class:'_nb r',textContent:'⚙️',ariaLabel:'Cookies',onclick:()=>{KT.value='';KD.showModal();KC()}});
+  KD.querySelector('[data-x]').onclick=()=>KD.close();
+  KD.querySelector('form').onsubmit=e=>{e.preventDefault();const v=KT.value.trim();if(v)KC(v)};
+  $('DT_KB').onclick=()=>KC('');
+  $('content').prepend(b);
+}
+
 const FS=f=>{G.f=f;for(const b of $('DT_S').children)b.ariaPressed=String(b.dataset.f===f)};
 for(const b of $('DT_S').children)b.onclick=()=>{FS(b.dataset.f);const q=$('DT_Q').value.trim();if(q&&!/https?:/.test(q))SS(q)};
 $('DT_F').onsubmit=e=>{e.preventDefault();const q=$('DT_Q').value.trim();if(q){$('DT_Q').blur();IN(q)}};
@@ -246,6 +261,39 @@ def YU():
     return True
 
 
+K = H + '/cookies.txt'
+KR = r'\.?[\w-]+(\.[\w-]+)+', 'TRUE|FALSE', r'/[!-~]*', 'TRUE|FALSE', r'\d{1,15}(\.\d+)?', '[!-~]+', '[ -~]*'
+
+
+def CG():
+    try:
+        with open(K) as f:
+            return f.read()
+    except FileNotFoundError:
+        return ''
+
+
+def CK(t):
+    if t == '' and os.path.exists(K):
+        os.remove(K)
+    if t:
+        L = []
+        for l in t.splitlines():
+            p = re.sub('^#HttpOnly_', '', l.strip()).split(None, 6)
+            p += [''] * (len(p) == 6)
+            if len(p) == 7 and all(re.fullmatch(x, y, re.A | re.I) for x, y in zip(KR, p)):
+                p[1] = str(p[0][0] == '.').upper()
+                p[3] = p[3].upper()
+                L.append('\t'.join(p))
+        if not L:
+            raise Exception('no es formato Netscape')
+        with open(os.open(K + '.t', os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), 'w') as f:
+            f.write('\n'.join(['# Netscape HTTP Cookie File', *L, '']))
+        os.replace(K + '.t', K)
+    d = {re.sub(r'^(\.|www\.)+', '', l.split('\t')[0].lower()) for l in CG().splitlines()[1:]}
+    return sorted(x for x in d if not any(x.endswith('.' + y) for y in d))
+
+
 def LK(n, *a):
     F = [open(f'{H}/{x}', 'w') for x in a]
     w = 0
@@ -285,6 +333,9 @@ def FM(q):
 
 def OP(q, n=1):
     o = {'logger': LG(), 'quiet': True, 'noprogress': True, 'no_warnings': True, 'js_runtimes': {'node': {}}, 'ffmpeg_location': os.environ['CA_BIN'], 'cachedir': H + '/c', 'noplaylist': not q.get('l'), 'socket_timeout': 20, 'compat_opts': {'no-youtube-unavailable-videos'}}
+    c = CG()
+    if c:
+        o['cookiefile'] = io.StringIO(c)
     if q['o'] != 'd':
         return o
     f, s = FM(q)
@@ -359,7 +410,7 @@ def GO(q):
         with yt_dlp.YoutubeDL({**OP(q), 'extract_flat': True, 'playlistend': n}) as y:
             return [EN(e) for e in y.extract_info(u, download=False)['entries'] if e]
     if q['o'] == 'i':
-        for a in [{'player_client': ['android_vr'], 'player_skip': ['js']}, {}]['youtu' not in q['u']:]:
+        for a in [{'player_client': ['android_vr'], 'player_skip': ['js']}, {}]['youtu' not in q['u'] or 'youtube.com' in CG():]:
             try:
                 with yt_dlp.YoutubeDL({**OP(q), 'extract_flat': 'in_playlist', 'extractor_args': {'youtube': a}}) as y:
                     r = y.extract_info(q['u'], download=False)
@@ -424,6 +475,11 @@ def main():
     q = json.loads(sys.argv[1] if r else sys.stdin.readline())
     threading.Thread(target=WA, daemon=True).start()
     v = None
+    if q['o'] == 'c':
+        try:
+            return TX(r=CK(q.get('c')))
+        except Exception as e:
+            return TX(e=str(e)[:200])
     try:
         if q['o'] in 'id' and not re.match(r'https?://', q['u']):
             raise Exception('enlace')
