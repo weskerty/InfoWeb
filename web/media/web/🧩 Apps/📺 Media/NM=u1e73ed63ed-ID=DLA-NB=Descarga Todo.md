@@ -262,15 +262,29 @@ def YU():
 
 
 K = H + '/cookies.txt'
-KR = r'\.?[\w-]+(\.[\w-]+)+', 'TRUE|FALSE', r'/[!-~]*', 'TRUE|FALSE', r'\d{1,15}(\.\d+)?', '[!-~]+', '[ -~]*'
 
 
 def CG():
     try:
-        with open(K) as f:
+        with open(K, encoding='utf-8') as f:
             return f.read()
     except FileNotFoundError:
         return ''
+
+
+def CM():
+    return os.stat(K).st_mtime_ns if os.path.exists(K) else 0
+
+
+def CW(w):
+    t = f'{K}.{os.getpid()}'
+    with open(os.open(t, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), 'w', encoding='utf-8') as f:
+        w(f)
+    os.replace(t, K)
+
+
+def CD():
+    return {l.split('\t')[0] for l in CG().splitlines() if '\t' in l}
 
 
 def CK(t):
@@ -279,18 +293,16 @@ def CK(t):
     if t:
         L = []
         for l in t.splitlines():
-            p = re.sub('^#HttpOnly_', '', l.strip()).split(None, 6)
-            p += [''] * (len(p) == 6)
-            if len(p) == 7 and all(re.fullmatch(x, y, re.A | re.I) for x, y in zip(KR, p)):
-                p[1] = str(p[0][0] == '.').upper()
+            l = re.sub('^#HttpOnly_', '', l.lstrip())
+            p = l.split('\t') if '\t' in l else l.split(None, 6)
+            if len(p) == 7 and l[0] != '#' and re.fullmatch(r'(\d+(\.\d+)?)?', p[4], re.A):
+                p[1] = str(p[0][:1] == '.').upper()
                 p[3] = p[3].upper()
                 L.append('\t'.join(p))
         if not L:
             raise Exception('no es formato Netscape')
-        with open(os.open(K + '.t', os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), 'w') as f:
-            f.write('\n'.join(['# Netscape HTTP Cookie File', *L, '']))
-        os.replace(K + '.t', K)
-    d = {re.sub(r'^(\.|www\.)+', '', l.split('\t')[0].lower()) for l in CG().splitlines()[1:]}
+        CW(lambda f: f.write('\n'.join(['# Netscape HTTP Cookie File', *L, ''])))
+    d = {re.sub(r'^(\.|www\.)+', '', x.lower()) for x in CD()}
     return sorted(x for x in d if not any(x.endswith('.' + y) for y in d))
 
 
@@ -310,6 +322,7 @@ def LK(n, *a):
 
 
 class LG:
+    c = 0
     e = ''
     i = {}
     n = 0
@@ -333,9 +346,9 @@ def FM(q):
 
 def OP(q, n=1):
     o = {'logger': LG(), 'quiet': True, 'noprogress': True, 'no_warnings': True, 'js_runtimes': {'node': {}}, 'ffmpeg_location': os.environ['CA_BIN'], 'cachedir': H + '/c', 'noplaylist': not q.get('l'), 'socket_timeout': 20, 'compat_opts': {'no-youtube-unavailable-videos'}}
-    c = CG()
-    if c:
-        o['cookiefile'] = io.StringIO(c)
+    LG.c = CM()
+    if LG.c:
+        o['cookiefile'] = K
     if q['o'] != 'd':
         return o
     f, s = FM(q)
@@ -403,16 +416,24 @@ def EN(e):
 
 def GO(q):
     import yt_dlp
+
+    class YD(yt_dlp.YoutubeDL):
+        def save_cookies(self):
+            if LG.c and LG.c == CM():
+                for d in {c.domain for c in self.cookiejar} - CD():
+                    self.cookiejar.clear(d)
+                CW(self.cookiejar.save)
+
     if q['o'] == 's':
         n = max(1, min(50, int(q.get('n') or 20)))
         u = {'sc': f'scsearch{n}:', 'ym': 'https://music.youtube.com/search?q='}.get(q.get('f'), f'ytsearch{n}:')
         u += quote(q['q']) + '#songs' if q.get('f') == 'ym' else q['q']
-        with yt_dlp.YoutubeDL({**OP(q), 'extract_flat': True, 'playlistend': n}) as y:
+        with YD({**OP(q), 'extract_flat': True, 'playlistend': n}) as y:
             return [EN(e) for e in y.extract_info(u, download=False)['entries'] if e]
     if q['o'] == 'i':
         for a in [{'player_client': ['android_vr'], 'player_skip': ['js']}, {}]['youtu' not in q['u'] or 'youtube.com' in CG():]:
             try:
-                with yt_dlp.YoutubeDL({**OP(q), 'extract_flat': 'in_playlist', 'extractor_args': {'youtube': a}}) as y:
+                with YD({**OP(q), 'extract_flat': 'in_playlist', 'extractor_args': {'youtube': a}}) as y:
                     r = y.extract_info(q['u'], download=False)
                 break
             except Exception:
@@ -434,7 +455,7 @@ def GO(q):
     for n in N:
         LG.e = ''
         try:
-            with yt_dlp.YoutubeDL(OP(q, n)) as y:
+            with YD(OP(q, n)) as y:
                 if q.get('k') == 'a':
                     y.add_post_processor(ET(y))
                 y.extract_info(q['u'], download=True)
