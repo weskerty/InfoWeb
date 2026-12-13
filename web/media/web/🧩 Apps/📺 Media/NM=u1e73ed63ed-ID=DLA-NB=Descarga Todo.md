@@ -1,0 +1,455 @@
+<div class="DT1">
+<style>
+.DT1{text-align:center}
+.DT1 [hidden]{display:none!important}
+.DT1 form{display:flex;gap:8px;max-width:640px;margin:0 auto 12px}
+.DT1 form input{flex:1;min-width:0;margin:0}
+.DT1 .BS1{justify-content:center}
+.DT1 .DT_N{color:var(--RD_MF);font-size:.85rem;margin:0 0 14px}
+.DT1 .BMD1{max-width:760px;margin:0 auto 8px;cursor:pointer}
+.DT1 .BMD1::before{content:none}
+.DT1 .BMD1>img{width:92px;height:64px;object-fit:cover;align-self:center}
+.DT1 .BMD1-CN{padding:0 6px 0 10px}
+.DT1 .BMD1-CN h3{font-size:.85rem}
+.DT1 .BMD1-CN p{font-size:.78rem}
+.DT1 .BMD1-CN p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.DT_A{display:flex;gap:4px;padding-right:6px}
+.DT_A button{min-width:42px;min-height:46px;padding:0}
+.DT_T{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:0 0 12px}
+.DT1 .DT_J{cursor:default;padding:8px 0}
+.DT_J progress{width:100%;height:6px;margin:4px 0 0;accent-color:var(--ok)}
+.DT1 dialog{width:min(640px,calc(100vw - 24px));text-align:center}
+.DT_M{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;position:relative;margin:0 0 12px}
+.DT_M>*{width:100%;height:100%;object-fit:contain;display:block;margin:0;border-radius:0}
+.DT_M>.wait-anim{position:absolute;inset:0;margin:auto;width:56px;height:56px}
+#DT_W img{margin:0 auto 8px}
+</style>
+<h2 class="NB_TT">⬇️ Descarga Todo</h2>
+<div id="DT_X" hidden>
+<p>😻 <b>Descarga Todo funciona en la app Che Agana para Android.</b></p>
+<p class="DT_N" id="DT_XT">Baja musica y videos de casi cualquier pagina, directo en tu telefono.</p>
+<div class="DT_T"><a class="RD_B1" id="DT_XA">📲 Abrir en la app</a><a class="RD_B1" href="#web/paginas/Install.html">⬇️ Descargar la app</a></div>
+</div>
+<div id="DT_P" hidden>
+<form id="DT_F"><input type="text" id="DT_Q" placeholder="Busca o pega enlaces" autocomplete="off" enterkeyhint="search" aria-label="Buscar o pegar enlaces"><button type="submit" aria-label="Buscar">🔍</button></form>
+<div class="BS1" id="DT_S"><button type="button" data-f="yt">▶️ YouTube</button><button type="button" data-f="ym">🎧 YT Music</button><button type="button" data-f="sc">☁️ SoundCloud</button><button type="button" data-f="dm">🎬 Dailymotion</button></div>
+<div id="DT_D"></div>
+<div id="DT_W" hidden><img class="wait-anim" alt=""><p class="DT_N" id="DT_WT"></p></div>
+<p id="DT_E" hidden></p>
+<div class="DT_T" id="DT_H" hidden></div>
+<div id="DT_L"></div>
+<p class="DT_N">Se guarda en Descargas y sigue aunque minimices la app. ¿Tu telefono la cierra igual? Desde una PC, toca Anti-Kill en <a href="#web/🧩 Apps/💚 Android/NM=u1e73ed63ed-ID=Gestor_Android_Apps-NB=Gestor Android - Apps&amp;+.html">Gestor Android</a>.</p>
+</div>
+<dialog class="DX1" id="DT_G"><button data-x="1" aria-label="Cerrar">✕</button><div class="DT_M" id="DT_GM"></div><h3 id="DT_GT"></h3><p class="DT_N" id="DT_GI"></p><div class="DT_T" id="DT_GB"></div></dialog>
+</div>
+
+<script>
+(()=>{
+const $=i=>document.getElementById(i),AP=JSON.parse(window.__APP?.cfg()||'{}'),UA=navigator.userAgent;
+if(!AP.rt){
+  const go=()=>{location.href='cheagana://open#'+encodeURI(decodeURI(window.__RUTA))};
+  $('DT_X').hidden=false;
+  if(/CheAgana\//.test(UA)){$('DT_XT').textContent='Tu version de la app todavia no puede descargar. Actualizala.';$('DT_XA').hidden=true;return}
+  if(!/Android/.test(UA)){$('DT_XA').hidden=true;return}
+  $('DT_XA').onclick=go;
+  if(!sessionStorage.DLA1){sessionStorage.DLA1=1;go()}
+  return;
+}
+const G=window.DLA1??={J:new Map(),n:0,f:'yt',v:null,d(){}},WA=window.__CFG?.waitAnim||'';
+const XS={es:'En espera',yt:'Preparando, solo la primera vez',aria2c:'Probando de otra forma',ExtractAudio:'Convirtiendo a mp3',Merger:'Uniendo video y audio'};
+const DR=/\.(mp4|mkv|webm|mov|avi|ts|m4v|mp3|m4a|aac|ogg|opus|wav|flac|m3u8|mpd|zip|rar|7z|apk|xapk|pdf|epub|docx?|xlsx?|pptx?|iso|exe|torrent|jpe?g|png|gif|webp)$/i;
+let GONE=0,SB=null,TK=0,VI=null;
+const el=(t,o,...c)=>{const e=document.createElement(t);for(const k in o)k==='class'?e.className=o[k]:e[k]=o[k];e.append(...c);return e};
+const tm=s=>{s=Math.round(s||0);const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
+const mb=b=>(b/1e6).toFixed(b<1e7?1:0)+' MB';
+const yi=u=>/(?:youtu\.be\/|[?&]v=|\/(?:shorts|live|embed)\/)([\w-]{11})/.exec(u)?.[1];
+const im=e=>yi(e.u)?'https://i.ytimg.com/vi/'+yi(e.u)+'/mqdefault.jpg':/^https:/.test(e.i||'')?e.i.replace('-original.','-t300x300.'):'';
+const dr=u=>{try{return DR.test(decodeURIComponent(new URL(u).pathname))}catch{return false}};
+const nm=u=>{try{return!yi(u)&&decodeURIComponent(new URL(u).pathname.split('/').filter(Boolean).pop()||'').replace(/[-_]+/g,' ')||u}catch{return u}};
+const sub=e=>[e.l?'🔴 En vivo':e.d?tm(e.d):'',e.a,e.v?Intl.NumberFormat('es',{notation:'compact'}).format(e.v)+' vistas':''].filter(Boolean).join(' · ');
+const run=async(q,l)=>{await window.__AP1;let r,m='';const c=window.CA1('DLA','dla',q,o=>{if('r' in o)r=o.r;else if(o.e)m=o.e;else l?.(o)});c.r=c.fin.then(x=>{if(r===undefined)throw new Error(m||(x==='137'?'cancelado':'codigo '+x));return r});c.r.catch(()=>{});return c};
+
+const lk=t=>el('a',{href:'#',textContent:t,onclick:e=>{e.preventDefault();e.stopPropagation();window.IN1('intent:#Intent;action=android.intent.action.VIEW_DOWNLOADS;end').catch(()=>alert('Error Descargas'))}});
+function JD(){
+  if(GONE)return;
+  const b=$('DT_D');
+  for(const [i,j] of G.J){
+    if(!j.el?.isConnected){
+      j.h=el('h3');j.p=el('p');j.b=el('progress',{max:100});
+      j.k=el('button',{type:'button',onclick:()=>{if(j.s==='on')(j.l?j.c?.parar():j.c?.cortar());else{G.J.delete(i);j.el.remove()}}});
+      j.y=el('button',{type:'button',textContent:'🔁',ariaLabel:'Reintentar',onclick:()=>{G.J.delete(i);j.el.remove();BJ(j.q,j.t)}});
+      j.el=el('div',{class:'BMD1 DT_J'},el('div',{class:'BMD1-CN'},j.h,j.p,j.b),el('div',{class:'DT_A'},j.y,j.k));
+      b.prepend(j.el);
+    }
+    const [t,d,n,v]=j.w,on=j.s==='on',pc=n?Math.min(100,d*100/n):0;
+    j.h.textContent=(j.q.g?'📄 ':j.q.k==='a'?'🎧 ':'🎬 ')+(t||j.t);
+    j.b.hidden=!on;if(pc)j.b.value=pc;else j.b.removeAttribute('value');
+    j.p.replaceChildren(on?j.x||(j.l?'🔴 Grabando · toca ⏹️ para guardar':pc?Math.round(pc)+'%'+(v?' · '+mb(v)+'/s':''):t?'Descargando':'Empezando'):j.s==='ok'?'✅ ':(j.s==='no'?'Cancelado':'⚠️ '+j.e)+(j.n?' · ':''),...(!on&&(j.n||j.s==='ok')?[lk((j.n>1?j.n+' guardados':'Guardado')+' en Descargas')]:[]));
+    j.y.hidden=on||j.s==='ok';
+    j.k.textContent=on&&j.l?'⏹️':'✕';j.k.ariaLabel=on?j.l?'Detener y guardar':'Cancelar':'Quitar';
+  }
+}
+G.d=JD;
+async function BJ(q,t){
+  const j={q:{...q,o:'d'},t:t||q.u,w:['',0,0,0],s:'on',n:0};
+  G.J.set(++G.n,j);G.d();
+  j.c=await run(j.q,o=>{
+    if(o.w){if(o.w[1]||o.w[0]!==j.w[0])j.x='';j.w=o.w;j.l=o.w[4]}
+    if(o.x)j.x=XS[o.x]||j.x;
+    if(o.g)j.n++;
+    G.d();
+  });
+  try{await j.c.r;j.s='ok'}catch(e){j.s=e.message==='cancelado'?'no':'er';j.e=e.message}
+  G.d();
+}
+const DW=(e,k)=>BJ({u:e.u,k},e.t);
+
+function RW(e){
+  e.t||=nm(e.u);
+  const b=(t,k,a)=>el('button',{type:'button',textContent:t,ariaLabel:a,onclick:v=>{v.stopPropagation();DW(e,k)}});
+  const g=im(e)?[el('img',{loading:'lazy',referrerPolicy:'no-referrer',alt:'',src:im(e)})]:[];
+  const r=el('div',{class:'BMD1',tabIndex:0,role:'button',onclick:()=>GD(e),onkeydown:v=>{if(v.key==='Enter'&&v.target===r)GD(e)}},...g,el('div',{class:'BMD1-CN'},el('h3',{textContent:e.t}),el('p',{textContent:sub(e)})),el('div',{class:'DT_A'},...(e.l?[]:[b('🎧','a','Bajar musica')]),b('🎬','v','Bajar video')));
+  return r;
+}
+function LD(){
+  const v=G.v,h=$('DT_H');h.replaceChildren();h.hidden=!v?.h;
+  if(v?.h){
+    h.append(el('b',{textContent:v.h}));
+    if(v.u)h.append(el('button',{type:'button',textContent:'🎧 Bajar la lista en mp3'+(v.e.length>100?' (100)':''),onclick:()=>BJ({u:v.u,k:'a',l:100},v.h)}));
+    else for(const [t,k] of [['🎧 Todo','a'],['🎬 Todo','v']])h.append(el('button',{type:'button',textContent:t,onclick:()=>v.e.forEach(e=>DW(e,k))}));
+  }
+  $('DT_L').replaceChildren(...(v?.e||[]).map(RW));
+}
+function ER(m){$('DT_E').hidden=!m;$('DT_E').textContent=m?'⚠️ '+m:''}
+function WT(m){$('DT_W').hidden=!m;$('DT_WT').textContent=m||''}
+async function SS(q){
+  const t=++TK;SB?.cortar();SB=null;ER();G.v=null;LD();WT('Buscando...');
+  try{
+    let e;
+    if(G.f==='dm'){
+      const r=await fetch('https://api.dailymotion.com/videos?limit=20&fields=url,title,duration,thumbnail_240_url,owner.screenname,views_total&search='+encodeURIComponent(q));
+      if(!r.ok)throw new Error(r.status);
+      e=(await r.json()).list.map(x=>({u:x.url,t:x.title,d:x.duration,i:x.thumbnail_240_url,a:x['owner.screenname'],v:x.views_total}));
+    }else{
+      const c=await run({o:'s',q,f:G.f,n:20},o=>{if(o.x&&t===TK)WT(XS[o.x])});
+      if(t!==TK)return c.cortar();
+      SB=c;e=await c.r;
+    }
+    if(t!==TK||GONE)return;
+    G.v={e};LD();if(!e.length)ER('Sin resultados');
+  }catch(x){if(t===TK&&!GONE)ER('Error Busqueda '+x.message)}
+  if(t===TK&&!GONE)WT();
+}
+async function LI(u){
+  const t=++TK;SB?.cortar();SB=null;ER();WT('Leyendo la lista...');
+  try{
+    const c=await run({o:'i',u,l:1},o=>{if(o.x&&t===TK)WT(XS[o.x])});SB=c;
+    const r=await c.r;if(t!==TK||GONE)return;
+    G.v={h:r.t||'Lista',u,e:r.e||[r]};LD();
+  }catch(x){if(t===TK&&!GONE)ER('Error Lista '+x.message)}
+  if(t===TK&&!GONE)WT();
+}
+function IN(s){
+  const l=[...new Set(s.match(/https?:\/\/[^\s<>"]+/g)||[])];
+  if(!l.length)return SS(s);
+  const o=l.filter(u=>!dr(u));
+  l.filter(dr).forEach(u=>BJ({u,k:'v',sb:0,g:/\.(m3u8|mpd)$/i.test(new URL(u).pathname)?0:1},nm(u)));
+  if(o.length>1){++TK;SB?.cortar();ER();WT();G.v={h:o.length+' enlaces',e:o.map(u=>({u}))};LD()}
+  else if(o.length)/[?&]list=/.test(o[0])&&!yi(o[0])?LI(o[0]):GD({u:o[0]});
+}
+
+const DG=$('DT_G');
+async function GD(e){
+  e.t||=nm(e.u);
+  const t={},M=$('DT_GM');VI?.c?.cortar();VI=t;
+  const bt=()=>{
+    const B=$('DT_GB'),b=(x,f)=>B.append(el('button',{type:'button',textContent:x,onclick:()=>{DG.close();f()}}));
+    B.replaceChildren();
+    if(!e.l)b('🎧 Musica',()=>DW(e,'a'));
+    b(e.l?'🔴 Grabar':'🎬 Video',()=>DW(e,'v'));
+    if(/[?&]list=/.test(e.u))b('📃 Ver la lista',()=>LI(e.u));
+  };
+  const tx=()=>{$('DT_GT').textContent=e.t;$('DT_GI').textContent=sub(e)};
+  const ps=()=>im(e)?[el('img',{referrerPolicy:'no-referrer',alt:'',src:im(e)})]:[];
+  tx();bt();M.replaceChildren(...(im(e)?ps():[el('img',{class:'wait-anim',src:WA,alt:''})]));$('DT_GI').textContent+=($('DT_GI').textContent?' · ':'')+'Cargando...';
+  if(!DG.open){DG.showModal();document.body.style.overflow='hidden';t.k=Math.random();window.__HS3?.('DT',t.k)}
+  try{
+    const c=t.c=await run({o:'i',u:e.u},o=>{if(o.x&&VI===t)$('DT_GI').textContent=XS[o.x]||''});
+    if(VI!==t)return c.cortar();
+    const r=await c.r;if(VI!==t||GONE)return;
+    if(r.e){DG.close();G.v={h:r.t||'Lista',u:e.u,e:r.e};return LD()}
+    if(r.g){DG.close();return BJ({u:e.u,k:'v',sb:0,g:1},r.t)}
+    Object.assign(e,{...r,u:e.u,t:r.t||e.t});tx();bt();
+    const s=r.p||r.m;M.replaceChildren(...ps());
+    if(s){const v=el('video',{controls:true,playsInline:true,preload:'metadata',poster:im(e),src:s});v.onerror=()=>{if(VI===t)M.replaceChildren(...ps())};M.replaceChildren(v)}
+  }catch(x){if(VI===t&&!GONE){M.replaceChildren(...ps());$('DT_GI').textContent='⚠️ '+x.message}}
+}
+DG.querySelector('[data-x]').onclick=()=>DG.close();
+DG.onclose=()=>{const t=VI;VI=null;t?.c?.cortar();$('DT_GM').replaceChildren();document.body.style.overflow='';if(!GONE&&t?.k&&history.state?.DT===t.k)history.back()};
+const CS=e=>{if(DG.open&&e.detail?.DT!==VI?.k)DG.close()};
+document.addEventListener('contentState',CS);
+document.addEventListener('contentUnload',()=>{GONE=1;G.d=()=>{};SB?.cortar();if(DG.open)DG.close();document.removeEventListener('contentState',CS)},{once:true});
+
+const FS=f=>{G.f=f;for(const b of $('DT_S').children)b.ariaPressed=String(b.dataset.f===f)};
+for(const b of $('DT_S').children)b.onclick=()=>{FS(b.dataset.f);const q=$('DT_Q').value.trim();if(q&&!/https?:/.test(q))SS(q)};
+$('DT_F').onsubmit=e=>{e.preventDefault();const q=$('DT_Q').value.trim();if(q){$('DT_Q').blur();IN(q)}};
+$('DT_W').firstChild.src=WA;
+FS(G.f);$('DT_P').hidden=false;LD();JD();
+(async()=>{
+  try{
+    const C={cacheName:'share-pending'},r=await caches.match('/__share_data',C);
+    if(!r||Date.now()>+r.headers.get('X-Expires'))return;
+    const j=await r.json(),u=((j.url||'')+' '+(j.text||'')).match(/https?:\/\/[^\s<>"]+/g);
+    if(!u)return;
+    await caches.delete('share-pending');
+    if(!GONE){$('DT_Q').value=u[0];IN(u[0])}
+  }catch{}
+})();
+})();
+</script>
+
+<script type="text/python" id="dla">
+import sys, os, re, io, json, time, glob, fcntl, signal, hashlib, threading, zipfile, urllib.request as ur, subprocess as sp
+from urllib.parse import quote, urlsplit
+from cap import PC
+
+Y = 'https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/'
+H = os.environ.get('HOME', '.')
+
+
+def TX(**k):
+    sys.stdout.write(json.dumps(k, ensure_ascii=False) + '\n')
+    sys.stdout.flush()
+
+
+def YV():
+    l = sorted(glob.glob(H + '/ytdlp-*.zip'))
+    return l[-1] if l else None
+
+
+def YU():
+    v = ur.urlopen(Y + 'latest', timeout=20).url.rsplit('/', 1)[-1]
+    o = f'{H}/ytdlp-{v}.zip'
+    if not re.fullmatch(r'[\d.]+', v) or o == YV():
+        return False
+    TX(x='yt')
+    u = f'{Y}download/{v}/'
+    s = ur.urlopen(u + 'SHA2-256SUMS', timeout=20).read().decode()
+    b = ur.urlopen(u + 'yt-dlp', timeout=60).read()
+    if hashlib.sha256(b).hexdigest() != re.search(r'^(\w{64})  yt-dlp$', s, re.M).group(1):
+        raise Exception('yt-dlp hash')
+    z = zipfile.ZipFile(io.BytesIO(b))
+    PC({n: z.read(n) for n in z.namelist() if not n.endswith('/')}, o + '.t')
+    os.replace(o + '.t', o)
+    for f in sorted(glob.glob(H + '/ytdlp-*.zip'))[:-2]:
+        os.remove(f)
+    return True
+
+
+def LK(n, *a):
+    F = [open(f'{H}/{x}', 'w') for x in a]
+    w = 0
+    while True:
+        for f in F:
+            try:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                return f
+            except OSError:
+                pass
+        if n and not w:
+            w = TX(x=n) or 1
+        time.sleep(1)
+
+
+class LG:
+    e = ''
+    i = {}
+    n = 0
+
+    def debug(self, m):
+        pass
+
+    def warning(self, m):
+        pass
+
+    def error(self, m):
+        LG.e = re.sub(r'\x1b\[[\d;]*m|^ERROR: ', '', m)
+
+
+def FM(q):
+    if q.get('k') == 'a':
+        return 'ba/b', ['channels:2']
+    v = "[vcodec~='^(avc|h264)']"
+    return f'bv*{v}+ba[acodec^=mp4a]/bv*{v}+ba/b{v}/bv*+ba/b/ba', [f"res:{int(q.get('h') or 1080)}", 'channels:2']
+
+
+def OP(q, n=1):
+    o = {'logger': LG(), 'quiet': True, 'noprogress': True, 'no_warnings': True, 'js_runtimes': {'node': {}}, 'ffmpeg_location': os.environ['CA_BIN'], 'cachedir': H + '/c', 'noplaylist': not q.get('l'), 'socket_timeout': 20, 'compat_opts': {'no-youtube-unavailable-videos'}}
+    if q['o'] != 'd':
+        return o
+    f, s = FM(q)
+    P = []
+    if q.get('sb', 1):
+        P += [{'key': 'SponsorBlock', 'categories': ['sponsor', 'selfpromo', 'interaction', 'intro', 'outro', 'preview', 'filler', 'music_offtopic'], 'when': 'after_filter'}]
+    if q.get('k') == 'a':
+        P += [{'key': 'FFmpegExtractAudio', 'preferredcodec': 'mp3', 'preferredquality': '0'}]
+    if q.get('sb', 1):
+        P += [{'key': 'ModifyChapters', 'remove_sponsor_segments': ['sponsor', 'selfpromo', 'interaction', 'intro', 'outro', 'preview', 'filler', 'music_offtopic']}]
+    P += [{'key': 'FFmpegMetadata', 'add_chapters': q.get('k') != 'a', 'add_metadata': True}]
+    if q.get('k') == 'a':
+        P += [{'key': 'FFmpegThumbnailsConvertor', 'format': 'jpg', 'when': 'before_dl'}]
+    o.update(format=f, format_sort=s, merge_output_format='mp4', postprocessors=P, writethumbnail=q.get('k') == 'a', outtmpl={'default': '%(autonumber)s.%(ext)s'}, retries=3, extractor_retries=3, fragment_retries=3, updatetime=False, concurrent_fragment_downloads=max(1, min(16, int(q.get('n') or 4))), match_filter=MF, progress_hooks=[HK], postprocessor_hooks=[HP], post_hooks=[lambda f: GU(f, LG.i)], playlist_items=f"1:{max(1, min(100, int(q.get('l') or 1)))}", ignoreerrors='only_download' if q.get('l') else False)
+    if q.get('k') == 'a':
+        o['postprocessor_args'] = {'extractaudio': ['-id3v2_version', '3'], 'metadata': ['-id3v2_version', '3']}
+    if n > 1:
+        o['external_downloader'] = {'default': os.environ['CA_BIN'] + '/aria2c'}
+        o['external_downloader_args'] = {'aria2c': ['-k', '1M', '--async-dns=false', '--max-tries=5', '--retry-wait=3', '--ca-certificate=' + os.environ['SSL_CERT_FILE']]}
+    return o
+
+
+def NW(*a):
+    i = LG.i
+    TX(w=[(f"{i['playlist_index']}/{i['n_entries']} " if i.get('playlist_index') and i.get('n_entries') else '') + (i.get('title') or ''), *a, i.get('live_status') == 'is_live' or bool(i.get('is_live'))])
+
+
+def MF(i, *, incomplete=False):
+    if not incomplete:
+        LG.i = i
+        NW(0, 0, 0)
+
+
+def HK(d, t=[0]):
+    LG.i = d.get('info_dict') or LG.i
+    if d['status'] == 'downloading' and time.time() - t[0] > .4:
+        t[0] = time.time()
+        b = d.get('total_bytes') or d.get('total_bytes_estimate')
+        NW(d.get('downloaded_bytes') or 0, b, d.get('speed'))
+
+
+def HP(d):
+    LG.i = d.get('info_dict') or LG.i
+    if d['status'] == 'started':
+        TX(x=d['postprocessor'])
+        NW(0, 0, 0)
+
+
+def NF(f, i):
+    x = os.path.splitext(f)[1]
+    if x in ('', '.unknown_video'):
+        x = os.path.splitext(urlsplit(i.get('url') or '').path)[1][:8]
+    return [f, re.sub(r'\s+', ' ', i.get('title') or 'archivo')[:80] + x]
+
+
+def GU(f, i):
+    LG.n += 1
+    TX(g=NF(os.path.basename(f), i))
+
+
+def EN(e):
+    t = e.get('thumbnails') or []
+    return {'u': e.get('webpage_url') or e.get('original_url') or e.get('url'), 't': e.get('title'), 'a': e.get('uploader') or e.get('channel'), 'd': e.get('duration'), 'i': e.get('thumbnail') or (t[-1].get('url') if t else None), 'v': e.get('view_count'), 'l': e.get('live_status') == 'is_live' or bool(e.get('is_live'))}
+
+
+def GO(q):
+    import yt_dlp
+    if q['o'] == 's':
+        n = max(1, min(50, int(q.get('n') or 20)))
+        u = {'sc': f'scsearch{n}:', 'ym': 'https://music.youtube.com/search?q='}.get(q.get('f'), f'ytsearch{n}:')
+        u += quote(q['q']) + '#songs' if q.get('f') == 'ym' else q['q']
+        with yt_dlp.YoutubeDL({**OP(q), 'extract_flat': True, 'playlistend': n}) as y:
+            return [EN(e) for e in y.extract_info(u, download=False)['entries'] if e]
+    if q['o'] == 'i':
+        for a in [{'player_client': ['android_vr'], 'player_skip': ['js']}, {}]['youtu' not in q['u']:]:
+            try:
+                with yt_dlp.YoutubeDL({**OP(q), 'extract_flat': 'in_playlist', 'extractor_args': {'youtube': a}}) as y:
+                    r = y.extract_info(q['u'], download=False)
+                break
+            except Exception:
+                if not a:
+                    raise
+        if r.get('entries') is not None:
+            return {**EN(r), 'e': [EN(e) for _, e in zip(range(200), r['entries']) if e]}
+        F = r.get('formats') or [r]
+        P = [f for f in F if f.get('vcodec') != 'none' and f.get('acodec') != 'none' and str(f.get('protocol')).startswith(('http', 'm3u8'))]
+        A = [f for f in F if f.get('vcodec') == 'none' and f.get('acodec') not in (None, 'none') and f.get('protocol') == 'https']
+        return {**EN(r), 'x': (r.get('description') or '')[:2000], 'h': sorted({min(f['height'], f.get('width') or f['height']) for f in F if f.get('height')}), 'p': P[-1]['url'] if P else None, 'm': A[-1]['url'] if A else None, 'g': bool(r.get('direct'))}
+    class ET(yt_dlp.postprocessor.EmbedThumbnailPP):
+        def run(self, i):
+            try:
+                return super().run(i)
+            except yt_dlp.utils.PostProcessingError:
+                return [], i
+    N = (2, 1) if q.get('g') else (1, 2)
+    for n in N:
+        LG.e = ''
+        try:
+            with yt_dlp.YoutubeDL(OP(q, n)) as y:
+                if q.get('k') == 'a':
+                    y.add_post_processor(ET(y))
+                y.extract_info(q['u'], download=True)
+        except KeyboardInterrupt:
+            TX(x='fin')
+            for f in glob.glob('*.part'):
+                if os.path.getsize(f):
+                    g = '0' + f[:-5]
+                    if sp.run([os.environ['CA_BIN'] + '/ffmpeg', '-v', 'error', '-y', '-i', f, '-c', 'copy', g]).returncode:
+                        os.replace(f, g)
+                    GU(g, LG.i)
+            break
+        except yt_dlp.utils.DownloadError as e:
+            LG.e = LG.e or str(e)
+        if not LG.n:
+            F = [f for f in glob.glob('0*') if os.path.getsize(f) and not re.search(r'\.(part|ytdl|temp\..*|jpg|png|webp|aria2)$', f)]
+            if F:
+                GU(max(F, key=os.path.getsize), LG.i)
+        if LG.n:
+            break
+        if n == N[0]:
+            TX(x='aria2c' if n == 1 else 'yt')
+    if not LG.n:
+        raise Exception(LG.e or 'sin archivos')
+    return LG.n
+
+
+def WA():
+    for l in sys.stdin:
+        if l.strip() == 'q':
+            os.kill(os.getpid(), signal.SIGINT)
+    os.killpg(0, signal.SIGKILL)
+
+
+def main():
+    os.setpgid(0, 0)
+    r = len(sys.argv) > 1
+    q = json.loads(sys.argv[1] if r else sys.stdin.readline())
+    threading.Thread(target=WA, daemon=True).start()
+    v = None
+    try:
+        if q['o'] in 'id' and not re.match(r'https?://', q['u']):
+            raise Exception('enlace')
+        if q['o'] == 'd':
+            TX(w=['', 0, 0, 0])
+            s = LK('es', 'l1', 'l2', 'l3')
+        if not YV():
+            with LK('', 'ly'):
+                if not YV():
+                    YU()
+        v = YV()
+        sys.path.insert(0, v)
+        TX(r=GO(q))
+    except Exception as e:
+        m = LG.e or str(e) or type(e).__name__
+        try:
+            with LK('', 'ly'):
+                if not r and (YU() or YV() != v):
+                    os.execv(sys.executable, [sys.executable, __file__, json.dumps(q)])
+        except Exception:
+            pass
+        TX(e=m[:400])
+
+
+if __name__ == '__main__':
+    main()
+    sys.stdout.flush()
+    os._exit(0)
+</script>

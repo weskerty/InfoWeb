@@ -214,11 +214,13 @@ body.low-perf #adbStOv{backdrop-filter:none;background:var(--rdm-bg)}
 
 <script>
 (async()=>{
+const AK1=p=>`device_config set_sync_disabled_for_tests persistent;device_config put activity_manager max_phantom_processes 2147483647;device_config put runtime_native_boot use_freezer false;settings put global settings_enable_monitor_phantom_procs false;am set-inactive ${p} false;cmd deviceidle whitelist +${p};cmd power set-mode 0;dumpsys deviceidle disable;cmd appops set --uid ${p} RUN_IN_BACKGROUND allow;cmd appops set --uid ${p} RUN_ANY_IN_BACKGROUND allow;cmd appops set --uid ${p} SYSTEM_EXEMPT_FROM_ACTIVITY_BG_START_RESTRICTION allow;cmd appops set --uid ${p} SYSTEM_EXEMPT_FROM_HIBERNATION allow;cmd appops set --uid ${p} SYSTEM_EXEMPT_FROM_POWER_RESTRICTIONS allow;cmd appops set --uid ${p} SYSTEM_EXEMPT_FROM_SUSPENSION allow;cmd appops set --uid ${p} WAKE_LOCK allow;cmd appops set --uid ${p} REQUEST_IGNORE_BATTERY_OPTIMIZATIONS allow;cmd appops set --uid ${p} ACTIVATE_PLATFORM_VPN allow;cmd appops set --uid ${p} INTERACT_ACROSS_PROFILES allow;cmd appops set --uid ${p} SCHEDULE_EXACT_ALARM allow;cmd appops set --uid ${p} START_FOREGROUND allow;cmd appops set ${p} 10008 allow >/dev/null 2>&1;echo listo anti-kill`;
 const CMDS1=[
 {n:"Info bateria",c:"dumpsys battery"},
 {n:"Espacio libre",c:"df -h /data"},
 {n:"Reiniciar",c:"reboot"},
-{n:"Anti-Kill Termux",c:"device_config set_sync_disabled_for_tests persistent;device_config put activity_manager max_phantom_processes 2147483647;device_config put runtime_native_boot use_freezer false;settings put global settings_enable_monitor_phantom_procs false;am set-inactive com.termux false;cmd deviceidle whitelist +com.termux;cmd power set-mode 0;dumpsys deviceidle disable;cmd appops set --uid com.termux RUN_IN_BACKGROUND allow;cmd appops set --uid com.termux RUN_ANY_IN_BACKGROUND allow;cmd appops set --uid com.termux SYSTEM_EXEMPT_FROM_ACTIVITY_BG_START_RESTRICTION allow;cmd appops set --uid com.termux SYSTEM_EXEMPT_FROM_HIBERNATION allow;cmd appops set --uid com.termux SYSTEM_EXEMPT_FROM_POWER_RESTRICTIONS allow;cmd appops set --uid com.termux SYSTEM_EXEMPT_FROM_SUSPENSION allow;cmd appops set --uid com.termux WAKE_LOCK allow;cmd appops set --uid com.termux REQUEST_IGNORE_BATTERY_OPTIMIZATIONS allow;cmd appops set --uid com.termux ACTIVATE_PLATFORM_VPN allow;cmd appops set --uid com.termux INTERACT_ACROSS_PROFILES allow;cmd appops set --uid com.termux SCHEDULE_EXACT_ALARM allow;cmd appops set --uid com.termux START_FOREGROUND allow;echo listo anti-kill"}
+{n:"Anti-Kill Termux",c:AK1("com.termux")},
+{n:"Anti-Kill Che😻Agana",c:AK1("com.cheagana")}
 ];
 const $=id=>document.getElementById(id);
 const CT=$("content"),stOv=$("adbStOv"),stEl=$("adbSt"),wa=window.__CFG?.waitAnim;

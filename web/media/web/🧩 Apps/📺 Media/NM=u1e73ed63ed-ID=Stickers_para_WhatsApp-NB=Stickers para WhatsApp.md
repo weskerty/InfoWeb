@@ -124,7 +124,7 @@
 <div id="sk-pg" class="PG1"></div>
 <div id="SK_MORE" class="sk-more" role="status" aria-live="polite" hidden></div>
 <p class="SK_KL"><a href="https://klipy.com/" target="_blank" rel="noopener"><img src="web/adjuntos/Stickers_para_WhatsApp/KLIPY.svg" width="120" height="20" alt="Powered by KLIPY"></a></p>
-<p class="SK_NT" id="SK_DA">Descarga la App Creadora de Stickers<br><a class="RD_B1" href="web/js/lib/Binarios/CheAgana.apk" data-apk target="_blank" rel="noopener" download>⬇️ Descargar la app</a><br><a href="web/js/lib/Binarios/LICENSE.txt" target="_blank" rel="noopener">Usa FFmpeg (LGPL): licencias y codigo fuente</a></p>
+<p class="SK_NT" id="SK_DA">Descarga la App Creadora de Stickers<br><a class="RD_B1" href="#web/paginas/Install.html" data-apk target="_blank" rel="noopener">⬇️ Descargar la app</a><br><a href="web/js/lib/Binarios/LICENSE.txt" target="_blank" rel="noopener">Usa FFmpeg (LGPL): licencias y codigo fuente</a></p>
 </section>
 <section id="SK_P" hidden>
 <p class="SK_TX">Subi fotos, GIF o videos y elegi un tramo de hasta <span data-sk-seconds>30</span>s en Recortar, o elegi stickers en Buscar.</p>
@@ -144,7 +144,7 @@
 </div>
 <dialog id="SK_ER" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p id="SK_EP" role="alert"></p></dialog>
 <dialog id="SK_GD" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p>✅ Listo</p><a id="SK_GW" class="RD_B1 GL_C lk-wa" href="#" target="_blank" rel="noopener">Entrar al Grupo</a><p>y Envia esto:<br><button type="button" id="SK_GC" class="RD_B1"></button></p></dialog>
-<dialog id="SK_AP" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p id="SK_AT"></p><p id="SK_AX" class="SK_TX" hidden></p><p id="SK_AM" hidden>Primero instala la app Che😻Agana</p><div class="SK_DF"><a id="SK_AL" class="RD_B1" href="web/js/lib/Binarios/CheAgana.apk" data-apk target="_blank" rel="noopener" download>⬇️ Descargar la app</a><button type="button" id="SK_AO" class="RD_B1 GL_C">📲 Abrir la app</button></div></dialog>
+<dialog id="SK_AP" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p id="SK_AT"></p><p id="SK_AX" class="SK_TX" hidden></p><p id="SK_AM" hidden>Primero instala la app Che😻Agana</p><div class="SK_DF"><a id="SK_AL" class="RD_B1" href="#web/paginas/Install.html" data-apk target="_blank" rel="noopener">⬇️ Descargar la app</a><button type="button" id="SK_AO" class="RD_B1 GL_C">📲 Abrir la app</button></div></dialog>
 <dialog id="SK_CG" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><form method="dialog"><p><label for="SK_CA">Autor de tus packs</label></p><input type="text" id="SK_CA" maxlength="40" placeholder="✨CheAgana.com✨" autocomplete="off"><p class="SK_TX">Asi aparece en WhatsApp</p><div class="SK_DF"><button>✅ Guardar</button></div></form></dialog>
 <dialog id="SK_DG" class="DX1 SK_DG">
 <button data-x="1" aria-label="Cancelar">✕</button>
@@ -195,7 +195,7 @@
   const MAX_SECONDS=10,MAX_FPS=15;
   const KL_PAGE_SIZE=50,KL_KEEP_PAGES=6;
   const MA=/CheAgana\//.test(navigator.userAgent);
-  const AP=JSON.parse(MA&&window.__APP?.cfg()||'{}'),AP_V='2.4',AP_O=MA&&/CheAgana\//.test(navigator.userAgent)&&(AP.v||'').localeCompare(AP_V,'en',{numeric:true})<0;
+  const AK=window.__CFG.apk||{v:'',u:'#web/paginas/Install.html'},AP=JSON.parse(window.__APP?.cfg()||'{}'),AP_O=/CheAgana\//.test(navigator.userAgent)&&(AP.v||'').localeCompare(AK.v,'en',{numeric:true})<0;
   const MU=true;
   const VID_MAX=MA?Math.min(10,MAX_SECONDS):MAX_SECONDS,VID_FPS=MAX_FPS,AU_S=MA?9.9:VID_MAX,MAXFR=Math.ceil(VID_MAX*VID_FPS),THM=512;
   const SK_MX=MA?30:6,GAP=8,PG_FALLBACK=6,TG_W=75;
@@ -1408,7 +1408,7 @@
 
   let FFQ=Promise.resolve();
   const NF_S=new Set();let FFS=null;
-  const FF_S1=()=>FFS||=(window[AP.ff?'FF2':'FF1']?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='web/js/lib/'+(AP.ff?'FFApp':'FFmpeg')+'.js';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('ffmpeg'));};document.head.appendChild(s);})).catch(e=>{FFS=null;throw e;});
+  const FF_S1=()=>FFS||=(AP.ff?window.__AP1:window.FF1?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='web/js/lib/FFmpeg.js';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('ffmpeg'));};document.head.appendChild(s);})).catch(e=>{FFS=null;throw e;});
   async function NF_JOB(fn){
     await FF_S1();if(GONE)throw new Error('salida');
     const f=window.FF2();NF_S.add(f);
@@ -2437,7 +2437,7 @@
   function AI_1(){
     let f=0;const h=()=>{f=1;};
     window.addEventListener('blur',h,{once:true});document.addEventListener('visibilitychange',h,{once:true});
-    location.href='cheagana://open';
+    location.href='cheagana://open#'+encodeURI(decodeURI(window.__RUTA));
     setTimeout(()=>{window.removeEventListener('blur',h);document.removeEventListener('visibilitychange',h);if(f||GONE)return;$('SK_AM').hidden=false;const a=$('SK_AL');a.classList.remove('SK_LT');void a.offsetWidth;a.classList.add('SK_LT');},2000);
   }
   function SEND_DROP(op=SEND_OP){
@@ -2636,8 +2636,8 @@
     FF_R1();
   },{once:true});
 
-  document.querySelectorAll('#SK1 [data-apk],#SK_AL').forEach(a=>{a.href=(MA?'http://cheagana.com/':'')+'web/js/lib/Binarios/CheAgana.apk?v='+AP_V;if(MA)a.removeAttribute('download');});
-  if(AP_O){SA_1('✨ Nueva version '+AP_V+' de la app: prepara los stickers mucho mas rapido');$('SK_AO').hidden=true;}
+  document.querySelectorAll('#SK1 [data-apk],#SK_AL').forEach(a=>{a.href=AK.u;});
+  if(AP_O){SA_1('✨ Nueva version '+AK.v+' de la app');$('SK_AO').hidden=true;}
   TL_1().then(()=>window.TS0()).catch(()=>{});
 
   if(MA){document.querySelector('#SK_TB button[data-t=t]').hidden=true;$('SK_DA').hidden=true;if(WS_OK&&!AP.ff)FF_L1().catch(()=>{});}
