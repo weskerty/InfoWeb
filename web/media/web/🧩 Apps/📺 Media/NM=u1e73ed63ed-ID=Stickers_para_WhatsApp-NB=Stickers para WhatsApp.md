@@ -144,7 +144,7 @@
 </div>
 <dialog id="SK_ER" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p id="SK_EP" role="alert"></p></dialog>
 <dialog id="SK_GD" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p>✅ Listo</p><a id="SK_GW" class="RD_B1 GL_C lk-wa" href="#" target="_blank" rel="noopener">Entrar al Grupo</a><p>y Envia esto:<br><button type="button" id="SK_GC" class="RD_B1"></button></p></dialog>
-<dialog id="SK_AP" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p id="SK_AT"></p><p id="SK_AX" class="SK_TX" hidden></p><p id="SK_AM" hidden>Primero instala la app Che😻Agana</p><div class="SK_DF"><a id="SK_AL" class="RD_B1" href="#web/paginas/Install.html" data-apk target="_blank" rel="noopener">⬇️ Descargar la app</a><button type="button" id="SK_AO" class="RD_B1 GL_C">📲 Abrir la app</button></div></dialog>
+<dialog id="SK_AP" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p id="SK_AT"></p><p id="SK_AX" class="SK_TX" hidden></p><p id="SK_AM" hidden>Primero instala la app Che😻Agana</p><div class="SK_DF"><a id="SK_AL" class="RD_B1" href="#web/paginas/Install.html" data-apk target="_blank" rel="noopener">⬇️ Descargar la app</a><button type="button" id="SK_AO" class="RD_B1 GL_C">📲 Abrir la app</button><button type="button" id="SK_AW" class="RD_B1" hidden>🌐 Continuar en la web</button></div></dialog>
 <dialog id="SK_CG" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><form method="dialog"><p><label for="SK_CA">Autor de tus packs</label></p><input type="text" id="SK_CA" maxlength="40" placeholder="✨CheAgana.com✨" autocomplete="off"><p class="SK_TX">Asi aparece en WhatsApp</p><div class="SK_DF"><button>✅ Guardar</button></div></form></dialog>
 <dialog id="SK_DG" class="DX1 SK_DG">
 <button data-x="1" aria-label="Cancelar">✕</button>
@@ -280,7 +280,7 @@
     d.querySelector('form').onsubmit=()=>{localStorage.SK_NA=$('SK_CA').value.trim();};
     document.getElementById('content').prepend(b);
   }
-  const APD=$('SK_AP');APD.querySelector('[data-x]').onclick=()=>APD.close();
+  const APD=$('SK_AP');APD.querySelector('[data-x]').onclick=$('SK_AW').onclick=()=>APD.close();
   function setProg(p,l){pBar.style.width=p+'%';if(l!=null)pLbl.textContent=l;if(JL||JA)$('SK_JH').hidden=false;}
   function getCID(){try{let id=localStorage.getItem('sk_cid');if(!id){id=crypto.randomUUID();localStorage.setItem('sk_cid',id);}return id;}catch{return 'anon';}}
   function KN_1(it){
@@ -2427,17 +2427,24 @@
     if(AP.pa)window.__CS.postMessage('A:'+(localStorage.SK_NA||''));
     window.__CS.postMessage('Z:'+b64);
   }
-  function SA_1(m){
+  function SA_1(m,w){
     if(GONE)return;
     $('SK_AT').textContent=m||'😿 Servidor saturado. Usa la app Che😻Agana para cargar los stickers a WhatsApp.';
-    $('SK_AX').hidden=true;$('SK_AM').hidden=true;APD.querySelector('.SK_DF').hidden=false;$('SK_AL').classList.remove('SK_LT');
+    $('SK_AX').hidden=true;$('SK_AM').hidden=true;APD.querySelector('.SK_DF').hidden=false;$('SK_AL').classList.remove('SK_LT');$('SK_AW').hidden=!w;
     $('SK_AO').onclick=AI_1;
     if(!APD.open)APD.showModal();
+  }
+  const AH_1=()=>{location.href='cheagana://open#'+encodeURI(decodeURI(window.__RUTA));};
+  function IA_1(){
+    const u=navigator.userAgent;
+    if(MA||GONE||!/Android/.test(u))return;
+    SA_1('🚀 Instala la app para generar de manera mas rapida',1);
+    if(navigator.userAgentData&&!/; wv\)/.test(u))AH_1();
   }
   function AI_1(){
     let f=0;const h=()=>{f=1;};
     window.addEventListener('blur',h,{once:true});document.addEventListener('visibilitychange',h,{once:true});
-    location.href='cheagana://open#'+encodeURI(decodeURI(window.__RUTA));
+    AH_1();
     setTimeout(()=>{window.removeEventListener('blur',h);document.removeEventListener('visibilitychange',h);if(f||GONE)return;$('SK_AM').hidden=false;const a=$('SK_AL');a.classList.remove('SK_LT');void a.offsetWidth;a.classList.add('SK_LT');},2000);
   }
   function SEND_DROP(op=SEND_OP){
@@ -2645,9 +2652,9 @@
   (async()=>{
     try{
       const C={cacheName:'share-pending'},r=await caches.match('/__share_data',C);
-      if(!r||Date.now()>+r.headers.get('X-Expires'))return;
+      if(!r||Date.now()>+r.headers.get('X-Expires'))return IA_1();
       const d=await r.json(),b=d.files.filter(x=>/^(image|video)\//.test(x.type)),q=(d.url||d.text).trim();
-      if(!b.length&&!TG_IP(q))return;
+      if(!b.length&&!TG_IP(q))return IA_1();
       const fs=await Promise.all(b.map(async x=>new File([await(await caches.match(x.key,C)).blob()],x.name,{type:x.type})));
       await caches.delete('share-pending');
       if(fs.length)return addFiles(fs);
