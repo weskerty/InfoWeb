@@ -685,7 +685,7 @@ async function FR1(c,m){
   m.f.b=null;RR1(c,m);
 }
 
-let WT=null,WN=0,AC=0,LW=null;
+let WT=null,WN=0,AC=0,AT=0,AH='1',LW=null;
 const SD=new Map(),WA=new Map(),HV=new Map(),DL=new Map(),PC=new Map();
 const WC1=()=>WT||(WT=WM.WT_L().then(m=>{
   const w=new m.W();w.P=m.P;
@@ -702,7 +702,9 @@ const WI=setInterval(()=>{
     if(L.length)a=1;
     if(e)e.textContent=L.length?'↑ Pasando '+L.map(p=>Math.round(p*100)+'%').join(' · ')+' · '+fSz(s.t.uploadSpeed)+'/s':s.d.size?'✓ Recibido por '+s.d.size:'Deja el chat abierto hasta que lo bajen';
   });
-  if(a!==AC){AC=a;HC2(a?'2':'1');}
+  AC=a;if(a)AT=Date.now();
+  const h=Date.now()-AT<120000?'2':'1';
+  if(h!==AH){AH=h;HC2(h);}
   if(a&&!LW&&!document.hidden&&navigator.wakeLock){LW=1;navigator.wakeLock.request('screen').then(l=>{LW=l;l.onrelease=()=>{LW=null;};},()=>{});}
   if(!a&&LW&&LW.release)LW.release();
 },1000);
