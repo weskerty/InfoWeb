@@ -230,8 +230,8 @@
       s.g=0;
     }
     if(a==='s'){
-      const u=location.origin+'/A/AmuTok#'+s.x.r+'.'+s.x.i,c=()=>navigator.clipboard.writeText(u).then(()=>{const m=e.target.closest('button').lastChild;m.textContent='Copiado';setTimeout(()=>m.textContent='',2000);});
-      if(navigator.share)navigator.share({text:u}).catch(()=>{});
+      const u=location.origin+'/A/AmuTok#'+s.x.r+'.'+s.x.i,c=()=>navigator.clipboard.writeText(u).then(()=>{const m=e.target.closest('button').lastChild;m.textContent='Copiado';setTimeout(()=>m.textContent='',2000);}).catch(()=>prompt('Copia el enlace',u));
+      if(navigator.share)navigator.share({text:u}).catch(x=>x.name==='AbortError'||c());
       else if(window.IN1)window.IN1('intent:#Intent;action=android.intent.action.SEND;type=text/plain;S.android.intent.extra.TEXT='+encodeURIComponent(u)+';end').catch(c);
       else c();
     }

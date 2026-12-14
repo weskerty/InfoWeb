@@ -4,7 +4,9 @@
 .DT1 [hidden]{display:none!important}
 #DT_F{display:flex;gap:8px;max-width:640px;margin:0 auto 12px}
 #DT_F input{flex:1;min-width:0;margin:0}
-.DT1 .BS1{justify-content:center}
+#DT_GT{overflow-wrap:anywhere}
+.DT_M[hidden]+h3{margin:0 44px 8px}
+.DT1 .DT_P{margin:16px auto 8px;max-width:760px;text-align:left;font-size:1rem}
 .DT1 .DT_N{color:var(--RD_MF);font-size:.85rem;margin:0 0 14px}
 .DT1 .BMD1{max-width:760px;margin:0 auto 8px;cursor:pointer}
 .DT1 .BMD1::before{content:none}
@@ -32,8 +34,7 @@
 <div class="DT_T"><a class="RD_B1" id="DT_XA">📲 Abrir en la app</a><a class="RD_B1" href="#web/paginas/Install.html">⬇️ Descargar la app</a></div>
 </div>
 <div id="DT_P" hidden>
-<form id="DT_F"><input type="text" id="DT_Q" placeholder="Busca o pega enlaces" autocomplete="off" enterkeyhint="search" aria-label="Buscar o pegar enlaces"><button type="submit" aria-label="Buscar">🔍</button></form>
-<div class="BS1" id="DT_S"><button type="button" data-f="yt">▶️ YouTube</button><button type="button" data-f="ym">🎧 YT Music</button><button type="button" data-f="sc">☁️ SoundCloud</button><button type="button" data-f="dm">🎬 Dailymotion</button></div>
+<form id="DT_F"><input type="text" id="DT_Q" placeholder="Busca o pega enlaces, magnet o ed2k" autocomplete="off" enterkeyhint="search" aria-label="Buscar o pegar enlaces"><button type="submit" aria-label="Buscar">🔍</button></form>
 <div id="DT_D"></div>
 <div id="DT_W" hidden><img class="wait-anim" alt=""><p class="DT_N" id="DT_WT"></p></div>
 <p id="DT_E" hidden></p>
@@ -57,18 +58,21 @@ if(!AP.rt){
   if(!sessionStorage.DLA1){sessionStorage.DLA1=1;go()}
   return;
 }
-const G=window.DLA1??={J:new Map(),n:0,f:'yt',v:null,d(){}},WA=window.__CFG?.waitAnim||'';
-const XS={es:'En espera',yt:'Preparando, solo la primera vez',aria2c:'Probando de otra forma',ExtractAudio:'Convirtiendo a mp3',Merger:'Uniendo video y audio'};
-const DR=/\.(mp4|mkv|webm|mov|avi|ts|m4v|mp3|m4a|aac|ogg|opus|wav|flac|m3u8|mpd|zip|rar|7z|apk|xapk|pdf|epub|docx?|xlsx?|pptx?|iso|exe|torrent|jpe?g|png|gif|webp)$/i;
-let GONE=0,SB=null,TK=0,VI=null;
+const G=window.DLA1??={J:new Map(),n:0,v:null,d(){}},WA=window.__CFG?.waitAnim||'';
+const PF={yt:'▶️ YouTube',ym:'🎧 YT Music',sc:'☁️ SoundCloud',dm:'🎬 Dailymotion',em:'🌐 aMule'};
+const LX=/(?:https?:\/\/|magnet:\?)[^\s<>"]+|ed2k:\/\/\|file\|[^|\n]+\|\d+\|[0-9a-f]{32}\|[^\s<>"]*/gi,P2=u=>/^(magnet:|ed2k:)|^[^?#]+\.torrent([?#]|$)/i.test(u);
+const XS={es:'En espera',am:'Conectando con aMule',wf:'Esperando Wi-Fi',bt:'Buscando fuentes',yt:'Preparando, solo la primera vez',aria2c:'Probando de otra forma',ExtractAudio:'Convirtiendo a mp3',Merger:'Uniendo video y audio'};
+const DR=/\.(mp4|mkv|webm|mov|avi|ts|m4v|mp3|m4a|aac|ogg|opus|wav|flac|m3u8|mpd|zip|rar|7z|apk|xapk|pdf|epub|docx?|xlsx?|pptx?|iso|exe|jpe?g|png|gif|webp)$/i;
+let GONE=0,SB=[],TK=0,VI=null;
 const el=(t,o,...c)=>{const e=document.createElement(t);for(const k in o)k==='class'?e.className=o[k]:e[k]=o[k];e.append(...c);return e};
 const tm=s=>{s=Math.round(s||0);const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
 const mb=b=>(b/1e6).toFixed(b<1e7?1:0)+' MB';
 const yi=u=>/(?:youtu\.be\/|[?&]v=|\/(?:shorts|live|embed)\/)([\w-]{11})/.exec(u)?.[1];
 const im=e=>yi(e.u)?'https://i.ytimg.com/vi/'+yi(e.u)+'/mqdefault.jpg':/^https:/.test(e.i||'')?e.i.replace('-original.','-t300x300.'):'';
 const dr=u=>{try{return DR.test(decodeURIComponent(new URL(u).pathname))}catch{return false}};
-const nm=u=>{try{return!yi(u)&&decodeURIComponent(new URL(u).pathname.split('/').filter(Boolean).pop()||'').replace(/[-_]+/g,' ')||u}catch{return u}};
-const sub=e=>[e.l?'🔴 En vivo':e.d?tm(e.d):'',e.a,e.v?Intl.NumberFormat('es',{notation:'compact'}).format(e.v)+' vistas':''].filter(Boolean).join(' · ');
+const nm=u=>{try{if(P2(u)&&!/^http/.test(u))return decodeURIComponent(/^ed2k/i.test(u)?u.split('|')[2]:new URLSearchParams(u.slice(8)).get('dn')||'Torrent');return!yi(u)&&decodeURIComponent(new URL(u).pathname.split('/').filter(Boolean).pop()||'').replace(/[-_]+/g,' ')||u}catch{return u}};
+const gb=b=>b<1e9?mb(b):(b/1e9).toFixed(1)+' GB';
+const sub=e=>e.z?[gb(e.z),e.s+' fuentes',e.d?tm(e.d):''].filter(Boolean).join(' · '):[e.l?'🔴 En vivo':e.d?tm(e.d):'',e.a,e.v?Intl.NumberFormat('es',{notation:'compact'}).format(e.v)+' vistas':''].filter(Boolean).join(' · ');
 const run=async(q,l)=>{await window.__AP1;let r,m='';const c=window.CA1('DLA','dla',q,o=>{if('r' in o)r=o.r;else if(o.e)m=o.e;else l?.(o)});c.r=c.fin.then(x=>{if(r===undefined)throw new Error(/--cookies|sign in|log ?in\b/i.test(m)?'Pide iniciar sesion. Agrega tus cookies en ⚙️':m||(x==='137'?'cancelado':'codigo '+x));return r});c.r.catch(()=>{});return c};
 
 const lk=t=>el('a',{href:'#',textContent:t,onclick:e=>{e.preventDefault();e.stopPropagation();window.IN1('intent:#Intent;action=android.intent.action.VIEW_DOWNLOADS;end').catch(()=>alert('Error Descargas'))}});
@@ -95,22 +99,23 @@ G.d=JD;
 async function BJ(q,t){
   const j={q:{...q,o:'d'},t:t||q.u,w:['',0,0,0],s:'on',n:0};
   G.J.set(++G.n,j);G.d();
+  if(/^ed2k/i.test(q.u)){await window.__AP1;if(!window.EM1||!AP.am){j.s='er';j.e='Actualiza la app para bajar de aMule';return G.d()}const r=await window.EM1('d');if(r==='p'){j.s='er';j.e='Falta el permiso de archivos';return G.d()}if(r==='0')q.w=1}
   j.c=await run(j.q,o=>{
-    if(o.w){if(o.w[1]||o.w[0]!==j.w[0])j.x='';j.w=o.w;j.l=o.w[4]}
+    if(o.w){if(o.w[1]||o.w[0]!==j.w[0])j.x=o.w[5]&&!o.w[3]?'Buscando fuentes'+(o.w[1]?' · '+Math.round(o.w[1]*100/o.w[2])+'%':''):'';j.w=o.w;j.l=o.w[4]}
     if(o.x)j.x=XS[o.x]||j.x;
-    if(o.g)j.n++;
+    if(o.g||o.n)j.n++;
     G.d();
   });
   try{await j.c.r;j.s='ok'}catch(e){j.s=e.message==='cancelado'?'no':'er';j.e=e.message}
   G.d();
 }
-const DW=(e,k)=>BJ({u:e.u,k},e.t);
+const DW=(e,k)=>BJ({u:e.u,k,g:e.z?1:void 0},e.t);
 
 function RW(e){
   e.t||=nm(e.u);
   const b=(t,k,a)=>el('button',{type:'button',textContent:t,ariaLabel:a,onclick:v=>{v.stopPropagation();DW(e,k)}});
   const g=im(e)?[el('img',{loading:'lazy',referrerPolicy:'no-referrer',alt:'',src:im(e)})]:[];
-  const r=el('div',{class:'BMD1',tabIndex:0,role:'button',onclick:()=>GD(e),onkeydown:v=>{if(v.key==='Enter'&&v.target===r)GD(e)}},...g,el('div',{class:'BMD1-CN'},el('h3',{textContent:e.t}),el('p',{textContent:sub(e)})),el('div',{class:'DT_A'},...(e.l?[]:[b('🎧','a','Bajar musica')]),b('🎬','v','Bajar video')));
+  const r=el('div',{class:'BMD1',tabIndex:0,role:'button',onclick:()=>GD(e),onkeydown:v=>{if(v.key==='Enter'&&v.target===r)GD(e)}},...g,el('div',{class:'BMD1-CN'},el('h3',{textContent:e.t}),el('p',{textContent:sub(e)})),el('div',{class:'DT_A'},...(e.z?[b('⬇️','v','Bajar')]:[...(e.l?[]:[b('🎧','a','Bajar musica')]),b('🎬','v','Bajar video')])));
   return r;
 }
 function LD(){
@@ -120,43 +125,46 @@ function LD(){
     if(v.u)h.append(el('button',{type:'button',textContent:'🎧 Bajar la lista en mp3'+(v.e.length>100?' (100)':''),onclick:()=>BJ({u:v.u,k:'a',l:100},v.h)}));
     else for(const [t,k] of [['🎧 Todo','a'],['🎬 Todo','v']])h.append(el('button',{type:'button',textContent:t,onclick:()=>v.e.forEach(e=>DW(e,k))}));
   }
-  $('DT_L').replaceChildren(...(v?.e||[]).map(RW));
+  $('DT_L').replaceChildren(...(v?.s?Object.entries(v.s).flatMap(([f,l])=>l.length?[el('h3',{class:'DT_P',textContent:PF[f]}),...l.map(RW)]:[]):(v?.e||[]).map(RW)));
 }
 function ER(m){$('DT_E').hidden=!m;$('DT_E').textContent=m?'⚠️ '+m:''}
 function WT(m){$('DT_W').hidden=!m;$('DT_WT').textContent=m||''}
+const CT=()=>{++TK;SB.forEach(c=>c.cortar());SB=[]};
 async function SS(q){
-  const t=++TK;SB?.cortar();SB=null;ER();G.v=null;LD();WT('Buscando...');
-  try{
-    let e;
-    if(G.f==='dm'){
-      const r=await fetch('https://api.dailymotion.com/videos?limit=20&fields=url,title,duration,thumbnail_240_url,owner.screenname,views_total&search='+encodeURIComponent(q));
+  CT();const t=TK,v={s:{}},E=[],ok=()=>t===TK&&!GONE;
+  ER();G.v=v;LD();WT('Buscando...');
+  const AG=(f,l)=>{if(ok()){v.s[f]=l;LD()}};
+  const PY=async o=>{const c=await run(o,x=>{if(x.f)AG(x.f,x.l);else if(x.x&&ok())WT(XS[x.x])});if(!ok())return c.cortar();SB.push(c);await c.r};
+  const PS=PY({o:'s',q,n:5}),P=[PS,(async()=>{
+      const r=await fetch('https://api.dailymotion.com/videos?limit=5&fields=url,title,duration,thumbnail_240_url,owner.screenname,views_total&search='+encodeURIComponent(q));
       if(!r.ok)throw new Error(r.status);
-      e=(await r.json()).list.map(x=>({u:x.url,t:x.title,d:x.duration,i:x.thumbnail_240_url,a:x['owner.screenname'],v:x.views_total}));
-    }else{
-      const c=await run({o:'s',q,f:G.f,n:20},o=>{if(o.x&&t===TK)WT(XS[o.x])});
-      if(t!==TK)return c.cortar();
-      SB=c;e=await c.r;
-    }
-    if(t!==TK||GONE)return;
-    G.v={e};LD();if(!e.length)ER('Sin resultados');
-  }catch(x){if(t===TK&&!GONE)ER('Error Busqueda '+x.message)}
-  if(t===TK&&!GONE)WT();
+      const l=(await r.json()).list.map(x=>({u:x.url,t:x.title,d:x.duration,i:x.thumbnail_240_url,a:x['owner.screenname'],v:x.views_total}));
+      await PS.catch(()=>{});AG('dm',l);
+    })()
+  ].map(p=>p.catch(x=>E.push(x.message)));
+  const M=AP.am?window.__AP1.then(()=>window.EM1('u')).then(r=>{if(r==='1'&&ok())return PY({o:'m',q,n:5})}).catch(()=>{}):0;
+  await Promise.all(P);
+  if(M&&ok()){WT('Buscando en aMule...');await M}
+  if(!ok())return;
+  WT();
+  if(!Object.values(v.s).some(l=>l.length))ER(E.length?'Error Busqueda '+E[0]:'Sin resultados');
 }
 async function LI(u){
-  const t=++TK;SB?.cortar();SB=null;ER();WT('Leyendo la lista...');
+  CT();const t=TK;ER();WT('Leyendo la lista...');
   try{
-    const c=await run({o:'i',u,l:1},o=>{if(o.x&&t===TK)WT(XS[o.x])});SB=c;
+    const c=await run({o:'i',u,l:1},o=>{if(o.x&&t===TK)WT(XS[o.x])});SB=[c];
     const r=await c.r;if(t!==TK||GONE)return;
     G.v={h:r.t||'Lista',u,e:r.e||[r]};LD();
   }catch(x){if(t===TK&&!GONE)ER('Error Lista '+x.message)}
   if(t===TK&&!GONE)WT();
 }
 function IN(s){
-  const l=[...new Set(s.match(/https?:\/\/[^\s<>"]+/g)||[])];
+  const l=[...new Set(s.match(LX)||[])];
   if(!l.length)return SS(s);
-  const o=l.filter(u=>!dr(u));
-  l.filter(dr).forEach(u=>BJ({u,k:'v',sb:0,g:/\.(m3u8|mpd)$/i.test(new URL(u).pathname)?0:1},nm(u)));
-  if(o.length>1){++TK;SB?.cortar();ER();WT();G.v={h:o.length+' enlaces',e:o.map(u=>({u}))};LD()}
+  const o=l.filter(u=>!P2(u)&&!dr(u));
+  l.filter(P2).forEach(u=>BJ({u,k:'v',g:1},nm(u)));
+  l.filter(u=>!P2(u)&&dr(u)).forEach(u=>BJ({u,k:'v',sb:0,g:/\.(m3u8|mpd)$/i.test(new URL(u).pathname)?0:1},nm(u)));
+  if(o.length>1){CT();ER();WT();G.v={h:o.length+' enlaces',e:o.map(u=>({u}))};LD()}
   else if(o.length)/[?&]list=/.test(o[0])&&!yi(o[0])?LI(o[0]):GD({u:o[0]});
 }
 
@@ -167,14 +175,16 @@ async function GD(e){
   const bt=()=>{
     const B=$('DT_GB'),b=(x,f)=>B.append(el('button',{type:'button',textContent:x,onclick:()=>{DG.close();f()}}));
     B.replaceChildren();
+    if(e.z)return b('⬇️ Bajar',()=>DW(e,'v'));
     if(!e.l)b('🎧 Musica',()=>DW(e,'a'));
     b(e.l?'🔴 Grabar':'🎬 Video',()=>DW(e,'v'));
     if(/[?&]list=/.test(e.u))b('📃 Ver la lista',()=>LI(e.u));
   };
   const tx=()=>{$('DT_GT').textContent=e.t;$('DT_GI').textContent=sub(e)};
   const ps=()=>im(e)?[el('img',{referrerPolicy:'no-referrer',alt:'',src:im(e)})]:[];
-  tx();bt();M.replaceChildren(...(im(e)?ps():[el('img',{class:'wait-anim',src:WA,alt:''})]));$('DT_GI').textContent+=($('DT_GI').textContent?' · ':'')+'Cargando...';
+  tx();bt();M.hidden=!!e.z;M.replaceChildren(...(im(e)?ps():[el('img',{class:'wait-anim',src:WA,alt:''})]));$('DT_GI').textContent+=e.z?/\.(exe|msi|bat|scr|apk|zip|rar|7z|iso)$/i.test(e.t)?' · ⚠️ Puede traer virus':'':($('DT_GI').textContent?' · ':'')+'Cargando...';
   if(!DG.open){DG.showModal();document.body.style.overflow='hidden';t.k=Math.random();window.__HS3?.('DT',t.k)}
+  if(e.z)return;
   try{
     const c=t.c=await run({o:'i',u:e.u},o=>{if(o.x&&VI===t)$('DT_GI').textContent=XS[o.x]||''});
     if(VI!==t)return c.cortar();
@@ -190,7 +200,7 @@ DG.querySelector('[data-x]').onclick=()=>DG.close();
 DG.onclose=()=>{const t=VI;VI=null;t?.c?.cortar();$('DT_GM').replaceChildren();document.body.style.overflow='';if(!GONE&&t?.k&&history.state?.DT===t.k)history.back()};
 const CS=e=>{if(DG.open&&e.detail?.DT!==VI?.k)DG.close()};
 document.addEventListener('contentState',CS);
-document.addEventListener('contentUnload',()=>{GONE=1;G.d=()=>{};SB?.cortar();if(DG.open)DG.close();document.removeEventListener('contentState',CS)},{once:true});
+document.addEventListener('contentUnload',()=>{GONE=1;G.d=()=>{};CT();if(DG.open)DG.close();document.removeEventListener('contentState',CS)},{once:true});
 
 const KD=$('DT_K'),KT=$('DT_KT'),KE=m=>{$('DT_KE').textContent=m};
 const KC=async c=>{
@@ -205,16 +215,22 @@ const KC=async c=>{
   $('content').prepend(b);
 }
 
-const FS=f=>{G.f=f;for(const b of $('DT_S').children)b.ariaPressed=String(b.dataset.f===f)};
-for(const b of $('DT_S').children)b.onclick=()=>{FS(b.dataset.f);const q=$('DT_Q').value.trim();if(q&&!/https?:/.test(q))SS(q)};
 $('DT_F').onsubmit=e=>{e.preventDefault();const q=$('DT_Q').value.trim();if(q){$('DT_Q').blur();IN(q)}};
 $('DT_W').firstChild.src=WA;
-FS(G.f);$('DT_P').hidden=false;LD();JD();
+$('DT_P').hidden=false;LD();JD();
+if(AP.am===2&&!G.a){
+  G.a=1;
+  window.__AP1.then(()=>window.EM1('u')).then(async r=>{
+    if(r!=='1')return;
+    const h=u=>u.split('|')[4]?.toLowerCase(),l=await(await run({o:'a'})).r;
+    for(const e of l)if(![...G.J.values()].some(j=>j.s==='on'&&h(j.q.u)===h(e.u)))BJ({u:e.u,k:'v',g:1},e.t);
+  }).catch(()=>{});
+}
 (async()=>{
   try{
     const C={cacheName:'share-pending'},r=await caches.match('/__share_data',C);
     if(!r||Date.now()>+r.headers.get('X-Expires'))return;
-    const j=await r.json(),u=((j.url||'')+' '+(j.text||'')).match(/https?:\/\/[^\s<>"]+/g);
+    const j=await r.json(),u=((j.url||'')+' '+(j.text||'')).match(LX);
     if(!u)return;
     await caches.delete('share-pending');
     if(!GONE){$('DT_Q').value=u[0];IN(u[0])}
@@ -225,7 +241,8 @@ FS(G.f);$('DT_P').hidden=false;LD();JD();
 
 <script type="text/python" id="dla">
 import sys, os, re, io, json, time, glob, fcntl, signal, hashlib, threading, zipfile, urllib.request as ur, subprocess as sp
-from urllib.parse import quote, urlsplit
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import quote, unquote, urlsplit
 from cap import PC
 
 Y = 'https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/'
@@ -337,6 +354,140 @@ class LG:
         LG.e = re.sub(r'\x1b\[[\d;]*m|^ERROR: ', '', m)
 
 
+XX = re.compile(r"""(?<![a-z])(sex\w*|porn\w*|porno|xxx+|hentai|milfs?|anal|blow ?jobs?|hand ?jobs?|fuck\w*|cum(shot|ming)?s?|creampie\w*|squirt\w*|gang ?bang\w*|org(y|ies|ia|ias|asm\w*)|tit(s|ties)|boobs?|pussy|dick|cock|dildo\w*|slut\w*|whore\w*|nude\w*|naked|desnud\w*|teta\w*|culo\w*|co(n|\u00f1)o|foll(a|ar|ada|adas|ando|ame)|cog(er|iendo|ida|idas)|put(a|as|ita|itas|ona|onas)|verga\w*|polla\w*|mamad\w*|chupand\w*|masturb\w*|lesbi\w*|amateurs?|casero ?xxx|incest\w*|zo{1,2}f+\w*|zoo ?phil\w*|bestial\w*|erotic\w*|er(o|\u00f3)tic\w*|onlyfans|cam ?girls?|web ?cam|upskirt|voyeur\w*|bdsm|bondage|cazzo|figa|scopa\w*|pompin\w*|troia|sborr\w*|sesso|salope\w*|baise\w*|chatte|fick\w*|fotze|buceta|foda\w*|novinha\w*|transando|violad\w*|violacion|rape[ds]?|raping|omegle|stickam|jail ?bait|lolit\w*|pre ?-?teens?|pthc|ptsc|p(a|e|ae)do\w*|hussyfan|r@?ygold|kinder ?porn\w*|underage|menores)(?![a-z])""", re.I)
+XN = re.compile(r"""(?<![a-z])(ni(n|\u00f1)[ao]\w*|nen[ae]s?|chic[ao]s?|chiquit\w*|adolescent\w*|colegial\w*|herman\w*|hij[ao]s?|sobrin\w*|menor|girls?|boys?|kids?|child\w*|teens?|school ?girls?|bambin\w*|ragazz\w*|menin[ao]\w*|garot\w*|fille\w*)(?![a-z])""", re.I)
+XE = re.compile(r"""(?<!\d)([1-9]|1[0-7]) ?(yo|y ?o|yrs?|years?|a(n|\u00f1)(o|it)s?|anni|ans|anos)(?![a-z])|(?<![a-z])de ([1-9]|1[0-7])(?!\d)""", re.I)
+
+
+def XO(n):
+    n = re.sub(r'[\W_]+', ' ', n)
+    return bool(XX.search(n) or XN.search(n) and XE.search(n))
+
+
+class AM:
+    u = ''
+    t = ''
+    h = ''
+
+
+def AQ(m, p, d=None):
+    r = ur.Request(AM.u + p, data=None if d is None else json.dumps(d).encode(), method=m, headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + AM.t})
+    with ur.urlopen(r, timeout=20) as f:
+        b = f.read()
+    return json.loads(b) if b else {}
+
+
+def AL(n):
+    for _ in range(n):
+        try:
+            with open(os.environ['CA_AM'] + '/k') as f:
+                k = json.load(f)
+            AM.u = f"http://127.0.0.1:{k['h']}/api/v1"
+            AM.t = AQ('POST', '/auth/login?include_token=true', {'password': k['w']})['token']
+            e = AQ('GET', '/status')
+            if 'connected' in (e['kad']['state'], e['ed2k']['state']):
+                return
+        except (OSError, ValueError, KeyError):
+            pass
+        time.sleep(1)
+    raise Exception('aMule sin conexion')
+
+
+def AE(n, z, h):
+    return {'u': f"ed2k://|file|{quote(n, safe='()[]!,;')}|{z}|{h}|/", 't': n, 'z': z}
+
+
+def AS(q):
+    if XO(q['q']):
+        return []
+    AL(60)
+    i = AQ('POST', '/search', {'query': q['q'][:120], 'type': 'all'})['search_id']
+    t = time.time()
+    o = []
+    while True:
+        time.sleep(2 if o or time.time() - t > 8 else 10)
+        d = AQ('GET', f'/search/{i}/results?limit=1000')
+        L = [{**AE(x['name'], x['size_bytes'], x['hash']), 's': x['sources']['total'], 'd': (x.get('media') or {}).get('duration_seconds')} for x in d['results'] if x['sources']['total'] >= 40 and not re.match(r'\[\w+ emule-qt\.org\]', x['name']) and not XO(x['name'])]
+        K = [x['u'] for x in o]
+        L = sorted(L, key=lambda x: (K.index(x['u']) if x['u'] in K else 99, -x['s']))[:q.get('n') or 5]
+        if L != o:
+            o = L
+            TX(f='em', l=o)
+        if d['progress']['state'] != 'running' or time.time() - t > 45:
+            break
+    AQ('DELETE', f'/search/{i}')
+    return o
+
+
+def AP(q):
+    AL(60)
+    return [AE(x['name'], x['size_bytes'], x['hash']) for x in AQ('GET', '/downloads')['downloads']]
+
+
+def AD(q):
+    n, z, h = re.match(r'ed2k://\|file\|([^|]+)\|(\d+)\|([0-9a-f]{32})\|', q['u'], re.I).groups()
+    n, z, h = unquote(n), int(z), h.lower()
+    if XO(n):
+        raise Exception('Nombre no permitido')
+    TX(w=[n, 0, 0, 0, False, 1])
+    TX(x='wf' if q.get('w') else 'am')
+    c = v = 0
+    while True:
+        try:
+            if not c:
+                AL(1 << 30)
+                if not v and not any(x['hash'] == h for x in AQ('GET', '/downloads?status=all')['downloads']):
+                    r = AQ('POST', '/downloads', {'links': [q['u']]})['results'][0]
+                    if not r['ok']:
+                        raise Exception('ya esta en Descargas')
+                    time.sleep(2)
+                AM.h = h
+                c = v = 1
+            d = AQ('GET', '/downloads/' + h)
+            if d['status'] == 'completed':
+                AM.h = ''
+                AQ('POST', '/downloads_clear_completed', {'hash': h})
+                TX(n=1)
+                return 1
+            TX(w=[n, d['completed_bytes'], z, d['speed_bytes_per_second'], False, 1], s=d['sources']['total'])
+        except OSError as e:
+            if getattr(e, 'code', 0) == 404:
+                raise Exception('cancelado')
+            c = 0
+            TX(x='wf')
+        time.sleep(2)
+
+
+def TD(q):
+    try:
+        t = ur.urlopen('https://cdn.jsdelivr.net/gh/ngosang/trackerslist@master/trackers_best.txt', timeout=8).read().decode().split()
+    except OSError:
+        t = []
+    TX(x='bt')
+    p = sp.Popen([os.environ['CA_BIN'] + '/aria2c', '-d', 'bt', '--seed-time=0', '--follow-torrent=mem', '--file-allocation=none', '--async-dns=false', '--summary-interval=1', '--console-log-level=error', '--enable-color=false', '--human-readable=false', '--bt-stop-timeout=900', f'--dht-file-path={H}/dht.dat', '--bt-tracker=' + ','.join(t), '--ca-certificate=' + os.environ['SSL_CERT_FILE'], q['u']], stdout=sp.PIPE, stderr=sp.STDOUT, text=True, errors='replace')
+    n, w = '', 0
+    for l in p.stdout:
+        m = re.match(r'\[#\w+ (\d+)B/(\d+)B(?:.*?DL:(\d+)B)?', l)
+        f = re.match(r'FILE: bt/([^/\n]+)', l)
+        if m:
+            w = [int(x or 0) for x in m.groups()]
+        elif f:
+            n = re.sub(r' \(\d+more\)$', '', f[1])
+            if XO(n):
+                p.kill()
+                raise Exception('Nombre no permitido')
+            if w and w[1]:
+                TX(w=[n, *w])
+    if p.wait():
+        raise Exception({3: 'no existe', 7: 'sin fuentes', 9: 'sin espacio'}.get(p.returncode) or 'aria2c ' + str(p.returncode))
+    F = sorted((os.path.join(a, x) for a, _, c in os.walk('bt') for x in c if not x.endswith('.aria2')), key=os.path.getsize, reverse=True)
+    for i, f in enumerate(F[:100]):
+        o = f'0{i}'
+        os.replace(f, o)
+        TX(g=[o, os.path.basename(f), 1])
+    return len(F)
+
+
 def FM(q):
     if q.get('k') == 'a':
         return 'ba/b', ['channels:2']
@@ -406,7 +557,8 @@ def NF(f, i):
 
 def GU(f, i):
     LG.n += 1
-    TX(g=NF(os.path.basename(f), i))
+    h = (urlsplit(i.get('webpage_url') or '').hostname or '').lower()
+    TX(g=NF(os.path.basename(f), i) + [0 if any(('.' + h).endswith('.' + d.lstrip('.').lower()) for d in CD()) else 1])
 
 
 def EN(e):
@@ -425,11 +577,24 @@ def GO(q):
                 CW(self.cookiejar.save)
 
     if q['o'] == 's':
-        n = max(1, min(50, int(q.get('n') or 20)))
-        u = {'sc': f'scsearch{n}:', 'ym': 'https://music.youtube.com/search?q='}.get(q.get('f'), f'ytsearch{n}:')
-        u += quote(q['q']) + '#songs' if q.get('f') == 'ym' else q['q']
-        with YD({**OP(q), 'extract_flat': True, 'playlistend': n}) as y:
-            return [EN(e) for e in y.extract_info(u, download=False)['entries'] if e]
+        n = max(1, min(50, int(q.get('n') or 5)))
+
+        def B(f):
+            u = {'sc': f'scsearch{n}:', 'ym': 'https://music.youtube.com/search?q='}.get(f, f'ytsearch{n}:')
+            u += quote(q['q']) + '#songs' if f == 'ym' else q['q']
+            with YD({**OP(q), 'extract_flat': True, 'playlistend': n}) as y:
+                return [EN(e) for e in y.extract_info(u, download=False)['entries'] if e]
+
+        with ThreadPoolExecutor(3) as p:
+            m = None
+            for f, x in [(f, p.submit(B, f)) for f in ('yt', 'ym', 'sc')]:
+                try:
+                    TX(f=f, l=x.result())
+                except Exception as e:
+                    m = e
+        if m:
+            raise m
+        return 1
     if q['o'] == 'i':
         for a in [{'player_client': ['android_vr'], 'player_skip': ['js']}, {}]['youtu' not in q['u'] or 'youtube.com' in CG():]:
             try:
@@ -487,7 +652,11 @@ def WA():
     for l in sys.stdin:
         if l.strip() == 'q':
             os.kill(os.getpid(), signal.SIGINT)
-    os.killpg(0, signal.SIGKILL)
+    try:
+        if AM.h:
+            AQ('DELETE', '/downloads/' + AM.h)
+    finally:
+        os.killpg(0, signal.SIGKILL)
 
 
 def main():
@@ -499,6 +668,16 @@ def main():
     if q['o'] == 'c':
         try:
             return TX(r=CK(q.get('c')))
+        except Exception as e:
+            return TX(e=str(e)[:200])
+    u = q.get('u') or ''
+    f = AS if q['o'] == 'm' else AP if q['o'] == 'a' else AD if u.startswith('ed2k:') else TD if u.startswith('magnet:?') or urlsplit(u).path.endswith('.torrent') else None
+    if f:
+        try:
+            if f is TD:
+                TX(w=['', 0, 0, 0])
+                s = LK('es', 'l1', 'l2', 'l3')
+            return TX(r=f(q))
         except Exception as e:
             return TX(e=str(e)[:200])
     try:
