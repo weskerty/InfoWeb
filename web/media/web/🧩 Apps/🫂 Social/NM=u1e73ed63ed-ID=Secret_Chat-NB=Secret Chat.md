@@ -424,6 +424,7 @@ function MI1(c,m){
     showToast((c.k==='p'?'':c.n+' · ')+m.n+': '+PM(m),()=>NK1(()=>EN1(c)));
     try{SN.currentTime=0;SN.play().catch(()=>{});}catch(e){}
   }
+  if(nv&&document.hidden&&(c.k!=='z'||m.x.toLowerCase().includes('@'+NK.toLowerCase())))HC2(JSON.stringify({t:c.k==='p'?m.n:c.n,b:(c.k==='p'?'':m.n+': ')+cut(PM(m),300)}));
   SVL();LBL();
 }
 const SN=new Audio('web/adjuntos/Secret_Chat/notify.ogg');
@@ -641,7 +642,7 @@ function SY1(t){
 
 const OD1=async(...n)=>{let d=await navigator.storage.getDirectory();for(const x of['Apps','Chat',...n])d=await d.getDirectoryHandle(x,{create:true});return d;};
 const FA1=m=>m.f.h?'stk':m.p;
-const FT1=()=>{try{const l=JSON.parse(__APP.cfg()).lb;if(l)return Math.min(1073741824,l*.1);}catch(e){}return 314572800;};
+const LB=(()=>{try{return JSON.parse(__APP.cfg()).lb||0;}catch(e){return 0;}})(),FT1=()=>LB?Math.min(1073741824,LB*.1):314572800;
 async function FP1(p,x,b){
   const h=await(await OD1('Archivos',p)).getFileHandle(x,{create:true});
   await b.stream().pipeTo(await h.createWritable());
@@ -774,6 +775,7 @@ async function TR1(c,m,st,q){
     P();
   });
 }
+const HC2=a=>{if(LB&&window.HC1)window.HC1(a).catch(()=>{});};
 const CF1=m=>m.f.u&&(!m.f.x||!m.f.u.startsWith(EV_H)||NW()-m.t<86400);
 function FD1(c,m,st){
   const f=m.f,x=f.x||f.u;
@@ -1371,6 +1373,7 @@ function TD1(){
   if(CU)LE1();
   FI=true;QX2();clearTimeout(LU);SV1();
   clearInterval(WI);if(WT)WT.then(w=>w.destroy()).catch(()=>{});
+  HC2('0');
   SU.clear();setTimeout(()=>RL.forEach(r=>{clearTimeout(r.t);if(r.w)r.w.close();}),300);
   document.querySelectorAll('dialog.cw-dlg').forEach(d=>{if(d.open)d.close();});
   document.body.style.overflow='';
@@ -1387,6 +1390,7 @@ let SS=false;
 function ST0(){
   if(SS||!NK)return;
   SS=true;
+  if(!CN1.saveData&&!document.body.classList.contains('low-perf'))HC2('1');
   NL1().then(()=>{
     if(FI)return;
     SB1('yo',PV,()=>[{kinds:[1059],'#p':[PK],limit:100},{kinds:[21059],'#p':[PK],since:NW()-5}],IN1);
