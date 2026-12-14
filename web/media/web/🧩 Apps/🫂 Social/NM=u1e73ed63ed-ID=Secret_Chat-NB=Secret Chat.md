@@ -223,8 +223,8 @@ body:has(#cw-chat.on) :is(.NB1,.NB_HD,.cb-bl){display:none}
 
 <script>
 !function(){
-const HM=200,DOC=document.getElementById('content'),MX=4000,FM=314572800,EV_X=10485760,SX=1048576,IA_COL='#38bdf8';
-const CD='https://cdn.jsdelivr.net/npm/',GH='https://cdn.jsdelivr.net/gh/permissionlesstech/',EV_H='https://files.evogb.win/';
+const HM=200,DOC=document.getElementById('content'),MX=4000,EV_X=10485760,SX=1048576,IA_COL='#38bdf8';
+const CD='https://cdn.jsdelivr.net/npm/',GH='https://cdn.jsdelivr.net/gh/permissionlesstech/';
 const PV=['relay.damus.io','nos.lol','relay.primal.net','offchain.pub','nostr.mom'];
 const COLS=['#e8a0a0','#e8c4a0','#a8d8a0','#a0c4e8','#c4a8e8','#e8a8d0','#a8dede','#e8e0a0'];
 const $=id=>document.getElementById(id);
@@ -238,26 +238,27 @@ const B6=b=>{let s='';for(const x of b)s+=String.fromCharCode(x);return btoa(s).
 const U6=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const CO=p=>COLS[parseInt(p.slice(0,4),16)%COLS.length];
 const TG=(v,k)=>(v.tags.find(t=>t[0]===k)||[])[1];
-const fSz=b=>b>1048576?(b/1048576).toFixed(1)+'MB':Math.ceil(b/1024)+'KB';
+const fSz=b=>b>1073741824?(b/1073741824).toFixed(1)+'GB':b>1048576?(b/1048576).toFixed(1)+'MB':Math.ceil(b/1024)+'KB';
 const IH=/^[0-9a-f]{64}$/,ZR=/^[0-9b-hjkmnp-z]{1,12}$/;
 const LS1=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
 const LS2=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 const LJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}};
 const imgB=(b,c)=>{const i=mk('img',c),u=URL.createObjectURL(b);i.onload=i.onerror=()=>URL.revokeObjectURL(u);i.src=u;return i;};
-const dlBlob=(b,n)=>{const u=URL.createObjectURL(b),a=mk('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),15000);};
+const dlBlob=(b,n)=>{const u=URL.createObjectURL(b),a=mk('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);};
 const SL=()=>import('/web/js/lib/Salas.js');
 
 const DQ=$('disqus-container'),DQD=DQ&&DQ.style.display;
 if(DQ)DQ.style.display='none';
 
-let FI=false,N=null,NP=null,SK=null,PK='',CU=null,TK=null,NK=LS1('cw_n')||'',BL={m:LJ('cw_bl',{}),has(p){const b=this.m[p];return !!b&&b[0]>NW();},sv(){for(const p in this.m)if(!this.has(p))delete this.m[p];LS2('cw_bl',JSON.stringify(this.m));}};
+let FI=false,WM=null,N=null,NP=null,SK=null,PK='',CU=null,TK=null,NK=LS1('cw_n')||'',BL={m:LJ('cw_bl',{}),has(p){const b=this.m[p];return !!b&&b[0]>NW();},sv(){for(const p in this.m)if(!this.has(p))delete this.m[p];LS2('cw_bl',JSON.stringify(this.m));}};
 const T0=NW();
 const CH=LJ('cw_l',[]).map(NC0);
 function NC0(c){return{v:0,...c,m:[],x:new Map(),d:new Map(),o:new Map()};}
 function SV1(){LS2('cw_l',JSON.stringify(CH.map(({k,i,n,w,f,v,z,a,j})=>({k,i,n,w,f,v,z,a,j}))));}
 
 function NL1(){
-  return NP||(NP=Promise.all(['pure','nip44','nip19'].map(x=>import(CD+'nostr-tools@2.26.1/'+x+'/+esm'))).then(([p,c,b])=>{
+  return NP||(NP=Promise.all([...['pure','nip44','nip19'].map(x=>CD+'nostr-tools@2.26.1/'+x+'/+esm'),'/web/js/lib/WebTorrent.js','/web/js/lib/MediaUP.js'].map(x=>import(x))).then(([p,c,b,w])=>{
+    WM=w;
     N={...p,enc:c.v2.encrypt,dec:c.v2.decrypt,ck:c.getConversationKey,npub:b.npubEncode,nd:b.decode};
     let k=LS1('cw_k');
     if(!IH.test(k||'')){k=HX(N.generateSecretKey());LS2('cw_k',k);}
@@ -379,7 +380,7 @@ $('cw-me').onclick=()=>PF1();
 
 function ME1(v){
   const u=cut(v.content).trim(),m={i:v.id,p:v.pubkey,n:cut(TG(v,'n'),24).trim()||'anon',t:Math.min(v.created_at,NW())+(+TG(v,'ms')||0)%1000/1000,x:cut(v.content),q:TG(v,'e'),a:TG(v,'ia')?1:0,me:v.pubkey===PK,s:1};
-  const l=(/https:\/\/files\.evogb\.win\/[\w.-]+/.exec(u)||[''])[0],b=/^\[bitchat-media:v1:([\w-]+)\]$/.exec(u),w=/^https:\/\/[^\s"'<>]+$/.test(u);
+  const l=(MUP2.exec(u)||[''])[0],b=/^\[bitchat-media:v1:([\w-]+)\]$/.exec(u),w=/^https:\/\/[^\s"'<>]+$/.test(u);
   if(v.kind===15&&(w||TG(v,'x')))m.f=MF1(v,w?u:'');
   else if(v.kind===20000&&TG(v,'x')&&TG(v,'file-type'))m.f=MF1(v,l);
   else if(b)try{
@@ -644,56 +645,83 @@ const OD1=async(...n)=>{let d=await navigator.storage.getDirectory();for(const x
 const FA1=m=>m.f.h?'stk':m.p;
 const LB=(()=>{try{return JSON.parse(__APP.cfg()).lb||0;}catch(e){return 0;}})(),FT1=()=>LB?Math.min(1073741824,LB*.1):314572800;
 async function FP1(p,x,b){
-  const h=await(await OD1('Archivos',p)).getFileHandle(x,{create:true});
+  const d=await OD1('Archivos',p),h=await d.getFileHandle(x,{create:true});
   await b.stream().pipeTo(await h.createWritable());
-  const L=[];let n=0;
-  for await(const d of(await OD1('Archivos')).values())for await(const e of d.values()){const f=await e.getFile();n+=f.size;L.push([f.lastModified,f.size,d,e.name]);}
-  L.sort((a,b)=>a[0]-b[0]);
-  for(const t=FT1();n>t&&L.length>1;){const[,s,d,e]=L.shift();n-=s;await d.removeEntry(e).catch(()=>{});}
+  await d.removeEntry(x+'.b').catch(()=>{});
+  await FQ1();
   return h.getFile();
 }
+async function FQ1(){
+  const L=[],T=FT1(),A=Date.now();let n=0;
+  for await(const d of(await OD1('Archivos')).values()){
+    const E=new Map();
+    for await(const e of d.values())E.set(e.name,e);
+    for(const[k,e]of E){
+      if(k.endsWith('.b'))continue;
+      const f=await e.getFile(),b=E.has(k+'.b'),X=()=>Promise.all([k,k+'.b'].map(y=>d.removeEntry(y).catch(()=>{})));
+      if(b||f.size>T){if(A-f.lastModified>(b?604800000:86400000))await X();}
+      else{n+=f.size;L.push([f.lastModified,f.size,X]);}
+    }
+  }
+  L.sort((a,b)=>a[0]-b[0]);
+  while(n>T&&L.length>1){const[,z,X]=L.shift();n-=z;await X();}
+}
+const BF1=async m=>new Uint8Array(await(await(await(await OD1('Archivos',FA1(m))).getFileHandle(m.f.x+'.b')).getFile()).arrayBuffer());
+const PN1=b=>{let n=0;for(let x of b)for(;x;x&=x-1)n++;return n;};
+const PB3=m=>BF1(m).then(b=>PN1(b)/b.length/8,()=>0);
 async function FL1(m){
   const f=m.f;
   if(f.b)return f.b;
   if(f.h)try{return await SK_L(f.h);}catch(e){}
-  if(f.x)try{const b=await(await(await OD1('Archivos',FA1(m))).getFileHandle(f.x)).getFile();if(b.size)return FN1(f,b);}catch(e){}
+  if(f.x&&!await BF1(m).catch(()=>null))try{const b=await(await(await OD1('Archivos',FA1(m))).getFileHandle(f.x)).getFile();if(b.size)return FN1(f,b);}catch(e){}
   return null;
 }
 const FN1=(f,b)=>new File([b],f.n,{type:f.m||'application/octet-stream'});
 async function FR1(c,m){
-  const s=SD.get(m.f.x);
-  if(s){SD.delete(m.f.x);s.p.then(()=>s.t.destroy({destroyStore:true})).catch(()=>{});}
-  await(await OD1('Archivos',FA1(m))).removeEntry(m.f.x).catch(()=>{});
+  const x=m.f.x,s=SD.get(x),q=DL.get(x),d=await OD1('Archivos',FA1(m));
+  if(s){SD.delete(x);s.p.then(()=>s.t.destroy()).catch(()=>{});}
+  if(q){if(q.X)q.X();await q.catch(()=>{});}
+  await Promise.all([x,x+'.b'].map(y=>d.removeEntry(y).catch(()=>{})));
   m.f.b=null;RR1(c,m);
 }
 
-let WT=null,BT=null,WN=0;
+let WT=null,WN=0,AC=0,LW=null;
 const SD=new Map(),WA=new Map(),HV=new Map(),DL=new Map(),PC=new Map();
-if(navigator.getBattery)navigator.getBattery().then(b=>{BT=b;}).catch(()=>{});
-const CN1=navigator.connection||{};
-const CS1=()=>!(CN1.saveData||CN1.type==='cellular'||document.body.classList.contains('low-perf')||BT&&!BT.charging&&BT.level<=.5);
-const WC1=()=>WT||(WT=import('/web/js/lib/WebTorrent.js').then(m=>{
-  const w=new m.default();w.T=m.WT_T;w.P=m.WT_P;
+const WC1=()=>WT||(WT=WM.WT_L().then(m=>{
+  const w=new m.W();w.P=m.P;
   w.on('error',()=>{WT=null;SD.clear();});
   return w;
 }).catch(e=>{WT=null;throw e;}));
 const WI=setInterval(()=>{
-  WN=0;
-  SD.forEach((s,x)=>{if(!s.f&&s.t&&!s.t.numPeers&&Date.now()-s.q>120000){SD.delete(x);s.t.destroy({destroyStore:true});}});
-},60000);
-function SV2(f,b,k){
+  let a=0;
+  if(!(++WK%60)){WN=0;SD.forEach((s,x)=>{if(!s.f&&s.t&&!s.t.numPeers&&Date.now()-s.q>120000){SD.delete(x);s.t.destroy();}});}
+  DL.forEach(d=>{if(d.X)a=1;});
+  SD.forEach((s,x)=>{
+    if(!s.f||!s.t||!s.t.pieces)return;
+    const L=s.t.wires.map(w=>PN1(w.peerPieces.buffer)/s.t.pieces.length).filter(p=>p<1),e=$('cw-msgs').querySelector('[data-u="'+x+'"]');
+    if(L.length)a=1;
+    if(e)e.textContent=L.length?'↑ Pasando '+L.map(p=>Math.round(p*100)+'%').join(' · ')+' · '+fSz(s.t.uploadSpeed)+'/s':s.d.size?'✓ Recibido por '+s.d.size:'Deja el chat abierto hasta que lo bajen';
+  });
+  if(a!==AC){AC=a;HC2(a?'2':'1');}
+  if(a&&!LW&&!document.hidden&&navigator.wakeLock){LW=1;navigator.wakeLock.request('screen').then(l=>{LW=l;l.onrelease=()=>{LW=null;};},()=>{});}
+  if(!a&&LW&&LW.release)LW.release();
+},1000);
+let WK=0;
+function SV2(f,b,k,st){
   let s=SD.get(f.x);
   if(!s){
-    if(SD.size>7&&!k)return Promise.reject(new Error('ocupado'));
-    s={};
-    s.p=WC1().then(w=>new Promise((r,j)=>{s.t=w.seed(b,{name:f.n,announce:k?w.T:[]},t=>r(t.infoHash));s.t.on('error',j);}));
+    if(!k&&[...SD.values()].filter(s=>!s.f).length>7)return Promise.reject(new Error('ocupado'));
+    s={d:new Set()};
+    s.p=WC1().then(w=>new Promise((r,j)=>{
+      const t=s.t=w.seed(b,{name:f.n,announce:[],preloadedStore:WM.WT_F(b,()=>t.pieceLength),onProgress:(n,z)=>{if(st)st(n/z);}},t=>r(t.infoHash));
+      t.on('error',j);
+    }));
     s.p.then(i=>{if(!f.x)SD.set(i,s);},()=>{if(f.x)SD.delete(f.x);});
     if(f.x)SD.set(f.x,s);
   }
   s.q=Date.now();s.f=s.f||k;
   return s.p;
 }
-const MG1=(i,n)=>'magnet:?xt=urn:btih:'+i+'&dn='+encodeURIComponent(n)+'&tr=wss%3A%2F%2Ftracker.openwebtorrent.com&tr=wss%3A%2F%2Ftracker.webtorrent.dev';
 
 function AV1(c,T,x){
   x=x||'';
@@ -702,8 +730,9 @@ function AV1(c,T,x){
   else if(c.f!=='b'){const v={kind:20005,created_at:NW(),tags:[['p',c.i],...T],content:x,pubkey:PK};v.id=N.getEventHash(v);PB1(GW1(v,c.i,21059),PV);}
 }
 function AR1(c,e){
-  const w=TG(e,'want'),h=TG(e,'have'),r=TG(e,'resp'),i=TG(e,'i'),p=e.pubkey,y=TG(e,'to')===PK,D=()=>JSON.parse(N.dec(e.content,CK1(p)));
+  const w=TG(e,'want'),g=SD.get(TG(e,'got')),h=TG(e,'have'),r=TG(e,'resp'),i=TG(e,'i'),p=e.pubkey,y=TG(e,'to')===PK,D=()=>JSON.parse(N.dec(e.content,CK1(p)));
   if(BL.has(p))return;
+  if(g&&g.f)g.d.add(p);
   try{
     if(h){HV.set(h,(HV.get(h)||0)+1);const a=WA.get(h);if(y&&a&&/^[0-9a-f]{40}$/.test(i||''))a(i,p,D());}
     if(r&&y){const a=PC.get(p+r);if(a)a.signal(D());}
@@ -712,7 +741,7 @@ function AR1(c,e){
 }
 async function SR1(c,x,p){
   const m=c.m.find(m=>m.f&&m.f.x===x&&!m.h&&!BL.has(m.p)),k=p+x;
-  if(!m||PC.has(k)||!m.me&&!CS1())return;
+  if(!m||PC.has(k)||!m.me&&(m.f.s>FT1()||!WM.WT_C()))return;
   HV.set(x,0);PC.set(k,null);setTimeout(()=>PC.delete(k),30000);
   if(!m.me)await new Promise(r=>setTimeout(r,500+Math.random()*2500));
   if(HV.get(x)>2||FI)return;
@@ -748,25 +777,37 @@ const FE1=async(m,b)=>{
   if(await SK_H(b)!==f.x)throw new Error('distinto');
   return FP1(FA1(m),f.x,b).catch(()=>b);
 };
-async function TR1(c,m,st,q){
-  const f=m.f,x=f.x,K=x.length===40,w=await WC1();
+async function TR1(c,m,st,q,D){
+  const f=m.f,x=f.x,K=x.length===40,g=K&&f.s>EV_X,w=await WC1(),B=await BF1(m).catch(()=>null);
+  if(!B){const e=navigator.storage.estimate?await navigator.storage.estimate():{};if(e.quota-e.usage<f.s)throw new Error('espacio');}
   return new Promise((r,j)=>{
-    let t=null,n=0,z=Date.now();
+    let t=null,n=0,z=Date.now(),o=0;
     const P=()=>AV1(c,[['want',x]]),a=setInterval(()=>{if(!t||!t.numPeers)P();},7000);
-    const F=()=>{clearInterval(a);clearInterval(k);WA.delete(x);if(t)t.destroy({destroyStore:true});},E=e=>{F();j(e);};
-    const k=setInterval(()=>{if(t&&t.downloaded!==n){n=t.downloaded;z=Date.now();st(t.progress);}else if(Date.now()-z>(t?25000:q))E(new Error('nadie'));},500);
+    const F=v=>{if(o++)return;clearInterval(a);clearInterval(k);WA.delete(x);if(t)t.destroy({},v);else v();};
+    const E=e=>F(()=>j(/Quota|NotFound|Security/.test(e&&e.message)?new Error('espacio'):e));
+    const k=setInterval(()=>{
+      if(t&&t.downloaded!==n){n=t.downloaded;z=Date.now();}
+      else if(Date.now()-z>(t?25000:q)&&!(t&&g))return E(new Error('nadie'));
+      if(t)st(t.progress,t.numPeers?t.downloadSpeed:-1);
+    },500);
+    if(g)D.X=()=>E(new Error('pausa'));
     WA.set(x,(i,p,d)=>{
       if(K)i=x;
       if(!t){
-        z=Date.now();t=w.add(i,{announce:[]});t.I=i;
-        t.on('error',E);
-        t.on('metadata',()=>{if(t.files.length!==1||t.length>(f.h?SX:K?FM:EV_X))E(new Error('peso'));});
-        t.on('done',()=>{
-          clearInterval(k);const b=t.files[0];
-          (K?FP1(FA1(m),x,b).catch(()=>b.blob()):b.blob().then(b=>FE1(m,b))).then(r,j).finally(F);
-        });
+        z=Date.now();t=w.add(i,{announce:[],bitfield:B,store:WM.WT_S(['Apps','Chat','Archivos',FA1(m),x])});t.I=i;
+        t.on('error',e=>{t=null;E(e);});
+        t.on('metadata',()=>{if(t.files.length!==1||(K?t.length!==f.s:t.length>(f.h?SX:EV_X)))E(new Error('peso'));});
+        t.on('done',()=>F(async()=>{
+          try{
+            const d=await OD1('Archivos',FA1(m)),b=await(await d.getFileHandle(x)).getFile();
+            await d.removeEntry(x+'.b');
+            if(K)AV1(c,[['got',x]]);
+            else if(await SK_H(b)!==x){await d.removeEntry(x);throw new Error('distinto');}
+            FQ1().catch(()=>{});r(b);
+          }catch(e){j(e);}
+        }));
       }else if(t.I!==i)return;
-      const s=new w.P({trickle:false,iceCompleteTimeout:1500}),A=()=>t.addPeer(s);
+      const s=new w.P({trickle:false,iceCompleteTimeout:1500}),A=()=>t&&t.addPeer(s);
       s.on('error',()=>{});
       s.on('signal',d=>AV1(c,[['resp',x],['to',p]],N.enc(JSON.stringify(d),CK1(p))));
       s.signal(d);
@@ -776,18 +817,19 @@ async function TR1(c,m,st,q){
   });
 }
 const HC2=a=>{if(LB&&window.HC1)window.HC1(a).catch(()=>{});};
-const CF1=m=>m.f.u&&(!m.f.x||!m.f.u.startsWith(EV_H)||NW()-m.t<86400);
+const CF1=m=>m.f.u&&(!m.f.x||!MUP2.test(m.f.u)||NW()-m.t<86400);
 function FD1(c,m,st){
   const f=m.f,x=f.x||f.u;
   let d=DL.get(x);
   if(!d){
-    const C=()=>CP1(f,st).then(b=>FE1(m,b)),T=q=>()=>TR1(c,m,st,q),P=f.x&&c.f!=='b',G=CF1(m);
+    const D={},C=()=>CP1(f,st).then(b=>FE1(m,b)),T=q=>()=>TR1(c,m,st,q,D),P=f.x&&c.f!=='b',G=CF1(m);
     d=(async()=>{
       let b=await FL1(m),e;
       if(b)return b;
       for(const g of!G?P?[T(15000)]:[]:!P?[C]:f.s<=SX?[C,T(15000)]:[T(8000),C])try{return FN1(f,await g());}catch(x){e=x;}
       throw e||new Error('vencido');
     })();
+    Object.defineProperty(d,'X',{get:()=>D.X});
     DL.set(x,d);d.catch(()=>{}).then(()=>DL.delete(x));
   }
   return d;
@@ -808,16 +850,31 @@ function FB1(c,m,b){
     x.replaceChildren(e);
   };
   const go=k=>{
-    const d=mk('div','cw-del','Bajando...');x.replaceChildren(d);
-    FD1(c,m,p=>{d.textContent='Bajando '+Math.round(p*100)+'%';}).then(z=>{f.b=z;sh();if(k&&!md)dlBlob(z,f.n);},()=>bn('Nadie lo tiene ahora. Reintentar'));
+    const d=mk('div','cw-del','Bajando...'),B=f.s>FT1();
+    d.onclick=e=>{const q=DL.get(f.x);if(q&&q.X){e.stopPropagation();q.X();}};
+    x.replaceChildren(d);
+    FD1(c,m,(p,v)=>{d.textContent=v<0?'Esperando a que vuelva · '+Math.round(p*100)+'%':'Bajando '+Math.round(p*100)+'%'+(v?' · '+fSz(v)+'/s · ⏸ Pausar':'');}).then(z=>{f.b=z;sh();if(k&&(!md||B))dlBlob(z,f.n);},e=>PB3(m).then(p=>bn(e.message==='espacio'?'No entra, hacen falta '+fSz(f.s):(e.message==='pausa'?'':'Nadie lo tiene ahora. ')+(p?'▶ Seguir ('+Math.round(p*100)+'%)':'Reintentar'))));
   };
-  const bn=t=>{const k=mk('button','',t);k.onclick=()=>go(1);x.replaceChildren(k);};
+  const bn=t=>{const k=mk('button','',t);k.onclick=()=>go(1);x.replaceChildren(k);if(V)x.append(V);};
+  const G=m.me&&f.x.length===40;let V=null;
+  if(G){const u=mk('div','cw-del');u.dataset.u=f.x;b.append(u);}
   if(f.b)return sh();
-  FL1(m).then(z=>{
-    if(z){f.b=z;sh();}
-    else if(f.h&&f.s<=SX&&f.u.startsWith(EV_H)&&CF1(m)&&!CN1.saveData)go();
-    else bn((f.h?'🏷️ Ver sticker':im?'🖼️ Ver foto':T==='audio'?'🎧 Escuchar':T==='video'?'🎬 Ver video':'⬇ '+f.n)+(f.s?' ('+fSz(f.s)+')':''));
+  if(G){
+    V=mk('button','','📂 Elegir de nuevo para compartir');
+    V.onclick=()=>{const i=mk('input');i.type='file';i.onchange=()=>RS1(f,i.files[0]).then(z=>{f.b=z;sh();},()=>showToast('No es el mismo archivo'));i.click();};
+  }
+  FL1(m).then(async z=>{
+    if(z){f.b=z;return sh();}
+    if(f.h&&f.s<=SX&&MUP2.test(f.u)&&CF1(m)&&!(navigator.connection||{}).saveData)return go();
+    const p=await PB3(m);
+    bn(p?'▶ Seguir '+f.n+' ('+Math.round(p*100)+'% de '+fSz(f.s)+')':(f.h?'🏷️ Ver sticker':im?'🖼️ Ver foto':T==='audio'?'🎧 Escuchar':T==='video'?'🎬 Ver video':'⬇ '+f.n)+(f.s?' ('+fSz(f.s)+')':''));
   });
+}
+async function RS1(f,b){
+  if(!b||b.size!==f.s)throw new Error('peso');
+  const i=await SV2({n:f.n,x:''},b,1);
+  if(i!==f.x){const s=SD.get(i);SD.delete(i);if(s)s.t.destroy();throw new Error('distinto');}
+  return b;
 }
 
 function OP1(c,m,p){
@@ -830,7 +887,6 @@ function OP1(c,m,p){
     if(m.f&&m.f.b){
       A('Guardar archivo',()=>dlBlob(m.f.b,m.f.n));
       if(m.f.h)A('Agregar a mis stickers',()=>SK_S(m.f.h,m.f.b).then(()=>showToast('Sticker agregado'),()=>showToast('Error Sticker')));
-      if(m.f.x&&c.f!=='b')A('Copiar enlace torrent',()=>SV2(m.f,m.f.b,1).then(i=>navigator.clipboard.writeText(MG1(i,m.f.n))).then(()=>showToast('Copiado. Funciona mientras tengas el chat abierto'),()=>showToast('Error Torrent')));
       if(m.f.x)A('Borrar de este equipo',()=>FR1(c,m));
     }
     if(m.me&&!m.h)A('Borrar',()=>{
@@ -885,7 +941,7 @@ function SP1(t){
 function SD1(c,o){
   const t=Date.now(),q=o.d||(QT&&!o.a?QT.i:''),f=o.f;
   const T=[['n',NK],['ms',String(t%1000)],...(q?[['e',q]]:[]),...(o.a?[['ia','1']]:[]),...(f?[['x',f.x],['file-type',f.m],['size',String(f.s)],['name',f.n],...(f.k?[['encryption-algorithm','aes-gcm'],['decryption-key',f.k],['decryption-nonce',f.v]]:[]),...(f.h?[['sticker',f.h]]:[])]:[])];
-  let x=o.d?'':f?f.u||(c.k==='z'||c.f==='b'?'https://cheagana.com/A/TorrentOFF#'+f.x:MG1(f.x,f.n)):o.x,k=o.d?5:f?15:14,v,m;
+  let x=o.d?'':f?f.u||'📎 '+f.n+' ('+fSz(f.s)+') https://cheagana.com/A/Secret_Chat':o.x,k=o.d?5:f?15:14,v,m;
   const st=s=>{if(m&&m.s!==1){m.s=s;TM1(m);}},ad=()=>{if(o.d)return;m=ME1(v);m.s=0;if(o.b)m.f.b=o.b;MI1(c,m);m=c.x.get(v.id);};
   if(c.k==='z'){
     if(q&&!o.d&&!QT.me)x='@'+QT.n+'#'+QT.p.slice(-4)+' '+x;
@@ -943,7 +999,7 @@ async function UP1(f,x,P,j){
 }
 async function SF1(f,h){
   const c=CU;if(!c)return;
-  if(f.size>FM)return showToast('Maximo 300 MB');
+  if(f.size>EV_X&&c.f==='b')return showToast('bitchat recibe hasta 10 MB');
   const s=SY1(h?'Enviando sticker...':'Enviando archivo...');
   try{
     if(!h)f=await IR1(f);
@@ -953,9 +1009,9 @@ async function SF1(f,h){
       const u=await UP1(f,z.x,P&&!j,j);
       z.u=u[1];z.k=u[2];z.v=u[3];
       if(j)z.g='[bitchat-media:v1:'+B6(TE(JSON.stringify({v:1,u:z.u,k:B6(UH(z.k)),h:u[4],p:z.x,m:z.m,n:z.n,s:z.s})))+']';
-    }catch(e){if(h)throw e;z.x='';}
-    if(!z.x)z.x=await SV2(z,f,P);
-    if(!h)FP1(PK,z.x,f).catch(()=>{});
+    }catch(e){if(h||c.f==='b')throw e;z.x='';}
+    if(!z.x)z.x=await SV2(z,f,1,p=>{s.textContent='Preparando '+Math.round(p*100)+'%...';});
+    if(!h&&f.size<=FT1())FP1(PK,z.x,f).catch(()=>{});
     SD1(c,{f:z,b:f});
   }catch(e){showToast('Error Archivo');}
   s.remove();
@@ -1372,25 +1428,27 @@ function TD1(){
   if(FI)return;
   if(CU)LE1();
   FI=true;QX2();clearTimeout(LU);SV1();
-  clearInterval(WI);if(WT)WT.then(w=>w.destroy()).catch(()=>{});
+  clearInterval(WI);if(LW&&LW.release)LW.release();if(WT)WT.then(w=>w.destroy()).catch(()=>{});
   HC2('0');
   SU.clear();setTimeout(()=>RL.forEach(r=>{clearTimeout(r.t);if(r.w)r.w.close();}),300);
   document.querySelectorAll('dialog.cw-dlg').forEach(d=>{if(d.open)d.close();});
   document.body.style.overflow='';
   document.removeEventListener('visibilitychange',VI);
-  window.removeEventListener('online',RV1);window.removeEventListener('beforeunload',TD1);
+  window.removeEventListener('online',RV1);window.removeEventListener('beforeunload',BU1);
   DOC.removeEventListener('contentState',HB);
   if(VW1){VW1.removeEventListener('resize',VP);VW1.removeEventListener('scroll',VP);}
   if(DQ)DQ.style.display=DQD||'';
 }
 DOC.addEventListener('contentUnload',TD1,{once:true});
-window.addEventListener('beforeunload',TD1);
+const BU1=e=>{if(AC)e.preventDefault();else TD1();};
+window.addEventListener('beforeunload',BU1);
 
 let SS=false;
 function ST0(){
   if(SS||!NK)return;
   SS=true;
-  if(!CN1.saveData&&!document.body.classList.contains('low-perf'))HC2('1');
+  HC2('1');
+  FQ1().catch(()=>{});
   NL1().then(()=>{
     if(FI)return;
     SB1('yo',PV,()=>[{kinds:[1059],'#p':[PK],limit:100},{kinds:[21059],'#p':[PK],since:NW()-5}],IN1);

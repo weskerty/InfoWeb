@@ -107,7 +107,7 @@ body.low-perf .HT6{transition:none}
 <div class="HT2"><div class="HT3">SERVICE WORKER</div><div class="HT4 HT9" id="ht-swk">--</div></div>
 <div class="HT2"><div class="HT3">MODO RENDIMIENTO</div><div class="HT4 HT9" id="ht-lp">--</div></div>
 </div>
-<p class="HT7">El sitio mide los cuadros por segundo al arrancar y guarda el resultado. Debajo de 48 activa el modo bajo, que apaga desenfoques y animaciones.</p>
+<p class="HT7">El sitio mide los cuadros por segundo mientras deslizas. Si cuatro mediciones seguidas dan menos de 45 activa y guarda el modo bajo, que apaga desenfoques y animaciones. Volver a medir empieza al recargar la pagina.</p>
 <div class="HT8"><button id="ht-lpl">Forzar bajo</button><button id="ht-lph">Forzar alto</button><button id="ht-lpr">Volver a medir</button></div>
 </section>
 </details>
@@ -316,7 +316,7 @@ body.low-perf .HT6{transition:none}
 
   function lpu(){
     const v=localStorage.getItem('perf');
-    $('ht-lp').textContent=(document.body.classList.contains('low-perf')?'Bajo':'Alto')+(v?' (guardado: '+v+')':' (sin medir)');
+    $('ht-lp').textContent=(document.body.classList.contains('low-perf')?'Bajo':'Alto')+(v?' (guardado: '+v+')':' (automatico)');
   }
   function lps(v){
     if(v)localStorage.setItem('perf',v);else localStorage.removeItem('perf');
