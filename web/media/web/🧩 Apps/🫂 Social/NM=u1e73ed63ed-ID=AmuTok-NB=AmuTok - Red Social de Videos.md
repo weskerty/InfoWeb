@@ -15,7 +15,7 @@
 .AT_I .AT_T{-webkit-line-clamp:3;font-size:.95rem;line-height:1.35}
 .AT_I .AT_N{display:inline-block;padding:2px 10px;border-radius:99px;background:rgba(255,255,255,.2);font-size:.75rem}
 .AT_B{position:absolute;right:8px;bottom:calc(124px + env(safe-area-inset-bottom,0px));z-index:1;display:flex;flex-direction:column;gap:10px;align-items:center}
-@media(orientation:landscape){.AT_B{bottom:44px}}
+@media(orientation:landscape){.AT_B{bottom:40px;gap:2px}}
 #AT1 .AT_B>*{width:52px;min-height:52px;padding:0;margin:0;display:grid;place-content:center;justify-items:center;gap:0;font-size:24px;line-height:1.15;border:0;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;text-decoration:none;cursor:pointer}
 .AT_B small{font-size:.7rem}
 .AT_S>input[type=range]{position:absolute;left:0;right:0;bottom:calc(6px + env(safe-area-inset-bottom,0px));width:calc(100% - 84px);margin:0 12px;z-index:1}
@@ -28,12 +28,17 @@
 #AT_CL{margin:12px 0 0}
 #AT_CL p{margin:0 0 12px;overflow-wrap:anywhere;white-space:pre-wrap}
 #AT_CL b{display:block;font-size:.85rem;color:var(--RD_MF)}
+#AT_FM{display:grid;gap:8px;margin:24px 0 0}
+#AT_FM>*{width:100%;margin:0;box-sizing:border-box}
+#AT_FM textarea{resize:vertical;min-height:64px}
+#AT_FM small{color:var(--RD_MF)}
+#AT_CL button{min-width:40px;min-height:36px;padding:0;float:right}
 #AT_O label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
 </style>
 <div id="AT_F" tabindex="0" aria-label="Videos"></div>
 <div id="AT_H"><button id="AT_G" aria-label="Opciones">⚙️</button><button id="AT_M" aria-label="Sonido">🔊</button></div>
 <div id="AT_W"><img class="wait-anim" alt=""><span>Buscando videos</span></div>
-<dialog id="AT_C"><button data-x aria-label="Cerrar">✕</button><b>💬 Comentarios</b><div id="AT_CL"></div></dialog>
+<dialog id="AT_C"><button data-x aria-label="Cerrar">✕</button><b>💬 Comentarios</b><form id="AT_FM"><input id="AT_NM" maxlength="40" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="nickname"><textarea id="AT_TX" maxlength="500" placeholder="Escribe un comentario" aria-label="Comentario" required></textarea><button>Enviar</button><small id="AT_FE" role="status">Se publica en Divine y lo ve cualquiera</small></form><div id="AT_CL"></div></dialog>
 <dialog id="AT_O"><button data-x aria-label="Cerrar">✕</button><b>⚙️ Que ver</b><div id="AT_OL"></div><button id="AT_V">Volver a mostrar ocultos</button></dialog>
 </div>
 
@@ -41,7 +46,8 @@
 (()=>{
   const $=i=>document.getElementById(i),F=$('AT_F'),C=$('AT_C'),O=$('AT_O'),CT=$('content');
   const DV='https://relay.divine.video/api/videos',MS='https://mastodon.social/api/v1/',LG=navigator.language.slice(0,2);
-  const L={o:{},h:[],v:[]},AB=new AbortController();
+  const BL=[];
+  const L={o:{},h:[],v:[],m:{},n:'',p:''},AB=new AbortController();
   try{Object.assign(L,JSON.parse(localStorage.AT));}catch{}
   const SV=()=>{try{localStorage.AT=JSON.stringify(L);}catch{}};
   const J=async u=>{
@@ -58,22 +64,27 @@
   const R={
     D:{n:'Divine',p:0,async g(){
       const d=await J(DV+'?sort=trending&limit=50&offset='+50*this.p++);
-      return d.length?UN(d,x=>x.pubkey).filter(x=>!x.content_labels.length&&!x.moderation_labels.length).map(x=>({
-        i:x.id,n:'Divine',t:x.title||x.content,a:x.author_name,v:x.video_url,p:x.thumbnail,m:x.reactions,c:x.comments,l:'https://divine.video/video/'+x.id,
-        k:async()=>(await J(DV+'/'+x.id+'/comments?limit=100')).comments.map(y=>[y.author_name,y.content])
-      })):null;
+      return d.length?UN(d,x=>x.pubkey).filter(x=>!x.content_labels.length&&!x.moderation_labels.length).map(this.f):null;
+    },f:x=>({
+      i:x.id,n:'Divine',t:x.title||x.content,a:x.author_name,u:'https://divine.video/profile/'+x.pubkey,v:x.video_url,p:x.thumbnail,m:x.reactions,c:x.comments,l:'https://divine.video/video/'+x.id,
+      b:[x.id,x.kind+':'+x.pubkey+':'+x.d_tag,x.pubkey,String(x.kind)],
+      k:async()=>(await J(DV+'/'+x.id+'/comments?limit=100')).comments.map(y=>[y.author_name,y.content,y.id,y.pubkey])
+    }),async o(i){
+      const {event:e,stats:s}=await J(DV+'/'+i),t=k=>e.tags.find(y=>y[0]===k),m=k=>t('imeta').find(y=>y.startsWith(k+' ')).slice(k.length+1);
+      if(s.moderation_labels?.length||t('content-warning')||/nud|porn|sex|gore|violen|drug|harm/i.test(s.content_labels))return;
+      return this.f({...s,id:e.id,kind:e.kind,pubkey:e.pubkey,content:e.content,d_tag:t('d')[1],title:t('title')?.[1],video_url:m('url'),thumbnail:m('image')});
     }},
     P:{n:'PeerTube',p:0,f:'&startDate='+new Date(Date.now()-7776e6).toISOString(),async g(){
       const d=await J('https://sepiasearch.org/api/v1/search/videos?count=100&sort=-views&nsfw=false&isLive=false&languageOneOf='+LG+this.f+'&start='+100*this.p++);
       if(!d.data.length){if(!this.f)return null;this.f='';this.p=0;return this.g();}
-      return UN(MX(d.data),x=>x.channel.url).filter(x=>x.language?.id===LG).map(x=>{
+      return UN(MX(d.data),x=>x.channel.url).filter(x=>x.language?.id===LG).map(this.x);
+    },async o(i){const d=await J('https://sepiasearch.org/api/v1/search/videos?nsfw=false&uuids='+i);return d.data[0]&&this.x(d.data[0]);},x:x=>{
         const u=new URL(x.url).origin+'/api/v1/videos/'+x.uuid;
         return {
-          i:x.uuid,n:'PeerTube',t:x.name,a:x.channel.displayName,p:x.thumbnailUrl,m:x.likes,c:x.comments,l:x.url,
+          i:x.uuid,n:'PeerTube',t:x.name,a:x.channel.displayName,u:x.channel.url,p:x.thumbnailUrl,m:x.likes,c:x.comments,l:x.url,
           v:async()=>{const d=await J(u);return d.streamingPlaylists[0]?.playlistUrl||d.files.find(y=>y.hasVideo!==false).fileUrl;},
           k:async()=>(await J(u+'/comment-threads?count=100')).data.filter(y=>!y.isDeleted).map(y=>[y.account?.displayName,TX(y.text)])
         };
-      });
     }},
     M:{n:'Loops y Mastodon',async g(){
       const g=TG.filter(t=>t.m!==0);
@@ -83,17 +94,34 @@
         t.m=d.at(-1)?.id||0;return d;
       }));
       if(r.every(x=>x.reason))throw r[0].reason;
-      const o=x=>/(^|\.)loops\./.test(new URL(x.url).host),s=x=>(x.language===LG||o(x)?1e6:0)+x.favourites_count;
-      return UN(UN(r.flatMap(x=>x.value||[]),x=>x.uri).filter(x=>!x.sensitive&&x.media_attachments[0]?.type==='video').sort((a,b)=>s(b)-s(a)),x=>x.account.url).map(x=>({
-        i:x.id,n:o(x)?'Loops':'Mastodon',t:TX(x.content),a:x.account.display_name||x.account.username,v:x.media_attachments[0].url,p:x.media_attachments[0].preview_url,m:x.favourites_count,c:x.replies_count,l:x.url,
+      const s=x=>(x.language===LG||this.l(x)?1e6:0)+x.favourites_count;
+      return UN(UN(r.flatMap(x=>x.value||[]),x=>x.uri).filter(this.y).sort((a,b)=>s(b)-s(a)),x=>x.account.url).map(x=>this.x(x));
+    },l:x=>/(^|\.)loops\./.test(new URL(x.url).host),y:x=>!x.sensitive&&x.media_attachments[0]?.type==='video',
+    async o(i){const x=await J(MS+'statuses/'+i);return this.y(x)&&this.x(x);},x(x){return {
+        i:x.id,n:this.l(x)?'Loops':'Mastodon',t:TX(x.content),a:x.account.display_name||x.account.username,u:x.account.url,v:x.media_attachments[0].url,p:x.media_attachments[0].preview_url,m:x.favourites_count,c:x.replies_count,l:x.url,
         k:async()=>(await J(MS+'statuses/'+x.id+'/context')).descendants.map(y=>[y.account.display_name||y.account.username,TX(y.content)])
-      }));
-    }}
+    };}}
   };
+  const NP=async(kind,content,tags)=>{
+    const n=await import('https://cdn.jsdelivr.net/npm/nostr-tools@2.26.1/pure/+esm');
+    const k=localStorage.AT_K||=Array.from(n.generateSecretKey(),b=>b.toString(16).padStart(2,'0')).join('');
+    const e=n.finalizeEvent({kind,content,tags:[...tags,['client','AmuTok']],created_at:Math.floor(Date.now()/1000)},Uint8Array.from(k.match(/../g),b=>parseInt(b,16)));
+    await new Promise((ok,no)=>{
+      const w=new WebSocket('wss://relay.divine.video'),f=m=>{clearTimeout(t);w.close();m?no(new Error(m)):ok();},t=setTimeout(f,12000,'sin respuesta');
+      w.onopen=()=>w.send(JSON.stringify(['EVENT',e]));
+      w.onerror=()=>f('sin conexion');
+      w.onmessage=({data})=>{const m=JSON.parse(data);if(m[0]==='OK'&&m[1]===e.id)f(m[2]?'':m[3]||'rechazado');};
+    });
+    L.p=e.pubkey;SV();
+    return e.id;
+  };
+  const BO=(i,k)=>NP(5,'',[['e',i],['k',k]]);
+  const MC=[],BC=new Set();
   const K=Object.keys(R);
-  let A=null,T=0,MU=false,TK=null;
+  const AN=/^([DPM])\.([\w-]{1,80})$/.exec(window.__AN1||'');
+  let AE=!!AN,A=null,T=0,MU=false,TK=null;
   for(const k of K){R[k].q=[];L.o[k]??=1;}
-  const VA=x=>!L.h.includes(x.n+x.a);
+  const VA=x=>!L.h.includes(x.n+x.a)&&!BL.includes(x.u);
   const LL=k=>{
     const s=R[k];
     if(!L.o[k]||s.w||s.z||s.q.length>4)return;
@@ -101,7 +129,7 @@
   };
   const NX=()=>{
     for(const k of K)LL(k);
-    if(!A&&R.D.w&&!R.D.e)return;
+    if(AE||!A&&!F.firstChild&&R.D.w&&!R.D.e)return;
     const H=[...F.children];
     const e=K.some(k=>R[k].w&&!R[k].q.length)?2:5;
     for(let n=H.length-Math.max(0,H.indexOf(A));n<e;n++){
@@ -115,13 +143,17 @@
     if(!v&&!w){$('AT_W').firstChild.hidden=true;$('AT_W').lastChild.textContent='Sin videos. Revisa tu conexion';}
     CG();
   };
+  const MG=(s,y=!!L.m[s.x.i])=>{
+    const b=s.querySelector('[data-a=m]');
+    b.firstChild.textContent=y?'❤️':'🤍';b.lastChild.textContent=(s.x.m||0)+y||'';b.ariaPressed=String(y);
+  };
   const AD=x=>{
     const s=document.createElement('section'),v=document.createElement('video');
     s.className='AT_S';s.x=x;s.v=v;
-    s.innerHTML='<div class="AT_I"><span class="AT_N"></span><b></b><p class="AT_T"></p></div><div class="AT_B"><span>❤️<small></small></span><button data-a="c" aria-label="Comentarios">💬<small></small></button><button data-a="h" aria-label="No ver mas a este autor">🙈</button><a target="_blank" rel="noopener" aria-label="Ver original">🔗</a></div><input type="range" min="0" max="1000" value="0" aria-label="Avance">';
-    const [n,b,t]=s.firstChild.children,[m,c,,a]=s.children[1].children,r=s.lastChild;
-    n.textContent=x.n;b.textContent=x.a||'';t.textContent=x.t||'';
-    m.lastChild.textContent=x.m||'';c.lastChild.textContent=x.c||'';
+    s.innerHTML='<div class="AT_I"><span class="AT_N"></span><b></b><p class="AT_T"></p></div><div class="AT_B"><button data-a="m" aria-label="Me gusta"><span></span><small></small></button><button data-a="c" aria-label="Comentarios">💬<small></small></button><button data-a="s" aria-label="Compartir">📤<small></small></button><button data-a="h" aria-label="No ver mas a este autor">🙈</button><a target="_blank" rel="noopener" aria-label="Ver original">🔗</a></div><input type="range" min="0" max="1000" value="0" aria-label="Avance">';
+    const [n,b,t]=s.firstChild.children,[m,c,,,a]=s.children[1].children,r=s.lastChild;
+    n.textContent=x.n+(!x.b&&x.m?' · ❤️ '+x.m:'');m.hidden=!x.b;MG(s);b.textContent=x.a||'';t.textContent=x.t||'';
+    c.lastChild.textContent=x.c||'';
     if(/^https:/.test(x.l))a.href=x.l;
     v.loop=v.playsInline=true;v.preload='none';if(x.p)v.poster=x.p;
     v.onclick=()=>v.paused?PL(s):v.pause();
@@ -190,14 +222,56 @@
       for(const y of [...F.children])if(y!==s&&g(y.x)){SO(y);y.remove();}
       FA(s);
     }
+    if(a==='m'&&!s.g){
+      const i=s.x.i,o=L.m[i],[e,d,p,k]=s.x.b;
+      s.g=1;MG(s,!o);
+      try{if(o){await BO(o,'7');delete L.m[i];}else L.m[i]=await NP(7,'+',[['e',e],['a',d],['p',p],['k',k]]);SV();}
+      catch(x){MG(s);alert('Error Me gusta '+x.message);}
+      s.g=0;
+    }
+    if(a==='s'){
+      const u=location.origin+'/A/AmuTok#'+s.x.r+'.'+s.x.i,c=()=>navigator.clipboard.writeText(u).then(()=>{const m=e.target.closest('button').lastChild;m.textContent='Copiado';setTimeout(()=>m.textContent='',2000);});
+      if(navigator.share)navigator.share({text:u}).catch(()=>{});
+      else if(window.IN1)window.IN1('intent:#Intent;action=android.intent.action.SEND;type=text/plain;S.android.intent.extra.TEXT='+encodeURIComponent(u)+';end').catch(c);
+      else c();
+    }
     if(a!=='c')return;
     const l=$('AT_CL');
+    $('AT_FM').hidden=!s.x.b;$('AT_NM').value=L.n;$('AT_FE').textContent=FT;
     l.textContent='Cargando...';l.x=s;DG(C);
     let r;
     try{r=await s.x.k();}catch{r=null;}
     if(l.x!==s)return;
+    const o=MC.filter(y=>y[4]===s.x.i&&!r?.some(z=>z[2]===y[2]));
+    r=r||o.length?[...o,...r||[]].filter(y=>!BC.has(y[2])):null;
     l.textContent=r?r.length?'':'Sin comentarios':'Error Comentarios';
-    for(const [n,t] of r||[]){const p=document.createElement('p'),b=document.createElement('b');b.textContent=n||'Anonimo';p.append(b,t);l.append(p);}
+    for(const y of r||[])l.append(CO(y,s));
+  };
+  const FT=$('AT_FE').textContent;
+  const CN=(s,n)=>{s.x.c=Math.max(0,(s.x.c||0)+n);s.querySelector('[data-a=c]').lastChild.textContent=s.x.c||'';};
+  const CO=([n,t,i,k],s)=>{
+    const p=document.createElement('p'),b=document.createElement('b');
+    b.textContent=n||'Anonimo';p.append(b,t);
+    if(k&&k===L.p){
+      const d=document.createElement('button');
+      d.textContent='🗑️';d.ariaLabel='Borrar mi comentario';p.prepend(d);
+      d.onclick=async()=>{d.disabled=true;try{await BO(i,'1111');BC.add(i);p.remove();CN(s,-1);}catch(x){d.disabled=false;alert('Error Borrar '+x.message);}};
+    }
+    return p;
+  };
+  $('AT_FM').onsubmit=async e=>{
+    e.preventDefault();
+    const l=$('AT_CL'),s=l.x,t=$('AT_TX').value.trim(),n=$('AT_NM').value.trim(),b=e.submitter,m=$('AT_FE');
+    if(!t||b.disabled)return;
+    b.disabled=true;m.textContent='Enviando...';
+    try{
+      if(n!==L.n){await NP(0,JSON.stringify({name:n,display_name:n}),[]);L.n=n;SV();}
+      const [i,d,p,k]=s.x.b,c=[n,t,await NP(1111,t,[['E',i,'',p],['A',d,''],['K',k],['P',p],['e',i,'',p],['a',d,''],['k',k],['p',p]]),L.p,s.x.i];
+      MC.unshift(c);CN(s,1);
+      if(l.x===s){if(!l.querySelector('p'))l.textContent='';l.prepend(CO(c,s));$('AT_TX').value='';}
+      m.textContent='Enviado';
+    }catch(x){m.textContent='Error Comentario '+x.message;}
+    b.disabled=false;
   };
   F.onkeydown=e=>{if(e.key===' '&&e.target===F&&A){e.preventDefault();A.v.click();}};
   $('AT_M').onclick=()=>{MU=!MU;BM();if(A)A.v.muted=MU;};
@@ -223,5 +297,6 @@
   },{once:true});
   $('AT_W').firstChild.src=window.__CFG?.waitAnim||'';
   NX();F.focus({preventScroll:true});
+  if(AE)R[AN[1]].o(AN[2]).then(x=>{if(x&&VA(x)&&!AB.signal.aborted){x.r=AN[1];AD(x);}}).catch(()=>{}).then(()=>{AE=false;if(!AB.signal.aborted)NX();});
 })();
 </script>
