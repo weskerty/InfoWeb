@@ -44,7 +44,11 @@
   const L={o:{},h:[],v:[]},AB=new AbortController();
   try{Object.assign(L,JSON.parse(localStorage.AT));}catch{}
   const SV=()=>{try{localStorage.AT=JSON.stringify(L);}catch{}};
-  const J=async u=>{const r=await fetch(u,{signal:AbortSignal.any([AB.signal,AbortSignal.timeout(20000)])});if(!r.ok)throw new Error(r.status);return r.json();};
+  const J=async u=>{
+    const c=new AbortController(),t=setTimeout(()=>c.abort(),20000),q=()=>c.abort();
+    AB.signal.addEventListener('abort',q);
+    try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json();}finally{clearTimeout(t);AB.signal.removeEventListener('abort',q);}
+  };
   const TX=h=>new DOMParser().parseFromString(String(h||'').replace(/<br\b[^>]*>|<\/p>/gi,'\n'),'text/html').body.textContent.trim();
   const UN=(l,k)=>[...new Map(l.map(x=>[k(x),x]).reverse()).values()].reverse();
   const MX=l=>l.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
@@ -78,6 +82,7 @@
         const d=await J(MS+'timelines/tag/'+t.t+'?only_media=true&limit=40'+(t.m&&'&max_id='+t.m));
         t.m=d.at(-1)?.id||0;return d;
       }));
+      if(r.every(x=>x.reason))throw r[0].reason;
       const o=x=>/(^|\.)loops\./.test(new URL(x.url).host),s=x=>(x.language===LG||o(x)?1e6:0)+x.favourites_count;
       return UN(UN(r.flatMap(x=>x.value||[]),x=>x.uri).filter(x=>!x.sensitive&&x.media_attachments[0]?.type==='video').sort((a,b)=>s(b)-s(a)),x=>x.account.url).map(x=>({
         i:x.id,n:o(x)?'Loops':'Mastodon',t:TX(x.content),a:x.account.display_name||x.account.username,v:x.media_attachments[0].url,p:x.media_attachments[0].preview_url,m:x.favourites_count,c:x.replies_count,l:x.url,
@@ -92,11 +97,11 @@
   const LL=k=>{
     const s=R[k];
     if(!L.o[k]||s.w||s.z||s.q.length>4)return;
-    s.w=s.g().then(l=>{s.z=!l;s.q.push(...(l||[]).filter(x=>VA(x)&&!L.v.includes(x.i.slice(0,18))));},()=>{s.e=(s.e||0)+1;s.z=s.e>3;}).then(()=>{s.w=0;if(!AB.signal.aborted)NX();});
+    s.w=s.g().then(l=>{s.z=!l;s.q.push(...(l||[]).filter(x=>VA(x)&&!L.v.includes(x.i.slice(0,18))));},()=>{s.e=(s.e||0)+1;s.z=s.e>3;return new Promise(r=>setTimeout(r,1500*s.e));}).then(()=>{s.w=0;if(!AB.signal.aborted)NX();});
   };
   const NX=()=>{
     for(const k of K)LL(k);
-    if(!A&&R.D.w)return;
+    if(!A&&R.D.w&&!R.D.e)return;
     const H=[...F.children];
     const e=K.some(k=>R[k].w&&!R[k].q.length)?2:5;
     for(let n=H.length-Math.max(0,H.indexOf(A));n<e;n++){
