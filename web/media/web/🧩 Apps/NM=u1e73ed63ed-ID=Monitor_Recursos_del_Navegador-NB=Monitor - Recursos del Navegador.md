@@ -320,7 +320,7 @@ body.low-perf .HT6{transition:none}
   }
   function lps(v){
     if(v)localStorage.setItem('perf',v);else localStorage.removeItem('perf');
-    window.__PF1(v);
+    window.__PF1();
     lpu();
   }
   lpu();
