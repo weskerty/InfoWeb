@@ -48,7 +48,6 @@ body.low-perf .tdl-card{backdrop-filter:none!important}
 
 <script>
 !function(){
-const CDN="https://cdn.jsdelivr.net/npm/webtorrent@3.0.21/dist/webtorrent.min.js";
 const FSA="showDirectoryPicker" in window;
 const HASWL="wakeLock" in navigator;
 const root=document.getElementById("content");
@@ -79,7 +78,7 @@ function magnetName(m){
 
 async function loadWT(){
     if(WT)return WT;
-    const m=await import(CDN);
+    const m=await import("/web/js/lib/WebTorrent.js");
     WT=m.default;
     return WT;
 }
@@ -445,5 +444,7 @@ function cleanup(){
 }
 root.addEventListener("contentUnload",cleanup,{once:true});
 window.addEventListener("beforeunload",cleanup);
+const AN=String(window.__AN1||"");
+if(/^[0-9a-f]{40}$/i.test(AN))inp.value="magnet:?xt=urn:btih:"+AN+"&tr=wss%3A%2F%2Ftracker.openwebtorrent.com&tr=wss%3A%2F%2Ftracker.webtorrent.dev";
 }();
 </script>
