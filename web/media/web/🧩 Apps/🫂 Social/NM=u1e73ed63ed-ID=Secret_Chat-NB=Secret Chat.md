@@ -896,7 +896,7 @@ $('cw-zm').onclick=()=>{
   if(GP){LV='m';return LZ1();}
   if(!navigator.geolocation)return showToast('Sin acceso a la ubicacion');
   showToast('Buscando ubicacion...');
-  navigator.geolocation.getCurrentPosition(p=>{GP=GE1(p.coords.latitude,p.coords.longitude,8);LV='m';if(!FI)LZ1();},()=>showToast('Sin acceso a la ubicacion'),{maximumAge:300000,timeout:15000});
+  navigator.geolocation.getCurrentPosition(p=>{GP=GE1(p.coords.latitude,p.coords.longitude,8);LV='m';LS2('UBI','1');if(!FI)LZ1();},()=>showToast('Sin acceso a la ubicacion'),{maximumAge:300000,timeout:15000});
 };
 $('cw-za').onclick=async()=>{
   LV='a';AZ.clear();LZ1();
