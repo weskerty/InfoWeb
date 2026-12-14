@@ -240,7 +240,7 @@ if(AP.am===2&&!G.a){
 </script>
 
 <script type="text/python" id="dla">
-import sys, os, re, io, json, time, glob, fcntl, signal, hashlib, threading, zipfile, urllib.request as ur, subprocess as sp
+import sys, os, re, io, json, time, glob, base64, random, fcntl, signal, hashlib, threading, zipfile, urllib.request as ur, subprocess as sp
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote, unquote, urlsplit
 from cap import PC
@@ -566,6 +566,77 @@ def EN(e):
     return {'u': e.get('webpage_url') or e.get('original_url') or e.get('url'), 't': e.get('title'), 'a': e.get('uploader') or e.get('channel'), 'd': e.get('duration'), 'i': e.get('thumbnail') or (t[-1].get('url') if t else None), 'v': e.get('view_count'), 'l': e.get('live_status') == 'is_live' or bool(e.get('is_live'))}
 
 
+def YB(q):
+    if not re.match(r'https://[\w-]+\.googlevideo\.com/', q['u']):
+        raise Exception('enlace')
+    with ur.urlopen(q['u'], timeout=20) as f:
+        if int(f.headers.get('Content-Length') or 1 << 30) > 25e6:
+            raise Exception('grande')
+        while b := f.read(786432):
+            TX(b=base64.b64encode(b).decode())
+    return 1
+
+
+def YO(q, YD):
+    from yt_dlp.extractor.youtube import YoutubeIE as I
+    g, A = str(q.get('l') or ''), {}
+
+    def N(s, *a, __f=I._extract_player_responses, **k):
+        r = __f(s, *a, **k)
+        for p in r[0]:
+            for f in (p.get('streamingData') or {}).get('adaptiveFormats') or []:
+                t = (f.get('audioTrack') or {}).get('id') or ''
+                if t.endswith('.4'):
+                    A[p['videoDetails']['videoId']] = t[:2]
+        return r
+
+    I._extract_player_responses = N
+    e = {'player_client': ['android_vr'], 'player_skip': ['js'], **({'lang': [g]} if g else {})}
+    o = {**OP(q), 'cookiefile': None, 'extractor_args': {'youtube': e, 'youtubetab': e}}
+    LG.c = 0
+    if q.get('c'):
+        e.update(max_comments=['40', 'all', '0', '0'], comment_sort=['top'])
+        with YD({**o, 'getcomments': True}) as y:
+            return [[c.get('author'), c.get('text')] for c in y.extract_info('https://www.youtube.com/watch?v=' + q['c'], download=False).get('comments') or []]
+    S, L, O, E, C = set(q.get('v') or []), [], [], [], set()
+    n = min(20, int(q.get('n') or 8))
+
+    def B(t):
+        u = 'results?sp=CAMSBggEEAEYAw%3D%3D&search_query=' + quote(t) if q.get('k') == 'v' else f"hashtag/{quote(t.replace(' ', ''))}/shorts"
+        with YD({**o, 'extract_flat': True, 'playlistend': 40 if q.get('k') == 'v' else 100}) as y:
+            return [x['id'] for x in y.extract_info('https://www.youtube.com/' + u, download=False)['entries'] if x and x.get('id') and x['id'] not in S and (x.get('view_count') or 1 << 20) > 5e4]
+
+    def W(_):
+        with YD(o) as y:
+            while L and len(O) < n:
+                i = L.pop()
+                try:
+                    r = y.extract_info('https://www.youtube.com/watch?v=' + i, download=False)
+                except Exception as x:
+                    E.append(x)
+                    if len(E) > 5 and not O:
+                        return
+                    continue
+                a = {k[:2] for k in r.get('automatic_captions') or {} if k.endswith('-orig')}
+                a = {A[i]} if i in A else a
+                f = [f for f in r['formats'] if f.get('vcodec') != 'none' and f.get('acodec') != 'none' and f.get('protocol') == 'https']
+                if f and not r.get('age_limit') and (r.get('view_count') or 0) > 5e4 and (not g or g in a or not a and q.get('k') != 'v') and not XO(r.get('title') or '') and len(O) < n:
+                    if r.get('channel_id') in C:
+                        continue
+                    C.add(r.get('channel_id'))
+                    O.append(i)
+                    TX(v={'i': i, 't': r.get('title'), 'a': r.get('uploader') or r.get('channel'), 'u': r.get('channel_url'), 'v': f[-1]['url'], 'm': r.get('like_count'), 'c': r.get('comment_count')})
+
+    with ThreadPoolExecutor(3) as p:
+        for l in p.map(B, q['q'][:3]):
+            L += l
+        L[:] = random.sample(sorted(set(L)), len(set(L)))
+        list(p.map(W, range(3)))
+    if E and not O:
+        raise E[-1]
+    return len(O)
+
+
 def GO(q):
     import yt_dlp
 
@@ -576,6 +647,8 @@ def GO(q):
                     self.cookiejar.clear(d)
                 CW(self.cookiejar.save)
 
+    if q['o'] == 'y':
+        return YO(q, YD)
     if q['o'] == 's':
         n = max(1, min(50, int(q.get('n') or 5)))
 
@@ -671,7 +744,7 @@ def main():
         except Exception as e:
             return TX(e=str(e)[:200])
     u = q.get('u') or ''
-    f = AS if q['o'] == 'm' else AP if q['o'] == 'a' else AD if u.startswith('ed2k:') else TD if u.startswith('magnet:?') or urlsplit(u).path.endswith('.torrent') else None
+    f = YB if q['o'] == 'b' else AS if q['o'] == 'm' else AP if q['o'] == 'a' else AD if u.startswith('ed2k:') else TD if u.startswith('magnet:?') or urlsplit(u).path.endswith('.torrent') else None
     if f:
         try:
             if f is TD:
