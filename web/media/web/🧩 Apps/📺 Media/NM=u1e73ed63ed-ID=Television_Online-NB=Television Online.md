@@ -124,13 +124,13 @@ const CTE=document.getElementById('ctw');
 if(!CTE)return;
 const $=i=>document.getElementById(i);
 const CT_RT=20000,CT_MB=209715200;
-const M_PEER='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/+esm',M_SL='/web/js/lib/Salas.js';
+const M_SL='/web/js/lib/Salas.js';
 const M_WT='https://cdn.jsdelivr.net/npm/webtorrent@3.0.21/dist/webtorrent.min.js';
 const M_HCS='https://cdn.jsdelivr.net/npm/hybrid-chunk-store@1.2.6/+esm';
 const M_H5Q='https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js';
 const M_HLS='https://cdn.jsdelivr.net/npm/hls.js@1.7.1/dist/hls.min.mjs';
 const M_DASH='https://cdn.jsdelivr.net/npm/dashjs@5.2.1/dist/modern/esm/dash.all.min.js';
-let peer=null,pid=null,room=null,R=null,conns={},wl=null;
+let SM=null,room=null,R=null,conns={},wl=null;
 let wt=null,HCS=null,curTorrent=null,qrCam=null,scrStream=null,curCall=null;
 let dead=false,isHost=true,myCode='',hbIv=null,miss={},seedT=null,linked=false,joinTo=null;
 let cSince={},curURL=null,lastProg=-1,hls=null,wasLinked=false,localOn=false;
@@ -520,6 +520,7 @@ function onVis(){
 }
 function chkConn(){
   if(dead)return;
+  if(R)R.v();
   Object.keys(conns).forEach(p=>{
     const c=conns[p];
     if(c&&c.open)return;
@@ -538,35 +539,21 @@ async function rejoin(){
 }
 
 async function initPeer(){
-  if(peer&&!peer.destroyed&&pid)return;
-  const [pm,sm]=await Promise.all([import(M_PEER),import(M_SL)]);
-  const Peer=pm.Peer||pm.default;
-  await new Promise((res,rej)=>{
-    peer=new Peer({config:sm.SL_ICE1});
-    peer.on('error',e=>{
-      const t=e&&e.type;
-      if(t==='peer-unavailable')return;
-      if(!pid){rej(e);return;}
-      if(!dead)msg('Error Conexion '+(t||''),true);
-    });
-    peer.once('open',id=>{
-      pid=id;
-      peer.on('connection',async c=>{
-        const b=R&&await R.acc(c);
-        if(!b)return;
-        hookConn(c);
-        b.forEach(d=>onData(d,c.peer));
-      });
-      peer.on('call',async call=>{
-        if(!R||!await R.ok(call.peer)){try{call.close();}catch(e){}return;}
-        call.answer();
-        call.on('stream',s=>playStream(s));
-        curCall=call;
-      });
-      peer.on('disconnected',()=>{if(room&&!dead)peer.reconnect();});
-      res();
-    });
-  });
+  if(R)return;
+  SM=await import(M_SL);
+  await SM.SL_N1();
+  R=SM.SL1({on:connectMissing,m:onSig});
+}
+function onSig(from,d){
+  if(dead||!d||!d.type)return;
+  let c=conns[from];
+  if(d.type==='offer'){
+    if(c&&c.open)return;
+    if(c)dropPeer(from);
+    c=SM.SL_P1(0,s=>R.tx(from,s),from);
+    hookConn(c);
+  }
+  if(c)c.signal(d);
 }
 
 function hookConn(c){
@@ -589,6 +576,7 @@ function hookConn(c){
   };
   if(c.open)op();else c.on('open',op);
   c.on('data',d=>onData(d,c.peer));
+  c.on('stream',s=>playStream(s));
   c.on('close',()=>dropPeer(c.peer));
   c.on('error',()=>dropPeer(c.peer));
 }
@@ -639,16 +627,18 @@ async function resetPair(txt){
   if(dead)return;
   leaveRoom();
   isHost=true;
+  const c0=myCode;
+  if(c0)showQR(c0);
   await newRoom();
-  showQR(myCode);
+  if(myCode!==c0)showQR(myCode);
 }
 
 async function joinRoom(rid,noConn){
   await initPeer();
-  if(!R)R=(await import(M_SL)).SL1({nick:'cast',on:connectMissing});
   let d;
-  try{d=await R.join(rid,pid);}
-  catch(e){msg(e.status===429?'Demasiados intentos, espera un rato':'Error al unirse',true);return false;}
+  try{d=await R.join(rid);}
+  catch(e){msg('Error al unirse',true);return false;}
+  if(!d)return false;
   room=rid;
   if(!noConn)connectMissing(d.peers);
   return d;
@@ -664,16 +654,15 @@ async function newRoom(){
   return false;
 }
 function connectMissing(peers){
-  if(!peer||peer.destroyed)return;
+  if(!R||dead)return;
   (peers||[]).forEach(p=>{
-    if(p.pid===pid)return;
+    if(!(R.me<p.pid))return;
     const c=conns[p.pid];
     if(c&&c.open)return;
     if(cSince[p.pid]&&Date.now()-cSince[p.pid]<CT_RT)return;
     if(c){try{c.close();}catch(e){}delete conns[p.pid];delete miss[p.pid];}
     cSince[p.pid]=Date.now();
-    const nc=peer.connect(p.pid,{reliable:true});
-    if(nc)hookConn(nc);
+    hookConn(SM.SL_P1(1,s=>R.tx(p.pid,s),p.pid));
   });
 }
 function leaveRoom(){
@@ -1082,14 +1071,15 @@ async function shareScreen(){
   catch(e){return;}
   const to=Object.keys(conns).find(p=>conns[p]&&conns[p].open);
   if(!to){scrStream.getTracks().forEach(t=>t.stop());scrStream=null;msg('Sin conexion',true);return;}
-  curCall=peer.call(to,scrStream);
+  curCall=conns[to];
+  curCall.add(scrStream);
   msg('Compartiendo pantalla');
   scrStream.getVideoTracks()[0].addEventListener('ended',()=>stopAll(true));
 }
 
 function stopAll(local){
   if(scrStream){scrStream.getTracks().forEach(t=>t.stop());scrStream=null;}
-  if(curCall){try{curCall.close();}catch(e){}curCall=null;}
+  if(curCall){try{curCall.rm();}catch(e){}curCall=null;}
   if(curTorrent){try{curTorrent.destroy({destroyStore:true});}catch(e){}curTorrent=null;}
   recStop();
   $('ct-rec').classList.add('ct-hid');
@@ -1203,8 +1193,7 @@ function teardown(){
   if(seedT){try{seedT.destroy({destroyStore:true});}catch(e){}seedT=null;}
   if(wt){try{wt.destroy();}catch(e){}wt=null;}
   opfsClear();
-  if(peer&&!peer.destroyed){try{peer.destroy();}catch(e){}}
-  peer=null;pid=null;
+  if(R){R.fin();R=null;}
   if(curURL){URL.revokeObjectURL(curURL);curURL=null;}
   wlDrop();
   document.removeEventListener('visibilitychange',onVis);
@@ -1230,8 +1219,11 @@ if(cEl)cEl.addEventListener('contentUnload',teardown,{once:true});
     return;
   }
   isHost=true;
-  await newRoom();
+  myCode=genCode();
   showQR(myCode);
+  const c0=myCode;
+  await newRoom();
+  if(myCode!==c0)showQR(myCode);
 })();
 })();
 </script>
