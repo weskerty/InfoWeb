@@ -131,6 +131,7 @@ body:has(#cw-chat.on) :is(.NB1,.NB_HD,.cb-bl){display:none}
       <button id="cw-zp">Paraguay</button>
       <button id="cw-zm">📍 Mi zona</button>
       <button id="cw-za">🌎 Con gente ahora</button>
+      <button id="cw-zbt" style="display:none">📶 Cerca, sin internet</button>
     </div>
     <div class="cw-ls" id="cw-zl"></div>
     <div class="cw-nt">Compatible con la app bitchat. Las salas publicas las puede leer cualquiera.</div>
@@ -246,6 +247,9 @@ const LJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){ret
 const imgB=(b,c)=>{const i=mk('img',c),u=URL.createObjectURL(b);i.onload=i.onerror=()=>URL.revokeObjectURL(u);i.src=u;return i;};
 const dlBlob=(b,n)=>{const u=URL.createObjectURL(b),a=mk('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);};
 const SL=()=>import('/web/js/lib/Salas.js');
+const MK=c=>c.k==='b'||c.k==='m',PV1=c=>c.k==='p'||c.k==='m',BN='Cerca, sin internet';
+const BTC=()=>{try{return JSON.parse(__APP.cfg()).bt===1&&!!window.BT1;}catch(e){return false;}};
+const B64=b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s);};
 
 const DQ=$('disqus-container'),DQD=DQ&&DQ.style.display;
 if(DQ)DQ.style.display='none';
@@ -375,10 +379,10 @@ function MI1(c,m){
     if(nv&&m.a)IA_V1(m.x);
     if(nv&&!m.a&&NK&&m.x.toLowerCase().includes('@'+NK.toLowerCase()))try{SN.currentTime=0;SN.play().catch(()=>{});}catch(e){}
   }else if(nv&&m.t>c.v){
-    showToast((c.k==='p'?'':c.n+' · ')+m.n+': '+PM(m),()=>NK1(()=>EN1(c)));
+    showToast((PV1(c)?'':c.n+' · ')+m.n+': '+PM(m),()=>NK1(()=>EN1(c)));
     try{SN.currentTime=0;SN.play().catch(()=>{});}catch(e){}
   }
-  if(nv&&document.hidden&&(c.k!=='z'||m.x.toLowerCase().includes('@'+NK.toLowerCase())))HC2(JSON.stringify({t:c.k==='p'?m.n:c.n,b:(c.k==='p'?'':m.n+': ')+cut(PM(m),300)}));
+  if(nv&&document.hidden&&(!/^[zb]$/.test(c.k)||m.x.toLowerCase().includes('@'+NK.toLowerCase())))HC2(JSON.stringify({t:PV1(c)?m.n:c.n,b:(PV1(c)?'':m.n+': ')+cut(PM(m),300)}));
   SVL();LBL();
 }
 const SN=new Audio('web/adjuntos/Secret_Chat/notify.ogg');
@@ -533,6 +537,7 @@ let OT=0;
 function OL1(){if(!OT)OT=setTimeout(()=>{OT=0;UI1();if(CU&&VW==='participants')RP1();},300);}
 function UI1(){
   const c=CU;if(!c||FI)return;
+  if(MK(c))return $('cw-ch-sb').textContent=!ML?'Bluetooth apagado':c.k==='b'?'📶 '+(ON(c).length+1)+' cerca'+(ML.ln()?'':' · buscando...'):ML.on(c.i)?'📶 Cerca, por Bluetooth':'📶 Le llega cuando este cerca';
   const u=c.k==='z'?c.r||[]:PV,k=!!P&&u.some(P.o);
   $('cw-ch-sb').textContent=!k?'Conectando...':c.k==='p'?(c.f==='b'?'Privado · usa bitchat':'Mensaje privado'):(c.k==='z'?'🌎 #'+c.i+' · ':c.w?'🔒 ':'🔗 ')+(ON(c).length+1)+' en linea';
 }
@@ -558,7 +563,7 @@ function RE1(c,m){
   if(!m.me){
     const n=mk('div','cw-msg-nm',m.a?'IA':m.n),v=mk('div','cw-avi',(m.a?'IA':m.n).slice(0,2).toUpperCase());
     n.style.color=v.style.background=o;b.style.background=o+'26';
-    if(!m.a&&c.k!=='p')n.append(mk('span','cw-tg',' #'+m.p.slice(-4)));
+    if(!m.a&&!PV1(c))n.append(mk('span','cw-tg',' #'+m.p.slice(-4)));
     d.append(v);w.append(n);
   }
   if(m.h&&!m.o){
@@ -844,13 +849,14 @@ function OP1(c,m,p){
     if(m.me&&!m.h)A('Borrar',()=>{
       SD1(c,{d:m.i});DE1(c,m.i,PK);
       if(m.f&&m.f.x)FR1(c,m);
-      if(c.k==='z'||c.f==='b')showToast('Borrado. En la app bitchat se sigue viendo');
+      if(MK(c))showToast('Borrado solo en este equipo');
+      else if(c.k==='z'||c.f==='b')showToast('Borrado. En la app bitchat se sigue viendo');
     });
   }
   if(w!==PK&&!(m&&m.a)){
-    if(c.k!=='p'){
+    if(!PV1(c)){
       A('Nombrar a '+n,()=>{const i=$('cw-mi');i.value=(i.value&&!i.value.endsWith(' ')?i.value+' ':i.value)+'@'+n+(c.k==='z'?'#'+w.slice(-4):'')+' ';setView('msgs');i.focus();});
-      A('Mensaje privado',()=>DM1(w,n,c.k==='z'&&!(c.o.get(w)||{}).f));
+      A('Mensaje privado',()=>c.k==='b'?MD1(w,n):DM1(w,n,c.k==='z'&&!(c.o.get(w)||{}).f));
     }
     const h=BL.has(w);
     A(h?'Desbloquear a '+n:'Bloquear a '+n+' por 1 semana',()=>BK1(w,n,h));
@@ -864,7 +870,7 @@ async function BK1(p,n,h){
   const F=[];
   CH.forEach(c=>c.m.forEach(m=>{if(m.p!==p)return;if(!h&&m.f&&m.f.x&&!m.f.h)F.push(FR1(c,m));else RR1(c,m);}));
   showToast(h?'Desbloqueado':'Bloqueado por 1 semana');
-  if(!h&&CU&&CU.k==='p'&&CU.i===p)$('cw-bk').onclick();
+  if(!h&&CU&&PV1(CU)&&CU.i===p)$('cw-bk').onclick();
   if(VW==='participants')RP1();
   LBL();
   await Promise.all(F);
@@ -874,6 +880,69 @@ function DM1(p,n,b){
   let c=CH.find(x=>x.k==='p'&&x.i===p);
   if(!c){c=NC0({k:'p',i:p,n,f:b?'b':''});CH.push(c);SV1();}
   EN1(c);
+}
+function MD1(p,n){
+  let c=CH.find(x=>x.k==='m'&&x.i===p);
+  if(!c){c=NC0({k:'m',i:p,n});CH.push(c);SV1();}
+  EN1(c);
+}
+
+let ML=null,MP=null;
+function MB0(q){
+  return MP||(MP=(async()=>{
+    await window.__AP1;
+    if(!BTC())throw new Error('n');
+    const M=await import('/web/js/lib/Malla.js');
+    let k=LS1('cw_k');if(!IH.test(k||'')){k=HX(RB(32));LS2('cw_k',k);}
+    const o=M.ML1({k,n:()=>NK||'anon',tx:(l,b)=>BT3(l+'\t'+B64(b)),ev:MV1});
+    const r=await BT1((q?'2':'1')+o.ID,s=>MS1(o,s));
+    if(r!=='1'){o.fin();throw new Error(r);}
+    if(FI){o.fin();BT1('0');throw new Error('x');}
+    ML=o;HC2('1');UI1();
+    return o;
+  })().catch(e=>{MP=null;throw e;}));
+}
+function BT0(){if(ML){ML.fin();ML=null;}MP=null;if(window.BT1)BT1('0').catch(()=>{});}
+const BT9=e=>showToast({p:'Sin permiso de Bluetooth',o:'Bluetooth apagado',u:'Prende la ubicacion para usar Bluetooth',n:'Este equipo no tiene Bluetooth'}[e&&e.message]||'Error Bluetooth');
+function MS1(o,s){
+  if(s[0]==='+'){const[a,m]=s.slice(1).split('\t');o.up(a,+m||23);OL1();}
+  else if(s[0]==='-'){o.dn(s.slice(1));OL1();}
+  else{const j=s.indexOf('\t');if(j>0)o.rx(s.slice(0,j),Uint8Array.from(atob(s.slice(j+1)),c=>c.charCodeAt(0)));}
+}
+function MV1(t,d){
+  if(t==='p'){const c=CH.find(x=>x.k==='b');if(c&&ML)c.o=new Map(ML.pr().map(p=>[p.k,{t:NW(),n:p.n,f:1}]));return OL1();}
+  if(t==='a'||t==='x'){for(const c of CH)if(c.k==='m'){const m=c.x.get(d);if(m&&m.s!==1){m.s=t==='a'?1:2;TM1(m);}}return;}
+  let c=CH.find(x=>t==='m'?x.k==='b':x.k==='m'&&x.i===d.p);
+  if(t==='m'&&!c||BL.has(d.p))return;
+  const m={i:d.i,p:d.p,n:cut(d.n,24).trim()||'anon',t:Math.min(d.t,Date.now())/1000,x:d.f?'':cut(d.x),me:false,s:1};
+  if(d.f){const n=NF1(d.f.n),y=cut(d.f.m,80);m.f={n,m:y,s:d.f.b.length,x:'',b:new File([d.f.b],n,{type:y||'application/octet-stream'})};}
+  if(!c){c=NC0({k:'m',i:d.p,n:m.n});CH.push(c);SV1();}
+  if(t==='d'&&m.n!=='anon'&&c.n!==m.n){c.n=m.n;SV1();}
+  MI1(c,m);
+}
+async function MS2(c,o){
+  if(o.d)return;
+  try{await MB0();}catch(e){return BT9(e);}
+  const f=o.f,F=f&&{n:f.n,m:f.m,b:new Uint8Array(await o.b.arrayBuffer())};
+  let m={i:'',p:ML.KX,n:NK,t:Date.now()/1000,x:f?'':o.x,me:true,s:0,...(f?{f:{...f,x:'',b:o.b}}:{})},r;
+  if(c.k==='m')for(const y of f?['']:SP1(o.x))m.i=ML.prv(c.i,y,F);
+  else{r=await ML.pub(f?'':o.x,F);m.i=r.i;}
+  MI1(c,m);m=c.x.get(m.i)||m;
+  if(r)r.e.then(n=>{m.s=n?1:2;TM1(m);},()=>{m.s=2;TM1(m);});
+}
+async function MF2(f){
+  const X=ML.mx();
+  if(f.size<=X&&f.type!=='image/avif'||!/^image\/(jpeg|png|webp|avif)$/.test(f.type))return f;
+  const i=await createImageBitmap(f);
+  try{
+    for(const[z,q]of[[1280,.7],[1024,.6],[800,.5],[640,.4],[480,.35]]){
+      const k=Math.min(1,z/Math.max(i.width,i.height)),v=mk('canvas');
+      v.width=i.width*k;v.height=i.height*k;v.getContext('2d').drawImage(i,0,0,v.width,v.height);
+      const b=await new Promise(r=>v.toBlob(r,'image/webp',q));
+      if(b&&b.size<=X)return new File([b],(f.name||'foto').replace(/\.\w+$/,'')+'.webp',{type:'image/webp'});
+    }
+  }finally{i.close();}
+  return f;
 }
 
 let QT=null;
@@ -891,6 +960,7 @@ function SP1(t){
   return o;
 }
 function SD1(c,o){
+  if(MK(c)){MS2(c,o);if(!o.d)QX1();return;}
   const t=Date.now(),q=o.d||(QT&&!o.a?QT.i:''),f=o.f;
   const T=[['n',NK],['ms',String(t%1000)],...(q?[['e',q]]:[]),...(o.a?[['ia','1']]:[]),...(f?[['x',f.x],['file-type',f.m],['size',String(f.s)],['name',f.n],...(f.k?[['encryption-algorithm','aes-gcm'],['decryption-key',f.k],['decryption-nonce',f.v]]:[]),...(f.h?[['sticker',f.h]]:[])]:[])];
   let x=o.d?'':f?f.u||'📎 '+f.n+' ('+fSz(f.s)+') https://cheagana.com/A/Secret_Chat':o.x,k=o.d?5:f?15:14,v,m;
@@ -918,11 +988,11 @@ function SD1(c,o){
 }
 function SM1(){
   const v=$('cw-mi').value.trim().slice(0,MX);
-  if(!v||!CU||!N)return;
+  if(!v||!CU||!N&&!MK(CU))return;
   SD1(CU,{x:v});
   $('cw-mi').value='';$('cw-mi').style.height='';MB1();
 }
-$('cw-sn').onclick=()=>{if(MR)GR2(1);else if($('cw-mi').value.trim()||!self.MediaRecorder)SM1();else if(CU&&N)GR1();};
+$('cw-sn').onclick=()=>{if(MR)GR2(1);else if($('cw-mi').value.trim()||!self.MediaRecorder)SM1();else if(CU&&(N||MK(CU)))GR1();};
 $('cw-mi').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();SM1();}});
 $('cw-mi').addEventListener('input',function(){this.style.height='';this.style.height=Math.min(this.scrollHeight,110)+'px';MB1();});
 
@@ -951,6 +1021,13 @@ async function UP1(f,x,P,j){
 }
 async function SF1(f,h){
   const c=CU;if(!c)return;
+  if(MK(c)){
+    try{await MB0();}catch(e){return BT9(e);}
+    const s=SY1(h?'Enviando sticker...':'Enviando archivo...');
+    try{f=await MF2(f);if(f.size>ML.mx())throw 0;MS2(c,{f:{n:NF1(f.name),m:f.type||'application/octet-stream',s:f.size,h},b:f});}
+    catch(e){showToast('Por Bluetooth pasa hasta '+fSz(ML.mx()));}
+    return s.remove();
+  }
   if(f.size>EV_X&&c.f==='b')return showToast('bitchat recibe hasta 10 MB');
   const s=SY1(h?'Enviando sticker...':'Enviando archivo...');
   try{
@@ -974,8 +1051,8 @@ let MR=null;
 async function GR1(){
   let s;
   try{s=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){return showToast('Sin acceso al microfono');}
-  const c=CU,t=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/ogg;codecs=opus','audio/webm;codecs=opus'].find(x=>MediaRecorder.isTypeSupported(x)),r=new MediaRecorder(s,{...(t?{mimeType:t}:{}),audioBitsPerSecond:32000}),L=[],a=Date.now();
-  const k=setInterval(()=>{const n=(Date.now()-a)/1000|0;$('cw-rt').textContent='🔴 '+(n/60|0)+':'+String(n%60).padStart(2,'0');if(n>299)GR2(1);},250);
+  const c=CU,M=c&&MK(c),t=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/ogg;codecs=opus','audio/webm;codecs=opus'].find(x=>MediaRecorder.isTypeSupported(x)),r=new MediaRecorder(s,{...(t?{mimeType:t}:{}),audioBitsPerSecond:M?16000:32000}),L=[],a=Date.now();
+  const k=setInterval(()=>{const n=(Date.now()-a)/1000|0;$('cw-rt').textContent='🔴 '+(n/60|0)+':'+String(n%60).padStart(2,'0');if(n>(M?44:299))GR2(1);},250);
   r.ondataavailable=e=>{if(e.data.size)L.push(e.data);};
   r.onstop=()=>{
     clearInterval(k);s.getTracks().forEach(t=>t.stop());MR=null;
@@ -1017,7 +1094,7 @@ function RP1(){
 
 let PI=0;
 async function EN1(c){
-  try{await NL1();if(c.k==='s')await RO1(c);}catch(e){return showToast('Error de conexion');}
+  try{if(MK(c))await MB0();else{await NL1();if(c.k==='s')await RO1(c);}}catch(e){return MK(c)?BT9(e):showToast('Error de conexion');}
   if(FI||CU===c)return;
   const h=CU&&history.state&&history.state.CW===TK;
   if(CU)LE1();
@@ -1025,7 +1102,7 @@ async function EN1(c){
   const s=h?window.__HS2:window.__HS3;if(s)s('CW',TK);
   UB1('ac');$('cw-si').value='';
   $('cw-ch-nm').textContent=c.n;
-  $('cw-ch-inv').style.display=$('cw-bp').style.display=c.k==='p'?'none':'';
+  $('cw-ch-inv').style.display=/[pbm]/.test(c.k)?'none':'';$('cw-bp').style.display=PV1(c)?'none':'';
   $('cw-bi').style.display=c.k==='s'&&self.LanguageModel?'':'none';
   $('cw-lobby').classList.add('hid');$('cw-chat').classList.add('on');
   const g=$('cw-msgs');g.replaceChildren();
@@ -1034,7 +1111,7 @@ async function EN1(c){
   if(c.m.length)c.v=Math.max(c.v,c.m[c.m.length-1].t);
   SV1();UI1();IA_UI1();SH1();
   if(c.k==='z')await ZO1(c);
-  else setTimeout(()=>{if(CU===c&&!c.m.length)c.y=SY1(c.k==='p'?(c.f==='b'?'Solo le llega si tiene bitchat abierto en la misma zona':'Le llega aunque no este conectado'):c.w?'Sin mensajes todavia. Si esperabas una conversacion, revisa la contrasena':'Sin mensajes todavia. Se guardan 30 dias para los que entren despues');},3000);
+  else setTimeout(()=>{if(CU===c&&!c.m.length)c.y=SY1(c.k==='b'?'Solo con gente cerca que tenga Che Agana o bitchat abierto. No se guarda nada':c.k==='m'?'Le llega por Bluetooth, estando cerca y con la app abierta':c.k==='p'?(c.f==='b'?'Solo le llega si tiene bitchat abierto en la misma zona':'Le llega aunque no este conectado'):c.w?'Sin mensajes todavia. Si esperabas una conversacion, revisa la contrasena':'Sin mensajes todavia. Se guardan 30 dias para los que entren despues');},3000);
   if(CU!==c)return;
   PS1(c);clearInterval(PI);
   PI=setInterval(()=>{if(!document.hidden)PS1(CU);OL1();},60000);
@@ -1081,12 +1158,12 @@ function LB1(){
     const r=mk('button','cw-room-rm','✕');r.title='Quitar';
     r.onclick=e=>{
       e.stopPropagation();
-      if(c.k==='p'){c.z=Date.now()/1000;c.m=[];c.x.clear();}
-      else{CH.splice(CH.indexOf(c),1);if(c.p)UB1(c.p.slice(0,20));}
+      if(PV1(c)){c.z=Date.now()/1000;c.m=[];c.x.clear();}
+      else{CH.splice(CH.indexOf(c),1);if(c.p)UB1(c.p.slice(0,20));if(c.k==='b')BT0();}
       SV1();LB1();
     };
     x.push(r);
-    return RW1(c.k==='z'?'🌎':c.k==='p'?'🧑':c.w?'🔒':'🔗',c.n,m?(m.me?'Vos: ':c.k==='p'?'':m.n+': ')+PM(m):c.k==='z'?'Sala publica #'+c.i:c.k==='p'?'Mensaje privado':'Sala privada',()=>NK1(()=>EN1(c)),x);
+    return RW1(c.k==='z'?'🌎':MK(c)?'📶':c.k==='p'?'🧑':c.w?'🔒':'🔗',c.n,m?(m.me?'Vos: ':PV1(c)?'':m.n+': ')+PM(m):c.k==='z'?'Sala publica #'+c.i:c.k==='b'?'Gente cerca, por Bluetooth':c.k==='m'?'Privado por Bluetooth':c.k==='p'?'Mensaje privado':'Sala privada',()=>NK1(()=>EN1(c)),x);
   }));
   if(!A.length)l.append(mk('div','cw-empty',f?'Sin resultados':'Sin chats todavia. Toca + para crear una sala privada o entra a una publica.'));
   LZ1();
@@ -1131,6 +1208,8 @@ $('cw-za').onclick=async()=>{
   });
 };
 $('cw-si').oninput=LB1;
+$('cw-zbt').onclick=()=>NK1(()=>{let c=CH.find(x=>x.k==='b');if(!c){c=NC0({k:'b',i:'cerca',n:BN,v:NW()});CH.push(c);SV1();}EN1(c);});
+Promise.resolve(window.__AP1).then(()=>{if(FI||!BTC())return;$('cw-zbt').style.display='';if(navigator.onLine)import('/web/js/lib/Malla.js').catch(()=>{});});
 
 const SG=()=>{let s='sala-';for(const x of crypto.getRandomValues(new Uint32Array(10)))s+='abcdefghjkmnpqrstuvwxyz23456789'[x%31];return s;};
 function CO1(t){
@@ -1380,7 +1459,7 @@ function TD1(){
   if(FI)return;
   if(CU)LE1();
   FI=true;QX2();clearTimeout(LU);SV1();
-  clearInterval(WI);if(LW&&LW.release)LW.release();if(WT)WT.then(w=>w.destroy()).catch(()=>{});
+  clearInterval(WI);BT0();if(LW&&LW.release)LW.release();if(WT)WT.then(w=>w.destroy()).catch(()=>{});
   HC2('0');
   if(P)P.fin();
   document.querySelectorAll('dialog.cw-dlg').forEach(d=>{if(d.open)d.close();});
@@ -1400,6 +1479,7 @@ function ST0(){
   if(SS||!NK)return;
   SS=true;
   HC2('1');
+  if(CH.some(c=>c.k==='b'))MB0(1).catch(()=>{});
   FQ1().catch(()=>{});
   NL1().then(()=>{
     if(FI)return;
