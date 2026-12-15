@@ -367,18 +367,19 @@ function MI1(c,m){
   let j=c.m.length;while(j&&c.m[j-1].t>m.t)j--;
   c.x.set(m.i,m);c.m.splice(j,0,m);
   if(c.m.length>HM){const z=c.m.shift();c.x.delete(z.i);if(z.e)z.e.remove();}
-  const nv=m.t>=T0-2&&!m.me&&!BL.has(m.p)&&!m.h;
+  const nv=(m.r||m.t>=T0-2)&&!m.me&&!BL.has(m.p)&&!m.h;
   if(c===CU){
     if(c.y){c.y.remove();c.y=null;}
     const g=$('cw-msgs'),bt=g.scrollHeight-g.scrollTop-g.clientHeight<90,nx=c.m[c.m.indexOf(m)+1];
     g.insertBefore(m.e=RE1(c,m),nx&&nx.e||null);
     g.querySelectorAll('[data-q="'+m.i+'"]').forEach(q=>QF1(c,q));
+    m.r=0;
     if(bt||m.me)g.scrollTop=g.scrollHeight;
     if(!document.hidden)c.v=Math.max(c.v,m.t);
     if(IA1.on&&m.t>=IA1.t&&!m.a)IA_F1(m);
     if(nv&&m.a)IA_V1(m.x);
     if(nv&&!m.a&&NK&&m.x.toLowerCase().includes('@'+NK.toLowerCase()))try{SN.currentTime=0;SN.play().catch(()=>{});}catch(e){}
-  }else if(nv&&m.t>c.v){
+  }else if(nv&&(m.r||m.t>c.v)){
     showToast((PV1(c)?'':c.n+' · ')+m.n+': '+PM(m),()=>NK1(()=>EN1(c)));
     try{SN.currentTime=0;SN.play().catch(()=>{});}catch(e){}
   }
@@ -894,14 +895,17 @@ function MB0(q){
     if(!BTC())throw new Error('n');
     const M=await import('/web/js/lib/Malla.js');
     let k=LS1('cw_k');if(!IH.test(k||'')){k=HX(RB(32));LS2('cw_k',k);}
-    const o=M.ML1({k,n:()=>NK||'anon',tx:(l,b)=>BT3(l+'\t'+B64(b)),ev:MV1});
+    const d=await OD1().then(d=>d.getFileHandle('malla.json')).then(h=>h.getFile()).then(f=>f.text()).catch(()=>'');
+    const o=M.ML1({k,d,sv:MG1,n:()=>NK||'anon',tx:(l,b)=>BT3(l+'\t'+B64(b)),ev:MV1});
     const r=await BT1((q?'2':'1')+o.ID,s=>MS1(o,s));
     if(r!=='1'){o.fin();throw new Error(r);}
     if(FI){o.fin();BT1('0');throw new Error('x');}
-    ML=o;HC2('1');UI1();
+    ML=o;o.hist();HC2('1');UI1();
     return o;
   })().catch(e=>{MP=null;throw e;}));
 }
+let MG=Promise.resolve();
+const MG1=t=>{MG=MG.then(async()=>{const w=await(await(await OD1()).getFileHandle('malla.json',{create:true})).createWritable();await w.write(t);await w.close();}).catch(()=>{});};
 function BT0(){if(ML){ML.fin();ML=null;}MP=null;if(window.BT1)BT1('0').catch(()=>{});}
 const BT9=e=>showToast({p:'Sin permiso de Bluetooth',o:'Bluetooth apagado',u:'Prende la ubicacion para usar Bluetooth',n:'Este equipo no tiene Bluetooth'}[e&&e.message]||'Error Bluetooth');
 function MS1(o,s){
@@ -911,13 +915,14 @@ function MS1(o,s){
 }
 function MV1(t,d){
   if(t==='p'){const c=CH.find(x=>x.k==='b');if(c&&ML)c.o=new Map(ML.pr().map(p=>[p.k,{t:NW(),n:p.n,f:1}]));return OL1();}
-  if(t==='a'||t==='x'){for(const c of CH)if(c.k==='m'){const m=c.x.get(d);if(m&&m.s!==1){m.s=t==='a'?1:2;TM1(m);}}return;}
+  if(t==='a'||t==='x'){for(const c of CH)if(MK(c)){const m=c.x.get(d);if(m&&m.s!==1){m.s=t==='a'?1:2;TM1(m);}}return;}
   let c=CH.find(x=>t==='m'?x.k==='b':x.k==='m'&&x.i===d.p);
   if(t==='m'&&!c||BL.has(d.p))return;
-  const m={i:d.i,p:d.p,n:cut(d.n,24).trim()||'anon',t:Math.min(d.t,Date.now())/1000,x:d.f?'':cut(d.x),me:false,s:1};
+  const m={i:d.i,p:d.p,n:d.me?NK:cut(d.n,24).trim()||'anon',t:Math.min(d.t,Date.now())/1000,x:d.f?'':cut(d.x),me:!!d.me,s:d.s===0?0:1,r:d.r};
+  if(d.me)m.p=ML?ML.KX:'';
   if(d.f){const n=NF1(d.f.n),y=cut(d.f.m,80);m.f={n,m:y,s:d.f.b.length,x:'',b:new File([d.f.b],n,{type:y||'application/octet-stream'})};}
-  if(!c){c=NC0({k:'m',i:d.p,n:m.n});CH.push(c);SV1();}
-  if(t==='d'&&m.n!=='anon'&&c.n!==m.n){c.n=m.n;SV1();}
+  if(!c){if(d.me)return;c=NC0({k:'m',i:d.p,n:m.n});CH.push(c);SV1();}
+  if(t==='d'&&!d.me&&m.n!=='anon'&&c.n!==m.n){c.n=m.n;SV1();}
   MI1(c,m);
 }
 async function MS2(c,o){
@@ -928,7 +933,7 @@ async function MS2(c,o){
   if(c.k==='m')for(const y of f?['']:SP1(o.x))m.i=ML.prv(c.i,y,F);
   else{r=await ML.pub(f?'':o.x,F);m.i=r.i;}
   MI1(c,m);m=c.x.get(m.i)||m;
-  if(r)r.e.then(n=>{m.s=n?1:2;TM1(m);},()=>{m.s=2;TM1(m);});
+  if(r)r.e.then(n=>{if(m.s!==1)m.s=n?1:f?2:0;TM1(m);},()=>{m.s=2;TM1(m);});
 }
 async function MF2(f){
   const X=ML.mx();
@@ -1106,12 +1111,12 @@ async function EN1(c){
   $('cw-bi').style.display=c.k==='s'&&self.LanguageModel?'':'none';
   $('cw-lobby').classList.add('hid');$('cw-chat').classList.add('on');
   const g=$('cw-msgs');g.replaceChildren();
-  c.m.forEach(m=>g.append(m.e=RE1(c,m)));
+  c.m.forEach(m=>{m.r=0;g.append(m.e=RE1(c,m));});
   setView('msgs');
   if(c.m.length)c.v=Math.max(c.v,c.m[c.m.length-1].t);
   SV1();UI1();IA_UI1();SH1();
   if(c.k==='z')await ZO1(c);
-  else setTimeout(()=>{if(CU===c&&!c.m.length)c.y=SY1(c.k==='b'?'Solo con gente cerca que tenga Che Agana o bitchat abierto. No se guarda nada':c.k==='m'?'Le llega por Bluetooth, estando cerca y con la app abierta':c.k==='p'?(c.f==='b'?'Solo le llega si tiene bitchat abierto en la misma zona':'Le llega aunque no este conectado'):c.w?'Sin mensajes todavia. Si esperabas una conversacion, revisa la contrasena':'Sin mensajes todavia. Se guardan 30 dias para los que entren despues');},3000);
+  else setTimeout(()=>{if(CU===c&&!c.m.some(m=>c.k!=='b'||m.me))c.y=SY1(c.k==='b'?'Los que se cruzan se van pasando estos mensajes, hasta 7 dias. Los puede leer cualquiera y no se pueden borrar de sus equipos':c.k==='m'?'Si ahora no esta cerca, otros se lo llevan cerrado, hasta 7 dias':c.k==='p'?(c.f==='b'?'Solo le llega si tiene bitchat abierto en la misma zona':'Le llega aunque no este conectado'):c.w?'Sin mensajes todavia. Si esperabas una conversacion, revisa la contrasena':'Sin mensajes todavia. Se guardan 30 dias para los que entren despues');},3000);
   if(CU!==c)return;
   PS1(c);clearInterval(PI);
   PI=setInterval(()=>{if(!document.hidden)PS1(CU);OL1();},60000);
@@ -1153,7 +1158,7 @@ function LB1(){
   const f=$('cw-si').value.trim().toLowerCase(),l=$('cw-list');
   const A=CH.filter(c=>(!c.z||c.m.length)&&!(c.k==='p'&&BL.has(c.i))&&(!f||(c.n+' '+c.i).toLowerCase().includes(f))).sort((a,b)=>(b.m.length?b.m[b.m.length-1].t:b.v)-(a.m.length?a.m[a.m.length-1].t:a.v));
   l.replaceChildren(...A.map(c=>{
-    const u=c.m.filter(m=>m.t>c.v&&!m.me&&!m.h&&!BL.has(m.p)).length,m=c.m.filter(m=>!BL.has(m.p)).pop(),x=[];
+    const u=c.m.filter(m=>(m.r||m.t>c.v)&&!m.me&&!m.h&&!BL.has(m.p)).length,m=c.m.filter(m=>!BL.has(m.p)).pop(),x=[];
     if(u)x.push(mk('span','cw-un',u>99?'99+':u));
     const r=mk('button','cw-room-rm','✕');r.title='Quitar';
     r.onclick=e=>{
