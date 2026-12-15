@@ -65,7 +65,10 @@ body.low-perf .cw-flash .cw-msg-b{animation:none}
 .cw-sp-add[aria-pressed=true]{background:rgba(255,80,80,.35)}
 #cw-mi{flex:1;min-width:0;margin:0;padding:9px 13px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:18px;color:#fff;font-size:.9rem;outline:none;resize:none;max-height:110px;line-height:1.4}
 .cw-ibtn{border:none;background:rgba(255,255,255,.08);color:#fff;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:0}
-.cw-ibtn.send{background:var(--accent);color:#fff}
+.cw-ibtn:is(.send,[aria-pressed=true]){background:var(--accent);color:#fff}
+.cw-net{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px}
+.cw-net span{flex:0 0 100%}
+.cw-net button{min-width:72px;padding:9px 20px;font-size:.85rem}
 .cw-bubble{display:flex;flex-direction:column;align-items:center;gap:6px;width:76px;cursor:pointer;background:none;border:none;font-family:inherit;padding:0}
 .cw-bubble-c{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;color:#111}
 .cw-bubble-n{font-size:.7rem;text-align:center;color:#fff;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -100,7 +103,7 @@ dialog.cw-dlg h3{margin:0 0 4px;font-size:1rem;border:none!important;overflow:hi
 #cw-rd video{width:100%!important;border-radius:var(--cw-r-sm)}
 #cw-rd img{display:none!important}
 
-@media(max-width:700px){
+@media(max-width:700px),(pointer:coarse){
 #cw-chat.on{position:fixed;inset:0;z-index:5;background:rgb(10,16,13)}
 #cw-chat.on :is(#cw-msgs,#cw-sp,#cw-participants){flex:1;height:auto;min-height:0}
 #cw-ib{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
@@ -149,6 +152,7 @@ body:has(#cw-chat.on) :is(.NB1,.NB_HD,.cb-bl){display:none}
         <div id="cw-ch-nm"></div>
         <div id="cw-ch-sb"></div>
       </div>
+      <button class="cw-ibtn" id="cw-bn" title="Llevar Cerca tambien a internet" style="display:none">🌎</button>
       <button class="cw-ibtn" id="cw-ch-inv" title="Invitar">🔗</button>
       <button class="cw-ibtn" id="cw-bs" title="Voz de la IA" style="display:none">🔊</button>
       <button class="cw-ibtn" id="cw-bi" title="IA">🧠</button>
@@ -407,17 +411,23 @@ async function RO1(c){
   SB1(c.p.slice(0,20),PV,()=>{
     const l=c.m.length&&c.m[c.m.length-1].t|0;
     return[{kinds:[1059],'#p':[c.p],limit:100,...(l?{since:l-600}:{})},{kinds:[21059],'#p':[c.p],since:NW()-5}];
-  },v=>{
-    if(c.s&&c.s.has(v.id))return;
-    (c.s||(c.s=new Set())).add(v.id);
-    let e;
-    try{e=JSON.parse(N.dec(v.content,c.q));}catch(x){return;}
-    if(!e||!Array.isArray(e.tags)||TG(e,'p')!==c.p||!N.verifyEvent(e))return;
-    if(v.kind===21059)PR1(c,e);
-    else if(e.kind===5)DE1(c,TG(e,'e'),e.pubkey);
-    else if(e.kind===14||e.kind===15)MI1(c,ME1(e));
-  });
+  },v=>RI1(c,v));
 }
+function RI1(c,v){
+  if(c.s&&c.s.has(v.id))return;
+  (c.s||(c.s=new Set())).add(v.id);
+  let e;
+  try{e=JSON.parse(N.dec(v.content,c.q));}catch(x){return;}
+  if(!e||!Array.isArray(e.tags)||TG(e,'p')!==c.p||!N.verifyEvent(e))return;
+  if(v.kind===21059)PR1(c,e);
+  else if(e.kind===5)DE1(c,TG(e,'e'),e.pubkey);
+  else if(e.kind===14||e.kind===15)MI1(c,{...ME1(e),...(v.u?{s:0}:{})});
+}
+const PB4=(v,f)=>{
+  const g=()=>ML&&ML.evt(v)?0:2;
+  if(!navigator.onLine)g();
+  PB1(v,PV,s=>f(s===2?g():s));
+};
 const EX=()=>['expiration',String(NW()+2592000)];
 const WR1=(k,p,j,q,x)=>S.SL_W1(N,k,p,j,q,x?2592000:0);
 
@@ -538,7 +548,7 @@ let OT=0;
 function OL1(){if(!OT)OT=setTimeout(()=>{OT=0;UI1();if(CU&&VW==='participants')RP1();},300);}
 function UI1(){
   const c=CU;if(!c||FI)return;
-  if(MK(c))return $('cw-ch-sb').textContent=!ML?'Bluetooth apagado':c.k==='b'?'📶 '+(ON(c).length+1)+' cerca'+(ML.ln()?'':' · buscando...'):ML.on(c.i)?'📶 Cerca, por Bluetooth':'📶 Le llega cuando este cerca';
+  if(MK(c))return $('cw-ch-sb').textContent=!ML?'Bluetooth apagado':c.k==='b'?'📶 '+(ON(c).length+1)+' cerca'+(ML.ln()?'':' · buscando...')+(NB&&NB.n()>=0?' · 🌎 '+NB.n()+' por internet':''):ML.on(c.i)?'📶 Cerca, por Bluetooth':'📶 Le llega cuando este cerca o con internet';
   const u=c.k==='z'?c.r||[]:PV,k=!!P&&u.some(P.o);
   $('cw-ch-sb').textContent=!k?'Conectando...':c.k==='p'?(c.f==='b'?'Privado · usa bitchat':'Mensaje privado'):(c.k==='z'?'🌎 #'+c.i+' · ':c.w?'🔒 ':'🔗 ')+(ON(c).length+1)+' en linea';
 }
@@ -549,7 +559,7 @@ function QF1(c,e){
   e.lastChild.textContent=m?cut(PM(m),120):'Mensaje anterior';
 }
 const HR=t=>{const d=new Date(t*1000),h=d.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit',hour12:false});return d.toDateString()===new Date().toDateString()?h:d.toLocaleDateString('es',{day:'2-digit',month:'2-digit'})+' '+h;};
-function TM1(m){const e=m.e&&m.e.querySelector('.cw-tm');if(e)e.textContent=HR(m.t)+(m.me?['  🕓','  ✓','  ⚠ sin enviar'][m.s]:'');}
+function TM1(m){const e=m.e&&m.e.querySelector('.cw-tm');if(e)e.textContent=(m.w?'🌎 ':'')+HR(m.t)+(m.me?['  🕓','  ✓','  ⚠ sin enviar'][m.s]:'');}
 function TX1(e,t){
   let l=0;
   for(const r of t.matchAll(/https?:\/\/[^\s<>"']+/g)){
@@ -857,7 +867,7 @@ function OP1(c,m,p){
   if(w!==PK&&!(m&&m.a)){
     if(!PV1(c)){
       A('Nombrar a '+n,()=>{const i=$('cw-mi');i.value=(i.value&&!i.value.endsWith(' ')?i.value+' ':i.value)+'@'+n+(c.k==='z'?'#'+w.slice(-4):'')+' ';setView('msgs');i.focus();});
-      A('Mensaje privado',()=>c.k==='b'?MD1(w,n):DM1(w,n,c.k==='z'&&!(c.o.get(w)||{}).f));
+      if(!m||m.w!==2)A('Mensaje privado',()=>c.k==='b'?MD1(w,n):DM1(w,n,c.k==='z'&&!(c.o.get(w)||{}).f));
     }
     const h=BL.has(w);
     A(h?'Desbloquear a '+n:'Bloquear a '+n+' por 1 semana',()=>BK1(w,n,h));
@@ -888,7 +898,41 @@ function MD1(p,n){
   EN1(c);
 }
 
-let ML=null,MP=null;
+let ML=null,MP=null,NB=null,NBP=0,GT=0;
+const NZ3=()=>LS1('cw_z')==='1';
+function NB1(){
+  if(!ML||NB||NBP||FI)return;
+  NBP=1;
+  Promise.all([NL1(),import('/web/js/lib/Malla.js')]).then(([,M])=>{
+    NBP=0;
+    if(!ML||NB||FI)return;
+    NB=M.ML2({M:ML,N,P,PV,sk:SK,n:()=>NK,zr:ZR1,has:i=>CH.some(c=>c.k==='b'&&c.x.has(i)),m:d=>MV1('m',d),pn:OL1});
+    NB.v(!document.hidden);NZ2();
+  }).catch(()=>{NBP=0;});
+}
+function NZ2(q){
+  if(!NB||!NZ3()||!navigator.geolocation||!q&&Date.now()-GT<6e5)return;
+  GT=Date.now();
+  navigator.geolocation.getCurrentPosition(p=>{
+    const a=p.coords.latitude,o=p.coords.longitude,l=[0,-1,1];
+    if(NB&&NZ3())NB.z(GE1(a,o,6),[...new Set(l.flatMap(y=>l.map(x=>GE1(a+y*180/32768,o+x*360/32768,6))))]);
+  },e=>{
+    GT=0;
+    if(e.code===1)NZ4('0');
+    if(q)showToast('Sin acceso a la ubicacion');
+  },{maximumAge:600000,timeout:20000});
+}
+function NZ4(v){
+  LS2('cw_z',v);$('cw-bn').setAttribute('aria-pressed',v==='1');
+  const d=$('cw-msgs').querySelector('.cw-net');if(d)d.remove();
+  if(v==='1'){NB1();NZ2(1);}else if(NB)NB.z(null);
+}
+$('cw-bn').onclick=()=>{const v=NZ3()?'0':'1';showToast(v==='1'?'La gente a ~1 km te lee tambien por internet':'Cerca queda solo por Bluetooth');NZ4(v);};
+function NZ5(){
+  const d=mk('div','cw-sys cw-net'),A=(t,v)=>{const b=mk('button','B',t);b.onclick=()=>NZ4(v);d.append(b);};
+  d.append(mk('span','','🌎 Llevar Cerca tambien a internet? Te lee la gente a ~1 km aunque no tenga Bluetooth. Usa tu ubicacion: esa zona queda a la vista en servidores publicos'));
+  A('Si','1');A('No','0');$('cw-msgs').append(d);
+}
 function MB0(q){
   return MP||(MP=(async()=>{
     await window.__AP1;
@@ -900,13 +944,13 @@ function MB0(q){
     const r=await BT1((q?'2':'1')+o.ID,s=>MS1(o,s));
     if(r!=='1'){o.fin();throw new Error(r);}
     if(FI){o.fin();BT1('0');throw new Error('x');}
-    ML=o;o.hist();HC2('1');UI1();
+    ML=o;o.hist();HC2('1');UI1();NB1();
     return o;
   })().catch(e=>{MP=null;throw e;}));
 }
 let MG=Promise.resolve();
 const MG1=t=>{MG=MG.then(async()=>{const w=await(await(await OD1()).getFileHandle('malla.json',{create:true})).createWritable();await w.write(t);await w.close();}).catch(()=>{});};
-function BT0(){if(ML){ML.fin();ML=null;}MP=null;if(window.BT1)BT1('0').catch(()=>{});}
+function BT0(){if(NB){NB.fin();NB=null;}if(ML){ML.fin();ML=null;}MP=null;if(window.BT1)BT1('0').catch(()=>{});}
 const BT9=e=>showToast({p:'Sin permiso de Bluetooth',o:'Bluetooth apagado',u:'Prende la ubicacion para usar Bluetooth',n:'Este equipo no tiene Bluetooth'}[e&&e.message]||'Error Bluetooth');
 function MS1(o,s){
   if(s[0]==='+'){const[a,m]=s.slice(1).split('\t');o.up(a,+m||23);OL1();}
@@ -916,9 +960,15 @@ function MS1(o,s){
 function MV1(t,d){
   if(t==='p'){const c=CH.find(x=>x.k==='b');if(c&&ML)c.o=new Map(ML.pr().map(p=>[p.k,{t:NW(),n:p.n,f:1}]));return OL1();}
   if(t==='a'||t==='x'){for(const c of CH)if(MK(c)){const m=c.x.get(d);if(m&&m.s!==1){m.s=t==='a'?1:2;TM1(m);}}return;}
+  if(t==='e')return void NL1().then(async()=>{
+    const p=TG(d.v,'p');
+    if(p===PK)return IN1(d.v);
+    for(const c of CH)if(c.k==='s'){if(!c.p)await RK1(c);if(c.p===p)RI1(c,{...d.v,u:d.u});}
+  }).catch(()=>{});
   let c=CH.find(x=>t==='m'?x.k==='b':x.k==='m'&&x.i===d.p);
+  if(c&&NB&&t==='m'&&d.w!==2)for(const i of NB.hi(d.i)){const m=c.x.get(i);if(m){c.x.delete(i);c.m.splice(c.m.indexOf(m),1);if(m.e)m.e.remove();}}
   if(t==='m'&&!c||BL.has(d.p))return;
-  const m={i:d.i,p:d.p,n:d.me?NK:cut(d.n,24).trim()||'anon',t:Math.min(d.t,Date.now())/1000,x:d.f?'':cut(d.x),me:!!d.me,s:d.s===0?0:1,r:d.r};
+  const m={i:d.i,p:d.p,n:d.me?NK:cut(d.n,24).trim()||'anon',t:Math.min(d.t,Date.now())/1000,x:d.f?'':cut(d.x),me:!!d.me,s:d.s===0?0:1,r:d.r,w:d.w};
   if(d.me)m.p=ML?ML.KX:'';
   if(d.f){const n=NF1(d.f.n),y=cut(d.f.m,80);m.f={n,m:y,s:d.f.b.length,x:'',b:new File([d.f.b],n,{type:y||'application/octet-stream'})};}
   if(!c){if(d.me)return;c=NC0({k:'m',i:d.p,n:m.n});CH.push(c);SV1();}
@@ -931,7 +981,7 @@ async function MS2(c,o){
   const f=o.f,F=f&&{n:f.n,m:f.m,b:new Uint8Array(await o.b.arrayBuffer())};
   let m={i:'',p:ML.KX,n:NK,t:Date.now()/1000,x:f?'':o.x,me:true,s:0,...(f?{f:{...f,x:'',b:o.b}}:{})},r;
   if(c.k==='m')for(const y of f?['']:SP1(o.x))m.i=ML.prv(c.i,y,F);
-  else{r=await ML.pub(f?'':o.x,F);m.i=r.i;}
+  else{r=await ML.pub(f?'':o.x,F);m.i=r.i;if(NB&&!f)NB.tx(o.x,r).catch(()=>{});}
   MI1(c,m);m=c.x.get(m.i)||m;
   if(r)r.e.then(n=>{if(m.s!==1)m.s=n?1:f?2:0;TM1(m);},()=>{m.s=2;TM1(m);});
 }
@@ -976,7 +1026,7 @@ function SD1(c,o){
     ad();PB1(v,c.r||PV,st);
   }else if(c.k==='s'){
     v=N.finalizeEvent({kind:k,created_at:t/1000|0,tags:[['p',c.p],...T],content:x},SK);
-    ad();PB1(WR1(c.q,c.p,JSON.stringify(v),1059,1),PV,st);
+    ad();PB4(WR1(c.q,c.p,JSON.stringify(v),1059,1),st);
   }else{
     v={kind:k,created_at:t/1000|0,tags:[['p',c.i],...T],content:x,pubkey:PK};v.id=N.getEventHash(v);
     c.a=1;ad();
@@ -984,9 +1034,9 @@ function SD1(c,o){
       if(!o.d)BC1().then(b=>(f&&f.g?[f.g]:SP1(x)).forEach(y=>{
         const r={kind:14,created_at:t/1000|0,tags:[['p',c.i]],content:BE1(y),pubkey:PK};r.id=N.getEventHash(r);
         const e=N.generateSecretKey(),s=N.finalizeEvent({kind:13,created_at:NW()-(Math.random()*7200|0),tags:[],content:b.e(JSON.stringify(r),SK,c.i)},SK);
-        PB1(N.finalizeEvent({kind:1059,created_at:NW()-(Math.random()*7200|0),tags:[['p',c.i]],content:b.e(JSON.stringify(s),e,c.i)},e),PV,st);
+        PB4(N.finalizeEvent({kind:1059,created_at:NW()-(Math.random()*7200|0),tags:[['p',c.i]],content:b.e(JSON.stringify(s),e,c.i)},e),st);
       })).catch(()=>st(2));
-    }else PB1(GW1(v,c.i),PV,st);
+    }else PB4(GW1(v,c.i),st);
     if(c.i!==PK)PB1(GW1(v,PK),PV,()=>{});
   }
   if(!o.d&&!o.a)QX1();
@@ -1106,8 +1156,8 @@ async function EN1(c){
   CU=c;TK=Math.random();
   const s=h?window.__HS2:window.__HS3;if(s)s('CW',TK);
   UB1('ac');$('cw-si').value='';
-  $('cw-ch-nm').textContent=c.n;
-  $('cw-ch-inv').style.display=/[pbm]/.test(c.k)?'none':'';$('cw-bp').style.display=PV1(c)?'none':'';
+  $('cw-ch-nm').textContent=c.k==='b'?'Cerca':c.n;
+  $('cw-ch-inv').style.display=/[pbm]/.test(c.k)?'none':'';$('cw-bn').style.display=c.k==='b'?'':'none';$('cw-bn').setAttribute('aria-pressed',NZ3());$('cw-bp').style.display=PV1(c)?'none':'';
   $('cw-bi').style.display=c.k==='s'&&self.LanguageModel?'':'none';
   $('cw-lobby').classList.add('hid');$('cw-chat').classList.add('on');
   const g=$('cw-msgs');g.replaceChildren();
@@ -1115,6 +1165,7 @@ async function EN1(c){
   setView('msgs');
   if(c.m.length)c.v=Math.max(c.v,c.m[c.m.length-1].t);
   SV1();UI1();IA_UI1();SH1();
+  if(c.k==='b'){if(LS1('cw_z')===null)NZ5();else NZ2();}
   if(c.k==='z')await ZO1(c);
   else setTimeout(()=>{if(CU===c&&!c.m.some(m=>c.k!=='b'||m.me))c.y=SY1(c.k==='b'?'Los que se cruzan se van pasando estos mensajes, hasta 7 dias. Los puede leer cualquiera y no se pueden borrar de sus equipos':c.k==='m'?'Si ahora no esta cerca, otros se lo llevan cerrado, hasta 7 dias':c.k==='p'?(c.f==='b'?'Solo le llega si tiene bitchat abierto en la misma zona':'Le llega aunque no este conectado'):c.w?'Sin mensajes todavia. Si esperabas una conversacion, revisa la contrasena':'Sin mensajes todavia. Se guardan 30 dias para los que entren despues');},3000);
   if(CU!==c)return;
@@ -1457,14 +1508,15 @@ $('cw-share-send').onclick=()=>{
 $('cw-share-discard').onclick=SH2;
 
 const VW1=self.visualViewport,VP=()=>{
-  const s=$('cw-chat').style,f=CU&&innerWidth<=700;
+  const s=$('cw-chat').style,f=CU&&matchMedia('(max-width:700px),(pointer:coarse)').matches;
   s.height=f?VW1.height+'px':'';s.top=f?VW1.offsetTop+'px':'';
   if(f&&VW==='msgs'){const g=$('cw-msgs');if(g.scrollHeight-g.scrollTop-g.clientHeight<400)g.scrollTop=g.scrollHeight;}
 };
 if(VW1){VW1.addEventListener('resize',VP);VW1.addEventListener('scroll',VP);}
-const VI=()=>{if(!document.hidden){RV1();if(CU){if(CU.m.length)CU.v=Math.max(CU.v,CU.m[CU.m.length-1].t);PS1(CU);}}};
+const VI=()=>{if(NB)NB.v(!document.hidden);if(!document.hidden){RV1();NZ2();if(CU){if(CU.m.length)CU.v=Math.max(CU.v,CU.m[CU.m.length-1].t);PS1(CU);}}};
 document.addEventListener('visibilitychange',VI);
-window.addEventListener('online',RV1);
+const NB2=()=>{RV1();NB1();};
+window.addEventListener('online',NB2);
 function TD1(){
   if(FI)return;
   if(CU)LE1();
@@ -1475,7 +1527,7 @@ function TD1(){
   document.querySelectorAll('dialog.cw-dlg').forEach(d=>{if(d.open)d.close();});
   document.body.style.overflow='';
   document.removeEventListener('visibilitychange',VI);
-  window.removeEventListener('online',RV1);window.removeEventListener('beforeunload',BU1);
+  window.removeEventListener('online',NB2);window.removeEventListener('beforeunload',BU1);
   DOC.removeEventListener('contentState',HB);
   if(VW1){VW1.removeEventListener('resize',VP);VW1.removeEventListener('scroll',VP);}
   if(DQ)DQ.style.display=DQD||'';
