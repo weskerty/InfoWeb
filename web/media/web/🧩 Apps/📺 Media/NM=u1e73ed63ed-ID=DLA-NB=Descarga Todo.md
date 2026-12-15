@@ -669,7 +669,7 @@ def GO(q):
             raise m
         return 1
     if q['o'] == 'i':
-        for a in [{'player_client': ['android_vr'], 'player_skip': ['js']}, {}]['youtu' not in q['u'] or 'youtube.com' in CG():]:
+        for a in [{'player_client': ['android_vr'], 'player_skip': ['js']}, {}]['youtu' not in q['u'] or bool(q.get('v')) or 'youtube.com' in CG():]:
             try:
                 with YD({**OP(q), 'extract_flat': 'in_playlist', 'extractor_args': {'youtube': a}}) as y:
                     r = y.extract_info(q['u'], download=False)
@@ -682,7 +682,10 @@ def GO(q):
         F = r.get('formats') or [r]
         P = [f for f in F if f.get('vcodec') != 'none' and f.get('acodec') != 'none' and str(f.get('protocol')).startswith(('http', 'm3u8'))]
         A = [f for f in F if f.get('vcodec') == 'none' and f.get('acodec') not in (None, 'none') and f.get('protocol') == 'https']
-        return {**EN(r), 'x': (r.get('description') or '')[:2000], 'h': sorted({min(f['height'], f.get('width') or f['height']) for f in F if f.get('height')}), 'p': P[-1]['url'] if P else None, 'm': A[-1]['url'] if A else None, 'g': bool(r.get('direct'))}
+        S = [f for f in F if f.get('acodec') == 'none' and str(f.get('vcodec')).startswith('avc1') and f.get('protocol') == 'https' and (f.get('height') or 0) <= int(q.get('v') or 0)]
+        if q.get('v'):
+            A = [f for f in A if str(f.get('acodec')).startswith('mp4a')] or A
+        return {**EN(r), 'x': (r.get('description') or '')[:2000], 'h': sorted({min(f['height'], f.get('width') or f['height']) for f in F if f.get('height')}), 'p': P[-1]['url'] if P else None, 'm': A[-1]['url'] if A else None, 's': S[-1]['url'] if S else None, 'sh': S[-1].get('height') if S else None, 'g': bool(r.get('direct'))}
     class ET(yt_dlp.postprocessor.EmbedThumbnailPP):
         def run(self, i):
             try:
