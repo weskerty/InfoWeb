@@ -1136,7 +1136,12 @@ function LE1(){
   SV1();LB1();
 }
 $('cw-bk').onclick=()=>{if(history.state&&history.state.CW===TK)history.back();else LE1();};
-const HB=()=>{if(CU&&(!history.state||history.state.CW!==TK))LE1();};
+const HB=()=>{
+  if(!CU||history.state&&history.state.CW===TK)return;
+  const d=document.querySelectorAll('dialog.cw-dlg[open]');
+  if(!d.length||!window.__HS3)return LE1();
+  d.forEach(x=>x.close());window.__HS3('CW',TK);
+};
 DOC.addEventListener('contentState',HB);
 
 const IC=c=>c.k==='z'?'z-'+c.i:c.i;
