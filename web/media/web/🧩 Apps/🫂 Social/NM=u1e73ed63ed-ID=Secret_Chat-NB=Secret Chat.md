@@ -66,9 +66,6 @@ body.low-perf .cw-flash .cw-msg-b{animation:none}
 #cw-mi{flex:1;min-width:0;margin:0;padding:9px 13px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:18px;color:#fff;font-size:.9rem;outline:none;resize:none;max-height:110px;line-height:1.4}
 .cw-ibtn{border:none;background:rgba(255,255,255,.08);color:#fff;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:0}
 .cw-ibtn:is(.send,[aria-pressed=true]){background:var(--accent);color:#fff}
-.cw-net{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px}
-.cw-net span{flex:0 0 100%}
-.cw-net button{min-width:72px;padding:9px 20px;font-size:.85rem}
 .cw-bubble{display:flex;flex-direction:column;align-items:center;gap:6px;width:76px;cursor:pointer;background:none;border:none;font-family:inherit;padding:0}
 .cw-bubble-c{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;color:#111}
 .cw-bubble-n{font-size:.7rem;text-align:center;color:#fff;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -134,7 +131,7 @@ body:has(#cw-chat.on) :is(.NB1,.NB_HD,.cb-bl){display:none}
       <button id="cw-zp">Paraguay</button>
       <button id="cw-zm">📍 Mi zona</button>
       <button id="cw-za">🌎 Con gente ahora</button>
-      <button id="cw-zbt" style="display:none">📶 Cerca, sin internet</button>
+      <button id="cw-zbt" style="display:none">📶 Cerca</button>
     </div>
     <div class="cw-ls" id="cw-zl"></div>
     <div class="cw-nt">Compatible con la app bitchat. Las salas publicas las puede leer cualquiera.</div>
@@ -152,7 +149,6 @@ body:has(#cw-chat.on) :is(.NB1,.NB_HD,.cb-bl){display:none}
         <div id="cw-ch-nm"></div>
         <div id="cw-ch-sb"></div>
       </div>
-      <button class="cw-ibtn" id="cw-bn" title="Llevar Cerca tambien a internet" style="display:none">🌎</button>
       <button class="cw-ibtn" id="cw-ch-inv" title="Invitar">🔗</button>
       <button class="cw-ibtn" id="cw-bs" title="Voz de la IA" style="display:none">🔊</button>
       <button class="cw-ibtn" id="cw-bi" title="IA">🧠</button>
@@ -251,7 +247,7 @@ const LJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){ret
 const imgB=(b,c)=>{const i=mk('img',c),u=URL.createObjectURL(b);i.onload=i.onerror=()=>URL.revokeObjectURL(u);i.src=u;return i;};
 const dlBlob=(b,n)=>{const u=URL.createObjectURL(b),a=mk('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);};
 const SL=()=>import('/web/js/lib/Salas.js');
-const MK=c=>c.k==='b'||c.k==='m',PV1=c=>c.k==='p'||c.k==='m',BN='Cerca, sin internet';
+const MK=c=>c.k==='b'||c.k==='m',PV1=c=>c.k==='p'||c.k==='m';
 const BTC=()=>{try{return JSON.parse(__APP.cfg()).bt===1&&!!window.BT1;}catch(e){return false;}};
 const B64=b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s);};
 
@@ -261,7 +257,7 @@ if(DQ)DQ.style.display='none';
 let FI=false,WM=null,N=null,NP=null,SK=null,PK='',CU=null,TK=null,NK=LS1('cw_n')||'',BL={m:LJ('cw_bl',{}),has(p){const b=this.m[p];return !!b&&b[0]>NW();},sv(){for(const p in this.m)if(!this.has(p))delete this.m[p];LS2('cw_bl',JSON.stringify(this.m));}};
 const T0=NW();
 const CH=LJ('cw_l',[]).map(NC0);
-function NC0(c){return{v:0,...c,m:[],x:new Map(),d:new Map(),o:new Map()};}
+function NC0(c){return{v:0,...c,...(c.k==='b'?{n:'Cerca'}:{}),m:[],x:new Map(),d:new Map(),o:new Map()};}
 function SV1(){LS2('cw_l',JSON.stringify(CH.map(({k,i,n,w,f,v,z,a,j})=>({k,i,n,w,f,v,z,a,j}))));}
 
 const PL1=()=>PP||(PP=SL().then(s=>{S=s;PV=s.SL_PV;P=s.SL_R1({op:()=>{UI1();clearTimeout(PQ);PQ=setTimeout(()=>{if(!FI)PS1(CU);},600);},cl:UI1});}).catch(e=>{PP=null;throw e;}));
@@ -899,7 +895,6 @@ function MD1(p,n){
 }
 
 let ML=null,MP=null,NB=null,NBP=0,GT=0;
-const NZ3=()=>LS1('cw_z')==='1';
 function NB1(){
   if(!ML||NB||NBP||FI)return;
   NBP=1;
@@ -910,28 +905,14 @@ function NB1(){
     NB.v(!document.hidden);NZ2();
   }).catch(()=>{NBP=0;});
 }
-function NZ2(q){
-  if(!NB||!NZ3()||!navigator.geolocation||!q&&Date.now()-GT<6e5)return;
+function NZ2(){
+  if(!NB||!navigator.geolocation||Date.now()-GT<6e5||LS1('cw_z')!=='1'&&!(CU&&CU.k==='b'))return;
   GT=Date.now();
   navigator.geolocation.getCurrentPosition(p=>{
+    if(!NB)return;
     const a=p.coords.latitude,o=p.coords.longitude,l=[0,-1,1];
-    if(NB&&NZ3())NB.z(GE1(a,o,6),[...new Set(l.flatMap(y=>l.map(x=>GE1(a+y*180/32768,o+x*360/32768,6))))]);
-  },e=>{
-    GT=0;
-    if(e.code===1)NZ4('0');
-    if(q)showToast('Sin acceso a la ubicacion');
-  },{maximumAge:600000,timeout:20000});
-}
-function NZ4(v){
-  LS2('cw_z',v);$('cw-bn').setAttribute('aria-pressed',v==='1');
-  const d=$('cw-msgs').querySelector('.cw-net');if(d)d.remove();
-  if(v==='1'){NB1();NZ2(1);}else if(NB)NB.z(null);
-}
-$('cw-bn').onclick=()=>{const v=NZ3()?'0':'1';showToast(v==='1'?'La gente a ~1 km te lee tambien por internet':'Cerca queda solo por Bluetooth');NZ4(v);};
-function NZ5(){
-  const d=mk('div','cw-sys cw-net'),A=(t,v)=>{const b=mk('button','B',t);b.onclick=()=>NZ4(v);d.append(b);};
-  d.append(mk('span','','🌎 Llevar Cerca tambien a internet? Te lee la gente a ~1 km aunque no tenga Bluetooth. Usa tu ubicacion: esa zona queda a la vista en servidores publicos'));
-  A('Si','1');A('No','0');$('cw-msgs').append(d);
+    LS2('cw_z','1');NB.z(GE1(a,o,6),[...new Set(l.flatMap(y=>l.map(x=>GE1(a+y*180/32768,o+x*360/32768,6))))]);
+  },e=>{if(e.code===1)LS2('cw_z','');else GT=0;},{maximumAge:600000,timeout:20000});
 }
 function MB0(q){
   return MP||(MP=(async()=>{
@@ -1156,8 +1137,8 @@ async function EN1(c){
   CU=c;TK=Math.random();
   const s=h?window.__HS2:window.__HS3;if(s)s('CW',TK);
   UB1('ac');$('cw-si').value='';
-  $('cw-ch-nm').textContent=c.k==='b'?'Cerca':c.n;
-  $('cw-ch-inv').style.display=/[pbm]/.test(c.k)?'none':'';$('cw-bn').style.display=c.k==='b'?'':'none';$('cw-bn').setAttribute('aria-pressed',NZ3());$('cw-bp').style.display=PV1(c)?'none':'';
+  $('cw-ch-nm').textContent=c.n;
+  $('cw-ch-inv').style.display=/[pbm]/.test(c.k)?'none':'';$('cw-bp').style.display=PV1(c)?'none':'';
   $('cw-bi').style.display=c.k==='s'&&self.LanguageModel?'':'none';
   $('cw-lobby').classList.add('hid');$('cw-chat').classList.add('on');
   const g=$('cw-msgs');g.replaceChildren();
@@ -1165,9 +1146,9 @@ async function EN1(c){
   setView('msgs');
   if(c.m.length)c.v=Math.max(c.v,c.m[c.m.length-1].t);
   SV1();UI1();IA_UI1();SH1();
-  if(c.k==='b'){if(LS1('cw_z')===null)NZ5();else NZ2();}
+  if(c.k==='b')NZ2();
   if(c.k==='z')await ZO1(c);
-  else setTimeout(()=>{if(CU===c&&!c.m.some(m=>c.k!=='b'||m.me))c.y=SY1(c.k==='b'?'Los que se cruzan se van pasando estos mensajes, hasta 7 dias. Los puede leer cualquiera y no se pueden borrar de sus equipos':c.k==='m'?'Si ahora no esta cerca, otros se lo llevan cerrado, hasta 7 dias':c.k==='p'?(c.f==='b'?'Solo le llega si tiene bitchat abierto en la misma zona':'Le llega aunque no este conectado'):c.w?'Sin mensajes todavia. Si esperabas una conversacion, revisa la contrasena':'Sin mensajes todavia. Se guardan 30 dias para los que entren despues');},3000);
+  else setTimeout(()=>{if(CU===c&&(c.k==='b'||!c.m.length))c.y=SY1(c.k==='b'?'🌎 Te lee cualquiera que pase cerca y, por internet, la gente a ~1 km: tu zona queda a la vista. Los mensajes duran 7 dias y no se pueden borrar':c.k==='m'?'Si ahora no esta cerca, otros se lo llevan cerrado, hasta 7 dias':c.k==='p'?(c.f==='b'?'Solo le llega si tiene bitchat abierto en la misma zona':'Le llega aunque no este conectado'):c.w?'Sin mensajes todavia. Si esperabas una conversacion, revisa la contrasena':'Sin mensajes todavia. Se guardan 30 dias para los que entren despues');},3000);
   if(CU!==c)return;
   PS1(c);clearInterval(PI);
   PI=setInterval(()=>{if(!document.hidden)PS1(CU);OL1();},60000);
@@ -1269,7 +1250,7 @@ $('cw-za').onclick=async()=>{
   });
 };
 $('cw-si').oninput=LB1;
-$('cw-zbt').onclick=()=>NK1(()=>{let c=CH.find(x=>x.k==='b');if(!c){c=NC0({k:'b',i:'cerca',n:BN,v:NW()});CH.push(c);SV1();}EN1(c);});
+$('cw-zbt').onclick=()=>NK1(()=>{let c=CH.find(x=>x.k==='b');if(!c){c=NC0({k:'b',i:'cerca',v:NW()});CH.push(c);SV1();}EN1(c);});
 Promise.resolve(window.__AP1).then(()=>{if(FI||!BTC())return;$('cw-zbt').style.display='';if(navigator.onLine)import('/web/js/lib/Malla.js').catch(()=>{});});
 
 const SG=()=>{let s='sala-';for(const x of crypto.getRandomValues(new Uint32Array(10)))s+='abcdefghjkmnpqrstuvwxyz23456789'[x%31];return s;};
