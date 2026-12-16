@@ -1055,8 +1055,8 @@ async function UP1(f,x,P,j){
   LS2('cw_u',JSON.stringify(L));
   return L[K];
 }
-async function SF1(f,h){
-  const c=CU;if(!c)return;
+async function SF1(f,h,c=CU){
+  if(!c)return;
   if(MK(c)){
     try{await MB0();}catch(e){return BT9(e);}
     const s=SY1(h?'Enviando sticker...':'Enviando archivo...');
@@ -1465,28 +1465,31 @@ let SH=null;
 async function SH0(){
   try{
     const C={cacheName:'share-pending'},r=await caches.match('/__share_data',C);
-    const d=r&&Date.now()<=+r.headers.get('X-Expires')?await r.json():null,b=d&&d.files[0];
-    if(b)d.f=new File([await(await caches.match(b.key,C)).blob()],b.name,{type:b.type||'application/octet-stream'});
-    SH=d&&(d.f||d.text||d.url)?d:null;
+    const d=r&&Date.now()<=+r.headers.get('X-Expires')?await r.json():null;
+    if(d)d.f=await Promise.all(d.files.map(async b=>new File([await(await caches.match(b.key,C)).blob()],b.name,{type:b.type||'application/octet-stream'})));
+    SH=d&&(d.f.length||d.text||d.url)?d:null;
     $('cw-share-banner').style.display=SH?'block':'none';
     SH1();
   }catch(e){}
 }
 function SH1(){
   if(!SH||!CU)return;
-  $('cw-share-prompt-tx').textContent='Enviar "'+(SH.f?SH.f.name:SH.text||SH.url)+'" a este chat?';
+  $('cw-share-prompt-tx').textContent='Enviar '+(SH.f.length>1?SH.f.length+' archivos':'"'+(SH.f.length?SH.f[0].name:SH.text||SH.url)+'"')+' a este chat?';
   $('cw-share-prompt').style.display='flex';
 }
 function SH2(){
   SH=null;$('cw-share-banner').style.display=$('cw-share-prompt').style.display='none';
   return caches.delete('share-pending').catch(()=>{});
 }
-$('cw-share-send').onclick=()=>{
+$('cw-share-send').onclick=async()=>{
   if(!SH||!CU)return;
-  if(SH.f)SF1(SH.f);else SD1(CU,{x:cut([SH.text,SH.url].filter(Boolean).join(' '))});
+  const s=SH,c=CU;
   SH2();
+  if(!s.f.length)return SD1(c,{x:cut([s.text,s.url].filter(Boolean).join(' '))});
+  for(const f of s.f)await SF1(f,'',c);
 };
 $('cw-share-discard').onclick=SH2;
+const SHE=e=>{e.preventDefault();SH0();};
 
 const VW1=self.visualViewport,VP=()=>{
   const s=$('cw-chat').style,f=CU&&matchMedia('(max-width:700px),(pointer:coarse)').matches;
@@ -1510,6 +1513,7 @@ function TD1(){
   document.removeEventListener('visibilitychange',VI);
   window.removeEventListener('online',NB2);window.removeEventListener('beforeunload',BU1);
   DOC.removeEventListener('contentState',HB);
+  DOC.removeEventListener('compartido',SHE);
   if(VW1){VW1.removeEventListener('resize',VP);VW1.removeEventListener('scroll',VP);}
   if(DQ)DQ.style.display=DQD||'';
 }
@@ -1532,6 +1536,7 @@ function ST0(){
 }
 const LK=String(window.__AN1||'').trim();
 LB1();SH0();ST0();
+DOC.addEventListener('compartido',SHE);
 if(LK&&/^(npub1[a-z0-9]{58}|[A-Za-z0-9_-]{1,64})$/.test(LK))AD1(LK);
 }();
 </script>
