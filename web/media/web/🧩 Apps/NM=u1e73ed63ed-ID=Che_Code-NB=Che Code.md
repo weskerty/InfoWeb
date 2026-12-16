@@ -22,6 +22,7 @@
 const D=document.getElementById('CQ_D'),M=document.getElementById('CQ_M'),$=s=>D.querySelector(s),P='web/adjuntos/Che_Code/',TL='https://f-droid.org/packages/com.termux/';
 const AP=/CheAgana\//.test(navigator.userAgent),TM=AP&&JSON.parse(window.__APP?.cfg()||'{}').tm;
 const LN='echo "allow-external-apps = true" >> ~/.termux/termux.properties && termux-reload-settings';
+const PX='[ -f "$PREFIX/lib/libtermux-exec.so" ] && export LD_PRELOAD="$PREFIX/lib/libtermux-exec.so"\n';
 const EL=(t,x,f)=>{const e=document.createElement(t);if(t==='button'||t==='a')e.className='RD_B1';e.textContent=x;if(f)typeof f==='string'?(e.href=f,e.target='_blank',e.rel='noopener'):e.onclick=f;return e;};
 const CP=t=>async e=>{const b=e.currentTarget,x=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='✅ Copiado';}catch{b.textContent='Error Copiar';}setTimeout(()=>b.textContent=x,1500);};
 const MS=(...l)=>M.replaceChildren(...l.map(x=>typeof x==='string'?EL('div',x):x));
@@ -45,7 +46,7 @@ const EJ=(n,s)=>async e=>{
   try{
     const t=await TM1();
     if(t<2)throw new Error(t?'play':'termux');
-    const r=await TM1({n,s});
+    const r=await TM1({n,s:PX+s});
     MS(r.c?'⚠️ Termino con error '+r.c:'✅ Termino bien');
   }catch(x){(ER[x.message]||(()=>MS('Error Termux '+x.message)))();}
   b.disabled=false;
