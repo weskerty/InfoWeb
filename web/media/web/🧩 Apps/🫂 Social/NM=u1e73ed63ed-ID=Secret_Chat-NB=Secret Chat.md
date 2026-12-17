@@ -66,6 +66,9 @@ body.low-perf .cw-flash .cw-msg-b{animation:none}
 .cw-msg-b.cw-st{background:transparent!important;padding:0}
 
 #cw-iw{border-top:1px solid rgba(255,255,255,.1)}
+#cw-mu{display:none;overflow-y:auto;overscroll-behavior:contain;padding:14px 12px;height:var(--cw-h)}
+#cw-mu.on{display:block}
+#cw-mu.on~#cw-iw{display:none}
 #cw-sp,#cw-participants{display:none;overflow-y:auto;padding:16px 12px;flex-wrap:wrap;gap:12px;align-content:flex-start;height:var(--cw-h)}
 #cw-sp.on,#cw-participants.on{display:flex}
 .cw-sp-item{position:relative;width:64px;height:64px;border:none;background:rgba(255,255,255,.05);border-radius:var(--cw-r-sm);cursor:pointer;padding:0;overflow:hidden;flex-shrink:0}
@@ -114,7 +117,7 @@ dialog.cw-dlg h3{margin:0 0 4px;font-size:1rem;border:none!important;overflow:hi
 
 @media(max-width:700px),(pointer:coarse){
 #cw-chat.on{position:fixed;inset:0;z-index:5;background:rgb(10,16,13)}
-#cw-chat.on :is(#cw-msgs,#cw-sp,#cw-participants){flex:1;height:auto;min-height:0}
+#cw-chat.on :is(#cw-msgs,#cw-sp,#cw-participants,#cw-mu){flex:1;height:auto;min-height:0}
 #cw-ib{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
 #cw-ch-h{padding-top:calc(10px + env(safe-area-inset-top,0px))}
 body:has(#cw-chat.on){overflow:hidden}
@@ -161,6 +164,7 @@ body:has(#cw-chat.on) :is(.NB1,.NB_HD,.cb-bl){display:none}
         <div id="cw-ch-nm"></div>
         <div id="cw-ch-sb"></div>
       </div>
+      <button class="cw-ibtn" id="cw-mb" title="Muro de la zona">📝</button>
       <button class="cw-ibtn" id="cw-ch-inv" title="Invitar">🔗</button>
       <button class="cw-ibtn" id="cw-bs" title="Voz de la IA" style="display:none">🔊</button>
       <button class="cw-ibtn" id="cw-bi" title="IA">🧠</button>
@@ -177,6 +181,7 @@ body:has(#cw-chat.on) :is(.NB1,.NB_HD,.cb-bl){display:none}
     <div id="cw-msgs"></div>
     <div class="cw-sys" id="cw-iaw">IA escribiendo...</div>
     <div id="cw-participants"></div>
+    <div id="cw-mu"></div>
     <div id="cw-sp"></div>
     <input type="file" id="cw-sp-file" accept="image/webp,image/avif,image/*" style="display:none">
     <div id="cw-iw">
@@ -237,7 +242,7 @@ body:has(#cw-chat.on) :is(.NB1,.NB_HD,.cb-bl){display:none}
 <script>
 !function(){
 const HM=200,DOC=document.getElementById('content'),MX=4000,EV_X=10485760,SX=1048576,IA_COL='#38bdf8';
-const CD='https://cdn.jsdelivr.net/npm/',GH='https://cdn.jsdelivr.net/gh/permissionlesstech/';
+const CD='https://cdn.jsdelivr.net/npm/';
 let PV=[],P=null,S=null,PP=null;
 const COLS=['#e8a0a0','#e8c4a0','#a8d8a0','#a0c4e8','#c4a8e8','#e8a8d0','#a8dede','#e8e0a0'];
 const $=id=>document.getElementById(id);
@@ -259,6 +264,7 @@ const LJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){ret
 const imgB=(b,c)=>{const i=mk('img',c),u=URL.createObjectURL(b);i.onload=i.onerror=()=>URL.revokeObjectURL(u);i.src=u;return i;};
 const dlBlob=(b,n)=>{const u=URL.createObjectURL(b),a=mk('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);};
 const SL=()=>import('/web/js/lib/Salas.js');
+const ZM=import('/web/js/lib/Zonas.js').then(m=>{({GE1,GD1,ZC1,ZN2,ZP,ZV,ZN1}=m);ZR1=g=>m.ZR1(g,PV);});
 const MK=c=>c.k==='b'||c.k==='m',PV1=c=>c.k==='p'||c.k==='m';
 const BTC=()=>{try{return JSON.parse(__APP.cfg()).bt===1&&!!window.BT1;}catch(e){return false;}};
 const B64=b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s);};
@@ -285,37 +291,7 @@ function NL1(){
 
 const SB1=(i,u,f,c)=>P.s(i,u,f,c),UB1=i=>{if(P)P.x(i);},PB1=(v,u,f)=>P.p(v,u,f),RV1=()=>{if(P)P.v();};
 
-const B3='0123456789bcdefghjkmnpqrstuvwxyz';
-function GE1(a,o,n){
-  const A=[-90,90],O=[-180,180];let s='',e=1,v=0,k=0;
-  while(s.length<n){const r=e?O:A,x=e?o:a,m=(r[0]+r[1])/2,b=x>=m?1:0;v=v*2+b;r[b?0:1]=m;e^=1;if(++k===5){s+=B3[v];v=k=0;}}
-  return s;
-}
-function GD1(g){
-  const A=[-90,90],O=[-180,180];let e=1;
-  for(const c of g){const v=B3.indexOf(c);for(let k=4;k>=0;k--){const r=e?O:A;r[v>>k&1?0:1]=(r[0]+r[1])/2;e^=1;}}
-  return[(A[0]+A[1])/2,(O[0]+O[1])/2];
-}
-let ZL=null;
-function ZC1(){
-  return ZL||(ZL=Promise.all(['georelays@main/nostr_relays.csv','bitchat@main/relays/online_relays_gps.csv'].map(f=>fetch(GH+f).then(r=>r.ok?r.text():'').catch(()=>'').then(t=>t.split(/\r?\n/).map(l=>l.split(',')).filter(r=>r.length>2&&r[1]&&+r[1]===+r[1]).map(r=>[r[0].trim().replace(/^wss:\/\//,'').replace(/:443$/,'').replace(/\/$/,''),+r[1],+r[2]])))).then(l=>{if(!l[0].length&&!l[1].length)ZL=null;return l;}));
-}
-function ZN2(l,g,n){
-  const[a,o]=GD1(g),p=Math.PI/180,h=r=>Math.sin(p*(r[1]-a)/2)**2+Math.cos(p*a)*Math.cos(p*r[1])*Math.sin(p*(r[2]-o)/2)**2;
-  return l.map(r=>[h(r),r[0]]).sort((x,y)=>x[0]-y[0]).slice(0,n).map(r=>r[1]);
-}
-async function ZR1(g){const l=await ZC1(),s=[...new Set(l.flatMap(x=>ZN2(x,g,5)))];return s.length?s:PV;}
-
-const ZP={'6e':'Paraguay','6ex0':'Asuncion y Luque','6erp':'San Lorenzo, Lambare y alrededores','6g3n':'Ciudad del Este','6g0k':'Encarnacion','6g':'Este de Paraguay y sur de Brasil'};
-const ZK='2hTO 2jWS 2sPF 66CL 69AR 6cUY 6ePY 6gBR 6mPE 6pEC 6sBO 9fGT 9gMX d1CR d2CO d4HN d5BZ d6AW d7DO d9VE dbGF dcSR ddBB dePR dhCU dkBS dpCA drUS dtBM e6CV e9GN ebGH ecLR edSN eeMR efBF evMA eyPT ezES fgGL gbGG gcGB geIS ggFO k7NA kdLS keZA kqAO krCD ksZW ktZM kvMW kxRW kyTZ kzKE mhMG mjYT mkMU mpSC qqID qyTL r3AU rcNZ rqPG rsNC ruFJ rwSB rxNR ryTV s0CM s1NG s2CF s4NE s6TD s8SS scET sdSD sfDJ smLY snDZ spAD sqMT srIT stEG svIL swGR sxTR syLB szAM t0SO t8MV tcLK thSA tjKW tkPK tnIR tpAZ tqTM ttIN tuNP twAF txUZ u0FR u1NL u2AT u3DE u4NO u6SE u8UA u9BY ucRU udFI w2MY w4TH w6KH w7VN w8BN wcPW wdPH weHK whBD wsTW wxCN wyKR x4GU x9FM xbKI xcMH xnJP y2MN tdIN teIN tsIN 6fBR 6uBR 6vBR 7hBR 7jBR d3CO 9qUS 9vUS 9xUS dnUS djUS c2US';
-const ZV=['','Zona','Region','Zona','Provincia','Ciudad','Barrio','Cuadra','Edificio'];
-let DN=null;
-function ZN1(g){
-  if(ZP[g])return ZP[g];
-  const m=ZK.match(new RegExp('(?:^| )'+g.slice(0,2)+'([A-Z]{2})'));
-  if(g.length<2||!m)return'Zona '+g;
-  try{DN=DN||new Intl.DisplayNames(['es'],{type:'region'});return(g.length>2?(ZV[g.length]||'Zona')+' en ':'')+DN.of(m[1]);}catch(e){return'Zona '+g;}
-}
+let GE1,GD1,ZC1,ZN2,ZP={},ZV,ZN1,ZR1;
 
 let TT=null,TA=null;
 function showToast(m,a){
@@ -1320,8 +1296,17 @@ function setView(v){
   $('cw-msgs').classList.toggle('hid',v!=='msgs');
   if(v==='participants')RP1();
   if(v==='stickers')SK_R();
+  MW1(v==='muro');
   if(v==='msgs'){const g=$('cw-msgs');g.scrollTop=g.scrollHeight;}
 }
+let MW=null;
+function MW1(a){
+  const e=$('cw-mu'),c=CU;
+  e.classList.toggle('on',a);$('cw-mb').setAttribute('aria-pressed',a);
+  if(!a){if(MW){MW.then(m=>m&&m.fin());MW=null;}return;}
+  const w=MW=import('/web/js/lib/Muro.js').then(m=>w===MW&&!FI?m.MU1(e,{g:c.i,l:GP,P,N}):null,()=>{showToast('Error de conexion');return null;});
+}
+$('cw-mb').onclick=()=>setView(VW==='muro'?'msgs':'muro');
 $('cw-bp').onclick=()=>setView(VW==='participants'?'msgs':'participants');
 $('cw-be').onclick=()=>setView(VW==='stickers'?'msgs':'stickers');
 function RP1(){
@@ -1346,7 +1331,7 @@ async function EN1(c){
   const s=h?window.__HS2:window.__HS3;if(s)s('CW',TK);
   UB1('ac');$('cw-si').value='';
   $('cw-ch-nm').textContent=c.n;
-  $('cw-ch-inv').style.display=/[pbm]/.test(c.k)?'none':'';$('cw-bp').style.display=PV1(c)?'none':'';
+  $('cw-ch-inv').style.display=/[pbm]/.test(c.k)?'none':'';$('cw-bp').style.display=PV1(c)?'none':'';$('cw-mb').style.display=c.k==='z'?'':'none';
   $('cw-bi').style.display=c.k==='s'&&self.LanguageModel?'':'none';
   $('cw-lobby').classList.add('hid');$('cw-chat').classList.add('on');
   const g=$('cw-msgs');g.replaceChildren();
@@ -1367,7 +1352,7 @@ function LE1(){
   GR2(0);IA_OF1();
   if(self.speechSynthesis)speechSynthesis.cancel();
   if(c.k==='s')PS1(c,[['x','1']]);
-  UB1('zona');clearInterval(PI);
+  UB1('zona');clearInterval(PI);MW1(false);
   CU=null;c.o.clear();
   c.m.forEach(m=>{m.e=null;});
   if(c.k==='z'){c.m=[];c.x.clear();}
@@ -1744,8 +1729,11 @@ function ST0(){
   }).catch(()=>{SS=false;showToast('Error de conexion');});
 }
 const LK=String(window.__AN1||'').trim();
-LB1();SH0();ST0();
-DOC.addEventListener('compartido',SHE);
-if(LK&&/^(npub1[a-z0-9]{58}|[A-Za-z0-9_-]{1,64})$/.test(LK))AD1(LK);
+ZM.then(()=>{
+  if(FI)return;
+  LB1();SH0();ST0();
+  DOC.addEventListener('compartido',SHE);
+  if(LK&&/^(npub1[a-z0-9]{58}|[A-Za-z0-9_-]{1,64})$/.test(LK))AD1(LK);
+},()=>{if(!FI)showToast('Error de conexion');});
 }();
 </script>
