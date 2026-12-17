@@ -6,6 +6,7 @@
 #IN_T{justify-content:center}
 #IN_T>div>p{max-width:460px;margin:12px auto}
 .IN_2{font-size:.8rem;opacity:.8}
+#IL_1{display:block;max-width:460px;margin:12px auto;padding:12px;border-radius:12px;background:#000;overflow-x:auto;white-space:nowrap}
 </style>
 
 <div id="INS_W">
@@ -27,13 +28,19 @@
       <p class="IN_2">¿Windows dice que protegio tu PC? Toca Mas informacion y Ejecutar de todas formas: pasa con todo programa nuevo sin firma paga.</p>
       <p class="IN_2">Tambien se instala desde el navegador: en Chrome o Edge, toca el icono de instalar al final de la barra de direcciones. Recibe notificaciones.</p>
     </div>
-    <input type="radio" name="IN_T" id="IN_C"><label for="IN_C">🐧 Linux / Mac</label>
+    <input type="radio" name="IN_T" id="IN_C"><label for="IN_C">🐧 Linux</label>
     <div>
-      <p>En Chrome o Edge, toca el icono de instalar que aparece al final de la barra de direcciones. Ocupa casi nada y recibe notificaciones.</p>
+      <p id="IL_3" hidden>Ya estas usando la app ✅</p>
+      <p>Pega esta linea en una terminal, sin sudo:</p>
+      <code id="IL_1">curl -fsSL https://cheagana.com/linux.sh | bash</code>
+      <button id="IL_2" class="RD_B1">📋 Copiar</button>
+      <p>Descarga musica, videos, torrents y eMule, manda videos a tu TV y ejecuta los scripts de Che Code con un clic. Se instala en tu carpeta personal, despues se actualiza solo, arranca con el equipo y queda junto al reloj. PC de 64 bits.</p>
+      <p class="IN_2">Para borrarla: cheagana --borrar</p>
+      <p class="IN_2">Tambien se instala desde el navegador: en Chrome o Edge, toca el icono de instalar al final de la barra de direcciones. Recibe notificaciones.</p>
     </div>
-    <input type="radio" name="IN_T" id="IN_I"><label for="IN_I">🍎 iPhone</label>
+    <input type="radio" name="IN_T" id="IN_I"><label for="IN_I">🍎 iPhone / Mac</label>
     <div>
-      <p>En Safari: toca Compartir ⬆️ y despues Agregar a inicio. Ocupa casi nada y recibe notificaciones.</p>
+      <p>En Safari: toca Compartir ⬆️ y despues Agregar a inicio. En Mac, al Dock. Ocupa casi nada y recibe notificaciones.</p>
     </div>
   </div>
   <button id="PI" class="RD_B1" style="display:none">📲 Instalar desde aqui</button>
@@ -60,13 +67,15 @@
 <script>
 (function(){
   const u=navigator.userAgent,i=/iP(hone|od|ad)/.test(u);
-  const t=document.getElementById(i?'IN_I':/Android/.test(u)?'IN_A':/Windows/.test(u)?'IN_W':'IN_C');
+  const t=document.getElementById(i||/Mac OS/.test(u)?'IN_I':/Android/.test(u)?'IN_A':/Windows/.test(u)?'IN_W':'IN_C');
   t.checked=true;t.nextElementSibling.nextElementSibling.append(document.getElementById('PI'));
   document.getElementById('IA_2').href=window.__CFG.apk.u;
   document.getElementById('IC_2').href=window.__CFG.pc.u;
   const w=/CheAganaPC\//.test(u);
   document.getElementById('IA_3').hidden=!/CheAgana\//.test(u);
-  document.getElementById('IC_3').hidden=!w;
+  document.getElementById('IC_3').hidden=document.getElementById('IL_3').hidden=!w;
+  const b=document.getElementById('IL_2');
+  b.onclick=()=>navigator.clipboard.writeText(document.getElementById('IL_1').textContent).then(()=>b.textContent='✅ Copiado');
   if(w){document.getElementById('NT_W').style.display='none';return;}
 
   (async()=>{

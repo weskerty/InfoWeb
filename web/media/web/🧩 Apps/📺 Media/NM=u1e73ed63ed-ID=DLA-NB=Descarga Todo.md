@@ -29,7 +29,7 @@
 </style>
 <h2 class="NB_TT">⬇️ Descarga Todo</h2>
 <div id="DT_X" hidden>
-<p>😻 <b>Descarga Todo funciona en la app Che Agana, para Android y Windows.</b></p>
+<p>😻 <b>Descarga Todo funciona en la app Che Agana, para Android, Windows y Linux.</b></p>
 <p class="DT_N" id="DT_XT">Baja musica y videos de casi cualquier pagina, directo en tu equipo.</p>
 <div class="DT_T"><a class="RD_B1" id="DT_XA">📲 Abrir en la app</a><a class="RD_B1" href="#web/paginas/Install.html">⬇️ Descargar la app</a></div>
 </div>
@@ -200,7 +200,7 @@ DG.querySelector('[data-x]').onclick=()=>DG.close();
 DG.onclose=()=>{const t=VI;VI=null;t?.c?.cortar();$('DT_GM').replaceChildren();document.body.style.overflow='';if(!GONE&&t?.k&&history.state?.DT===t.k)history.back()};
 const CS=e=>{if(DG.open&&e.detail?.DT!==VI?.k)DG.close()};
 document.addEventListener('contentState',CS);
-document.addEventListener('contentUnload',()=>{GONE=1;G.d=()=>{};CT();if(DG.open)DG.close();document.removeEventListener('contentState',CS)},{once:true});
+document.addEventListener('contentUnload',()=>{GONE=1;G.d=()=>{};CT();if(DG.open)DG.close();document.removeEventListener('contentState',CS);document.removeEventListener('compartido',SE)},{once:true});
 
 const KD=$('DT_K'),KT=$('DT_KT'),KE=m=>{$('DT_KE').textContent=m};
 const KC=async c=>{
@@ -226,7 +226,7 @@ if(AP.am===2&&!G.a){
     for(const e of l)if(![...G.J.values()].some(j=>j.s==='on'&&h(j.q.u)===h(e.u)))BJ({u:e.u,k:'v',g:1},e.t);
   }).catch(()=>{});
 }
-(async()=>{
+const SH=async()=>{
   try{
     const C={cacheName:'share-pending'},r=await caches.match('/__share_data',C);
     if(!r||Date.now()>+r.headers.get('X-Expires'))return;
@@ -235,7 +235,9 @@ if(AP.am===2&&!G.a){
     await caches.delete('share-pending');
     if(!GONE){$('DT_Q').value=u[0];IN(u[0])}
   }catch{}
-})();
+},SE=e=>{e.preventDefault();SH()};
+SH();
+document.addEventListener('compartido',SE);
 })();
 </script>
 
