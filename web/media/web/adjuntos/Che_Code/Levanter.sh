@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Instala Levanter, un bot para WhatsApp, y lo deja iniciado.
-# Funciona en Termux, Debian, Ubuntu y Arch Linux.
+# Funciona en Windows, Termux, Debian, Ubuntu y Arch Linux.
 # Si ya lo tenes, lo actualiza y conserva tu configuracion.
 
 main() {
@@ -20,15 +20,16 @@ ask() {
   printf -v "$__var" '%s' "$__ans"
 }
 
-case "${PREFIX:-}" in
+case "${PREFIX:-}$(uname -s)" in
   *com.termux*) S=termux ;;
+  *MINGW*|*MSYS*) S=win ;;
   *) if command -v apt-get >/dev/null; then S=apt
      elif command -v pacman >/dev/null; then S=pacman
-     else die "Sistema sin soporte: hace falta Termux, apt o pacman."; fi ;;
+     else die "Sistema sin soporte: hace falta Windows, Termux, apt o pacman."; fi ;;
 esac
 
 root() {
-  if [ "$(id -u)" = 0 ]; then "$@"
+  if [ $S = win ] || [ "$(id -u)" = 0 ]; then "$@"
   elif command -v sudo >/dev/null; then sudo "$@"
   else die "Falta sudo. Instalalo o corre esto como root."; fi
 }
@@ -94,6 +95,24 @@ dep_pacman() {
   node_ok || die "Levanter necesita Node.js 20 o mas nuevo."
 }
 
+ruta_win() {
+  PATH="$PATH:$(cygpath -p -u "$(powershell -NoProfile -c "[Environment]::GetEnvironmentVariable('Path','Machine')+';'+[Environment]::GetEnvironmentVariable('Path','User')" | tr -d '\r')")"
+}
+
+wg() {
+  winget install -e --id "$1" --silent --disable-interactivity --accept-source-agreements --accept-package-agreements </dev/null
+  ruta_win
+}
+
+dep_win() {
+  say "Instalando dependencias..."
+  ruta_win
+  command -v ffmpeg >/dev/null || wg Gyan.FFmpeg
+  command -v ffmpeg >/dev/null || die "Fallo la instalacion de FFmpeg."
+  node_ok || wg OpenJS.NodeJS.LTS
+  node_ok || die "Fallo la instalacion de Node.js."
+}
+
 echo -e "${C}┌─────────────────────────────────┐${N}"
 echo -e "${C}│ 🚀 Levanter Installer           │${N}"
 echo -e "${C}└─────────────────────────────────┘${N}"
@@ -102,6 +121,11 @@ echo -e "${C}└─────────────────────�
 
 dep_$S
 command -v yarn >/dev/null || root npm install -g yarn </dev/null || die "Fallo la instalacion de yarn."
+if [ $S = win ]; then
+  ruta_win
+  yarn() { yarn.cmd "$@"; }
+  yarn config set network-concurrency 1 </dev/null >/dev/null
+fi
 
 say "Descargando Levanter..."
 if [ -d "$D/.git" ]; then
