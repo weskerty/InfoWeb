@@ -275,8 +275,8 @@ const KE1=()=>{let k=LS1('cw_k');if(!IH.test(k||'')){k=HX(RB(32));LS2('cw_k',k);
 const PL1=()=>PP||(PP=Promise.all([SL(),ZM]).then(async([s])=>{
   S=s;PV=s.SL_PV;
   const op=n=>{UI1();if(!n)return;clearTimeout(PQ);PQ=setTimeout(()=>{if(!FI)PS1(CU);},600);};
-  if(!AG.mo){P=s.SL_R1({op:()=>op(1),cl:()=>op(0)});return;}
   await window.__AP1;
+  if(!AG.mo||!window.MO1){P=s.SL_R1({op:()=>op(1),cl:()=>op(0)});return;}
   MO=await window.MO1({op,m:MV1,s:()=>({k:KE1(),n:NK,l:CL1(),bl:BL.m,r:RU}),b:l=>{
     ML=l;
     const c=CH.find(x=>x.k==='b');if(c&&ML)c.o=new Map(ML.pr().map(p=>[p.k,{t:NW(),n:p.n,f:1}]));
@@ -944,9 +944,10 @@ function NZ2(){
 async function MB0(){
   if(!AG.mo)throw new Error(window.__APP?'v':'n');
   await PL1();
+  if(!MO)throw new Error('a');
   if(!ML)await MO.mb();
 }
-const BT9=e=>showToast({v:'Actualiza la app para usar Cerca',p:'Sin permiso de Bluetooth',o:'Bluetooth apagado',u:'Prende la ubicacion para usar Bluetooth',n:'Este equipo no tiene Bluetooth'}[e&&e.message]||'Error Bluetooth');
+const BT9=e=>showToast({v:'Actualiza la app para usar Cerca',a:'Cierra y abre la app para usar Cerca',p:'Sin permiso de Bluetooth',o:'Bluetooth apagado',u:'Prende la ubicacion para usar Bluetooth',n:'Este equipo no tiene Bluetooth'}[e&&e.message]||'Error Bluetooth');
 const VO=new Map();
 const VO2=(c,m)=>{c.x.delete(m.i);c.m.splice(c.m.indexOf(m),1);if(m.e)m.e.remove();};
 function VO1(d){
