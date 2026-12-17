@@ -29,7 +29,7 @@
 <script>
 (()=>{
 const D=document.getElementById('CQ_D'),M=document.getElementById('CQ_M'),W=document.getElementById('CQ_S2'),$=s=>D.querySelector(s),P='web/adjuntos/Che_Code/',RX=/ID=(\w+)-NB=(.+)\.\w+$/,TL='https://f-droid.org/packages/com.termux/';
-const AP=/CheAgana\//.test(navigator.userAgent),TM=AP&&JSON.parse(window.__APP?.cfg()||'{}').tm;
+const AP=/CheAgana\//.test(navigator.userAgent),TM=AP&&JSON.parse(window.__APP?.cfg()||'{}').tm,WV=/CheAganaPC\//.test(navigator.userAgent)&&window.chrome?.webview;
 const LN='echo "allow-external-apps = true" >> ~/.termux/termux.properties && termux-reload-settings';
 const PX='[ -f "$PREFIX/lib/libtermux-exec.so" ] && export LD_PRELOAD="$PREFIX/lib/libtermux-exec.so"\n';
 const EL=(t,x,f)=>{const e=document.createElement(t);if(t==='button'||t==='a')e.className='RD_B1';e.textContent=x;if(f)typeof f==='string'?(e.href=f,e.target='_blank',e.rel='noopener'):e.onclick=f;return e;};
@@ -66,6 +66,16 @@ const EJ=(n,s)=>async e=>{
   }catch(x){(ER[x.message]||(()=>MS('Error Termux '+x.message)))();}
   b.disabled=false;
 };
+const EP=(n,s)=>async e=>{
+  const b=e.currentTarget,i=crypto.randomUUID();
+  b.disabled=true;MS();
+  const r=await new Promise(ok=>{
+    const f=m=>{if(m.data.i!==i)return;WV.removeEventListener('message',f);ok(m.data.r);};
+    WV.addEventListener('message',f);WV.postMessage({i,n,s});
+  });
+  if(r!=='cancelado')MS(r==='ok'?'✅ Sigue en la ventana que se abrio.':'Error Windows '+r);
+  b.disabled=false;
+};
 const AB=async(i,n)=>{
   const B=$('.CQ_B'),u=P+i+'.sh';
   $('h2').textContent=n;$('p').textContent='Cargando...';$('pre').textContent='';$('details').open=false;B.replaceChildren();MS();
@@ -74,7 +84,7 @@ const AB=async(i,n)=>{
     const s=await LS(u);
     $('p').textContent=DS(s);
     $('pre').textContent=s;
-    B.append(TM?EL('button','▶️ Ejecutar',EJ(n,s)):EL('button','📋 Copiar comando',CP(()=>CM(u))));
+    B.append(TM||WV?EL('button','▶️ Ejecutar',(TM?EJ:EP)(n,s)):EL('button','📋 Copiar comando',CP(()=>CM(u))));
     if(!AP&&/Android/.test(navigator.userAgent)){const a=EL('a','📲 Con la app se ejecuta con un toque','#web/paginas/Install.html');a.target='';a.onclick=()=>D.close();B.append(a);}
     if(AP&&!TM)MS('Actualiza la app para ejecutarlo directo.',EL('a','⬇️ Actualizar',window.__CFG.apk.u));
   }catch(x){$('p').textContent='Error Script '+x.message;}
@@ -125,7 +135,7 @@ const IA=async()=>{
 };
 $('[data-x]').onclick=()=>D.close();
 W.checked=/Windows/.test(navigator.userAgent);
-document.getElementById('CQ_S').hidden=!!TM;
+document.getElementById('CQ_S').hidden=!!(TM||WV);
 document.getElementById('CQ_G').addEventListener('click',e=>{
   const a=e.target.closest('a.gallery-item'),m=a&&RX.exec(decodeURIComponent(a.getAttribute('href')));
   if(!m)return;

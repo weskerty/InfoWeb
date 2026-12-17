@@ -21,6 +21,7 @@
     </div>
     <input type="radio" name="IN_T" id="IN_C"><label for="IN_C">💻 PC</label>
     <div>
+      <p id="IC_3" hidden>Ya estas usando la app ✅</p>
       <p>Windows, Linux y Mac: en Chrome o Edge, toca el icono de instalar que aparece al final de la barra de direcciones. Ocupa casi nada y recibe notificaciones.</p>
     </div>
     <input type="radio" name="IN_T" id="IN_I"><label for="IN_I">🍎 iPhone</label>
@@ -54,8 +55,11 @@
   const u=navigator.userAgent,i=/iP(hone|od|ad)/.test(u);
   const t=document.getElementById(i?'IN_I':/Android/.test(u)?'IN_A':'IN_C');
   t.checked=true;t.nextElementSibling.nextElementSibling.append(document.getElementById('PI'));
-  if(/CheAgana\//.test(u))document.getElementById('IA_3').hidden=false;
   document.getElementById('IA_2').href=window.__CFG.apk.u;
+  const w=/CheAganaPC\//.test(u);
+  document.getElementById('IA_3').hidden=!/CheAgana\//.test(u);
+  document.getElementById('IC_3').hidden=!w;
+  if(w){document.getElementById('NT_W').style.display='none';return;}
 
   (async()=>{
     if(!window.PS1)await new Promise(r=>{const s=document.createElement('script');s.src='web/js/lib/Push.js';s.onload=s.onerror=r;document.head.appendChild(s)});
