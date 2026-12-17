@@ -73,7 +73,7 @@
   document.getElementById('IC_2').href=window.__CFG.pc.u;
   const w=/CheAganaPC\//.test(u);
   document.getElementById('IA_3').hidden=!/CheAgana\//.test(u);
-  document.getElementById('IC_3').hidden=document.getElementById('IL_3').hidden=!w;
+  for(const [k,v] of [['IC_3',/Windows/.test(u)],['IL_3',!/Windows/.test(u)]])document.getElementById(k).hidden=!w||!v;
   const b=document.getElementById('IL_2');
   b.onclick=()=>navigator.clipboard.writeText(document.getElementById('IL_1').textContent).then(()=>b.textContent='✅ Copiado');
   if(w){document.getElementById('NT_W').style.display='none';return;}
