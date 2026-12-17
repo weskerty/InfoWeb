@@ -3,25 +3,32 @@
 .app-btn{margin:10px auto 0;padding:8px 18px;border-radius:20px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);font-size:.78rem;letter-spacing:.05em;cursor:pointer;transition:background .2s,transform .15s}
 .app-btn:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
 .app-btn:disabled{opacity:.5;cursor:default;transform:none}
-.IN_1{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-.IN_1>div{flex:1 1 220px;max-width:320px}
-.IN_1>div:has(>#PI[style*=none]){display:none}
+#IN_T{justify-content:center}
+#IN_T>div>p{max-width:460px;margin:12px auto}
 .IN_2{font-size:.8rem;opacity:.8}
 </style>
 
 <div id="INS_W">
   <h2>Instalar Aplicacion</h2>
   <p>Al instalar como aplicacion gastas menos saldo al navegar por aqui, carga mas rapido y tienes casi todo disponible incluso sin conexion. Util si tienes datos limitados para no gastar saldo innecesariamente.</p>
-  <div class="IN_1">
-    <div id="IA_1">
-      <a id="IA_2" class="RD_B1 GL_C" target="_blank" rel="noopener">🤖 Descargar APK</a>
-      <p>Para Android. Descarga musica y videos, y carga stickers con sonido a tu WhatsApp. Todavia no recibe notificaciones.</p>
-    </div>
+  <div class="TB1" id="IN_T">
+    <input type="radio" name="IN_T" id="IN_A"><label for="IN_A">🤖 Android</label>
     <div>
-      <button id="PI" class="RD_B1" style="display:none">📲 Instalar PWA</button>
-      <p>Se instala desde el navegador, ocupa casi nada y recibe notificaciones.</p>
+      <p id="IA_3" hidden>Ya estas usando la app ✅</p>
+      <a id="IA_2" class="RD_B1 GL_C" target="_blank" rel="noopener">🤖 Descargar APK</a>
+      <p>Descarga musica y videos, carga stickers con sonido a tu WhatsApp y ejecuta los scripts de Che Code en Termux. Una vez al dia avisa las novedades.</p>
+      <p class="IN_2">Tambien se instala desde el navegador: en Chrome, menu ⋮ y Agregar a la pantalla principal. Ocupa casi nada y recibe notificaciones.</p>
+    </div>
+    <input type="radio" name="IN_T" id="IN_C"><label for="IN_C">💻 PC</label>
+    <div>
+      <p>Windows, Linux y Mac: en Chrome o Edge, toca el icono de instalar que aparece al final de la barra de direcciones. Ocupa casi nada y recibe notificaciones.</p>
+    </div>
+    <input type="radio" name="IN_T" id="IN_I"><label for="IN_I">🍎 iPhone</label>
+    <div>
+      <p>En Safari: toca Compartir ⬆️ y despues Agregar a inicio. Ocupa casi nada y recibe notificaciones.</p>
     </div>
   </div>
+  <button id="PI" class="RD_B1" style="display:none">📲 Instalar desde aqui</button>
   <h3 style="display:flex;justify-content:center;">⬆️ Pruebalo ⬆️</h3>
   <p>y si no te gusta se desinstala como cualquier otra app 🤗</p>
   <div style="display:flex;justify-content:center;">
@@ -45,8 +52,9 @@
 <script>
 (function(){
   const u=navigator.userAgent,i=/iP(hone|od|ad)/.test(u);
-  if(/CheAgana\//.test(u))document.getElementById('INS_W').hidden=true;
-  if(i)document.getElementById('IA_1').hidden=true;
+  const t=document.getElementById(i?'IN_I':/Android/.test(u)?'IN_A':'IN_C');
+  t.checked=true;t.nextElementSibling.nextElementSibling.append(document.getElementById('PI'));
+  if(/CheAgana\//.test(u))document.getElementById('IA_3').hidden=false;
   document.getElementById('IA_2').href=window.__CFG.apk.u;
 
   (async()=>{

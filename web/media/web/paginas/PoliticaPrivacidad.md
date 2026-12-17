@@ -40,6 +40,19 @@ Despues de ese primer toque la web recuerda tu eleccion y abre los comentarios s
 ---
 
 <details>
+  <summary style="font-size: 1.5em; font-weight: bold;">🤖 Ayudante con IA</summary>
+
+El buscador de [Che Code](web/🧩 Apps/NM=u1e73ed63ed-ID=Che_Code-NB=Che Code.html) puede usar la IA de tu propio equipo: la del navegador (Chrome) o Gemini Nano en algunos celulares con nuestra app. Lo que escribis se procesa ahi mismo, no llega a nosotros.
+
+En la app viene apagado. Si lo activas en [Configuracion](web/paginas/config.html), el componente de Google (ML Kit) puede contactar a Google para actualizarse y enviarle metricas de uso, como velocidad y errores, no el texto. Mas detalles en las [condiciones de ML Kit ↗️](https://developers.google.com/ml-kit/terms).
+
+</details>
+
+</br>
+
+---
+
+<details>
   <summary style="font-size: 1.5em; font-weight: bold;">📢 Publicidad</summary>
 
 La publicidad que ves, te rastrea a donde vayas, a cada pagina que visitas para armar anuncios "que te gusten". Hoy esta web no anuncios, pero para evitar un poco este rastre debes ir a desactivar los anuncios personalizados en [Mi Centro de Anuncios de Google ↗️](https://myadcenter.google.com), y los de otros proveedores en [aboutads.info ↗️](https://www.aboutads.info).
