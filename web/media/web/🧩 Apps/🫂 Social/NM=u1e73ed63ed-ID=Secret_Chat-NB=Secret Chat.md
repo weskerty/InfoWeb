@@ -241,9 +241,10 @@ body:has(#cw-chat.on) :is(.NB1,.NB_HD,.cb-bl){display:none}
 
 <script>
 !function(){
-const HM=200,DOC=document.getElementById('content'),MX=4000,EV_X=10485760,SX=1048576,IA_COL='#38bdf8';
+if(window.__CW)return window.__CW.v();
+const H0=document.currentScript.closest('#CW0'),HM=200,DOC=document.getElementById('content'),RT=[...(H0||DOC).children],RU=H0?H0.dataset.r:decodeURI(window.__RUTA||''),MX=4000,EV_X=10485760,SX=1048576,IA_COL='#38bdf8';
 const CD='https://cdn.jsdelivr.net/npm/';
-let PV=[],P=null,S=null,PP=null;
+let PV=[],P=null,S=null,PP=null,AW=!!H0,AO=null,AN=null,AE=null;
 const COLS=['#e8a0a0','#e8c4a0','#a8d8a0','#a0c4e8','#c4a8e8','#e8a8d0','#a8dede','#e8e0a0'];
 const $=id=>document.getElementById(id);
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
@@ -270,7 +271,7 @@ const BTC=()=>{try{return JSON.parse(__APP.cfg()).bt===1&&!!window.BT1;}catch(e)
 const B64=b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s);};
 
 const DQ=$('disqus-container'),DQD=DQ&&DQ.style.display;
-if(DQ)DQ.style.display='none';
+if(DQ&&!AW)DQ.style.display='none';
 
 let FI=false,WM=null,N=null,NP=null,SK=null,PK='',CU=null,TK=null,NK=LS1('cw_n')||'',BL={m:LJ('cw_bl',{}),has(p){const b=this.m[p];return !!b&&b[0]>NW();},sv(){for(const p in this.m)if(!this.has(p))delete this.m[p];LS2('cw_bl',JSON.stringify(this.m));}};
 const T0=NW();
@@ -294,7 +295,16 @@ const SB1=(i,u,f,c)=>P.s(i,u,f,c),UB1=i=>{if(P)P.x(i);},PB1=(v,u,f)=>P.p(v,u,f),
 let GE1,GD1,ZC1,ZN2,ZP={},ZV,ZN1,ZR1;
 
 let TT=null,TA=null;
+function AT1(m,a){
+  if(document.hidden){AN=[m,a];return;}
+  AN=null;if(AE)AE.remove();
+  const b=AE=mk('button','',m);b.type='button';b.setAttribute('role','status');
+  b.style.cssText='position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:9998;max-width:min(420px,calc(100vw - 32px));padding:12px 18px;background:#20201f;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.5);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block';
+  b.onclick=()=>{b.remove();AO=a;location.hash='#'+RU;};
+  document.body.append(b);setTimeout(()=>b.remove(),8000);
+}
 function showToast(m,a){
+  if(AW)return;
   const t=$('cw-toast');t.textContent=m;TA=a||null;t.classList.add('show');
   clearTimeout(TT);TT=setTimeout(()=>t.classList.remove('show'),4000);
 }
@@ -421,7 +431,8 @@ function MI1(c,m){
     if(IA1.on&&m.t>=IA1.t&&!m.a)IA_F1(m);
     if(nv&&m.a)IA_V1(m.x);
   }else if(nv&&(m.r||m.t>c.v)){
-    showToast((PV1(c)?'':c.n+' · ')+m.n+': '+PM(m),()=>NK1(()=>EN1(c)));
+    const t=(PV1(c)?'':c.n+' · ')+m.n+': '+cut(PM(m),160),f=()=>NK1(()=>EN1(c));
+    if(!AW)showToast(t,f);else if(!/^[zb]$/.test(c.k)||MN1(m))AT1('💬 '+t,f);
   }
   if(nv&&!m.a)SO1(c,m);
   if(c===CU)RD1(c);
@@ -1363,7 +1374,7 @@ function LE1(){
 }
 $('cw-bk').onclick=()=>{if(history.state&&history.state.CW===TK)history.back();else LE1();};
 const HB=()=>{
-  if(!CU||history.state&&history.state.CW===TK)return;
+  if(AW||!CU||history.state&&history.state.CW===TK)return;
   const d=document.querySelectorAll('dialog.cw-dlg[open]');
   if(!d.length||!window.__HS3)return LE1();
   d.forEach(x=>x.close());window.__HS3('CW',TK);
@@ -1683,7 +1694,7 @@ $('cw-share-send').onclick=async()=>{
   for(const f of s.f)await SF1(f,'',c);
 };
 $('cw-share-discard').onclick=SH2;
-const SHE=e=>{e.preventDefault();SH0();};
+const SHE=e=>{if(AW)return;e.preventDefault();SH0();};
 
 const VW1=self.visualViewport,VP=()=>{
   const s=$('cw-chat').style,f=CU&&matchMedia('(max-width:700px),(pointer:coarse)').matches;
@@ -1691,14 +1702,14 @@ const VW1=self.visualViewport,VP=()=>{
   if(f&&VW==='msgs'){const g=$('cw-msgs');if(g.scrollHeight-g.scrollTop-g.clientHeight<400)g.scrollTop=g.scrollHeight;}
 };
 if(VW1){VW1.addEventListener('resize',VP);VW1.addEventListener('scroll',VP);}
-const VI=()=>{if(NB)NB.v(!document.hidden);if(!document.hidden){RV1();NZ2();if(CU){if(CU.m.length)CU.v=Math.max(CU.v,CU.m[CU.m.length-1].t);RD1(CU);PS1(CU);}}};
+const VI=()=>{if(AN&&AW&&!document.hidden)AT1(...AN);if(NB)NB.v(!document.hidden);if(!document.hidden){RV1();NZ2();if(CU){if(CU.m.length)CU.v=Math.max(CU.v,CU.m[CU.m.length-1].t);RD1(CU);PS1(CU);}}};
 document.addEventListener('visibilitychange',VI);
 const NB2=()=>{RV1();NB1();};
 window.addEventListener('online',NB2);
 function TD1(){
   if(FI)return;
   if(CU)LE1();
-  FI=true;QX2();clearTimeout(LU);SV1();
+  FI=true;window.__CW=null;DOC.removeEventListener('contentUnload',UN1);QX2();clearTimeout(LU);SV1();
   clearInterval(WI);BT0();if(LW&&LW.release)LW.release();if(WT)WT.then(w=>w.destroy()).catch(()=>{});
   HC2('0');
   if(P)P.fin();
@@ -1711,7 +1722,25 @@ function TD1(){
   if(VW1){VW1.removeEventListener('resize',VP);VW1.removeEventListener('scroll',VP);}
   if(DQ)DQ.style.display=DQD||'';
 }
-DOC.addEventListener('contentUnload',TD1,{once:true});
+function UN1(){
+  if(FI||AW)return;
+  if(!window.__CW||!NK)return TD1();
+  if(CU)LE1();
+  QX2();document.querySelectorAll('dialog.cw-dlg[open]').forEach(d=>d.close());
+  document.body.style.overflow='';
+  if(DQ)DQ.style.display=DQD||'';
+  AW=true;SH=null;
+  const h=mk('div');h.id='CW0';h.hidden=true;h.append(...RT);document.body.append(h);
+}
+let LK='';
+const LK1=()=>{LK=String(window.__AN1||'').trim();if(/^(npub1[a-z0-9]{58}|[A-Za-z0-9_-]{1,64})$/.test(LK))AD1(LK);};
+if(window.__APP)window.__CW={v(){
+  const h=$('CW0');AW=false;DOC.replaceChildren(...RT);if(h)h.remove();if(AE)AE.remove();
+  if(DQ)DQ.style.display='none';
+  const f=AO;AO=AN=null;
+  ZM.then(()=>{if(FI||AW)return;LB1();SH0();ST0();setTimeout(f||LK1,60);},()=>{});
+}};
+DOC.addEventListener('contentUnload',UN1);
 const BU1=e=>{if(AC)e.preventDefault();},PH1=e=>{if(!e.persisted)TD1();};
 window.addEventListener('beforeunload',BU1);window.addEventListener('pagehide',PH1);
 
@@ -1728,12 +1757,11 @@ function ST0(){
     CH.filter(c=>c.k==='s').forEach(c=>RO1(c).catch(()=>{}));
   }).catch(()=>{SS=false;showToast('Error de conexion');});
 }
-const LK=String(window.__AN1||'').trim();
 ZM.then(()=>{
   if(FI)return;
-  LB1();SH0();ST0();
+  LB1();ST0();
   DOC.addEventListener('compartido',SHE);
-  if(LK&&/^(npub1[a-z0-9]{58}|[A-Za-z0-9_-]{1,64})$/.test(LK))AD1(LK);
+  if(!AW){SH0();LK1();}
 },()=>{if(!FI)showToast('Error de conexion');});
 }();
 </script>
