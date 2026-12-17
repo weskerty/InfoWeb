@@ -39,9 +39,11 @@ Antes Samsung dejaba desbloquear el sistema en gran parte del mundo. Con One UI 
 Telefonos de hace mas de una decada que si permitian cambiar el sistema siguen en uso. Ejemplo: el Galaxy S2, de 2011, que la comunidad llevo hasta Android 11 con ROMs no oficiales como LineageOS.
 @end
 
-Incluso el iPhone 8 se le puede poner la ultima version de Android
+Incluso el iPhone 8 y X se le puede poner la ultima version iOS o directamente meterle Android
 ![image](web/adjuntos/HackeoMasivo_InstagramWhatsApp/imagemxmcby03.webp)
 https://github.com/lkjhgcffo/iphone-android
+
+https://www.reddit.com/r/jailbreak/comments/1yn395n/i_got_ios_27_running_on_the_iphone_x/
 
 
 Hace falta regulacion, pero mientras tanto elige equipos que al menos permitan desbloquear el bootloader e instalar otro sistema.
