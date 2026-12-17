@@ -460,13 +460,50 @@ def AD(q):
         time.sleep(2)
 
 
-def TD(q):
+def BT(u, *a):
     try:
         t = ur.urlopen('https://cdn.jsdelivr.net/gh/ngosang/trackerslist@master/trackers_best.txt', timeout=8).read().decode().split()
     except OSError:
         t = []
+    return sp.Popen([os.environ['CA_BIN'] + '/aria2c', '-d', 'bt', '--file-allocation=none', '--async-dns=false', '--summary-interval=1', '--console-log-level=error', '--enable-color=false', '--human-readable=false', f'--dht-file-path={H}/dht.dat', '--bt-tracker=' + ','.join(t), '--ca-certificate=' + os.environ['SSL_CERT_FILE'], *a, u], stdout=sp.PIPE, stderr=sp.STDOUT, text=True, errors='replace')
+
+
+def BC(b, i=0):
+    c = b[i:i + 1]
+    if c == b'i':
+        j = b.index(b'e', i)
+        return int(b[i + 1:j]), j + 1
+    if c in (b'l', b'd'):
+        L = []
+        i += 1
+        while b[i:i + 1] != b'e':
+            x, i = BC(b, i)
+            L.append(x)
+        return (L if c == b'l' else dict(zip(L[::2], L[1::2]))), i + 1
+    j = b.index(b':', i)
+    n = j + 1 + int(b[i:j])
+    return b[j + 1:n], n
+
+
+def TI(q):
+    os.makedirs('bt', exist_ok=True)
+    BT(q['u'], '--bt-metadata-only=true', '--bt-save-metadata=true', '--bt-stop-timeout=40').communicate()
+    F = glob.glob('bt/*.torrent')
+    if not F:
+        raise Exception('sin fuentes')
+    with open(F[0], 'rb') as f:
+        d = BC(f.read())[0][b'info']
+    S = lambda x: x.decode('utf-8', 'replace')
+    n = S(d.get(b'name.utf-8') or d[b'name'])
+    if XO(n):
+        raise Exception('Nombre no permitido')
+    L = [['/'.join(map(S, x.get(b'path.utf-8') or x[b'path'])), x[b'length']] for x in d[b'files'] if b'p' not in x.get(b'attr', b'')] if b'files' in d else [[n, d[b'length']]]
+    return {'n': n[:200], 'z': sum(x[1] for x in L), 'c': len(L), 'f': sorted(L, key=lambda x: -x[1])[:5]}
+
+
+def TD(q):
     TX(x='bt')
-    p = sp.Popen([os.environ['CA_BIN'] + '/aria2c', '-d', 'bt', '--seed-time=0', '--follow-torrent=mem', '--file-allocation=none', '--async-dns=false', '--summary-interval=1', '--console-log-level=error', '--enable-color=false', '--human-readable=false', '--bt-stop-timeout=900', f'--dht-file-path={H}/dht.dat', '--bt-tracker=' + ','.join(t), '--ca-certificate=' + os.environ['SSL_CERT_FILE'], q['u']], stdout=sp.PIPE, stderr=sp.STDOUT, text=True, errors='replace')
+    p = BT(q['u'], '--seed-time=0', '--follow-torrent=mem', '--bt-stop-timeout=900')
     n, w = '', 0
     for l in p.stdout:
         m = re.match(r'\[#\w+ (\d+)B/(\d+)B(?:.*?DL:(\d+)B)?', l)
@@ -749,7 +786,7 @@ def main():
         except Exception as e:
             return TX(e=str(e)[:200])
     u = q.get('u') or ''
-    f = YB if q['o'] == 'b' else AS if q['o'] == 'm' else AP if q['o'] == 'a' else AD if u.startswith('ed2k:') else TD if u.startswith('magnet:?') or urlsplit(u).path.endswith('.torrent') else None
+    f = YB if q['o'] == 'b' else AS if q['o'] == 'm' else AP if q['o'] == 'a' else TI if q['o'] == 't' else AD if u.startswith('ed2k:') else TD if u.startswith('magnet:?') or urlsplit(u).path.endswith('.torrent') else None
     if f:
         try:
             if f is TD:
