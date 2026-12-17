@@ -691,7 +691,7 @@ function PY1(u){
   const h=/^cashu/i.test(u),x=u.replace(/^(cashu|lightning):(\/\/)?/i,''),d=mk('div','cw-lk');
   let n='';
   if(x.startsWith('cashuA'))try{const j=JSON.parse(TD(U6(x.slice(6)))),s=j.token.flatMap(t=>t.proofs).reduce((a,p)=>a+p.amount,0);if(s>0)n=' · '+s+' '+cut(j.unit||'sat',8);}catch(e){}
-  d.append(mk('div','cw-del',(h?'💰 Pago Cashu':'⚡ Pago Lightning')+n),BN1('Abrir billetera',()=>{const a=mk('a');a.href=(h?'cashu:':'lightning:')+x;a.click();}),BN1('📋 Copiar',()=>navigator.clipboard.writeText(x).then(()=>showToast('Copiado'),()=>showToast('Error Portapapeles'))));
+  d.append(mk('div','cw-del',(h?'💰 Pago Cashu':'⚡ Pago Lightning')+n),BN1('📋 Copiar',()=>navigator.clipboard.writeText(x).then(()=>showToast('Copiado'),()=>showToast('Error Portapapeles'))));
   return d;
 }
 const MTD=new Map(),MTJ=new Set();
