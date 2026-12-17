@@ -23,7 +23,7 @@
     <div>
       <p id="IC_3" hidden>Ya estas usando la app ✅</p>
       <a id="IC_2" class="RD_B1 GL_C" target="_blank" rel="noopener">🪟 Descargar para Windows</a>
-      <p>Descarga musica, videos, torrents y eMule, manda videos a tu TV y ejecuta los scripts de Che Code con un clic. Arranca con Windows y queda junto al reloj. Windows 10 y 11.</p>
+      <p>Descarga musica, videos, torrents y eMule, manda videos a tu TV y ejecuta los scripts de Che Code con un clic. Un doble clic y se instala, despues se actualiza solo. Arranca con Windows, queda junto al reloj y aparece en Enviar a con el clic derecho. Windows 10 y 11.</p>
       <p class="IN_2">¿Windows dice que protegio tu PC? Toca Mas informacion y Ejecutar de todas formas: pasa con todo programa nuevo sin firma paga.</p>
       <p class="IN_2">Tambien se instala desde el navegador: en Chrome o Edge, toca el icono de instalar al final de la barra de direcciones. Recibe notificaciones.</p>
     </div>
