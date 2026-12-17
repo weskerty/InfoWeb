@@ -85,7 +85,7 @@ const AB=async(i,n)=>{
     $('p').textContent=DS(s);
     $('pre').textContent=s;
     B.append(TM||WV?EL('button','▶️ Ejecutar',(TM?EJ:EP)(n,s)):EL('button','📋 Copiar comando',CP(()=>CM(u))));
-    if(!AP&&/Android/.test(navigator.userAgent)){const a=EL('a','📲 Con la app se ejecuta con un toque','#web/paginas/Install.html');a.target='';a.onclick=()=>D.close();B.append(a);}
+    if(!AP&&!WV&&/Android|Windows/.test(navigator.userAgent)){const a=EL('a','📲 Con la app se ejecuta con un toque','#web/paginas/Install.html');a.target='';a.onclick=()=>D.close();B.append(a);}
     if(AP&&!TM)MS('Actualiza la app para ejecutarlo directo.',EL('a','⬇️ Actualizar',window.__CFG.apk.u));
   }catch(x){$('p').textContent='Error Script '+x.message;}
 };

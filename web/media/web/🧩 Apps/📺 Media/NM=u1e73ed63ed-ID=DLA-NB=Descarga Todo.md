@@ -29,8 +29,8 @@
 </style>
 <h2 class="NB_TT">⬇️ Descarga Todo</h2>
 <div id="DT_X" hidden>
-<p>😻 <b>Descarga Todo funciona en la app Che Agana para Android.</b></p>
-<p class="DT_N" id="DT_XT">Baja musica y videos de casi cualquier pagina, directo en tu telefono.</p>
+<p>😻 <b>Descarga Todo funciona en la app Che Agana, para Android y Windows.</b></p>
+<p class="DT_N" id="DT_XT">Baja musica y videos de casi cualquier pagina, directo en tu equipo.</p>
 <div class="DT_T"><a class="RD_B1" id="DT_XA">📲 Abrir en la app</a><a class="RD_B1" href="#web/paginas/Install.html">⬇️ Descargar la app</a></div>
 </div>
 <div id="DT_P" hidden>
@@ -40,10 +40,10 @@
 <p id="DT_E" hidden></p>
 <div class="DT_T" id="DT_H" hidden></div>
 <div id="DT_L"></div>
-<p class="DT_N">Se guarda en Descargas y sigue aunque minimices la app. ¿Tu telefono la cierra igual? Desde una PC, toca Anti-Kill en <a href="#web/🧩 Apps/💚 Android/NM=u1e73ed63ed-ID=Gestor_Android_Apps-NB=Gestor Android - Apps&amp;+.html">Gestor Android</a>.</p>
+<p class="DT_N">Se guarda en Descargas y sigue aunque minimices la app.<span id="DT_AK"> ¿Tu telefono la cierra igual? Desde una PC, toca Anti-Kill en <a href="#web/🧩 Apps/💚 Android/NM=u1e73ed63ed-ID=Gestor_Android_Apps-NB=Gestor Android - Apps&amp;+.html">Gestor Android</a>.</span></p>
 </div>
 <dialog class="DX1" id="DT_G"><button data-x="1" aria-label="Cerrar">✕</button><div class="DT_M" id="DT_GM"></div><h3 id="DT_GT"></h3><p class="DT_N" id="DT_GI"></p><div class="DT_T" id="DT_GB"></div></dialog>
-<dialog class="DX1" id="DT_K"><button data-x="1" aria-label="Cerrar">✕</button><form method="dialog"><p><label for="DT_KT">🍪 Cookies</label></p><textarea id="DT_KT" rows="6" placeholder="Pega aqui tu cookies.txt (formato Netscape)" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="DT_KE" role="status"></p><p class="DT_N">Para bajar lo que solo ves con tu cuenta. Se guardan solo en este telefono. Son tu sesion abierta: usa una cuenta secundaria.</p><div class="DT_T"><button>✅ Guardar</button><button type="button" id="DT_KB">🗑️ Borrar</button></div></form></dialog>
+<dialog class="DX1" id="DT_K"><button data-x="1" aria-label="Cerrar">✕</button><form method="dialog"><p><label for="DT_KT">🍪 Cookies</label></p><textarea id="DT_KT" rows="6" placeholder="Pega aqui tu cookies.txt (formato Netscape)" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="DT_KE" role="status"></p><p class="DT_N">Para bajar lo que solo ves con tu cuenta. Se guardan solo en este equipo. Son tu sesion abierta: usa una cuenta secundaria.</p><div class="DT_T"><button>✅ Guardar</button><button type="button" id="DT_KB">🗑️ Borrar</button></div></form></dialog>
 </div>
 
 <script>
@@ -217,7 +217,7 @@ const KC=async c=>{
 
 $('DT_F').onsubmit=e=>{e.preventDefault();const q=$('DT_Q').value.trim();if(q){$('DT_Q').blur();IN(q)}};
 $('DT_W').firstChild.src=WA;
-$('DT_P').hidden=false;LD();JD();
+$('DT_P').hidden=false;$('DT_AK').hidden=!!AP.pc;LD();JD();
 if(AP.am===2&&!G.a){
   G.a=1;
   window.__AP1.then(()=>window.EM1('u')).then(async r=>{

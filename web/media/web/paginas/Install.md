@@ -19,10 +19,17 @@
       <p>Descarga musica y videos, carga stickers con sonido a tu WhatsApp y ejecuta los scripts de Che Code en Termux. Una vez al dia avisa las novedades.</p>
       <p class="IN_2">Tambien se instala desde el navegador: en Chrome, menu ⋮ y Agregar a la pantalla principal. Ocupa casi nada y recibe notificaciones.</p>
     </div>
-    <input type="radio" name="IN_T" id="IN_C"><label for="IN_C">💻 PC</label>
+    <input type="radio" name="IN_T" id="IN_W"><label for="IN_W">🪟 Windows</label>
     <div>
       <p id="IC_3" hidden>Ya estas usando la app ✅</p>
-      <p>Windows, Linux y Mac: en Chrome o Edge, toca el icono de instalar que aparece al final de la barra de direcciones. Ocupa casi nada y recibe notificaciones.</p>
+      <a id="IC_2" class="RD_B1 GL_C" target="_blank" rel="noopener">🪟 Descargar para Windows</a>
+      <p>Descarga musica, videos, torrents y eMule, manda videos a tu TV y ejecuta los scripts de Che Code con un clic. Arranca con Windows y queda junto al reloj. Windows 10 y 11.</p>
+      <p class="IN_2">¿Windows dice que protegio tu PC? Toca Mas informacion y Ejecutar de todas formas: pasa con todo programa nuevo sin firma paga.</p>
+      <p class="IN_2">Tambien se instala desde el navegador: en Chrome o Edge, toca el icono de instalar al final de la barra de direcciones. Recibe notificaciones.</p>
+    </div>
+    <input type="radio" name="IN_T" id="IN_C"><label for="IN_C">🐧 Linux / Mac</label>
+    <div>
+      <p>En Chrome o Edge, toca el icono de instalar que aparece al final de la barra de direcciones. Ocupa casi nada y recibe notificaciones.</p>
     </div>
     <input type="radio" name="IN_T" id="IN_I"><label for="IN_I">🍎 iPhone</label>
     <div>
@@ -36,7 +43,7 @@
     <img src="web/adjuntos/Install/UnInstall.avif"
     style="width:320px;height:120px;object-fit:cover;border-radius:12px">
   </div>
-  <p class="IN_2"><a href="web/js/lib/Binarios/LICENSE.txt" target="_blank" rel="noopener">Programas que incluye el APK: licencias y codigo fuente</a></p>
+  <p class="IN_2"><a href="web/js/lib/Binarios/LICENSE.txt" target="_blank" rel="noopener">Programas que incluye la app: licencias y codigo fuente</a></p>
 </div>
 
 <div id="NT_W">
@@ -53,9 +60,10 @@
 <script>
 (function(){
   const u=navigator.userAgent,i=/iP(hone|od|ad)/.test(u);
-  const t=document.getElementById(i?'IN_I':/Android/.test(u)?'IN_A':'IN_C');
+  const t=document.getElementById(i?'IN_I':/Android/.test(u)?'IN_A':/Windows/.test(u)?'IN_W':'IN_C');
   t.checked=true;t.nextElementSibling.nextElementSibling.append(document.getElementById('PI'));
   document.getElementById('IA_2').href=window.__CFG.apk.u;
+  document.getElementById('IC_2').href=window.__CFG.pc.u;
   const w=/CheAganaPC\//.test(u);
   document.getElementById('IA_3').hidden=!/CheAgana\//.test(u);
   document.getElementById('IC_3').hidden=!w;

@@ -139,7 +139,7 @@ let dead=false,isHost=true,myCode='',hbIv=null,miss={},seedT=null,linked=false,j
 let cSince={},curURL=null,lastProg=-1,hls=null,wasLinked=false,localOn=false;
 let stIv=null,rst={p:true,ct:0,d:0},rcDrag=false,dsh=null;
 let rec=null,recCh=[],recIv=null,recT0=0;
-const AP=/CheAgana\//.test(navigator.userAgent),BX=AP&&(()=>{try{return JSON.parse(window.__APP.cfg()).cx;}catch(e){}})(),VOK=/^(h264|hevc|vp8|vp9|av1)$/,AOK=/^(aac|mp3|opus|vorbis|flac|)$/;
+const AP=!!window.__APP||/CheAgana\//.test(navigator.userAgent),BX=AP&&(()=>{try{return JSON.parse(window.__APP.cfg()).cx;}catch(e){}})(),VOK=/^(h264|hevc|vp8|vp9|av1)$/,AOK=/^(aac|mp3|opus|vorbis|flac|)$/;
 let CX=null,CXK=0,CXW=new Map(),CXB='',CD=null,TQ=null,CO=0,CU=0,AU=null,YY=0;
 const PRE=String(window.__AN1||'').trim().toUpperCase();
 
