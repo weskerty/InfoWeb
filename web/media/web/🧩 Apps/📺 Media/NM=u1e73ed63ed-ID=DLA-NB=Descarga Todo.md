@@ -43,7 +43,7 @@
 <p class="DT_N">Se guarda en Descargas y sigue aunque minimices la app.<span id="DT_AK"> ¿Tu telefono la cierra igual? Desde una PC, toca Anti-Kill en <a href="#web/🧩 Apps/💚 Android/NM=u1e73ed63ed-ID=Gestor_Android_Apps-NB=Gestor Android - Apps&amp;+.html">Gestor Android</a>.</span></p>
 </div>
 <dialog class="DX1" id="DT_G"><button data-x="1" aria-label="Cerrar">✕</button><div class="DT_M" id="DT_GM"></div><h3 id="DT_GT"></h3><p class="DT_N" id="DT_GI"></p><div class="DT_T" id="DT_GB"></div></dialog>
-<dialog class="DX1" id="DT_K"><button data-x="1" aria-label="Cerrar">✕</button><form method="dialog"><p><label for="DT_KT">🍪 Cookies</label></p><textarea id="DT_KT" rows="6" placeholder="Pega aqui tu cookies.txt (formato Netscape)" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="DT_KE" role="status"></p><p class="DT_N">Para bajar lo que solo ves con tu cuenta. Se guardan solo en este equipo. Son tu sesion abierta: usa una cuenta secundaria.</p><p class="DT_N" id="DT_KV" hidden>O entra a tu cuenta en el Navegador de la app y toca 🔑. <button type="button">🌐 Abrir Navegador</button></p><div class="DT_T"><button>✅ Guardar</button><button type="button" id="DT_KB">🗑️ Borrar</button></div></form></dialog>
+<dialog class="DX1" id="DT_K"><button data-x="1" aria-label="Cerrar">✕</button><form method="dialog"><p><label for="DT_KT">🍪 Cookies</label></p><textarea id="DT_KT" rows="6" placeholder="Pega aqui tu cookies.txt (formato Netscape)" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="DT_KE" role="status"></p><p class="DT_N">Para bajar lo que solo ves con tu cuenta. Se guardan solo en este equipo. Son tu sesion abierta: usa una cuenta secundaria.</p><p class="DT_N" id="DT_KF" hidden><label><input type="checkbox"> 🦊 Usar la sesion de Firefox de esta PC (en vez de las cookies)</label></p><p class="DT_N" id="DT_KV" hidden>O entra a tu cuenta en el Navegador de la app y toca 🔑. <button type="button">🌐 Abrir Navegador</button></p><div class="DT_T"><button>✅ Guardar</button><button type="button" id="DT_KB">🗑️ Borrar</button></div></form></dialog>
 </div>
 
 <script>
@@ -203,15 +203,16 @@ document.addEventListener('contentState',CS);
 document.addEventListener('contentUnload',()=>{GONE=1;G.d=()=>{};CT();if(DG.open)DG.close();document.removeEventListener('contentState',CS);document.removeEventListener('compartido',SE)},{once:true});
 
 const KD=$('DT_K'),KT=$('DT_KT'),KE=m=>{$('DT_KE').textContent=m};
-const KC=async c=>{
+const KC=async(o={})=>{
   KE('...');
-  try{const r=await(await run({o:'c',c})).r;if(c)KT.value='';$('DT_KB').hidden=!r.length;KE(r.length?'✅ Cargadas: '+r.slice(0,6).join(', ')+(r.length>6?' y '+(r.length-6)+' mas':''):'Sin cookies')}catch(e){KE('⚠️ Error Cookies: '+e.message)}
+  try{const {d:r,b}=await(await run({o:'c',...o})).r;if(o.c)KT.value='';$('DT_KB').hidden=!r.length;$('DT_KF').querySelector('input').checked=b;KE(b?'🦊 Usando tu sesion de Firefox':r.length?'✅ Cargadas: '+r.slice(0,6).join(', ')+(r.length>6?' y '+(r.length-6)+' mas':''):'Sin cookies')}catch(e){KE('⚠️ Error Cookies: '+e.message)}
 };
 {
   const b=el('button',{class:'_nb r',textContent:'⚙️',ariaLabel:'Cookies',onclick:()=>{KT.value='';KD.showModal();KC()}});
   KD.querySelector('[data-x]').onclick=()=>KD.close();
-  KD.querySelector('form').onsubmit=e=>{e.preventDefault();const v=KT.value.trim();if(v)KC(v)};
-  $('DT_KB').onclick=()=>KC('');
+  KD.querySelector('form').onsubmit=e=>{e.preventDefault();const v=KT.value.trim();if(v)KC({c:v})};
+  $('DT_KB').onclick=()=>KC({c:''});
+  if(AP.pc){$('DT_KF').hidden=false;$('DT_KF').querySelector('input').onchange=e=>KC({b:e.target.checked?'firefox':''})}
   if(AP.nv){$('DT_KV').hidden=false;$('DT_KV').querySelector('button').onclick=()=>window.NV1?.().catch(e=>KE('⚠️ Error Navegador: '+e.message))}
   $('content').prepend(b);
 }
@@ -301,6 +302,45 @@ def CW(w):
     with open(os.open(t, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), 'w', encoding='utf-8') as f:
         w(f)
     os.replace(t, K)
+
+
+def FP():
+    if os.name == 'nt':
+        return ('firefox',)
+    try:
+        import pwd
+        h = pwd.getpwuid(os.getuid()).pw_dir
+    except Exception:
+        return None
+    L = [f for r in ('/.mozilla/firefox', '/snap/firefox/common/.mozilla/firefox', '/.var/app/org.mozilla.firefox/.mozilla/firefox', '/.config/mozilla/firefox') for p in ('', '*/', 'Profiles/*/') for f in glob.glob(h + r + '/' + p + 'cookies.sqlite')]
+    return ('firefox', os.path.dirname(max(L, key=os.path.getmtime))) if L else None
+
+
+def FX():
+    try:
+        with open(H + '/navegador') as f:
+            if f.read().strip() != 'firefox':
+                return None
+    except OSError:
+        return None
+    return FP()
+
+
+def CF(t):
+    k = os.urandom(16).hex()
+    TX(cf=[t, k])
+    for l in sys.stdin:
+        if l.startswith(k):
+            return l.strip() == k + '1'
+    return False
+
+
+def FB(b):
+    if b == 'firefox':
+        with open(H + '/navegador', 'w') as f:
+            f.write(b)
+    elif os.path.exists(H + '/navegador'):
+        os.remove(H + '/navegador')
 
 
 def CD():
@@ -537,8 +577,11 @@ def FM(q):
 
 def OP(q, n=1):
     o = {'logger': LG(), 'quiet': True, 'noprogress': True, 'no_warnings': True, 'js_runtimes': {'node': {}}, 'ffmpeg_location': os.environ['CA_BIN'], 'cachedir': H + '/c', 'noplaylist': not q.get('l'), 'socket_timeout': 20, 'compat_opts': {'no-youtube-unavailable-videos'}}
-    LG.c = CM()
-    if LG.c:
+    b = FX()
+    LG.c = 0 if b else CM()
+    if b:
+        o['cookiesfrombrowser'] = b
+    elif LG.c:
         o['cookiefile'] = K
     if q['o'] != 'd':
         return o
@@ -632,7 +675,7 @@ def YO(q, YD):
 
     I._extract_player_responses = N
     e = {'player_client': ['android_vr'], 'player_skip': ['js'], **({'lang': [g]} if g else {})}
-    o = {**OP(q), 'cookiefile': None, 'extractor_args': {'youtube': e, 'youtubetab': e}}
+    o = {**OP(q), 'cookiefile': None, 'cookiesfrombrowser': None, 'extractor_args': {'youtube': e, 'youtubetab': e}}
     LG.c = 0
     if q.get('c'):
         e.update(max_comments=['40', 'all', '0', '0'], comment_sort=['top'])
@@ -709,7 +752,7 @@ def GO(q):
             raise m
         return 1
     if q['o'] == 'i':
-        for a in [{'player_client': ['android_vr'], 'player_skip': ['js']}, {}]['youtu' not in q['u'] or bool(q.get('v')) or 'youtube.com' in CG():]:
+        for a in [{'player_client': ['android_vr'], 'player_skip': ['js']}, {}]['youtu' not in q['u'] or bool(q.get('v')) or 'youtube.com' in CG() or bool(FX()):]:
             try:
                 with YD({**OP(q), 'extract_flat': 'in_playlist', 'extractor_args': {'youtube': a}}) as y:
                     r = y.extract_info(q['u'], download=False)
@@ -779,13 +822,19 @@ def main():
     os.setpgid(0, 0)
     r = len(sys.argv) > 1
     q = json.loads(sys.argv[1] if r else sys.stdin.readline())
-    threading.Thread(target=WA, daemon=True).start()
-    v = None
     if q['o'] == 'c':
         try:
-            return TX(r=CK(q.get('c')))
+            b = q.get('b')
+            if b == 'firefox':
+                if not FX() and FP() and CF('Usar en Descarga Todo las cuentas que tenes abiertas en Firefox?\n\nSirve para bajar lo que solo ves con tu cuenta.'):
+                    FB(b)
+            elif 'b' in q:
+                FB('')
+            return TX(r={'d': CK(q.get('c')), 'b': bool(FX())})
         except Exception as e:
             return TX(e=str(e)[:200])
+    threading.Thread(target=WA, daemon=True).start()
+    v = None
     u = q.get('u') or ''
     f = YB if q['o'] == 'b' else AS if q['o'] == 'm' else AP if q['o'] == 'a' else TI if q['o'] == 't' else AD if u.startswith('ed2k:') else TD if u.startswith('magnet:?') or urlsplit(u).path.endswith('.torrent') else None
     if f:

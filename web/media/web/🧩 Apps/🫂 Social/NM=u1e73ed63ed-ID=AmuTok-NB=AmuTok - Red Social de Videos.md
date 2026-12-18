@@ -34,20 +34,23 @@
 #AT_FM small{color:var(--RD_MF)}
 #AT_CL button{min-width:40px;min-height:36px;padding:0;float:right}
 #AT_O label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+#AT_A form{display:grid;gap:8px;margin:12px 0 0}
+#AT_A form>*{width:100%;margin:0;box-sizing:border-box}
 </style>
 <div id="AT_F" tabindex="0" aria-label="Videos"></div>
 <div id="AT_H"><button id="AT_G" aria-label="Opciones">⚙️</button><button id="AT_M" aria-label="Sonido">🔊</button></div>
 <div id="AT_W"><img class="wait-anim" alt=""><span>Buscando videos</span></div>
 <dialog id="AT_C"><button data-x aria-label="Cerrar">✕</button><b>💬 Comentarios</b><form id="AT_FM"><input id="AT_NM" maxlength="40" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="nickname"><textarea id="AT_TX" maxlength="500" placeholder="Escribe un comentario" aria-label="Comentario" required></textarea><button>Enviar</button><small id="AT_FE" role="status">Se publica en Divine y lo ve cualquiera</small></form><div id="AT_CL"></div></dialog>
-<dialog id="AT_O"><button data-x aria-label="Cerrar">✕</button><b>⚙️ Que ver</b><div id="AT_OL"></div><p id="AT_GS"></p><button id="AT_V">Volver a mostrar ocultos</button></dialog>
+<dialog id="AT_O"><button data-x aria-label="Cerrar">✕</button><b>⚙️ Que ver</b><div id="AT_OL"></div><p id="AT_GS"></p><button id="AT_V">Volver a mostrar ocultos</button><p id="AT_GU"></p><button id="AT_GX">Olvidar mis gustos</button><p id="AT_GA"></p><button id="AT_GC">❤️ Cuenta de Mastodon</button></dialog>
+<dialog id="AT_A"><button data-x aria-label="Cerrar">✕</button><b>❤️ Cuenta de Mastodon</b><p id="AT_AE" role="status"></p><form id="AT_AF"><input id="AT_AH" placeholder="Tu servidor, ej: mastodon.social" aria-label="Servidor de Mastodon" autocapitalize="off" spellcheck="false" required><button>Conectar</button></form><form id="AT_AC" hidden><a id="AT_AL" class="RD_B1" target="_blank" rel="noopener">1. Abrir y autorizar</a><input id="AT_AK" placeholder="2. Pega aca el codigo" aria-label="Codigo de autorizacion" autocomplete="off" spellcheck="false" required><button>Listo</button></form><form id="AT_AD" hidden><button>Desconectar</button></form></dialog>
 </div>
 
 <script>
 (()=>{
-  const $=i=>document.getElementById(i),F=$('AT_F'),C=$('AT_C'),O=$('AT_O'),CT=$('content');
+  const $=i=>document.getElementById(i),F=$('AT_F'),C=$('AT_C'),O=$('AT_O'),AA=$('AT_A'),CT=$('content');
   const DV='https://relay.divine.video/api/videos',MS='https://mastodon.social/api/v1/',LG=navigator.language.slice(0,2);
   const BL=[];
-  const L={o:{},h:[],v:[],m:{},n:'',p:''},AB=new AbortController();
+  const L={o:{},h:[],v:[],m:{},n:'',p:'',w:{}},AB=new AbortController();
   try{Object.assign(L,JSON.parse(localStorage.AT));}catch{}
   const SV=()=>{try{localStorage.AT=JSON.stringify(L);}catch{}};
   const TM=async(ms,f)=>{
@@ -63,6 +66,16 @@
   const LO=()=>DT()||document.body.classList.contains('low-perf');
   const TG=['loops','loopsvideo','fedivideo',...({es:['humor','gracioso','gatos','perros','musica'],pt:['humor','gatos','musica'],en:['funny','cats','dogs']}[LG]||[])].map(t=>({t,m:''}));
   const AP=JSON.parse(window.__APP?.cfg()||'{}').rt;
+  const SW=new Set('para como esta este estos esas esos pero todo todos todas cuando porque sobre desde hasta donde entre tiene hacer solo muy mas aqui alla ahora hola gracias with this that have from your what when they will just like more about them then there their were been here mais muito voce isso esse essa essas esses pelo pela tudo quando porque sobre aqui agora video videos shorts short youtube tiktok loops vine divine https http follow seguir'.split(' ').concat('fedivideo loopsvideo reel reels viral foryou parati esto tambien siempre nunca cada otra otro mismo despues antes mejor nada algo'.split(' ')));
+  const WD=t=>[...new Set(String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[a-z]{4,20}/g)||[])].filter(w=>!SW.has(w));
+  const TA=(x,n)=>{
+    for(const w in L.w)L.w[w]*=.97;
+    for(const w of WD(x.t))L.w[w]=(L.w[w]||0)+n;
+    L.w=Object.fromEntries(Object.entries(L.w).filter(e=>e[1]>.5).sort((a,b)=>b[1]-a[1]).slice(0,200));
+    SV();
+  };
+  const TP=()=>Object.entries(L.w).filter(e=>e[1]>=2).slice(0,10);
+  const TQ=()=>{const l=TP();if(!l.length||Math.random()>.3)return null;let r=Math.random()*l.reduce((a,e)=>a+e[1],0);return l.find(e=>(r-=e[1])<0)?.[0]||l[0][0];};
   const YT={es:['humor latino','risas','videos de risa','datos curiosos','curiosidades','sabias que','historias','gatos','perros','bromas','recetas','manualidades','musica latina'],pt:['humor brasileiro','risadas','videos engracados','curiosidades','voce sabia','historias','gatos','cachorros','animais','pegadinhas','receitas','musica brasileira'],en:['funny','comedy','pranks','fun facts','life hacks','cats','dogs','animals','cooking','diy','satisfying','music']};
   const PY=async(q,f)=>{
     await window.__AP1;AB.signal.throwIfAborted();
@@ -77,13 +90,17 @@
   const YG=(n,k,y,w)=>({n,f:x=>({
     ...x,n:'YouTube',p:'https://i.ytimg.com/vi/'+x.i+'/'+w+'.jpg',l:'https://www.youtube.com/'+y+x.i,k:()=>PY({o:'y',c:x.i,l:YT[LG]?LG:''})
   }),async g(){
-    await(YQ=YQ.catch(()=>{}).then(()=>PY({o:'y',k,q:MX(YT[LG]||YT.en).slice(0,2),l:YT[LG]?LG:'',n:k==='v'?4:8,v:[...L.v,...ID].filter(x=>x.length===11)},o=>{if(o.v){PU(this,[o.v]);NX();}})));
+    const q=MX(YT[LG]||YT.en).slice(0,2),w=TQ();
+    if(w)q[0]=w;
+    await(YQ=YQ.catch(()=>{}).then(()=>PY({o:'y',k,q,l:YT[LG]?LG:'',n:k==='v'?4:8,v:[...L.v,...ID].filter(x=>x.length===11)},o=>{if(o.v){PU(this,[o.v]);NX();}})));
     return [];
   }});
   const R={
     D:{n:'Divine',p:0,async g(){
+      const w=TQ(),y=x=>!x.content_labels.length&&!x.moderation_labels.length;
+      if(w){const n=(this.x||={})[w]=(this.x[w]||0)+1;if(n<6){const d=await J(DV+'?sort=trending&limit=50&tag='+encodeURIComponent(w)+'&offset='+50*(n-1));if(d.length)return UN(d,x=>x.pubkey).filter(y);this.x[w]=9;}}
       const d=await J(DV+'?sort=trending&limit=50&offset='+50*this.p++);
-      return d.length?UN(d,x=>x.pubkey).filter(x=>!x.content_labels.length&&!x.moderation_labels.length):null;
+      return d.length?UN(d,x=>x.pubkey).filter(y):null;
     },f:x=>({
       i:x.id,n:'Divine',t:x.title||x.content,a:x.author_name,u:'https://divine.video/profile/'+x.pubkey,v:x.video_url,p:x.thumbnail,m:x.reactions,c:x.comments,l:'https://divine.video/video/'+x.id,
       b:[x.id,x.kind+':'+x.pubkey+':'+x.d_tag,x.pubkey,String(x.kind)],
@@ -95,19 +112,22 @@
     }},
     ...(AP&&{Y:YG('YouTube Shorts','s','shorts/','oardefault')}),
     P:{n:'PeerTube',p:0,d:'&startDate='+new Date(Date.now()-7776e6).toISOString(),async g(){
+      const w=TQ();
+      if(w){const n=(this.x||={})[w]=(this.x[w]||0)+1;if(n<4){const d=(await J('https://sepiasearch.org/api/v1/search/videos?count=50&sort=-views&nsfw=false&isLive=false&languageOneOf='+LG+'&search='+encodeURIComponent(w)+'&start='+50*(n-1))).data.filter(x=>x.language?.id===LG);if(d.length)return UN(MX(d),x=>x.channel.url);}}
       const d=await J('https://sepiasearch.org/api/v1/search/videos?count=100&sort=-views&nsfw=false&isLive=false&languageOneOf='+LG+this.d+'&start='+100*this.p++);
       if(!d.data.length){if(!this.d)return null;this.d='';this.p=0;return this.g();}
       return UN(MX(d.data),x=>x.channel.url).filter(x=>x.language?.id===LG);
     },async o(i){const d=await J('https://sepiasearch.org/api/v1/search/videos?nsfw=false&uuids='+i);return d.data[0]&&this.f(d.data[0]);},f:x=>{
         const u=new URL(x.url).origin+'/api/v1/videos/'+x.uuid;
         return {
-          i:x.uuid,n:'PeerTube',t:x.name,a:x.channel.displayName,u:x.channel.url,p:x.thumbnailUrl,m:x.likes,c:x.comments,l:x.url,
+          i:x.uuid,n:'PeerTube',t:x.name,a:x.channel.displayName,u:x.channel.url,p:x.thumbnailUrl,m:x.likes,c:x.comments,l:x.url,w:x.url,
           v:async()=>{const d=await J(u);return d.streamingPlaylists[0]?.playlistUrl||d.files.find(y=>y.hasVideo!==false).fileUrl;},
           k:async()=>(await J(u+'/comment-threads?count=100')).data.filter(y=>!y.isDeleted).map(y=>[y.account?.displayName,TX(y.text)])
         };
     }},
     M:{n:'Loops y Mastodon',async g(){
-      const g=TG.filter(t=>t.m!==0);
+      const w=TQ(),g=TG.filter(t=>t.m!==0);
+      if(w&&!g.some(t=>t.t===w)){const t=(this.x||={})[w]||={t:w,m:''};if(t.m!==0)g.push(t);}
       if(!g.length)return null;
       const r=await Promise.allSettled(g.map(async t=>{
         const d=await J(MS+'timelines/tag/'+t.t+'?only_media=true&limit=40'+(t.m&&'&max_id='+t.m));
@@ -118,7 +138,7 @@
       return UN(UN(r.flatMap(x=>x.value||[]),x=>x.uri).filter(this.y).sort((a,b)=>s(b)-s(a)),x=>x.account.url);
     },l:x=>/(^|\.)loops\./.test(new URL(x.url).host),y:x=>!x.sensitive&&x.media_attachments[0]?.type==='video',
     async o(i){const x=await J(MS+'statuses/'+i);return this.y(x)&&this.f(x);},f(x){return {
-        i:x.id,n:this.l(x)?'Loops':'Mastodon',t:TX(x.content),a:x.account.display_name||x.account.username,u:x.account.url,v:x.media_attachments[0].url,p:x.media_attachments[0].preview_url,m:x.favourites_count,c:x.replies_count,l:x.url,
+        i:x.id,n:this.l(x)?'Loops':'Mastodon',t:TX(x.content),a:x.account.display_name||x.account.username,u:x.account.url,v:x.media_attachments[0].url,p:x.media_attachments[0].preview_url,m:x.favourites_count,c:x.replies_count,l:x.url,w:x.uri,
         k:async()=>(await J(MS+'statuses/'+x.id+'/context')).descendants.map(y=>[y.account.display_name||y.account.username,TX(y.content)])
     };}},
     ...(AP&&{V:YG('YouTube Videos','v','watch?v=','hq720')})
@@ -137,7 +157,32 @@
     return e.id;
   };
   const BO=(i,k)=>NP(5,'',[['e',i],['k',k]]);
-  const MC=[],BC=new Set();
+  const MT=()=>{try{const a=JSON.parse(localStorage.AT_T);return a.t?a:null;}catch{return null;}};
+  const MR=async(h,p,b,t)=>TM(20000,async signal=>{
+    const r=await fetch('https://'+h+p,{method:b?'POST':'GET',signal,headers:{...b&&{'Content-Type':'application/json'},...t&&{Authorization:'Bearer '+t}},body:b?JSON.stringify(b):null});
+    if(r.status===401&&t){localStorage.removeItem('AT_T');throw new Error('cuenta desconectada');}
+    if(!r.ok)throw new Error(r.status);
+    return r.json();
+  });
+  const MF=async(u,on)=>{
+    const a=MT();
+    if(!on){const m=/^M:(\w+)@(.+)$/.exec(u);if(m&&a?.h===m[2])await MR(a.h,'/api/v1/statuses/'+m[1]+'/unfavourite',{},a.t);return;}
+    const i=(await MR(a.h,'/api/v2/search?resolve=true&type=statuses&limit=1&q='+encodeURIComponent(u),0,a.t)).statuses?.[0]?.id;
+    if(!/^\w+$/.test(i||''))throw new Error('no encontrado en '+a.h);
+    await MR(a.h,'/api/v1/statuses/'+i+'/favourite',{},a.t);
+    return 'M:'+i+'@'+a.h;
+  };
+  const MC=[],BC=new Set(),OOB='urn:ietf:wg:oauth:2.0:oob',SC='read:search write:favourites';
+  let AQ=0;
+  const B64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const AT=()=>{try{return JSON.parse(localStorage.AT_T)||{};}catch{return {};}};
+  const AH=h=>(h=String(h).trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^@?[^@\s\/]*@/,'').replace(/[\/?#].*$/,''),/^[a-z0-9-]+(\.[a-z0-9-]+)+(:\d{1,5})?$/.test(h)&&!/(^|\.)cheagana\.com(:|$)/.test(h)?h:'');
+  const AU=()=>{
+    const a=MT(),p=AT();
+    $('AT_AF').hidden=!!a;$('AT_AC').hidden=!!a||!p.u;$('AT_AD').hidden=!a;
+    if(p.u&&/^https:/.test(p.u))$('AT_AL').href=p.u;
+    $('AT_AE').textContent=a?'Conectado a '+a.h+'. Tus ❤️ de PeerTube, Loops y Mastodon quedan en tu cuenta.':p.u?'Abre el enlace, autoriza a AmuTok y pega aca el codigo que te muestra '+p.h+'.':'Con una cuenta de Mastodon (o de un servidor compatible) tus ❤️ de PeerTube, Loops y Mastodon quedan en tu cuenta. Sin cuenta se guardan solo en este equipo.';
+  };
   const K=Object.keys(R);
   const AN=/^([DPM])\.([\w-]{1,80})$/.exec(window.__AN1||'');
   let AE=!!AN,A=null,T=0,MU=false,TK=null;
@@ -230,7 +275,7 @@
     const x=s.x;
     s.innerHTML='<div class="AT_I"><span class="AT_N"></span><b></b><p class="AT_T"></p></div><div class="AT_B"><button data-a="m" aria-label="Me gusta"><span></span><small></small></button><button data-a="c" aria-label="Comentarios">💬<small></small></button><button data-a="s" aria-label="Compartir">📤<small></small></button><button data-a="h" aria-label="No ver mas a este autor">🙈</button><a target="_blank" rel="noopener" aria-label="Ver original">🔗</a></div><input type="range" min="0" max="1000" value="0" aria-label="Avance">';
     const [n,b,t]=s.firstChild.children,[m,c,,,a]=s.children[1].children;
-    n.textContent=x.n+(!x.b&&x.m?' · ❤️ '+x.m:'');m.hidden=!x.b;MG(s);b.textContent=x.a||'';t.textContent=x.t||'';
+    n.textContent=x.n;MG(s);b.textContent=x.a||'';t.textContent=x.t||'';
     c.lastChild.textContent=x.c||'';
     if(/^https:/.test(x.l))a.href=x.l;
   };
@@ -241,7 +286,7 @@
     v.onclick=()=>v.paused?PL(s):v.pause();
     v.onpause=()=>s.classList.toggle('AT_P',s===A&&!document.hidden);
     v.onplay=()=>s.classList.remove('AT_P');
-    v.ontimeupdate=()=>{if(v.duration)r.value=v.currentTime/v.duration*1000;};
+    v.ontimeupdate=()=>{if(v.duration){r.value=v.currentTime/v.duration*1000;if(!s.t&&s===A&&v.duration>3&&v.currentTime>v.duration*.9){s.t=1;TA(s.x,1);}}};
     v.onerror=()=>{if(s.y)FA(s);};
     r.oninput=()=>{if(v.duration)v.currentTime=r.value/1000*v.duration;};
     s.prepend(v);
@@ -300,10 +345,10 @@
       NX();PL(A);
     }
   },{root:F,threshold:.6});
-  const DG=d=>{d.showModal();window.__HS3?.('AT',TK=Math.random());};
-  for(const d of [C,O]){
+  const DG=d=>{d.showModal();window.__HS3?.('AT',TK=d.k=Math.random());};
+  for(const d of [C,O,AA]){
     d.onclick=e=>{if(e.target===d||e.target.closest('[data-x]'))d.close();};
-    d.onclose=()=>{if(history.state?.AT===TK)history.back();};
+    d.onclose=()=>{if(d.k&&history.state?.AT===d.k)history.back();d.k=0;};
   }
   F.onclick=async e=>{
     const a=e.target.closest('[data-a]')?.dataset.a,s=e.target.closest('.AT_S');
@@ -316,10 +361,14 @@
       FA(s);
     }
     if(a==='m'&&!s.g){
-      const i=s.x.i,o=L.m[i],[e,d,p,k]=s.x.b;
+      const x=s.x,i=x.i,o=L.m[i],t=MT();
       s.g=1;MG(s,!o);
-      try{if(o){await BO(o,'7');delete L.m[i];}else L.m[i]=await NP(7,'+',[['e',e],['a',d],['p',p],['k',k]]);SV();}
-      catch(x){MG(s);alert('Error Me gusta '+x.message);}
+      try{
+        if(x.b){const [e,d,p,k]=x.b;if(o){await BO(o,'7');delete L.m[i];}else L.m[i]=await NP(7,'+',[['e',e],['a',d],['p',p],['k',k]]);}
+        else if(o){if(/^M:/.test(o))await MF(o,0);delete L.m[i];}
+        else{L.m[i]=t&&x.w?await MF(x.w,1):1;if(!t&&x.w&&!AQ){AQ=1;AU();DG(AA);}}
+        TA(x,o?-3:3);
+      }catch(y){MG(s);alert('Error Me gusta '+y.message);}
       s.g=0;
     }
     if(a==='s'){
@@ -369,8 +418,47 @@
   F.onkeydown=e=>{if(e.key===' '&&e.target===F&&A){e.preventDefault();A.v.click();}};
   $('AT1').addEventListener('click',UL,true);
   $('AT_M').onclick=()=>{MU=!MU;BM();if(A?.v)A.v.muted=MU;};
-  $('AT_G').onclick=()=>{$('AT_GS').textContent=GD?'Guardados para ver sin internet: '+G.length+' de '+GN:'';$('AT_V').hidden=!L.h.length;DG(O);};
+  $('AT_G').onclick=()=>{
+    const w=TP(),a=MT();
+    $('AT_GS').textContent=GD?'Guardados para ver sin internet: '+G.length+' de '+GN:'';$('AT_V').hidden=!L.h.length;
+    $('AT_GU').textContent=w.length?'Aprendi que te gusta: '+w.map(e=>e[0]).join(', '):'Todavia no se que te gusta: dale ❤️ o mira videos enteros';$('AT_GX').hidden=!w.length;
+    $('AT_GA').textContent=a?'❤️ Conectado a '+a.h:'';
+    DG(O);
+  };
   $('AT_V').onclick=()=>{L.h=[];SV();O.close();};
+  $('AT_GX').onclick=()=>{L.w={};SV();$('AT_GU').textContent='Listo, empiezo de cero';$('AT_GX').hidden=true;};
+  $('AT_GC').onclick=()=>{AU();AA.showModal();};
+  $('AT_AF').onsubmit=async e=>{
+    e.preventDefault();
+    const h=AH($('AT_AH').value),m=$('AT_AE'),b=e.submitter;
+    if(!h){m.textContent='Servidor no valido';return;}
+    b.disabled=true;m.textContent='Conectando...';
+    try{
+      const c=await MR(h,'/api/v1/apps',{client_name:'AmuTok',redirect_uris:OOB,scopes:SC,website:location.origin});
+      if(!c.client_id)throw new Error('sin respuesta');
+      const v=B64(crypto.getRandomValues(new Uint8Array(32))),q=B64(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v))));
+      localStorage.AT_T=JSON.stringify({h,ci:c.client_id,cs:c.client_secret,v,u:'https://'+h+'/oauth/authorize?'+new URLSearchParams({client_id:c.client_id,redirect_uri:OOB,response_type:'code',scope:SC,code_challenge:q,code_challenge_method:'S256'})});
+      AU();
+    }catch(x){m.textContent='Error Mastodon '+x.message;}
+    b.disabled=false;
+  };
+  $('AT_AC').onsubmit=async e=>{
+    e.preventDefault();
+    const p=AT(),m=$('AT_AE'),b=e.submitter;
+    b.disabled=true;m.textContent='Conectando...';
+    try{
+      const r=await MR(p.h,'/oauth/token',{grant_type:'authorization_code',code:$('AT_AK').value.trim(),client_id:p.ci,client_secret:p.cs,redirect_uri:OOB,code_verifier:p.v,scope:SC});
+      if(!r.access_token)throw new Error('sin permiso');
+      localStorage.AT_T=JSON.stringify({h:p.h,t:r.access_token,ci:p.ci,cs:p.cs});$('AT_AK').value='';AU();
+    }catch(x){m.textContent='Error Mastodon '+x.message;}
+    b.disabled=false;
+  };
+  $('AT_AD').onsubmit=e=>{
+    e.preventDefault();
+    const a=MT();
+    localStorage.removeItem('AT_T');AU();
+    if(a)MR(a.h,'/oauth/revoke',{client_id:a.ci,client_secret:a.cs,token:a.t}).catch(()=>{});
+  };
   for(const k of K){
     const l=document.createElement('label'),c=document.createElement('input');
     c.type='checkbox';c.checked=!!L.o[k];l.append(c,R[k].n);$('AT_OL').append(l);
@@ -382,7 +470,7 @@
     };
   }
   const VI=()=>{if(!A?.v)return;if(document.hidden)A.v.pause();else if(!A.classList.contains('AT_P'))PL(A);};
-  const CS=()=>{if(history.state?.AT!==TK){C.close();O.close();}};
+  const CS=()=>{if(history.state?.AT!==TK){C.close();O.close();AA.close();}};
   const ON=()=>{for(const k of K)if(R[k].e)R[k].e=R[k].z=0;NX();};
   window.addEventListener('online',ON);
   document.addEventListener('visibilitychange',VI);

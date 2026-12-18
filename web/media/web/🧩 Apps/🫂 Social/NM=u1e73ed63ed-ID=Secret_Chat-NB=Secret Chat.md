@@ -124,6 +124,14 @@ body:has(#cw-chat.on) :is(.NB1,.NB_HD,.cb-bl){display:none}
 }
 #cw-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(30,30,30,.97);border:1px solid rgba(255,255,255,.15);color:#fff;padding:10px 22px;border-radius:12px;font-size:.85em;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:999;max-width:80vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
 #cw-toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+#cw-cl{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:1000;background:rgba(20,20,20,.97);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:20px;text-align:center;width:min(320px,calc(100vw - 32px));box-sizing:border-box}
+#cw-cl[hidden],#cw-cl [hidden]{display:none}
+#cw-cl-n{font-size:1.2rem;font-weight:700;overflow-wrap:anywhere}
+#cw-cl-s{margin:6px 0 16px;opacity:.8}
+#cw-cl .cw-row{justify-content:center;flex-wrap:wrap}
+#cw-m-bk textarea{width:100%;font-family:monospace;font-size:.75rem;word-break:break-all}
+#cw-m-bk [hidden],#cw-pf-bk [hidden]{display:none}
+#cw-bk-qr>div{background:#fff;padding:8px;border-radius:12px;width:fit-content;margin:8px auto;line-height:0}
 </style>
 
 <div id="chatw" inert>
@@ -166,6 +174,7 @@ body:has(#cw-chat.on) :is(.NB1,.NB_HD,.cb-bl){display:none}
       <button class="RD_B1 cw-ibtn" id="cw-ch-inv" title="Invitar">🔗</button>
       <button class="RD_B1 cw-ibtn" id="cw-bs" title="Voz de la IA" style="display:none">🔊</button>
       <button class="RD_B1 cw-ibtn" id="cw-bi" title="IA">🧠</button>
+      <button class="RD_B1 cw-ibtn" id="cw-cb" title="Llamar">📞</button>
       <button class="RD_B1 cw-ibtn" id="cw-bp" title="Participantes">👥</button>
     </div>
     <div id="cw-ia">
@@ -200,6 +209,7 @@ body:has(#cw-chat.on) :is(.NB1,.NB_HD,.cb-bl){display:none}
 </div>
 
 <div id="cw-toast"></div>
+<div id="cw-cl" hidden role="dialog" aria-live="polite"><div id="cw-cl-n"></div><div id="cw-cl-s"></div><div class="cw-row"><button id="cw-cl-ok">📞 Atender</button><button id="cw-cl-mu" aria-pressed="false">🔇 Silenciar</button><button id="cw-cl-x">📵 Cortar</button></div><audio id="cw-cl-a" autoplay></audio></div>
 <div id="cw-sc"><div id="cw-rd"></div><button class="B" id="cw-sx">Cancelar</button></div>
 
 <dialog class="cw-dlg" id="cw-m-perfil">
@@ -209,6 +219,7 @@ body:has(#cw-chat.on) :is(.NB1,.NB_HD,.cb-bl){display:none}
     <input class="MI" id="cw-pf-nk" placeholder="Tu nombre..." maxlength="24" autocomplete="off">
   </div>
   <div id="cw-pf-q"></div>
+  <div class="cw-row" id="cw-pf-bk"><button id="cw-pf-bx">🔑 Guardar copia</button><button id="cw-pf-br">📥 Recuperar copia</button></div>
   <div class="cw-row">
     <button class="B Bp Bac view-all-button" id="cw-pf-ok">Continuar</button>
     <button class="B Bp Bs back-button" id="cw-pf-cx">Cancelar</button>
@@ -236,6 +247,20 @@ body:has(#cw-chat.on) :is(.NB1,.NB_HD,.cb-bl){display:none}
 </dialog>
 
 <dialog class="cw-dlg" id="cw-m-op"></dialog>
+
+<dialog class="cw-dlg" id="cw-m-bk">
+  <h3 id="cw-bk-t"></h3>
+  <div class="cw-nt" id="cw-bk-d"></div>
+  <textarea class="MI" id="cw-bk-x" rows="4" spellcheck="false" autocomplete="off" aria-label="Copia"></textarea>
+  <input class="MI" id="cw-bk-p" type="password" placeholder="Contrasena" aria-label="Contrasena">
+  <input class="MI" id="cw-bk-q" type="password" placeholder="Repetir contrasena" aria-label="Repetir contrasena" autocomplete="new-password">
+  <div id="cw-bk-qr"></div>
+  <div class="cw-row">
+    <button class="B Bp Bac view-all-button" id="cw-bk-ok"></button>
+    <button class="B Bp" id="cw-bk-dl" hidden>Descargar</button>
+    <button class="B Bp Bs back-button" id="cw-bk-cx">Cerrar</button>
+  </div>
+</dialog>
 
 <script>
 !function(){
@@ -308,6 +333,7 @@ function NK1(f){
 function PF1(f){
   $('cw-pf-nk').value=NK;$('cw-pf-q').replaceChildren();
   $('cw-pf-ok').textContent=f?'Continuar':'Guardar';
+  $('cw-pf-bx').hidden=!!f;
   DO('cw-m-perfil');
   $('cw-pf-ok').onclick=()=>{
     const n=$('cw-pf-nk').value.trim();if(!n)return;
@@ -320,6 +346,67 @@ function PF1(f){
   }).catch(()=>{});
 }
 $('cw-pf-cx').onclick=()=>DC('cw-m-perfil');
+
+const BKR=/(ncryptsec1[02-9ac-hj-np-z]{50,300})(?:\.([A-Za-z0-9+/=]{20,90000}))?/;
+let BKM='g';
+const BKB=t=>{const b=$('cw-bk-ok');b.disabled=!t;if(t)b.textContent=t;};
+function BK2(m,t){
+  BKM=m;const g=m==='g',x=$('cw-bk-x');
+  $('cw-bk-t').textContent=g?'Guardar copia':'Recuperar copia';
+  $('cw-bk-d').textContent=g?'Con esta copia y su contrasena recuperas tu nombre, tu codigo y tu lista de chats en otro equipo o despues de borrar datos. Los mensajes no van. Sin la contrasena no sirve: guardala aparte.':'Pega la copia o escanea su QR con 📷 y escribi su contrasena. Reemplaza la identidad de este equipo.';
+  x.value=t||'';x.readOnly=false;x.hidden=g;
+  $('cw-bk-p').value=$('cw-bk-q').value='';$('cw-bk-p').hidden=false;$('cw-bk-q').hidden=!g;
+  $('cw-bk-p').autocomplete=g?'new-password':'current-password';
+  $('cw-bk-qr').replaceChildren();$('cw-bk-dl').hidden=true;
+  BKB(g?'Crear copia':'Recuperar');
+  DC('cw-m-perfil');DO('cw-m-bk');
+}
+async function BK3(){
+  const p=$('cw-bk-p').value,x=$('cw-bk-x');
+  if(p.length<8)return showToast('Contrasena: minimo 8 caracteres');
+  if(p!==$('cw-bk-q').value)return showToast('Las contrasenas no coinciden');
+  BKB('');$('cw-bk-ok').textContent='Cifrando...';
+  try{await NL1();}catch(e){BKB('Crear copia');return showToast('Error de conexion');}
+  await new Promise(r=>setTimeout(r,50));
+  const l=CL1().map(({k,i,n,w,f})=>({k,i,n,...(w?{w}:{}),...(f?{f}:{})}));
+  let j=JSON.stringify({n:NK,l});
+  while(TE(j).length>60000&&l.length){l.pop();j=JSON.stringify({n:NK,l});}
+  const k=N.n49e(SK,p),t='cheagana-chat1:'+k+'.'+N.enc(j,N.ck(SK,PK)),q=t.length<=1500?t:k,b=$('cw-bk-qr'),d=mk('div');
+  BKM='c';x.value=t;x.readOnly=true;x.hidden=false;$('cw-bk-p').hidden=$('cw-bk-q').hidden=true;$('cw-bk-dl').hidden=false;
+  $('cw-bk-d').textContent='Guardala donde no se pierda (notas, correo propio, papel). Sin su contrasena no sirve.'+(q===t?'':' El QR lleva solo tu identidad; la lista de chats va en el texto.');
+  b.replaceChildren(d);BKB('Copiar');
+  try{(await import('https://cdn.jsdelivr.net/npm/qr-creator@1.0.0/+esm')).default.render({text:q,radius:.3,ecLevel:'L',size:Math.min(280,innerWidth-80),quiet:2,fill:'#000',background:'#fff'},d);}catch(e){b.replaceChildren();}
+}
+async function BK4(){
+  const r=BKR.exec($('cw-bk-x').value.replace(/\s+/g,'')),p=$('cw-bk-p').value,E=m=>{BKB('Recuperar');showToast(m);};
+  if(!r)return showToast('Copia invalida');
+  BKB('');$('cw-bk-ok').textContent='Abriendo...';
+  try{await NL1();}catch(e){return E('Error de conexion');}
+  await new Promise(r=>setTimeout(r,50));
+  let k,d={};
+  try{k=N.n49d(r[1],p);}catch(e){return E('Contrasena incorrecta o copia danada');}
+  if(!(k instanceof Uint8Array)||k.length!==32)return E('Copia invalida');
+  const h=HX(k);
+  if(r[2])try{d=JSON.parse(N.dec(r[2],N.ck(k,N.getPublicKey(k))))||{};}catch(e){d={};}
+  if(h!==LS1('cw_k')&&(NK||CL1().length)&&!confirm('Se reemplaza la identidad de este equipo. Si no guardaste copia de ella, se pierde. Seguir?'))return BKB('Recuperar');
+  const L=CL1().map(({k,i,n,w,f})=>({k,i,n,...(w?{w}:{}),...(f?{f}:{})})),Y=new Set(L.map(c=>c.k+'\n'+c.i+'\n'+(c.w||'')));
+  for(const c of Array.isArray(d.l)?d.l.slice(0,500):[]){
+    if(!c||typeof c.i!=='string'||!(/^[pm]$/.test(c.k)&&IH.test(c.i)||c.k==='z'&&ZR.test(c.i)||c.k==='b'&&c.i==='cerca'||c.k==='s'&&/^[A-Za-z0-9_-]{1,64}$/.test(c.i)))continue;
+    const o={k:c.k,i:c.i,n:cut(typeof c.n==='string'&&c.n.trim()?c.n:c.i,64),...(c.k==='s'&&typeof c.w==='string'&&c.w?{w:cut(c.w,200)}:{}),...(c.f==='b'?{f:'b'}:{})},y=o.k+'\n'+o.i+'\n'+(o.w||'');
+    if(!Y.has(y)){Y.add(y);L.push(o);}
+  }
+  const W=()=>{LS2('cw_k',h);if(typeof d.n==='string'&&d.n.trim())LS2('cw_n',cut(d.n.trim(),24));LS2('cw_l',JSON.stringify(L));};
+  FI=true;W();showToast('Identidad recuperada');setTimeout(()=>{W();location.reload();},700);
+}
+$('cw-pf-bx').onclick=()=>BK2('g');
+$('cw-pf-br').onclick=()=>BK2('r');
+$('cw-bk-ok').onclick=()=>{
+  if(BKM==='g')return BK3();
+  if(BKM==='r')return BK4();
+  const x=$('cw-bk-x');navigator.clipboard.writeText(x.value).then(()=>showToast('Copiado'),()=>{x.focus();x.select();});
+};
+$('cw-bk-dl').onclick=()=>dlBlob(new Blob([$('cw-bk-x').value+'\n'],{type:'text/plain'}),'CheAgana-identidad.txt');
+$('cw-bk-cx').onclick=()=>DC('cw-m-bk');
 $('cw-me').onclick=()=>PF1();
 
 function QO1(c,x){
@@ -446,6 +533,7 @@ async function IN1(v){
     }
     if(r.kind===5){if(c)DE1(c,TG(r,'e'),r.pubkey);return;}
     if(r.kind===20005){if(c&&!me&&r.created_at>NW()-60)AR1(c,r);return;}
+    if(r.kind===20006){if(c&&!me&&!B&&r.created_at>NW()-60)LL2(c,r);return;}
     if(r.kind!==14&&r.kind!==15)return;
     const m=ME1(r),y=CU&&CU.o.get(o);
     if(B)m.z=B.z;
@@ -693,7 +781,7 @@ const WI=setInterval(()=>{
     if(e)e.textContent=L.length?'↑ Pasando '+L.map(p=>Math.round(p*100)+'%').join(' · ')+' · '+fSz(s.t.uploadSpeed)+'/s':s.d.size?'✓ Recibido por '+s.d.size:'Deja el chat abierto hasta que lo bajen';
   });
   AC=a;if(a)AQ=Date.now();
-  const h=Date.now()-AQ<120000?'1':'0';
+  const h=Date.now()-AQ<120000||CA?'1':'0';
   if(h!==AH){AH=h;HC2(h);}
   if(a&&!LW&&!document.hidden&&navigator.wakeLock){LW=1;navigator.wakeLock.request('screen').then(l=>{LW=l;l.onrelease=()=>{LW=null;};},()=>{});}
   if(!a&&LW&&LW.release)LW.release();
@@ -808,6 +896,82 @@ async function TR1(c,m,st,q,D){
   });
 }
 const HC2=a=>{if(AG.mo&&window.HC1)window.HC1(a).catch(()=>{});};
+
+let CA=null,LQ=0;
+const LX=new Set(),CR=new Audio('/web/recursos/notificaciones/cat.mp3'),MA={audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}};
+CR.loop=true;
+const LS3=(p,o)=>{const v={kind:20006,created_at:NW(),tags:[['p',p]],content:JSON.stringify(o),pubkey:PK};v.id=N.getEventHash(v);PB1(GW1(v,p,21059),PV);};
+const LTM=ms=>{const s=ms/1000|0;return(s/60|0)+':'+String(s%60).padStart(2,'0');};
+function LL5(t){
+  const a=CA,w=$('cw-cl');
+  clearTimeout(LQ);
+  if(!a&&!t){w.hidden=true;return;}
+  w.hidden=false;
+  if(a){if(t)a.s=t;$('cw-cl-n').textContent=a.n;}
+  $('cw-cl-s').textContent=a&&a.e==='c'?'En llamada '+LTM(Date.now()-a.t0):t||a.s;
+  $('cw-cl-ok').hidden=!a||a.e!=='r';$('cw-cl-mu').hidden=!a||a.e!=='c';$('cw-cl-x').hidden=!a;
+  if(!a)LQ=setTimeout(()=>{w.hidden=true;},2500);
+}
+function LLH(a){
+  a.c.on('stream',s=>{const e=$('cw-cl-a');e.srcObject=s;e.play().catch(()=>{});});
+  a.c.on('open',()=>{if(CA!==a)return;a.e='c';a.t0=Date.now();CR.pause();clearInterval(a.R);clearTimeout(a.T);a.R=setInterval(()=>LL5(),1000);LL5();});
+  a.c.on('close',()=>{if(CA===a)LL3(a.e==='c'?'Llamada terminada':'No se pudo conectar');});
+}
+function LL3(t){
+  const a=CA;if(!a)return;
+  CA=null;LX.add(a.i);CR.pause();clearInterval(a.R);clearTimeout(a.T);
+  if(a.c)a.c.close();if(a.m)a.m.getTracks().forEach(x=>x.stop());
+  $('cw-cl-a').srcObject=null;$('cw-cl-mu').setAttribute('aria-pressed','false');
+  LL5(t);
+}
+async function LL1(c){
+  if(CA||!c||c.k!=='p')return;
+  let m;
+  try{m=await navigator.mediaDevices.getUserMedia(MA);}catch(e){return showToast('Sin permiso de microfono');}
+  if(CA||FI){m.getTracks().forEach(x=>x.stop());return;}
+  const i=HX(RB(8)),a=CA={p:c.i,n:c.n,i,e:'l',m};
+  a.c=S.SL_P1(1,d=>{a.o=d;LS3(a.p,{k:'o',i,s:d});},a.p,{s:m});
+  LLH(a);
+  a.R=setInterval(()=>{if(CA===a&&a.e==='l'&&a.o)LS3(a.p,{k:'o',i,s:a.o});},4000);
+  a.T=setTimeout(()=>{if(CA===a&&a.e==='l'){LS3(a.p,{k:'x',i});LL3('Sin respuesta');}},45000);
+  LL5('Llamando...');
+}
+function LL2(c,r){
+  let o;try{o=JSON.parse(r.content);}catch(e){return;}
+  const p=r.pubkey,a=CA;
+  if(!o||!/^[0-9a-f]{16}$/.test(o.i||'')||LX.has(o.i)&&o.k==='o')return;
+  if(o.k==='o'){
+    if(a&&a.p===p&&a.i===o.i)return;
+    if(!o.s||o.s.type!=='offer'||typeof o.s.sdp!=='string'||o.s.sdp.length>20000)return;
+    if(a||FI){LX.add(o.i);LS3(p,{k:'n',i:o.i,b:1});return;}
+    const b=CA={p,n:c.n,i:o.i,e:'r',o:{type:'offer',sdp:o.s.sdp}};
+    CR.currentTime=0;CR.play().catch(()=>{});
+    b.T=setTimeout(()=>{if(CA===b&&b.e==='r')LL3('Llamada perdida');},50000);
+    LL5('Te esta llamando');
+    return;
+  }
+  if(!a||a.p!==p||a.i!==o.i)return;
+  if(o.k==='a'&&a.e==='l'&&o.s&&o.s.type==='answer'&&typeof o.s.sdp==='string'){
+    a.e='w';clearInterval(a.R);clearTimeout(a.T);a.c.signal({type:'answer',sdp:o.s.sdp});LL5('Conectando...');
+    a.T=setTimeout(()=>{if(CA===a&&a.e==='w')LL3('No se pudo conectar');},20000);
+  }
+  else if(o.k==='n')LL3(o.b?'Esta en otra llamada':'No puede atender');
+  else if(o.k==='x')LL3(a.e==='r'?'Llamada perdida':'Llamada terminada');
+}
+async function LL4(){
+  const a=CA;if(!a||a.e!=='r')return;
+  CR.pause();a.e='w';clearTimeout(a.T);LL5('Conectando...');
+  try{a.m=await navigator.mediaDevices.getUserMedia(MA);}catch(e){if(CA===a){LS3(a.p,{k:'n',i:a.i});LL3('Sin permiso de microfono');}return;}
+  if(CA!==a){a.m.getTracks().forEach(x=>x.stop());return;}
+  a.c=S.SL_P1(0,d=>LS3(a.p,{k:'a',i:a.i,s:d}),a.p,{s:a.m});
+  LLH(a);a.c.signal(a.o);
+  a.T=setTimeout(()=>{if(CA===a&&a.e==='w')LL3('No se pudo conectar');},25000);
+}
+function LL6(){const a=CA;if(!a)return;LS3(a.p,{k:a.e==='r'?'n':'x',i:a.i});LL3(a.e==='r'?'Rechazada':'Llamada terminada');}
+$('cw-cl-ok').onclick=LL4;
+$('cw-cl-x').onclick=LL6;
+$('cw-cl-mu').onclick=()=>{const a=CA,t=a&&a.m&&a.m.getAudioTracks()[0];if(!t)return;t.enabled=!t.enabled;$('cw-cl-mu').setAttribute('aria-pressed',String(!t.enabled));};
+$('cw-cb').onclick=()=>{if(CU)LL1(CU);};
 const CF1=m=>m.f.u&&(!m.f.x||!MUP2.test(m.f.u)||NW()-m.t<86400);
 function FD1(c,m,st){
   const f=m.f,x=f.x||f.u;
@@ -1191,6 +1355,7 @@ async function EN1(c){
   $('cw-ch-nm').textContent=c.n;
   $('cw-ch-inv').style.display=/[pbm]/.test(c.k)?'none':'';$('cw-bp').style.display=PV1(c)?'none':'';$('cw-mb').style.display=c.k==='z'?'':'none';
   $('cw-bi').style.display=c.k==='s'&&self.LanguageModel?'':'none';
+  $('cw-cb').style.display=c.k==='p'&&c.f!=='b'&&self.RTCPeerConnection&&navigator.mediaDevices?'':'none';
   $('cw-lobby').classList.add('hid');$('cw-chat').classList.add('on');
   const g=$('cw-msgs');g.replaceChildren();
   c.m.forEach(m=>{m.r=0;g.append(m.e=RE1(c,m));});
@@ -1355,6 +1520,7 @@ $('cw-ad-sc').onclick=async()=>{
     $('cw-rd').replaceChildren();
     const i=new Html5Qrcode('cw-rd');QR=i;
     await i.start({facingMode:'environment'},{fps:10,qrbox:{width:240,height:240}},t=>{
+      if(BKR.test(t)){QX2();DC('cw-m-add');BK2('r',String(t).trim());return;}
       if(!CO1(t))return;
       $('cw-ad-rid').value=String(t).trim().split('#').pop();PB2();QX2();
     },()=>{});
@@ -1556,6 +1722,7 @@ window.addEventListener('online',RV1);
 function TD1(){
   if(FI)return;
   if(CU)LE1();
+  if(CA)LL6();
   FI=true;QX2();clearTimeout(LU);SV1();
   clearInterval(WI);if(LW&&LW.release)LW.release();if(WT)WT.then(w=>w.destroy()).catch(()=>{});
   HC2('0');
@@ -1578,7 +1745,7 @@ function AB1(a){
 }
 const LK=String(window.__AN1||'').trim();
 DOC.addEventListener('contentUnload',TD1,{once:true});
-const BU1=e=>{if(AC)e.preventDefault();},PH1=e=>{if(!e.persisted)TD1();};
+const BU1=e=>{if(AC||CA)e.preventDefault();},PH1=e=>{if(!e.persisted)TD1();};
 window.addEventListener('beforeunload',BU1);window.addEventListener('pagehide',PH1);
 
 let SS=false;
