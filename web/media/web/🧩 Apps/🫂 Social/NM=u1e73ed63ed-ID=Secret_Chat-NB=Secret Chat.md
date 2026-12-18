@@ -256,8 +256,8 @@ const LJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){ret
 const imgB=(b,c)=>{const i=mk('img',c),u=URL.createObjectURL(b);i.onload=i.onerror=()=>URL.revokeObjectURL(u);i.src=u;return i;};
 const dlBlob=(b,n)=>{const u=URL.createObjectURL(b),a=mk('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);};
 const SL=()=>import('/web/js/lib/Salas.js');
-let GE1,GD1,ZC1,ZN2,ZP={},ZV,ZN1,ZR1,NW,TE,TD,RB,HX,UH,B6,U6,TG,IH,cut,PV1,CT0,RX1,MV5,NF1,QP1,KY1,PM,UU1,BX1,RD0;
-const ZM=Promise.all([import('/web/js/lib/Zonas.js'),import('/web/js/lib/Chat.js')]).then(([m,c])=>{({GE1,GD1,ZC1,ZN2,ZP,ZV,ZN1}=m);ZR1=g=>m.ZR1(g,PV);({NW,TE,TD,RB,HX,UH,B6,U6,TG,IH,cut,PV1,CT0,RX1,MV5,NF1,QP1,KY1,PM,UU1,BX1,RD0}=C1=c);});
+let GE1,GD1,ZC1,ZN2,ZP={},ZV,ZN1,ZR1,NW,MS0,TE,TD,RB,HX,UH,B6,U6,TG,IH,cut,PV1,CT0,RX1,MV5,NF1,QP1,KY1,PM,UU1,BX1,RD0;
+const ZM=Promise.all([import('/web/js/lib/Zonas.js'),import('/web/js/lib/Chat.js'),import('/web/js/lib/Salas.js').then(s=>s.SL_T0)]).then(([m,c])=>{({GE1,GD1,ZC1,ZN2,ZP,ZV,ZN1}=m);ZR1=g=>m.ZR1(g,PV);({NW,MS0,TE,TD,RB,HX,UH,B6,U6,TG,IH,cut,PV1,CT0,RX1,MV5,NF1,QP1,KY1,PM,UU1,BX1,RD0}=C1=c);});
 const ME1=v=>C1.ME1(v,PK),AX1=m=>C1.AX1(m,NK),MN1=m=>C1.MN1(m,NK),WR1=(...a)=>C1.WR1(N,...a),CK1=p=>KC.CK1(p),GW1=(...a)=>KC.GW1(...a);
 const MK=c=>c.k==='b'||c.k==='m';
 
@@ -265,7 +265,7 @@ const DQ=$('disqus-container'),DQD=DQ&&DQ.style.display;
 if(DQ)DQ.style.display='none';
 
 let FI=false,WM=null,N=null,NP=null,SK=null,PK='',CU=null,TK=null,NK=LS1('cw_n')||'',BL={m:LJ('cw_bl',{}),has(p){const b=this.m[p];return !!b&&b[0]>Date.now()/1e3;},sv(){for(const p in this.m)if(!this.has(p))delete this.m[p];LS2('cw_bl',JSON.stringify(this.m));if(MO)MO.st();}};
-const T0=Date.now()/1e3|0;
+const T1=Date.now(),T0=()=>NW()-((Date.now()-T1)/1e3|0);
 const CH=LJ('cw_l',[]).map(NC0);
 function NC0(c){return{v:0,...c,...(c.k==='b'?{n:'Cerca'}:{}),m:[],x:new Map(),d:new Map(),o:new Map(),R:new Map(),g:new Set(),A:new Map(),v0:c.v||0,u0:c.u||0};}
 const CL1=()=>CH.map(({k,i,n,w,f,v,z,a,j,u})=>({k,i,n,w,f,v,z,a,j,u}));
@@ -371,7 +371,7 @@ function MI1(c,m){
   let j=c.m.length;while(j&&c.m[j-1].t>m.t)j--;
   c.x.set(m.i,m);c.m.splice(j,0,m);
   if(c.m.length>HM){const z=c.m.shift();c.x.delete(z.i);if(z.e)z.e.remove();}
-  const nv=(m.r||m.t>=T0-2)&&!m.me&&!BL.has(m.p)&&!m.h;
+  const nv=(m.r||m.t>=T0()-2)&&!m.me&&!BL.has(m.p)&&!m.h;
   if(c===CU){
     if(c.y){c.y.remove();c.y=null;}
     const g=$('cw-msgs'),bt=g.scrollHeight-g.scrollTop-g.clientHeight<90,nx=c.m[c.m.indexOf(m)+1];
@@ -409,7 +409,7 @@ async function RO1(c){
   if(!CH.includes(c)||P.h(c.p.slice(0,20)))return;
   SB1(c.p.slice(0,20),PV,()=>{
     const l=c.m.length&&c.m[c.m.length-1].t|0;
-    return[{kinds:[1059],'#p':[c.p],limit:100,...(l?{since:l-600}:{})},{kinds:[21059],'#p':[c.p],since:NW()-5}];
+    return[{kinds:[1059],'#p':[c.p],limit:100,...(l?{since:l-600}:{})},{kinds:[21059],'#p':[c.p],since:NW()-60}];
   },v=>RI1(c,v));
 }
 function RI1(c,v){
@@ -426,7 +426,7 @@ const IX=new Set(),BW1=async(p,y,t,st)=>PB4(KC.BW1(p,y,t),st);
 const BA1=(c,a,z)=>BW1(c.i,[a,...TE(z)],Date.now(),()=>{}).catch(()=>{});
 function CT1(x,n,t){
   if(!CT0.test(x))return false;
-  if(x[1]==='F'&&t>=T0-2)showToast('⭐ '+(n||'Alguien')+' te agrego a favoritos');
+  if(x[1]==='F'&&t>=T0()-2)showToast('⭐ '+(n||'Alguien')+' te agrego a favoritos');
   return true;
 }
 async function IN1(v){
@@ -997,7 +997,7 @@ async function MS2(c,o){
   const x=!o.f&&!o.r&&QT?QO1(c,o.x):o.x;
   try{await MB0();}catch(e){return BT9(e);}
   const f=o.f,F=f&&{n:f.n,m:f.m,b:new Uint8Array(await o.b.arrayBuffer())};
-  let m=QP1({i:'',p:ML.KX,n:NK,t:Date.now()/1000,x:f?'':x,me:true,s:0,...(f?{f:{...f,x:'',b:o.b}}:{})}),r;
+  let m=QP1({i:'',p:ML.KX,n:NK,t:MS0()/1000,x:f?'':x,me:true,s:0,...(f?{f:{...f,x:'',b:o.b}}:{})}),r;
   if(c.k==='m')for(const y of f?['']:SP1(x))m.i=ML.prv(c.i,y,F);
   else{r=await ML.pub(f?'':x,F);m.i=r.i;m.z=r.z;}
   MI1(c,m);m=c.x.get(m.i)||m;
@@ -1034,7 +1034,7 @@ function SP1(t){
 }
 function SD1(c,o){
   if(MK(c)){MS2(c,o);if(!o.d&&!o.r)QX1();return;}
-  const t=Date.now(),q=o.d||(QT&&!o.a&&!o.r?QT.i:''),f=o.f;
+  const t=MS0(),q=o.d||(QT&&!o.a&&!o.r?QT.i:''),f=o.f;
   const T=[['n',NK],['ms',String(t%1000)],...(q?[['e',q]]:[]),...(o.a?[['ia','1']]:[]),...(f?[['x',f.x],['file-type',f.m],['size',String(f.s)],['name',f.n],...(f.k?[['encryption-algorithm','aes-gcm'],['decryption-key',f.k],['decryption-nonce',f.v]]:[]),...(f.h?[['sticker',f.h]]:[])]:[])];
   let x=o.d?'':f?f.u||'📎 '+f.n+' ('+fSz(f.s)+') https://cheagana.com/A/Secret_Chat':o.x,k=o.d?5:f?15:14,v,m;
   if(q&&!o.d&&(c.k==='z'||c.f==='b'&&!f))x=QO1(c,x);
@@ -1255,7 +1255,7 @@ function LB1(){
     const r=mk('button','cw-room-rm','✕');r.title='Quitar';
     r.onclick=e=>{
       e.stopPropagation();
-      if(PV1(c)){c.z=Date.now()/1000;c.m=[];c.x.clear();}
+      if(PV1(c)){c.z=MS0()/1000;c.m=[];c.x.clear();}
       else{CH.splice(CH.indexOf(c),1);if(c.p)UB1(c.p.slice(0,20));}
       SV1();LB1();
     };
@@ -1441,7 +1441,7 @@ async function IA_ON1(){
   catch(e){st.textContent='Error IA '+(e&&e.name||'');bt.disabled=false;return;}
   bt.disabled=false;
   if(CU!==c){try{IA1.s.destroy();}catch(e){}IA1.s=null;return;}
-  IA1.on=true;IA1.nc=false;IA1.t=Date.now()/1000;
+  IA1.on=true;IA1.nc=false;IA1.t=MS0()/1000;
   PS1(c);SY1('Prestaste tu IA a la sala');IA_UI1();
 }
 function IA_OF1(y){

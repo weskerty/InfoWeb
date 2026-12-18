@@ -126,7 +126,7 @@
   const NP=async(kind,content,tags)=>{
     const n=await import('https://cdn.jsdelivr.net/npm/nostr-tools@2.26.1/pure/+esm');
     const k=localStorage.AT_K||=Array.from(n.generateSecretKey(),b=>b.toString(16).padStart(2,'0')).join('');
-    const e=n.finalizeEvent({kind,content,tags:[...tags,['client','AmuTok']],created_at:Math.floor(Date.now()/1000)},Uint8Array.from(k.match(/../g),b=>parseInt(b,16)));
+    const e=n.finalizeEvent({kind,content,tags:[...tags,['client','AmuTok']],created_at:await import('/web/js/lib/Salas.js').then(s=>s.SL_T0.then(s.SL_NW))},Uint8Array.from(k.match(/../g),b=>parseInt(b,16)));
     await new Promise((ok,no)=>{
       const w=new WebSocket('wss://relay.divine.video'),f=m=>{clearTimeout(t);w.close();m?no(new Error(m)):ok();},t=setTimeout(f,12000,'sin respuesta');
       w.onopen=()=>w.send(JSON.stringify(['EVENT',e]));
