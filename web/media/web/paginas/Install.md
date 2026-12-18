@@ -17,14 +17,14 @@
     <div>
       <p id="IA_3" hidden>Ya estas usando la app ✅</p>
       <a id="IA_2" class="RD_B1 GL_C" target="_blank" rel="noopener">🤖 Descargar APK</a>
-      <p>Descarga musica y videos, carga stickers con sonido a tu WhatsApp y ejecuta los scripts de Che Code en Termux. Una vez al dia avisa las novedades.</p>
+      <p>Sin gastar saldo y con apps mas rapidas y con mas funciones.</p>
       <p class="IN_2">Tambien se instala desde el navegador: en Chrome, menu ⋮ y Agregar a la pantalla principal. Ocupa casi nada y recibe notificaciones.</p>
     </div>
     <input type="radio" name="IN_T" id="IN_W"><label for="IN_W">🪟 Windows</label>
     <div>
       <p id="IC_3" hidden>Ya estas usando la app ✅</p>
       <a id="IC_2" class="RD_B1 GL_C" target="_blank" rel="noopener">🪟 Descargar para Windows</a>
-      <p>Descarga musica, videos, torrents y eMule, manda videos a tu TV y ejecuta los scripts de Che Code con un clic. Un doble clic y se instala, despues se actualiza solo. Arranca con Windows, queda junto al reloj y aparece en Enviar a con el clic derecho. Windows 10 y 11.</p>
+      <p>Sin gastar saldo y con apps mas rapidas y con mas funciones. Un doble clic y se instala, despues se actualiza solo. Windows 10 y 11.</p>
       <p class="IN_2">¿Windows dice que protegio tu PC? Toca Mas informacion y Ejecutar de todas formas: pasa con todo programa nuevo sin firma paga.</p>
       <p class="IN_2">Tambien se instala desde el navegador: en Chrome o Edge, toca el icono de instalar al final de la barra de direcciones. Recibe notificaciones.</p>
     </div>
@@ -34,7 +34,7 @@
       <p>Pega esta linea en una terminal, sin sudo:</p>
       <code id="IL_1">curl -fsSL https://cheagana.com/linux.sh | bash</code>
       <button id="IL_2" class="RD_B1">📋 Copiar</button>
-      <p>Descarga musica, videos, torrents y eMule, manda videos a tu TV y ejecuta los scripts de Che Code con un clic. Se instala en tu carpeta personal, despues se actualiza solo, arranca con el equipo y queda junto al reloj. PC de 64 bits.</p>
+      <p>Sin gastar saldo y con apps mas rapidas y con mas funciones. Se instala en tu carpeta personal y despues se actualiza solo. PC de 64 bits.</p>
       <p class="IN_2">Para borrarla: cheagana --borrar</p>
       <p class="IN_2">Tambien se instala desde el navegador: en Chrome o Edge, toca el icono de instalar al final de la barra de direcciones. Recibe notificaciones.</p>
     </div>

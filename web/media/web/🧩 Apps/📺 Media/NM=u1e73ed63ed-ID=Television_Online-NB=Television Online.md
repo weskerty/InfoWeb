@@ -16,11 +16,6 @@
 #ct-code{text-align:center;font-size:1.6rem;font-weight:700;letter-spacing:.09em;margin:10px 0 2px}
 #ct-hint{text-align:center;font-size:.76rem;color:rgba(255,255,255,.55);margin-bottom:12px}
 #ct-join{flex:1;min-width:150px;padding:10px;border-radius:var(--ct-r);border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.25);color:#fff;font-size:.9rem}
-.ct-mod{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
-.ct-mod.on{display:flex}
-#ct-reader{width:100%;max-width:360px}
-#ct-reader video{width:100%!important;border-radius:var(--ct-r)}
-#ct-reader img{display:none!important}
 #ct-wait{display:none;text-align:center;padding:20px 10px;font-size:.95rem;color:rgba(255,255,255,.72)}
 #ct-wait.on{display:block}
 #ct-send.off{display:none}
@@ -115,10 +110,6 @@
 </div>
 <div id="ct-wt"><img alt=""><div id="ct-wt-t"></div></div>
 <div id="ct-msg"></div>
-<div class="ct-mod" id="ct-cmod">
-<div id="ct-reader"></div>
-<button class="ct-b" id="ct-ccl">Cerrar</button>
-</div>
 </div>
 
 <script>
@@ -126,17 +117,17 @@
 const CTE=document.getElementById('ctw');
 if(!CTE)return;
 const $=i=>document.getElementById(i);
-const CT_RT=20000,CT_MB=209715200;
-const M_SL='/web/js/lib/Salas.js';
+const CT_MB=209715200;
+const M_VN='/web/js/lib/Vincular.js',M_SL='/web/js/lib/Salas.js';
 const M_WT='https://cdn.jsdelivr.net/npm/webtorrent@3.0.21/dist/webtorrent.min.js';
 const M_HCS='https://cdn.jsdelivr.net/npm/hybrid-chunk-store@1.2.6/+esm';
-const M_H5Q='https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js';
 const M_HLS='https://cdn.jsdelivr.net/npm/hls.js@1.7.1/dist/hls.min.mjs';
 const M_DASH='https://cdn.jsdelivr.net/npm/dashjs@5.2.1/dist/modern/esm/dash.all.min.js';
-let SM=null,room=null,R=null,conns={},wl=null;
-let wt=null,HCS=null,curTorrent=null,qrCam=null,scrStream=null,curCall=null;
-let dead=false,isHost=true,myCode='',hbIv=null,miss={},seedT=null,linked=false,joinTo=null;
-let cSince={},curURL=null,lastProg=-1,hls=null,wasLinked=false,localOn=false;
+let V=null;
+let wt=null,HCS=null,curTorrent=null,scrStream=null,curCall=null;
+let dead=false,seedT=null;
+let curURL=null,lastProg=-1,hls=null,localOn=false;
+const LK=()=>!!(V&&V.linked);
 let stIv=null,rst={p:true,ct:0,d:0},rcDrag=false,dsh=null;
 let rec=null,recCh=[],recIv=null,recT0=0;
 const AP=!!window.__APP||/CheAgana\//.test(navigator.userAgent),BX=AP&&(()=>{try{return JSON.parse(window.__APP.cfg()).cx;}catch(e){}})(),VOK=/^(h264|hevc|vp8|vp9|av1)$/,AOK=/^(aac|mp3|opus|vorbis|flac|)$/;
@@ -169,14 +160,14 @@ async function shareGet(){
     if(!v||(!okURL(v)&&!isMag(v)))return;
     shareURL=v;
     if(!$('ct-link').value)$('ct-link').value=v;
-    if(!linked)msg('Se enviara al conectar con la TV');
+    if(!LK())msg('Se enviara al conectar con la TV');
   }catch(e){}
 }
 async function shareClear(){
   try{await caches.delete('share-pending');}catch(e){}
 }
 async function shareSend(){
-  if(!shareURL||!linked||isHost)return;
+  if(!shareURL||!LK()||V.host)return;
   const v=shareURL;
   shareURL=null;
   shareClear();
@@ -239,7 +230,7 @@ function chNode(c){
   p.textContent=c.name;m.appendChild(p);a.appendChild(m);
   a.onclick=()=>{
     if(localOn){playLink(c.url,{h:c.h});return;}
-    if(!linked&&!CD){msg('Conecta la TV primero',true);return;}
+    if(!LK()&&!CD){msg('Conecta la TV primero',true);return;}
     sendLink(c.url,c.h).then(()=>msg('Enviado: '+c.name));
   };
   return a;
@@ -290,15 +281,7 @@ function bar(v){
   b.classList.add('on');
   $('ct-bar-i').style.width=Math.max(0,Math.min(100,v))+'%';
 }
-const PIN_A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-const PIN_RE=/^KD[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/;
-function genCode(){
-  const r=crypto.getRandomValues(new Uint32Array(6));
-  let s='KD';
-  for(let i=0;i<6;i++)s+=PIN_A[r[i]%PIN_A.length];
-  return s;
-}
-function isPin(v){return PIN_RE.test(String(v||'').trim().toUpperCase());}
+function isPin(v){return !!V&&V.pin(v);}
 function okURL(u){
   try{const x=new URL(u,location.href);return x.protocol==='https:'||x.protocol==='http:';}
   catch(e){return false;}
@@ -516,91 +499,29 @@ function vLive(){
   return v.classList.contains('on')&&!v.ended&&!!(v.currentSrc||v.srcObject);
 }
 
-async function wlGet(){
-  if(!('wakeLock' in navigator)||wl||dead)return;
-  try{wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null;});}catch(e){}
-}
-async function wlDrop(){
-  if(wl){await wl.release().catch(()=>{});wl=null;}
-}
 function onVis(){
   if(document.visibilityState!=='visible'||dead)return;
-  wlGet();
-  chkConn();
   shareGet().then(shareSend);
 }
-function chkConn(){
-  if(dead)return;
-  if(R)R.v();
-  Object.keys(conns).forEach(p=>{
-    const c=conns[p];
-    if(c&&c.open)return;
-    if(c){try{c.close();}catch(e){}}
-    delete conns[p];delete miss[p];
-  });
-  if(Object.keys(conns).length||!wasLinked)return;
-  if(linked)loseLink('Se desconecto el otro dispositivo');
-  rejoin();
-}
-async function rejoin(){
-  if(dead||!room||linked)return;
-  msg('Reconectando...');
-  cSince={};
-  await joinRoom(room);
-}
-
 async function initPeer(){
-  if(R)return;
-  SM=await import(M_SL);
-  await SM.SL_N1();
-  R=SM.SL1({on:connectMissing,m:onSig});
+  if(V)return;
+  const m=await import(M_VN);
+  if(V)return;
+  V=m.VN1({px:'cast-',pin:'KD',qr:$('ct-qr'),cd:$('ct-code'),bc:'ct-b',msg,open:onOpen,data:onData,stream:s=>playStream(s),lost:loseLink});
+  await V.init();
 }
-function onSig(from,d){
-  if(dead||!d||!d.type)return;
-  let c=conns[from];
-  if(d.type==='offer'){
-    if(c&&c.open)return;
-    if(c)dropPeer(from);
-    c=SM.SL_P1(0,s=>R.tx(from,s),from);
-    hookConn(c);
-  }
-  if(c)c.signal(d);
-}
-
-function hookConn(c){
-  conns[c.peer]=c;
-  miss[c.peer]=0;
-  const op=()=>{
-    linked=true;wasLinked=true;
-    delete cSince[c.peer];
-    clearTimeout(joinTo);
-    msg('');
-    $('ct-pair').classList.add('off');
-    $('ct-main').classList.add('on');
-    $('ct-tt').textContent=isHost?'Modo TV':'Enviar a la TV';
-    $('ct-wait').classList.toggle('on',isHost);
-    $('ct-send').classList.toggle('off',isHost);
-    $('ct-stop-w').classList.add('on');
-    wtOff();
-    if(!isHost){shareSend();pasteIn();}
-    startHB();
-  };
-  if(c.open)op();else c.on('open',op);
-  c.on('data',d=>onData(d,c.peer));
-  c.on('stream',s=>playStream(s));
-  c.on('close',()=>dropPeer(c.peer));
-  c.on('error',()=>dropPeer(c.peer));
-}
-function dropPeer(p){
-  const c=conns[p];
-  if(c){try{c.close();}catch(e){}}
-  delete conns[p];delete miss[p];
-  if(Object.keys(conns).length||!linked)return;
-  loseLink('Se desconecto el otro dispositivo');
+function onOpen(){
+  msg('');
+  $('ct-pair').classList.add('off');
+  $('ct-main').classList.add('on');
+  $('ct-tt').textContent=V.host?'Modo TV':'Enviar a la TV';
+  $('ct-wait').classList.toggle('on',V.host);
+  $('ct-send').classList.toggle('off',V.host);
+  $('ct-stop-w').classList.add('on');
+  wtOff();
+  if(!V.host){shareSend();pasteIn();}
 }
 function loseLink(txt){
-  linked=false;
-  stopHB();
   rcHide();
   msg(txt,true);
   if(vLive())return;
@@ -610,76 +531,17 @@ function loseLink(txt){
 }
 function send(d){
   if(CD){cdSend(d);return;}
-  Object.values(conns).forEach(c=>{if(c.open)try{c.send(d);}catch(e){}});
+  if(V)V.send(d);
 }
-function startHB(){
-  if(hbIv)return;
-  hbIv=setInterval(()=>{
-    Object.keys(conns).forEach(p=>{
-      const c=conns[p];
-      if(!c||!c.open){dropPeer(p);return;}
-      miss[p]=(miss[p]||0)+1;
-      if(miss[p]>3){dropPeer(p);return;}
-      try{c.send({t:'ping'});}catch(e){dropPeer(p);}
-    });
-  },5000);
-}
-function stopHB(){if(hbIv){clearInterval(hbIv);hbIv=null;}}
 async function resetPair(txt){
-  linked=false;wasLinked=false;
-  clearTimeout(joinTo);
-  stopHB();
   stopAll(false);
-  cSince={};
   $('ct-stop-w').classList.remove('on');
   chHide();
   $('ct-main').classList.remove('on');
   $('ct-pair').classList.remove('off');
   msg(txt||'',!!txt);
   if(dead)return;
-  leaveRoom();
-  isHost=true;
-  const c0=myCode;
-  if(c0)showQR(c0);
-  await newRoom();
-  if(myCode!==c0)showQR(myCode);
-}
-
-async function joinRoom(rid,noConn){
-  await initPeer();
-  let d;
-  try{d=await R.join(rid);}
-  catch(e){msg('Error al unirse',true);return false;}
-  if(!d)return false;
-  room=rid;
-  if(!noConn)connectMissing(d.peers);
-  return d;
-}
-async function newRoom(){
-  for(let i=0;i<4;i++){
-    if(!myCode||i>0)myCode=genCode();
-    const d=await joinRoom('cast-'+myCode,true);
-    if(!d)return false;
-    if(!d.peers||!d.peers.length)return d;
-    leaveRoom();
-  }
-  return false;
-}
-function connectMissing(peers){
-  if(!R||dead)return;
-  (peers||[]).forEach(p=>{
-    if(!(R.me<p.pid))return;
-    const c=conns[p.pid];
-    if(c&&c.open)return;
-    if(cSince[p.pid]&&Date.now()-cSince[p.pid]<CT_RT)return;
-    if(c){try{c.close();}catch(e){}delete conns[p.pid];delete miss[p.pid];}
-    cSince[p.pid]=Date.now();
-    hookConn(SM.SL_P1(1,s=>R.tx(p.pid,s),p.pid));
-  });
-}
-function leaveRoom(){
-  if(R)R.leave();
-  room=null;
+  await V.reset();
 }
 
 async function showQR(code){
@@ -687,47 +549,13 @@ async function showQR(code){
   try{await (await import(M_SL)).SL_Q1($('ct-qr'),code,174);}
   catch(e){$('ct-qr').textContent='QR no disponible';}
 }
-
-function loadJS(u){
-  return new Promise((res,rej)=>{
-    const s=document.createElement('script');
-    s.src=u;s.onload=res;s.onerror=rej;
-    document.head.appendChild(s);
+function scan(){
+  V.scan(raw=>{
+    const code=(raw.includes('#')?raw.split('#').pop():raw).trim().toUpperCase();
+    if(!code)return;
+    $('ct-join').value=code;
+    doJoin();
   });
-}
-async function scan(){
-  if(qrCam)return;
-  $('ct-cmod').classList.add('on');
-  msg('Iniciando camara...');
-  try{
-    if(!window.Html5Qrcode)await loadJS(M_H5Q);
-    $('ct-reader').innerHTML='';
-    const inst=new Html5Qrcode('ct-reader');
-    qrCam=inst;
-    await inst.start({facingMode:'environment'},{fps:10,qrbox:{width:240,height:240}},raw=>{
-      const s=String(raw||'').trim();
-      const code=(s.includes('#')?s.split('#').pop():s).trim().toUpperCase();
-      if(!code)return;
-      stopScan();
-      $('ct-join').value=code;
-      doJoin();
-    },()=>{});
-    if(qrCam!==inst){killScan(inst);return;}
-    msg('Apunta al codigo QR');
-  }catch(e){
-    stopScan();
-    msg('Error camara',true);
-  }
-}
-function killScan(c){
-  if(!c)return;
-  Promise.resolve().then(()=>c.stop()).catch(()=>{}).then(()=>{try{c.clear();}catch(e){}});
-}
-function stopScan(){
-  const c=qrCam;
-  qrCam=null;
-  killScan(c);
-  $('ct-cmod').classList.remove('on');
 }
 
 function localMode(on){
@@ -763,18 +591,12 @@ async function doJoin(){
     return localGo(raw);
   }
   const code=raw.toUpperCase();
-  if(code===myCode){msg('Ese es tu propio codigo',true);return;}
+  if(code===V.code){msg('Ese es tu propio codigo',true);return;}
   wtOn();
   msg('Conectando...');
-  leaveRoom();
-  isHost=false;
-  const d=await joinRoom('cast-'+code);
-  if(!d){wtOff();return;}
-  clearTimeout(joinTo);
-  joinTo=setTimeout(()=>{
-    wtOff();
-    if(!linked)resetPair(d.peers&&d.peers.length?'No se pudo conectar':'No se encontro ese codigo');
-  },15000);
+  const r=await V.join(code);
+  wtOff();
+  if(r!==true&&!dead)resetPair(r);
 }
 
 function fsReq(){
@@ -945,7 +767,7 @@ function tqOn(q){
   if(q.p!=null){
     bar(q.p*100);
     if(q.m)msg('Buscando fuentes, '+q.c+' conexiones');
-    if(linked&&!CD&&q.p*100-lastProg>=1){lastProg=q.p*100;send({t:'prog',v:lastProg});}
+    if(LK()&&!CD&&q.p*100-lastProg>=1){lastProg=q.p*100;send({t:'prog',v:lastProg});}
     return;
   }
   if(q.u){
@@ -957,7 +779,7 @@ function tqOn(q){
     }
     wtOff();msg('');
     if(VOK.test(q.fv)&&AOK.test(q.fa)&&(/mp4/.test(q.ff)||/\.webm$/i.test(q.n)))playSrc(CXB+q.u);else tqC(0);
-    if(linked)send({t:'fileok'});
+    if(LK())send({t:'fileok'});
   }
   if(q.su&&!CD)fetch(CXB+q.su).then(r=>addSub(r)).then(subEs).catch(()=>{});
 }
@@ -1206,9 +1028,9 @@ async function shareScreen(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){msg('Este dispositivo no puede compartir pantalla',true);return;}
   try{scrStream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:true});}
   catch(e){return;}
-  const to=Object.keys(conns).find(p=>conns[p]&&conns[p].open);
+  const to=V&&V.one();
   if(!to){scrStream.getTracks().forEach(t=>t.stop());scrStream=null;msg('Sin conexion',true);return;}
-  curCall=conns[to];
+  curCall=to;
   curCall.add(scrStream);
   msg('Compartiendo pantalla');
   scrStream.getVideoTracks()[0].addEventListener('ended',()=>stopAll(true));
@@ -1239,11 +1061,8 @@ function stopAll(local){
   if(local)send({t:'stop'});
 }
 
-function onData(d,from){
+function onData(d){
   if(!d||!d.t)return;
-  if(from)miss[from]=0;
-  if(d.t==='ping'){const c=conns[from];if(c&&c.open)try{c.send({t:'pong'});}catch(e){}return;}
-  if(d.t==='pong')return;
   if(d.t==='fileok'){bar(null);msg('Enviado');return;}
   if(d.t==='prog'){bar(d.v);msg('Enviando archivo');return;}
   if(d.t==='st'){rcShow(d);return;}
@@ -1280,7 +1099,6 @@ $('ct-rc-s').addEventListener('change',()=>{
 });
 $('ct-go').onclick=doJoin;
 $('ct-scan').onclick=scan;
-$('ct-ccl').onclick=stopScan;
 $('ct-join').addEventListener('keydown',e=>{if(e.key==='Enter')doJoin();});
 $('ct-send-link').onclick=async()=>{
   const u=($('ct-link').value||'').trim();
@@ -1326,39 +1144,30 @@ $('ct-stop').onclick=()=>{
     return;
   }
   if(localOn){localMode(false);chHide();msg('');return;}
-  if(!linked&&!dead)resetPair();
+  if(!LK()&&!dead)resetPair();
 };
 
 if(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia)$('ct-send-scr').classList.remove('ct-hid');
 
 function teardown(){
   dead=true;
-  stopScan();
-  stopHB();
   stopAll(false);
-  leaveRoom();
-  Object.values(conns).forEach(c=>{try{c.close();}catch(e){}});
-  conns={};
+  if(V){V.fin();V=null;}
   if(seedT){try{seedT.destroy({destroyStore:true});}catch(e){}seedT=null;}
   if(wt){try{wt.destroy();}catch(e){}wt=null;}
   opfsClear();
-  if(R){R.fin();R=null;}
   CD=null;
   if(CX){CX.parar();CX=null;}
   if(curURL){URL.revokeObjectURL(curURL);curURL=null;}
-  wlDrop();
   document.removeEventListener('visibilitychange',onVis);
-  window.removeEventListener('online',chkConn);
   window.removeEventListener('beforeunload',teardown);
 }
 document.addEventListener('visibilitychange',onVis);
-window.addEventListener('online',chkConn);
 window.addEventListener('beforeunload',teardown);
 const cEl=document.getElementById('content');
 if(cEl)cEl.addEventListener('contentUnload',teardown,{once:true});
 
 (async function(){
-  wlGet();
   shareGet();
   try{
     await initPeer();
@@ -1369,12 +1178,7 @@ if(cEl)cEl.addEventListener('contentUnload',teardown,{once:true});
     doJoin();
     return;
   }
-  isHost=true;
-  myCode=genCode();
-  showQR(myCode);
-  const c0=myCode;
-  await newRoom();
-  if(myCode!==c0)showQR(myCode);
+  await V.reset();
 })();
 })();
 </script>
