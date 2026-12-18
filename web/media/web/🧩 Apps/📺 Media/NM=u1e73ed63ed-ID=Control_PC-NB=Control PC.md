@@ -3,32 +3,28 @@ Usa el telefono como parlante de la PC, manda el microfono o la camara, comparte
 <style>
 #cpw{--cp-r:var(--r-md,16px);display:flex;flex-direction:column;gap:12px}
 #cpw *{box-sizing:border-box}
-#cpw button{cursor:pointer;font-family:inherit}
 .cp-c{border:1px solid rgba(255,255,255,.1);border-radius:var(--cp-r);padding:14px}
 .cp-c h3{margin:0 0 10px;border:none!important;font-size:1rem}
-.cp-b{border:none;border-radius:var(--cp-r);padding:10px 14px;font-size:.85rem;background:rgba(255,255,255,.08);color:#fff}
-.cp-b.on{background:var(--accent,#4ade80);color:#000;font-weight:600}
 .cp-r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .cp-h{font-size:.76rem;color:rgba(255,255,255,.55);margin:8px 0}
 #cp-qr{text-align:center}
 #cp-cd{text-align:center;font-size:1.6rem;font-weight:700;letter-spacing:.09em;margin:10px 0 2px}
-#cp-in{flex:1;min-width:150px;padding:10px;border-radius:var(--cp-r);border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.25);color:#fff;font-size:.9rem}
+#cp-in{flex:1;min-width:150px}
 #cp-rx{font-size:.85rem;margin:10px 0 0}
 #cp-rx:empty{display:none}
 #cp-vw{position:relative;margin-top:10px;border-radius:var(--cp-r);overflow:hidden;background:#000;touch-action:none;user-select:none}
-#cp-vw.cp-ct{min-height:45vh;outline:2px solid var(--accent,#4ade80)}
+#cp-vw.cp-ct{min-height:45vh;outline:1px solid var(--RD_BSB)}
 #cp-v{display:block;width:100%;max-height:70vh}
 #cp-pad{margin-top:8px}
-#cp-tx{flex:1;min-width:120px;padding:9px;border-radius:var(--cp-r);border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.25);color:#fff}
+#cp-tx{flex:1;min-width:120px}
 #cp-cf{margin-top:10px;font-size:.85rem}
-#cp-cf select{background:rgba(0,0,0,.3);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:4px}
 #cp-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px}
-#cp-bar i{display:block;height:100%;width:0;background:var(--accent,#4ade80)}
+#cp-bar i{display:block;height:100%;width:0;background:var(--RD_BSB)}
 #cp-msg{font-size:.82rem;padding:9px 12px;border-radius:var(--cp-r);background:rgba(255,255,255,.06)}
 #cp-msg:empty{display:none}
 #cp-msg.err{background:rgba(248,113,113,.18);color:#fca5a5}
 #cp-ask{position:fixed;inset:0;z-index:950;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:20px}
-#cp-ask>div{background:#1b1b1d;border-radius:var(--cp-r);padding:20px;max-width:380px;text-align:center}
+#cp-ask>div{background:var(--RD_S);border-radius:var(--cp-r);padding:20px;max-width:380px;text-align:center}
 #cpw [hidden]{display:none!important}
 </style>
 
@@ -40,33 +36,33 @@ Usa el telefono como parlante de la PC, manda el microfono o la camara, comparte
 <p class="cp-h" style="text-align:center">Abre Control PC en el otro equipo y escanea este codigo, o escribe el suyo aca</p>
 <div class="cp-r">
 <input id="cp-in" placeholder="Codigo del otro equipo" autocomplete="off">
-<button class="cp-b" id="cp-go">Unirse</button>
-<button class="cp-b" id="cp-sc" title="Escanear con la camara">📷</button>
+<button class="RD_B1" id="cp-go">Unirse</button>
+<button class="RD_B1" id="cp-sc" title="Escanear con la camara">📷</button>
 </div>
-<div class="cp-r" style="margin-top:8px"><button class="cp-b" id="cp-rc" hidden></button></div>
+<div class="cp-r" style="margin-top:8px"><button class="RD_B1" id="cp-rc" hidden></button></div>
 </div>
 <div class="cp-c" id="cp-rm" hidden>
 <h3 id="cp-rm-t"></h3>
 <p class="cp-h">Abre Control PC en ese equipo y se conectan solos</p>
-<div class="cp-r"><button class="cp-b" id="cp-ot">Vincular otro equipo</button><button class="cp-b" id="cp-ol">Olvidar</button></div>
+<div class="cp-r"><button class="RD_B1" id="cp-ot">Vincular otro equipo</button><button class="RD_B1" id="cp-ol">Olvidar</button></div>
 </div>
 <div class="cp-c" id="cp-on" hidden>
 <h3 id="cp-tt"></h3>
 <div class="cp-r">
-<button class="cp-b" id="cp-au" hidden></button>
-<button class="cp-b" id="cp-mi">🎤 Microfono</button>
-<button class="cp-b" id="cp-ca">📷 Camara</button>
-<button class="cp-b" id="cp-pa" hidden>🖥️ Pantalla</button>
-<button class="cp-b" id="cp-fi">📁 Archivo</button>
-<button class="cp-b" id="cp-ct" hidden>🖱️ Controlar PC</button>
+<button class="RD_B1" id="cp-au" hidden></button>
+<button class="RD_B1" id="cp-mi">🎤 Microfono</button>
+<button class="RD_B1" id="cp-ca">📷 Camara</button>
+<button class="RD_B1" id="cp-pa" hidden>🖥️ Pantalla</button>
+<button class="RD_B1" id="cp-fi">📁 Archivo</button>
+<button class="RD_B1" id="cp-ct" hidden>🖱️ Controlar PC</button>
 </div>
 <div id="cp-rx"></div>
 <div class="cp-r" id="cp-ar" hidden style="margin-top:8px">
 <span>🔊</span><input type="range" id="cp-vo" min="0" max="1" step="0.05" value="1" style="flex:1">
 </div>
-<button class="cp-b on" id="cp-pl" hidden style="margin-top:8px">🔊 Tocar para escuchar</button>
+<button class="RD_B1" id="cp-pl" hidden style="margin-top:8px">🔊 Tocar para escuchar</button>
 <div id="cp-vb" hidden style="margin-top:8px">
-<button class="cp-b" id="cp-vb-b">🎙️ Usar como microfono de esta PC</button>
+<button class="RD_B1" id="cp-vb-b">🎙️ Usar como microfono de esta PC</button>
 <p class="cp-h" id="cp-vb-t"></p>
 </div>
 <div id="cp-vw" hidden><video id="cp-v" playsinline autoplay muted></video></div>
@@ -74,12 +70,12 @@ Usa el telefono como parlante de la PC, manda el microfono o la camara, comparte
 <p class="cp-h" id="cp-ph"></p>
 <div class="cp-r">
 <input id="cp-tx" placeholder="Escribir en la PC" autocomplete="off" autocapitalize="off" spellcheck="false">
-<button class="cp-b" data-k="Enter">⏎</button>
-<button class="cp-b" data-k="Backspace">⌫</button>
-<button class="cp-b" data-k="Escape">Esc</button>
-<button class="cp-b" data-k="Tab">Tab</button>
-<button class="cp-b" data-k="MetaLeft">⊞</button>
-<button class="cp-b" id="cp-rk">Clic der.</button>
+<button class="RD_B1" data-k="Enter">⏎</button>
+<button class="RD_B1" data-k="Backspace">⌫</button>
+<button class="RD_B1" data-k="Escape">Esc</button>
+<button class="RD_B1" data-k="Tab">Tab</button>
+<button class="RD_B1" data-k="MetaLeft">⊞</button>
+<button class="RD_B1" id="cp-rk">Clic der.</button>
 </div>
 </div>
 <details id="cp-cf">
@@ -90,14 +86,14 @@ Usa el telefono como parlante de la PC, manda el microfono o la camara, comparte
 </div>
 </details>
 <div id="cp-bar" hidden><i></i></div>
-<div class="cp-r" style="margin-top:10px"><button class="cp-b" id="cp-x">Desconectar</button></div>
+<div class="cp-r" style="margin-top:10px"><button class="RD_B1" id="cp-x">Desconectar</button></div>
 </div>
 <div id="cp-msg"></div>
 <input type="file" id="cp-fl" multiple hidden>
 <div id="cp-ask" hidden><div>
 <p id="cp-ask-t"></p>
 <p class="cp-h">Vas a ver una barra arriba de la pantalla con el boton Cortar. Las ventanas de administrador necesitan tu permiso aparte.</p>
-<div class="cp-r" style="justify-content:center"><button class="cp-b on" id="cp-ask-y">Permitir</button><button class="cp-b" id="cp-ask-n">No</button></div>
+<div class="cp-r" style="justify-content:center"><button class="RD_B1" id="cp-ask-y">Permitir</button><button class="RD_B1" id="cp-ask-n">No</button></div>
 </div></div>
 
 <script>
@@ -126,8 +122,8 @@ function auBtn(){
   const b=$('cp-au');
   b.hidden=!(NA||DM);
   b.textContent=(LS.sys?'⏹ ':'🔊 ')+(NA&&!PC?'Audio del telefono':'Audio de esta PC');
-  b.classList.toggle('on',!!LS.sys);
-  for(const[k,i]of [['mic','cp-mi'],['cam','cp-ca'],['scr','cp-pa']])$(i).classList.toggle('on',!!LS[k]);
+  b.classList.toggle('act',!!LS.sys);
+  for(const[k,i]of [['mic','cp-mi'],['cam','cp-ca'],['scr','cp-pa']])$(i).classList.toggle('act',!!LS[k]);
   $('cp-pa').hidden=!DM;
 }
 function rxUI(){
@@ -326,7 +322,7 @@ function padUI(){
   $('cp-pad').hidden=!VK;
   $('cp-vw').classList.toggle('cp-ct',!!VK);
   $('cp-ct').textContent=VK?'⏹ Dejar de controlar':'🖱️ Controlar PC';
-  $('cp-ct').classList.toggle('on',!!VK);
+  $('cp-ct').classList.toggle('act',!!VK);
   $('cp-ph').textContent=MOB?'Desliza sobre la imagen para mover, toca para clic, mantene para arrastrar, dos dedos para clic derecho o desplazar':'Clic en la imagen para controlar con tu mouse y teclado, Esc para soltar';
   if(!VK&&document.pointerLockElement)document.exitPointerLock();
   rxUI();
@@ -443,7 +439,7 @@ async function vbOn(){
     AE.sk=d.deviceId;
     for(const i in AE)if(i!=='sk'&&RS[i]==='mic')await AE[i].setSinkId(d.deviceId);
     t.textContent='Listo. En Zoom, Discord u otro programa elige '+(/BlackHole/i.test(d.label)?'BlackHole':'CABLE Output')+' como microfono.';
-    $('cp-vb-b').classList.add('on');
+    $('cp-vb-b').classList.add('act');
   }catch(e){t.textContent='Error Microfono '+(e.name||'');}
 }
 
@@ -506,7 +502,7 @@ if(cEl)cEl.addEventListener('contentUnload',teardown,{once:true});
   try{
     const m=await import('/web/js/lib/Vincular.js');
     if(dead)return;
-    V=m.VN1({px:'pc-',pin:'PC',qr:$('cp-qr'),cd:$('cp-cd'),bc:'cp-b',po:{a:1,b:1},msg,open:onOpen,data:onData,stream:onStream,bin:frecv,lost});
+    V=m.VN1({px:'pc-',pin:'PC',qr:$('cp-qr'),cd:$('cp-cd'),bc:'RD_B1',po:{a:1,b:1},msg,open:onOpen,data:onData,stream:onStream,bin:frecv,lost});
     await V.init();
   }catch(e){msg('Error Conexion',true);return;}
   const r=rem();

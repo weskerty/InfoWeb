@@ -7,15 +7,13 @@
 .ct-card{border:1px solid rgba(255,255,255,.1);border-radius:var(--ct-r);padding:14px}
 .ct-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .ct-h h3{margin:0;border:none!important;font-size:1rem;flex:1}
-.ct-b{border:none;border-radius:var(--ct-r);padding:10px 16px;font-size:.85rem;background:rgba(255,255,255,.08);color:#fff}
-.ct-b.on{background:var(--accent,#4ade80);color:#000;font-weight:600}
-.ct-b:disabled{opacity:.4;cursor:not-allowed}
-.ct-b.rec{background:rgba(248,113,113,.4);color:#fff;font-weight:600}
+.RD_B1:disabled{opacity:.4;cursor:not-allowed}
+.RD_B1.rec{background-color:rgba(248,113,113,.4)}
 .ct-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #ct-qr{text-align:center}
 #ct-code{text-align:center;font-size:1.6rem;font-weight:700;letter-spacing:.09em;margin:10px 0 2px}
 #ct-hint{text-align:center;font-size:.76rem;color:rgba(255,255,255,.55);margin-bottom:12px}
-#ct-join{flex:1;min-width:150px;padding:10px;border-radius:var(--ct-r);border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.25);color:#fff;font-size:.9rem}
+#ct-join{flex:1;min-width:150px}
 #ct-wait{display:none;text-align:center;padding:20px 10px;font-size:.95rem;color:rgba(255,255,255,.72)}
 #ct-wait.on{display:block}
 #ct-send.off{display:none}
@@ -31,7 +29,7 @@
 #ct-main.loc #ct-video.on{margin-bottom:8px}
 #ct-pair.off{display:none}
 #ct-dv{margin-top:8px}
-#ct-link{width:100%;padding:10px;border-radius:var(--ct-r);border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.25);color:#fff;font-size:.85rem;margin-bottom:8px}
+#ct-link{width:100%;margin-bottom:8px}
 #ct-video{width:100%;max-height:64vh;background:#000;border-radius:var(--ct-r);display:none}
 #ct-video.on{display:block}
 #ct-msg{font-size:.82rem;padding:9px 12px;border-radius:var(--ct-r);background:rgba(255,255,255,.06);margin-top:8px;display:none}
@@ -39,13 +37,13 @@
 #ct-msg.err{background:rgba(248,113,113,.18);color:#fca5a5}
 #ct-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px;display:none}
 #ct-bar.on{display:block}
-#ct-bar i{display:block;height:100%;width:0;background:var(--accent,#4ade80);transition:width .3s}
+#ct-bar i{display:block;height:100%;width:0;background:var(--RD_BSB);transition:width .3s}
 #ct-stop-w{display:none;margin-top:8px}
 #ct-stop-w.on{display:flex}
 #ct-rc{display:none;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
 #ct-rc.on{display:block}
 #ct-rc-t{font-size:.75rem;color:rgba(255,255,255,.6);white-space:nowrap;margin-left:auto}
-#ct-rc-s{width:100%;margin-top:8px;accent-color:var(--accent,#4ade80)}
+#ct-rc-s{width:100%;margin-top:8px}
 #ct-rc-d{font-size:.68rem;color:rgba(255,255,255,.45);text-align:center;margin-top:6px;min-height:1em}
 #ct-wt{display:none;position:absolute;inset:-8px;z-index:60;background:rgba(12,12,14,.72);flex-direction:column;align-items:center;justify-content:center;gap:12px;border-radius:var(--ct-r);text-align:center;padding:16px}
 #ct-wt.on{display:flex}
@@ -68,9 +66,9 @@
 <div id="ct-hint">Escanea este codigo desde el otro dispositivo, o pega un enlace para verlo aca</div>
 <div class="ct-row">
 <input id="ct-join" placeholder="Codigo, enlace, magnet o lista" autocomplete="off">
-<button class="ct-b" id="ct-go">Unirse</button>
-<button class="ct-b" id="ct-scan" title="Escanear con la camara">📷</button>
-<button class="ct-b ct-hid" id="ct-dv-b" title="TV de la casa (DLNA, Chromecast)">📡</button>
+<button class="RD_B1" id="ct-go">Unirse</button>
+<button class="RD_B1" id="ct-scan" title="Escanear con la camara">📷</button>
+<button class="RD_B1 ct-hid" id="ct-dv-b" title="TV de la casa (DLNA, Chromecast)">📡</button>
 </div>
 <div class="ct-row" id="ct-dv"></div>
 </div>
@@ -80,27 +78,27 @@
 <div id="ct-send">
 <input id="ct-link" placeholder="Pega un enlace https de video" autocomplete="off">
 <div class="ct-row">
-<button class="ct-b on" id="ct-send-link">Enviar enlace</button>
-<button class="ct-b" id="ct-send-file">Enviar archivo</button>
-<button class="ct-b ct-hid" id="ct-send-scr">Espejar pantalla</button>
+<button class="RD_B1" id="ct-send-link">Enviar enlace</button>
+<button class="RD_B1" id="ct-send-file">Enviar archivo</button>
+<button class="RD_B1 ct-hid" id="ct-send-scr">Espejar pantalla</button>
 </div>
 <div id="ct-rc">
 <div class="ct-row">
-<button class="ct-b" id="ct-rc-b" title="Pausa">⏸</button>
-<button class="ct-b" id="ct-rc-m" title="Atras 10s">⏪</button>
-<button class="ct-b" id="ct-rc-p" title="Adelante 10s">⏩</button>
+<button class="RD_B1" id="ct-rc-b" title="Pausa">⏸</button>
+<button class="RD_B1" id="ct-rc-m" title="Atras 10s">⏪</button>
+<button class="RD_B1" id="ct-rc-p" title="Adelante 10s">⏩</button>
 <span id="ct-rc-t">0:00 / 0:00</span>
 </div>
 <input type="range" id="ct-rc-s" min="0" max="1000" value="0">
 <div id="ct-rc-d"></div>
 </div>
 </div>
-<div class="ct-row" id="ct-stop-w"><button class="ct-b" id="ct-stop">Detener</button><button class="ct-b ct-hid" id="ct-fs">Pantalla Completa</button><button class="ct-b ct-hid" id="ct-rec">⏺ Grabar</button></div>
+<div class="ct-row" id="ct-stop-w"><button class="RD_B1" id="ct-stop">Detener</button><button class="RD_B1 ct-hid" id="ct-fs">Pantalla Completa</button><button class="RD_B1 ct-hid" id="ct-rec">⏺ Grabar</button></div>
 <div id="ct-ch">
 <div id="ct-ch-h">
 <input id="ct-ch-f" placeholder="Buscar canal..." autocomplete="off">
 <span id="ct-ch-n"></span>
-<button class="ct-b" id="ct-ch-x">✕</button>
+<button class="RD_B1" id="ct-ch-x">✕</button>
 </div>
 <div id="ct-ch-g"></div>
 </div>
@@ -507,7 +505,7 @@ async function initPeer(){
   if(V)return;
   const m=await import(M_VN);
   if(V)return;
-  V=m.VN1({px:'cast-',pin:'KD',qr:$('ct-qr'),cd:$('ct-code'),bc:'ct-b',msg,open:onOpen,data:onData,stream:s=>playStream(s),lost:loseLink});
+  V=m.VN1({px:'cast-',pin:'KD',qr:$('ct-qr'),cd:$('ct-code'),bc:'RD_B1',msg,open:onOpen,data:onData,stream:s=>playStream(s),lost:loseLink});
   await V.init();
 }
 function onOpen(){
@@ -746,7 +744,7 @@ async function cdFind(){
   if(!r.d||!r.d.length){msg('No se encontro ninguna TV. Tiene que estar prendida y en el mismo wifi',true);return;}
   msg('');
   r.d.forEach(x=>{
-    const b=mkEl('button','ct-b');
+    const b=mkEl('button','RD_B1');
     b.textContent=(x.t==='c'?'Chromecast: ':'TV: ')+x.n;
     b.onclick=()=>{
       CD=x;g.textContent='';
