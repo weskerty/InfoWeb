@@ -1590,7 +1590,7 @@ function ST0(){
   FQ1().catch(()=>{});
   NL1().then(()=>{
     if(FI)return;
-    SB1('yo',PV,()=>[{kinds:[1059],'#p':[PK],limit:100},{kinds:[21059],'#p':[PK],since:NW()-5}],IN1);
+    SB1('yo',PV,()=>[{kinds:[1059],'#p':[PK],limit:100},{kinds:[21059],'#p':[PK],since:NW()-60}],IN1);
     CH.filter(c=>c.k==='s').forEach(c=>RO1(c).catch(()=>{}));
   }).catch(()=>{SS=false;showToast('Error de conexion');});
 }
