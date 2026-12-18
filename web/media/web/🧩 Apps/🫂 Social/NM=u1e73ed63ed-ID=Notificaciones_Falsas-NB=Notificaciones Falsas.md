@@ -9,7 +9,7 @@ Arma una notificacion de broma en tu propio telefono o PC: elegi quien te escrib
 .NF_R{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .NF_F{flex:1;min-width:130px;padding:14px 10px;font-size:.85rem}
 .NF_F img{max-width:100%;max-height:90px;border-radius:10px}
-.NF_H{font-size:.78rem;color:var(--RD_MF);margin:0}
+#NF .NF_H{font-size:.78rem;color:var(--RD_MF);margin:0}
 #NF_PV{padding:12px 14px;border:1px solid var(--RD_BB);border-radius:18px;background-color:var(--RD_BT)}
 .NF_PH{font-size:.72rem;color:var(--RD_MF);margin-bottom:6px}
 .NF_PR{display:flex;gap:10px;align-items:flex-start}
