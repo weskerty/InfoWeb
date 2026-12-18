@@ -35,9 +35,8 @@
 #ct-msg{font-size:.82rem;padding:9px 12px;border-radius:var(--ct-r);background:rgba(255,255,255,.06);margin-top:8px;display:none}
 #ct-msg.on{display:block}
 #ct-msg.err{background:rgba(248,113,113,.18);color:#fca5a5}
-#ct-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px;display:none}
+#ct-bar{display:none}
 #ct-bar.on{display:block}
-#ct-bar i{display:block;height:100%;width:0;background:var(--RD_BSB);transition:width .3s}
 #ct-stop-w{display:none;margin-top:8px}
 #ct-stop-w.on{display:flex}
 #ct-rc{display:none;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
@@ -103,7 +102,7 @@
 <div id="ct-ch-g"></div>
 </div>
 <input type="file" id="ct-fi" accept="video/*,audio/*" class="ct-hid">
-<div id="ct-bar"><i id="ct-bar-i"></i></div>
+<div id="ct-bar" class="PB1"><i id="ct-bar-i"></i></div>
 <video id="ct-video" controls playsinline></video>
 </div>
 <div id="ct-wt"><img alt=""><div id="ct-wt-t"></div></div>

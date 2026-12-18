@@ -65,8 +65,7 @@
 .SK_PD{width:min(320px,calc(100vw - 32px));text-align:center}
 .sc-crop-wrap{max-width:100%;max-height:55vh;overflow:hidden}
 .sc-crop-wrap img{display:block;max-width:100%;max-height:55vh}
-.sc-pbar-w{width:min(240px,100%);height:8px;background:var(--RD_M);border-radius:4px;overflow:hidden;margin:0 auto}
-.sc-pbar{height:100%;background:var(--ok);width:0%;transition:width .3s}
+.sc-pbar-w{width:min(240px,100%);margin:14px auto 10px}
 .sc-lv{display:none;border-radius:10px;width:min(180px,60vw);height:min(180px,60vw)}
 .sc-ov-wrap{position:relative;flex-shrink:0}
 .sc-ov-wrap canvas{display:block;border-radius:12px;touch-action:none;width:min(256px,78vw);height:min(256px,78vw);background:var(--RD_M)}
@@ -136,7 +135,7 @@
 <section id="SK_T" hidden>
 <p class="SK_TX">Pega el enlace de un pack de Telegram (t.me/addstickers/...). Se envian hasta 30 stickers.</p>
 <form class="SK_SB" id="SK_TF"><input id="SK_TQ" type="text" inputmode="url" placeholder="https://t.me/addstickers/..." aria-label="Enlace del pack de Telegram"><button>Preparar</button></form>
-<div id="SK_TS" role="status"><p id="SK_TL" class="SK_TX"></p><div class="sc-pbar-w" id="SK_TW" hidden><div class="sc-pbar" id="SK_TBR"></div></div></div>
+<div id="SK_TS" role="status"><p id="SK_TL" class="SK_TX"></p><div class="PB1 sc-pbar-w" id="SK_TW" hidden><div id="SK_TBR"></div></div></div>
 </section>
 <div id="SK_TR" class="SK_TR" hidden>
 <p id="SK_WT" class="SK_TX" role="status" hidden></p>
@@ -186,7 +185,7 @@
 </div>
 <div class="SK_DF"><button type="button" id="SK_DC">Cancelar</button><button type="button" id="SK_DK">✅ Listo</button></div>
 </dialog>
-<dialog id="SK_PD" class="SK_PD"><img id="sc-ck" class="wait-anim" alt=""><canvas id="sc-lv" class="sc-lv" width="256" height="256"></canvas><div id="sc-prog-lbl"></div><p id="SK_JH" class="SK_TX" hidden>Para mas velocidad usa un navegador con JIT</p><div class="sc-pbar-w"><div class="sc-pbar" id="sc-pbar"></div></div></dialog>
+<dialog id="SK_PD" class="SK_PD"><img id="sc-ck" class="wait-anim" alt=""><canvas id="sc-lv" class="sc-lv" width="256" height="256"></canvas><div id="sc-prog-lbl"></div><p id="SK_JH" class="SK_TX" hidden>Para mas velocidad usa un navegador con JIT</p><div class="PB1 sc-pbar-w"><div id="sc-pbar"></div></div></dialog>
 </div>
 
 <script>

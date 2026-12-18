@@ -2,8 +2,7 @@
 <style>
 .da-st{color:rgba(255,255,255,.75);font-size:1.3em;font-weight:600;margin:10px 0 6px}
 .da-nt{color:rgba(255,255,255,.45);font-size:.8em;max-width:420px;margin:0 auto 16px;line-height:1.5}
-.da-dz{display:block;max-width:420px;margin:0 auto 14px;padding:26px 16px;border:2px dashed rgba(255,255,255,.2);border-radius:16px;cursor:pointer;color:rgba(255,255,255,.7);transition:border-color .2s,background .2s}
-.da-dz.on{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.06)}
+.da-dz{max-width:420px;margin:0 auto 14px}
 .da-cd{border-radius:14px;padding:14px 16px;margin:10px auto;max-width:520px;text-align:left;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06)}
 .da-cd.wr{border-color:rgba(251,191,36,.5)}
 .da-nm{font-weight:700;color:#fff;word-break:break-all;margin-bottom:6px}
@@ -20,7 +19,7 @@
 <div style="font-size:2.8rem;margin:0 auto 4px;line-height:1.2">🔎</div>
 <div class="da-st">Detector de Archivo</div>
 <div class="da-nt">Descubre que es realmente un archivo, sin importar su nombre o extension. Nada se sube: todo pasa en tu dispositivo.</div>
-<label class="da-dz" id="da-dz">📂 Toca o arrastra archivos aca<input type="file" id="da-in" multiple hidden></label>
+<label class="DZ1 da-dz" id="da-dz">📂 Toca o arrastra archivos aca<input type="file" id="da-in" multiple hidden></label>
 <div id="da-ls"></div>
 
 <script>

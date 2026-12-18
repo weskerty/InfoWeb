@@ -18,8 +18,6 @@ Usa el telefono como parlante de la PC, manda el microfono o la camara, comparte
 #cp-pad{margin-top:8px}
 #cp-tx{flex:1;min-width:120px}
 #cp-cf{margin-top:10px;font-size:.85rem}
-#cp-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px}
-#cp-bar i{display:block;height:100%;width:0;background:var(--RD_BSB)}
 #cp-msg{font-size:.82rem;padding:9px 12px;border-radius:var(--cp-r);background:rgba(255,255,255,.06)}
 #cp-msg:empty{display:none}
 #cp-msg.err{background:rgba(248,113,113,.18);color:#fca5a5}
@@ -85,7 +83,7 @@ Usa el telefono como parlante de la PC, manda el microfono o la camara, comparte
 <label>Calidad <select id="cp-sq"><option value="256000">Alta</option><option value="128000">Media</option><option value="48000">Baja, gasta menos</option></select></label>
 </div>
 </details>
-<div id="cp-bar" hidden><i></i></div>
+<div id="cp-bar" class="PB1" hidden><i></i></div>
 <div class="cp-r" style="margin-top:10px"><button class="RD_B1" id="cp-x">Desconectar</button></div>
 </div>
 <div id="cp-msg"></div>

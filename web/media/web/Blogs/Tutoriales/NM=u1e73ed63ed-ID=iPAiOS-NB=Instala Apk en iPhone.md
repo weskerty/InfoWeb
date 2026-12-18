@@ -4,6 +4,8 @@ Alguna vez quisiste instalar YT o Instagram sin Publicidad? o tal vez WhatsApp P
 
 Eso se puede, solo que es mas dificil que instalarlo que en telefonos Android. Pero por Suerte explicare Aqui como Instalar estas Apps Premium sin Publicidad. En iOS las .APK se llaman .iPA
 
+https://www.youtube.com/watch?v=evBsm2XhZ_E
+
 Primero que nada, esto depende de la version de iOS que tengas. 
 
 ::: tabs

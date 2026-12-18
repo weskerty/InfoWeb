@@ -1,13 +1,13 @@
 <div style="text-align:center;position:relative;padding-top:0;margin-top:0">
 <style>
 .pw-st{color:rgba(255,255,255,.75);font-size:1.3em;font-weight:600;margin:10px 0 22px;min-height:1.6em;transition:color .2s}
-.pw-st.act{color:rgba(56,189,248,.9)}
+.pw-st.act{color:var(--RD_F)}
 .pw-st.ok{color:rgba(37,211,102,.9)}
 .pw-st.er{color:rgba(239,68,68,.9)}
 .pw-wrap{padding:0 12px;max-width:100%}
-.pw-bar{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:24px;padding:10px 16px;margin-bottom:14px;position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s;max-width:420px;margin-left:auto;margin-right:auto}
-.pw-bar:focus-within{border-color:rgba(56,189,248,.4);box-shadow:0 0 0 3px rgba(56,189,248,.08)}
-.pw-bar input{flex:1;background:none;border:none;outline:none;color:white;font-size:.9em;min-width:0;font-family:inherit}
+.pw-bar{display:flex;align-items:center;gap:8px;background:var(--RD_C);border:1px solid var(--RD_L);border-radius:24px;box-shadow:var(--GL_WL);padding:10px 16px;margin-bottom:14px;position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s;max-width:420px;margin-left:auto;margin-right:auto}
+.pw-bar:focus-within{border-color:rgba(var(--accent-rgb),.6);box-shadow:var(--GL_WL),0 0 0 3px rgba(var(--accent-rgb),.25)}
+.pw-bar input{flex:1;background:none;border:none;outline:none;color:var(--RD_F);font-size:.9em;min-width:0;font-family:inherit;box-shadow:none}
 .pw-bar input::placeholder{color:rgba(255,255,255,.4)}
 .pw-ib{background:none;border:none;color:white;cursor:pointer;font-size:1.1rem;flex-shrink:0;padding:0 2px;opacity:.7;transition:opacity .2s,transform .2s;line-height:1;font-family:inherit}
 .pw-ib:hover{opacity:1;transform:scale(1.1)}

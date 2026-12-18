@@ -2,8 +2,7 @@
 <style>
 .bf-st{color:rgba(255,255,255,.75);font-size:1.3em;font-weight:600;margin:10px 0 6px}
 .bf-nt{color:rgba(255,255,255,.45);font-size:.8em;max-width:460px;margin:0 auto 16px;line-height:1.5}
-.bf-dz{display:block;max-width:420px;margin:0 auto 12px;padding:22px 16px;border:2px dashed rgba(255,255,255,.2);border-radius:16px;cursor:pointer;color:rgba(255,255,255,.7);transition:border-color .2s,background .2s}
-.bf-dz.on{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.06)}
+.bf-dz{max-width:420px;margin:0 auto 12px}
 .bf-pn{max-width:560px;margin:0 auto 12px;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.04);text-align:left}
 .bf-pn summary{cursor:pointer;color:rgba(255,255,255,.8);font-weight:600}
 .bf-op{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin-top:8px;color:rgba(255,255,255,.75);font-size:.85em}
@@ -24,7 +23,7 @@
 <div style="font-size:2.8rem;margin:0 auto 4px;line-height:1.2">✂️</div>
 <div class="bf-st">Borrar Fondo de Imagenes</div>
 <div class="bf-nt">Quita el fondo de tus fotos en tu dispositivo, sin subirlas. Elegi el modelo segun tu equipo: la primera vez se descarga y despues queda guardado.</div>
-<label class="bf-dz" id="bf-dz">🖼️ Toca o arrastra fotos aca<input type="file" id="bf-fi" accept="image/*" multiple hidden></label>
+<label class="DZ1 bf-dz" id="bf-dz">🖼️ Toca o arrastra fotos aca<input type="file" id="bf-fi" accept="image/*" multiple hidden></label>
 <details class="bf-pn" open><summary>🧠 Modelo</summary>
 <div class="bf-op">
 <label>Modelo <select id="bf-m"></select></label>

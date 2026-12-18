@@ -11,8 +11,7 @@
 .mo-md{display:grid;gap:6px}
 .mo-md label{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);cursor:pointer;color:#fff;font-size:.88em}
 .mo-md small{display:block;color:rgba(255,255,255,.5)}
-.mo-dz{display:block;padding:14px;border:2px dashed rgba(255,255,255,.2);border-radius:12px;cursor:pointer;color:rgba(255,255,255,.7);text-align:center;font-size:.88em;word-break:break-all}
-.mo-dz.on{border-color:rgba(56,189,248,.6)}
+.mo-dz{padding:14px;font-size:.88em;word-break:break-all}
 .mo-go{text-align:center;margin-top:12px}
 .mo-out{margin-top:10px;color:#fff;font-size:.9em}
 .mo-out:empty{display:none}
@@ -37,10 +36,10 @@
     <label><input type="radio" name="mo-md" value="f"><span>🎬 Video o cualquier archivo<small>Se sigue viendo normal. Mandalo como documento.</small></span></label>
   </div>
   <div id="mo-cvw"><div class="mo-h">Texto visible</div><textarea id="mo-cv" placeholder="Ej: Nos vemos manana, saludos!"></textarea></div>
-  <div id="mo-pfw" hidden><div class="mo-h">Foto o archivo portador</div><label class="mo-dz" id="mo-pd">📂 Toca o arrastra aca<input type="file" id="mo-pf" hidden></label></div>
+  <div id="mo-pfw" hidden><div class="mo-h">Foto o archivo portador</div><label class="DZ1 mo-dz" id="mo-pd">📂 Toca o arrastra aca<input type="file" id="mo-pf" hidden></label></div>
   <div class="mo-h">Mensaje secreto</div>
   <textarea id="mo-ms" placeholder="Lo que nadie tiene que ver"></textarea>
-  <div id="mo-sfw" hidden><label class="mo-dz" id="mo-sd" style="margin-top:6px">📎 o un archivo secreto<input type="file" id="mo-sf" hidden></label></div>
+  <div id="mo-sfw" hidden><label class="DZ1 mo-dz" id="mo-sd" style="margin-top:6px">📎 o un archivo secreto<input type="file" id="mo-sf" hidden></label></div>
   <div class="mo-h">Contrasena (opcional)</div>
   <input type="password" id="mo-pw" autocomplete="new-password" placeholder="Sin contrasena cualquiera con esta app lo lee">
   <div class="mo-go"><button id="mo-go">🙈 Ocultar</button></div>
@@ -50,7 +49,7 @@
 <div class="mo-bx" id="mo-rv" hidden>
   <div class="mo-h">Texto recibido</div>
   <textarea id="mo-rt" placeholder="Pega aca el texto"></textarea>
-  <label class="mo-dz" id="mo-rd" style="margin-top:8px">📂 o toca o arrastra la foto, video o archivo<input type="file" id="mo-rf" hidden></label>
+  <label class="DZ1 mo-dz" id="mo-rd" style="margin-top:8px">📂 o toca o arrastra la foto, video o archivo<input type="file" id="mo-rf" hidden></label>
   <div class="mo-h">Contrasena (si tiene)</div>
   <input type="password" id="mo-rp" autocomplete="off" placeholder="Contrasena">
   <div class="mo-go"><button id="mo-rg">👀 Revelar</button></div>

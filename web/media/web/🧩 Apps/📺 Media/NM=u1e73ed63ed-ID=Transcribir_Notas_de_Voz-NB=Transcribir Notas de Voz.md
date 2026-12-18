@@ -2,8 +2,7 @@
 <style>
 .tn-st{color:rgba(255,255,255,.75);font-size:1.3em;font-weight:600;margin:10px 0 6px}
 .tn-nt{color:rgba(255,255,255,.45);font-size:.8em;max-width:440px;margin:0 auto 16px;line-height:1.5}
-.tn-dz{display:block;max-width:420px;margin:0 auto 10px;padding:22px 16px;border:2px dashed rgba(255,255,255,.2);border-radius:16px;cursor:pointer;color:rgba(255,255,255,.7);transition:border-color .2s,background .2s}
-.tn-dz.on{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.06)}
+.tn-dz{max-width:420px;margin:0 auto 10px}
 .tn-op{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:0 auto 14px;color:rgba(255,255,255,.7);font-size:.85em}
 .tn-cd{border-radius:14px;padding:14px 16px;margin:10px auto;max-width:560px;text-align:left;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06)}
 .tn-nm{font-weight:700;color:#fff;word-break:break-all}
@@ -16,7 +15,7 @@
 <div style="font-size:2.8rem;margin:0 auto 4px;line-height:1.2">🎙️</div>
 <div class="tn-st">Transcribir Notas de Voz</div>
 <div class="tn-nt">Pasa audios a texto en tu dispositivo, sin subirlos. Compartilos desde WhatsApp o elegilos aca. La primera vez se descarga el modelo (unos 250 MB), despues queda guardado.</div>
-<label class="tn-dz" id="tn-dz">🎧 Toca o arrastra audios aca<input type="file" id="tn-in" accept="audio/*,video/*" multiple hidden></label>
+<label class="DZ1 tn-dz" id="tn-dz">🎧 Toca o arrastra audios aca<input type="file" id="tn-in" accept="audio/*,video/*" multiple hidden></label>
 <div class="tn-op"><button id="tn-rc">⏺️ Grabar</button><label><input type="checkbox" id="tn-ts"> Con tiempos</label></div>
 <div id="tn-ls"></div>
 

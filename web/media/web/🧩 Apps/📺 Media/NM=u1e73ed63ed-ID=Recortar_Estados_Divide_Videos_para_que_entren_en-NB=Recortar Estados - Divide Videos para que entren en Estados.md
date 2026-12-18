@@ -1,16 +1,13 @@
 <div style="text-align:center;position:relative;padding-top:0;margin-top:0">
 <style>
 .vc-wrap{padding:12px;max-width:100%;position:relative}
-.vc-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:160px;border:2px dashed rgba(255,255,255,.2);border-radius:20px;background:rgba(255,255,255,.05);cursor:pointer;transition:border-color .2s,background .2s;padding:24px 16px;margin-bottom:14px}
-.vc-drop:hover,.vc-drop.vc-over{border-color:rgba(56,189,248,.5);background:rgba(56,189,248,.07)}
-.vc-drop span{color:rgba(255,255,255,.5);font-size:.9em}
+.vc-drop{min-height:160px;margin-bottom:14px}
+.vc-drop span{font-size:.9em}
 .vc-btns{display:none;justify-content:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .vc-sb{padding:10px 22px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:white;cursor:pointer;font-size:.95em;transition:background .2s}
 .vc-sb:hover:not(:disabled){background:rgba(255,255,255,.2)}
 .vc-sb:disabled{opacity:.35;cursor:not-allowed}
 .vc-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:14px}
-.vc-prog-w{width:100%;height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;margin-bottom:4px;display:none}
-.vc-prog{height:100%;background:#38bdf8;width:0%;transition:width .2s}
 .vc-lbl{color:rgba(255,255,255,.6);font-size:.83em;text-align:center;min-height:1.2em;margin-bottom:10px}
 .VC_DG{width:min(440px,calc(100vw - 32px));text-align:center}
 .VC_DG>button[data-x]{margin-bottom:6px}
@@ -20,24 +17,24 @@
 .VS2{width:100%;max-width:340px;border-radius:14px;background:#000;display:block;margin:0 auto}
 .VS2[data-a="1"]{max-width:340px;height:44px;background:none}
 .VS3{position:relative;height:34px;max-width:340px;margin:8px auto 0}
-.VS3::before{content:'';position:absolute;top:14px;left:9px;right:9px;height:6px;background:rgba(255,255,255,.12);border-radius:3px}
-.VS4{position:absolute;top:14px;height:6px;background:#38bdf8;border-radius:3px;pointer-events:none}
+.VS3::before{content:'';position:absolute;top:12px;left:0;right:0;height:8px;border:1px solid var(--RD_L);border-radius:4px;background:rgba(255,255,255,.07);box-shadow:var(--GL_WL)}
+.VS4{position:absolute;top:13px;height:8px;background:linear-gradient(90deg,var(--GL_CS));border-radius:3px;pointer-events:none}
 .VS5{position:absolute;top:0;left:0;width:100%;height:34px;margin:0;padding:0;border:none;background:none;-webkit-appearance:none;appearance:none;pointer-events:none}
 .VS5:focus{border:none}
-.VS5::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:#38bdf8;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5);cursor:pointer;pointer-events:auto}
-.VS5::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#38bdf8;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5);cursor:pointer;pointer-events:auto}
-.VS5::-webkit-slider-runnable-track{height:6px;background:none}
-.VS5::-moz-range-track{height:6px;background:none}
+.VS5::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border:0;border-radius:50%;background:var(--PR_K1);cursor:pointer;pointer-events:auto}
+.VS5::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:var(--PR_K1);cursor:pointer;pointer-events:auto}
+.VS5::-webkit-slider-runnable-track{height:8px;background:none}
+.VS5::-moz-range-track{height:8px;background:none}
 .VS6{color:rgba(255,255,255,.7);font-size:.85em;margin:2px 0 10px;font-variant-numeric:tabular-nums}
 .VS7{color:rgba(255,255,255,.5);font-size:.8em;margin:0 0 8px}
 .VS8{display:none;position:absolute;inset:0;z-index:50;background:rgba(12,12,14,.72);flex-direction:column;align-items:center;justify-content:center;gap:12px;border-radius:20px;text-align:center;padding:16px}
 .VS8.on{display:flex}
 .VS9{font-size:.85rem;color:rgba(255,255,255,.85);max-width:80%;min-height:1.2em}
-.VS8 .vc-prog-w{max-width:220px}
+.VS8 .vc-prog-w{width:100%;max-width:220px}
 </style>
 
 <div class="vc-wrap">
-  <div class="vc-drop" id="vc-drop">
+  <div class="DZ1 vc-drop" id="vc-drop">
     <span style="font-size:2.5rem">🎬</span>
     <span>Toca para seleccionar un video o audio</span>
     <input type="file" id="vc-in" accept="video/*,audio/*" style="display:none">
@@ -83,8 +80,8 @@
   <div class="VS8" id="vc-wt">
     <img class="wait-anim" alt="">
     <div class="VS9" id="vc-wt-t"></div>
-    <div class="vc-prog-w" id="vc-prog-w">
-      <div class="vc-prog" id="vc-prog"></div>
+    <div class="PB1 vc-prog-w" id="vc-prog-w" style="display:none">
+      <div id="vc-prog"></div>
     </div>
   </div>
 </div>
@@ -210,8 +207,8 @@ function VS_U1(){
     else{b=Math.min(n,a+1);VS_R2.value=String(b);}
   }
   const l=a/n*100,r=b/n*100;
-  VS_HL.style.left='calc('+l+'% + '+(9-l*.18).toFixed(2)+'px)';
-  VS_HL.style.width='calc('+(r-l)+'% - '+((r-l)*.18).toFixed(2)+'px)';
+  VS_HL.style.left='calc('+l+'% + '+(13-l*.26).toFixed(2)+'px)';
+  VS_HL.style.width='calc('+(r-l)+'% - '+((r-l)*.26).toFixed(2)+'px)';
   VS_RT.textContent=VS_Q1(a/10)+'  a  '+VS_Q1(b/10)+'   ('+((b-a)/10).toFixed(1)+'s)';
 }
 
@@ -344,11 +341,11 @@ function S(){
 }
 
 A.onclick=()=>{lg('drop click');B.click();};
-A.ondragover=a=>{a.preventDefault();A.classList.add('vc-over');};
-A.ondragleave=()=>{A.classList.remove('vc-over');};
+A.ondragover=a=>{a.preventDefault();A.classList.add('on');};
+A.ondragleave=()=>{A.classList.remove('on');};
 A.ondrop=a=>{
   a.preventDefault();
-  A.classList.remove('vc-over');
+  A.classList.remove('on');
   const b=a.dataTransfer.files[0];
   lg('drop file',b?.name,b?.type,b?.size);
   if(b)T(b);

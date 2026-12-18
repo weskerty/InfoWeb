@@ -2,8 +2,7 @@
 <style>
 .cj-st{color:rgba(255,255,255,.75);font-size:1.3em;font-weight:600;margin:10px 0 6px}
 .cj-nt{color:rgba(255,255,255,.45);font-size:.8em;max-width:440px;margin:0 auto 16px;line-height:1.5}
-.cj-dz{display:block;max-width:420px;margin:0 auto 12px;padding:22px 16px;border:2px dashed rgba(255,255,255,.2);border-radius:16px;cursor:pointer;color:rgba(255,255,255,.7);transition:border-color .2s,background .2s}
-.cj-dz.on{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.06)}
+.cj-dz{max-width:420px;margin:0 auto 12px}
 .cj-op{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;max-width:520px;margin:0 auto 12px;color:rgba(255,255,255,.75);font-size:.85em}
 .cj-op select,.cj-op input[type=number]{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:8px;color:#fff;padding:4px 6px;font-family:inherit}
 .cj-op input[type=number]{width:70px}
@@ -21,7 +20,7 @@
 <div style="font-size:2.8rem;margin:0 auto 4px;line-height:1.2">🗜️</div>
 <div class="cj-st">Comprimir Fotos a JPG</div>
 <div class="cj-nt">Achica fotos para WhatsApp y convierte cualquier imagen (PNG, WebP, AVIF) a JPG. Tambien borra los datos ocultos como la ubicacion GPS. Nada se sube.</div>
-<label class="cj-dz" id="cj-dz">🖼️ Toca o arrastra fotos aca<input type="file" id="cj-in" accept="image/*" multiple hidden></label>
+<label class="DZ1 cj-dz" id="cj-dz">🖼️ Toca o arrastra fotos aca<input type="file" id="cj-in" accept="image/*" multiple hidden></label>
 <div class="cj-op">
   <label>Tamano <select id="cj-mx"><option value="1280">1280 px</option><option value="1600" selected>1600 px</option><option value="2048">2048 px</option><option value="0">Original</option></select></label>
   <label>Calidad <input type="range" id="cj-q" min="40" max="95" value="80"> <span id="cj-qv">80</span></label>

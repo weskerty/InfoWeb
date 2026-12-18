@@ -18,8 +18,8 @@
 .cw-room-rm{border:none;background:none;color:rgba(255,255,255,.4);font-size:.85rem;cursor:pointer;padding:8px;flex-shrink:0}
 .cw-un{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:rgba(74,222,128,.85);color:#04210f;font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .cw-empty{text-align:center;padding:18px;color:rgba(255,255,255,.55);font-size:.85rem}
-#cw-share-banner{display:none;margin:0 16px 8px;padding:9px 14px;border-radius:var(--cw-r-sm);background:rgba(var(--accent-rgb),.18);border:1px solid rgba(var(--accent-rgb),.35);font-size:.82rem;text-align:center}
-#cw-share-prompt{display:none;align-items:center;gap:8px;padding:8px 12px;background:rgba(var(--accent-rgb),.15);border-bottom:1px solid rgba(255,255,255,.1)}
+#cw-share-banner{display:none;margin:0 16px 8px;padding:9px 14px;border-radius:var(--cw-r-sm);background:var(--RD_BS);border:1px solid var(--RD_BSB);font-size:.82rem;text-align:center}
+#cw-share-prompt{display:none;align-items:center;gap:8px;padding:8px 12px;background:var(--RD_BS);border-bottom:1px solid rgba(255,255,255,.1)}
 #cw-share-prompt-tx{flex:1;font-size:.8rem}
 
 #cw-chat{display:none;flex-direction:column;overflow:hidden}
@@ -36,7 +36,7 @@
 .cw-msg>div:last-child{min-width:0}
 .cw-msg .cw-avi{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.55rem;font-weight:700;flex-shrink:0;overflow:hidden;color:#111}
 .cw-msg-b{padding:8px 12px;border-radius:16px;font-size:.88rem;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap;background:rgba(255,255,255,.06);cursor:pointer}
-.cw-msg.me .cw-msg-b{background:rgba(var(--accent-rgb),.28);border-bottom-right-radius:4px}
+.cw-msg.me .cw-msg-b{background:var(--RD_BS);border-bottom-right-radius:4px}
 .cw-msg:not(.me) .cw-msg-b{border-bottom-left-radius:4px}
 .cw-msg-nm{font-size:.66rem;margin-bottom:2px;font-weight:600}
 .cw-tg{opacity:.5;font-weight:400}
@@ -45,7 +45,7 @@
 .cw-sys{font-size:.7rem;color:rgba(255,255,255,.5);text-align:center;padding:4px 0}
 .cw-del{font-size:.76rem;font-style:italic;color:rgba(255,255,255,.55)}
 .cw-flash .cw-msg-b{animation:cw-flash-anim 1s ease}
-@keyframes cw-flash-anim{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 2px rgba(var(--accent-rgb),.7)}}
+@keyframes cw-flash-anim{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 2px var(--RD_BSB)}}
 body.low-perf .cw-flash .cw-msg-b{animation:none}
 .cw-stk{width:120px;height:120px;display:block;object-fit:contain}
 .cw-ph{max-width:min(260px,100%);max-height:320px;display:block;border-radius:10px}
@@ -58,11 +58,10 @@ body.low-perf .cw-flash .cw-msg-b{animation:none}
 .cw-rc:empty{display:none}
 .cw-msg.me .cw-rc{justify-content:flex-end}
 .cw-rc button{padding:2px 9px;font-size:.78rem;border-radius:12px;min-height:0}
-.cw-rc .me{border-color:var(--accent);background:rgba(var(--accent-rgb),.28)}
 .cw-er{justify-content:center;margin-bottom:8px}
 .cw-er button{flex:1 0 40px;padding:8px 4px;font-size:1.15rem}
 .cw-er.t button{font-size:.88rem}
-.cw-at{color:var(--accent-2,#38bdf8);font-weight:600}
+.cw-at{color:var(--RD_F);font-weight:600}
 .cw-msg-b.cw-st{background:transparent!important;padding:0}
 
 #cw-iw{border-top:1px solid rgba(255,255,255,.1)}
@@ -79,20 +78,19 @@ body.low-perf .cw-flash .cw-msg-b{animation:none}
 #cw-ib:not(.rec) :is(#cw-rx,#cw-rt),#cw-ib.rec :is(#cw-be,#cw-mi,label){display:none}
 .cw-sp-add[aria-pressed=true]{background:rgba(255,80,80,.35)}
 #cw-mi{flex:1;min-width:0;margin:0;padding:9px 13px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:18px;color:#fff;font-size:.9rem;outline:none;resize:none;max-height:110px;line-height:1.4}
-.cw-ibtn{border:none;background:rgba(255,255,255,.08);color:#fff;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:0}
-.cw-ibtn:is(.send,[aria-pressed=true]){background:var(--accent);color:#fff}
+.cw-ibtn{width:38px;height:38px;border-radius:50%;font-size:1rem;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:0}
 .cw-bubble{display:flex;flex-direction:column;align-items:center;gap:6px;width:76px;cursor:pointer;background:none;border:none;font-family:inherit;padding:0}
 .cw-bubble-c{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;color:#111}
 .cw-bubble-n{font-size:.7rem;text-align:center;color:#fff;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 #cw-qb{display:none;align-items:center;gap:8px;padding:6px 12px;background:rgba(255,255,255,.05);border-top:1px solid rgba(255,255,255,.08)}
 #cw-qb.on{display:flex}
-#cw-qb-info{flex:1;min-width:0;border-left:3px solid var(--accent);padding-left:8px}
-#cw-qb-nm{font-size:.68rem;color:var(--accent-2,#38bdf8);font-weight:600}
+#cw-qb-info{flex:1;min-width:0;border-left:3px solid var(--RD_BSB);padding-left:8px}
+#cw-qb-nm{font-size:.68rem;color:var(--RD_F);font-weight:600}
 #cw-qb-tx{font-size:.75rem;color:rgba(255,255,255,.6);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #cw-qb-x{border:none;background:none;color:rgba(255,255,255,.6);font-size:.9rem;cursor:pointer;padding:8px}
-.cw-quote{border-left:3px solid var(--accent);padding:3px 8px;margin-bottom:4px;border-radius:6px;background:rgba(255,255,255,.06)}
-.cw-quote-nm{font-size:.62rem;color:var(--accent-2,#38bdf8);font-weight:600}
+.cw-quote{border-left:3px solid var(--RD_BSB);padding:3px 8px;margin-bottom:4px;border-radius:6px;background:rgba(255,255,255,.06)}
+.cw-quote-nm{font-size:.62rem;color:var(--RD_F);font-weight:600}
 .cw-quote-tx{font-size:.72rem;color:rgba(255,255,255,.6);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 dialog.cw-dlg{width:min(360px,calc(100vw - 40px))}
@@ -132,9 +130,9 @@ body:has(#cw-chat.on) :is(.NB1,.NB_HD,.cb-bl){display:none}
   <div id="cw-lobby">
     <div id="cw-lb-h">
       <h2>Chats</h2>
-      <button class="cw-ibtn" id="cw-me" title="Tu nombre y tu codigo">👤</button>
-      <button class="cw-ibtn" id="cw-qr" title="Escanear QR">📷</button>
-      <button class="cw-ibtn" id="cw-new" title="Agregar chat">+</button>
+      <button class="RD_B1 cw-ibtn" id="cw-me" title="Tu nombre y tu codigo">👤</button>
+      <button class="RD_B1 cw-ibtn" id="cw-qr" title="Escanear QR">📷</button>
+      <button class="RD_B1 cw-ibtn" id="cw-new" title="Agregar chat">+</button>
     </div>
     <div id="cw-share-banner">Seleccionar chat para enviar</div>
     <div id="cw-search">
@@ -159,16 +157,16 @@ body:has(#cw-chat.on) :is(.NB1,.NB_HD,.cb-bl){display:none}
       <button id="cw-share-discard">Descartar</button>
     </div>
     <div id="cw-ch-h">
-      <button class="cw-ibtn" id="cw-bk" title="Volver">←</button>
+      <button class="RD_B1 cw-ibtn" id="cw-bk" title="Volver">←</button>
       <div id="cw-ch-tx">
         <div id="cw-ch-nm"></div>
         <div id="cw-ch-sb"></div>
       </div>
-      <button class="cw-ibtn" id="cw-mb" title="Muro de la zona">📝</button>
-      <button class="cw-ibtn" id="cw-ch-inv" title="Invitar">🔗</button>
-      <button class="cw-ibtn" id="cw-bs" title="Voz de la IA" style="display:none">🔊</button>
-      <button class="cw-ibtn" id="cw-bi" title="IA">🧠</button>
-      <button class="cw-ibtn" id="cw-bp" title="Participantes">👥</button>
+      <button class="RD_B1 cw-ibtn" id="cw-mb" title="Muro de la zona">📝</button>
+      <button class="RD_B1 cw-ibtn" id="cw-ch-inv" title="Invitar">🔗</button>
+      <button class="RD_B1 cw-ibtn" id="cw-bs" title="Voz de la IA" style="display:none">🔊</button>
+      <button class="RD_B1 cw-ibtn" id="cw-bi" title="IA">🧠</button>
+      <button class="RD_B1 cw-ibtn" id="cw-bp" title="Participantes">👥</button>
     </div>
     <div id="cw-ia">
       <div id="cw-ia-st"></div>
@@ -190,12 +188,12 @@ body:has(#cw-chat.on) :is(.NB1,.NB_HD,.cb-bl){display:none}
         <button id="cw-qb-x">✕</button>
       </div>
       <div id="cw-ib">
-        <button class="cw-ibtn" id="cw-rx" title="Cancelar audio">✕</button>
+        <button class="RD_B1 cw-ibtn" id="cw-rx" title="Cancelar audio">✕</button>
         <div id="cw-rt"></div>
-        <button class="cw-ibtn" id="cw-be" title="Stickers">🏷️</button>
+        <button class="RD_B1 cw-ibtn" id="cw-be" title="Stickers">🏷️</button>
         <textarea id="cw-mi" rows="1" placeholder="Mensaje..." maxlength="4000"></textarea>
-        <label class="cw-ibtn" title="Foto o archivo">📎<input type="file" id="cw-fl" style="display:none"></label>
-        <button class="cw-ibtn send" id="cw-sn" title="Enviar o grabar audio">➤</button>
+        <label class="RD_B1 cw-ibtn" title="Foto o archivo">📎<input type="file" id="cw-fl" style="display:none"></label>
+        <button class="RD_B1 cw-ibtn send" id="cw-sn" title="Enviar o grabar audio">➤</button>
       </div>
     </div>
   </div>
@@ -224,8 +222,8 @@ body:has(#cw-chat.on) :is(.NB1,.NB_HD,.cb-bl){display:none}
       <div class="cw-lbl">Codigo de sala, zona o persona</div>
       <input class="MI" id="cw-ad-rid" placeholder="sala-xxxxxxxx" autocomplete="off">
     </div>
-    <button class="cw-ibtn" id="cw-ad-rid-gen" title="Sala nueva" style="align-self:flex-end">🎲</button>
-    <button class="cw-ibtn" id="cw-ad-sc" title="Escanear QR" style="align-self:flex-end">📷</button>
+    <button class="RD_B1 cw-ibtn" id="cw-ad-rid-gen" title="Sala nueva" style="align-self:flex-end">🎲</button>
+    <button class="RD_B1 cw-ibtn" id="cw-ad-sc" title="Escanear QR" style="align-self:flex-end">📷</button>
   </div>
   <div id="cw-ad-pb">
     <div class="cw-lbl">Contrasena de la sala (opcional)</div>
@@ -348,7 +346,7 @@ function RC1(c,m){
 const RE2=(c,m,e)=>SD1(c,{x:'[react:'+KY1(m)+':'+e+']',r:1});
 function RG1(c,m,d=m.e){
   const g=d&&d.querySelector('.cw-rc'),M=c.R.get(KY1(m));
-  if(g)g.replaceChildren(...[...M||[]].filter(([,s])=>s.size).map(([e,s])=>{const b=BN1(e+(s.size>1?' '+s.size:''),()=>RE2(c,m,e));if(s.has(''))b.className='me';return b;}));
+  if(g)g.replaceChildren(...[...M||[]].filter(([,s])=>s.size).map(([e,s])=>{const b=BN1(e+(s.size>1?' '+s.size:''),()=>RE2(c,m,e));if(s.has(''))b.setAttribute('aria-pressed','true');return b;}));
 }
 function RD1(c){
   if(!PV1(c)||document.hidden)return;

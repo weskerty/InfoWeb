@@ -1,9 +1,7 @@
 <div style="text-align:center;position:relative;padding-top:0;margin-top:0" id="ex-app">
 <style>
 .EX0{color:rgba(255,255,255,.75);font-size:1.3em;font-weight:600;margin:10px 0 18px;min-height:1.5em;overflow-wrap:break-word}
-.EX1{border:1px dashed rgba(255,255,255,.25);border-radius:var(--r-md);padding:26px 16px;background:rgba(255,255,255,.04);cursor:pointer;transition:border-color .2s,background .2s}
-.EX1:hover,.EX1.on{border-color:rgba(var(--accent-2-rgb),.6);background:rgba(var(--accent-2-rgb),.08)}
-.EX1 p{margin:6px 0 0;color:rgba(255,255,255,.5);font-size:.85em}
+.EX1 p{margin:0;font-size:.85em}
 .EX2{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px;text-align:left;margin-bottom:12px}
 .EX3{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:var(--r-sm);padding:10px 12px}
 .EX3 b{display:block;font-size:.72rem;color:rgba(255,255,255,.5);font-weight:400;letter-spacing:.03em;margin-bottom:3px}
@@ -15,8 +13,8 @@
 .EX5{font-family:monospace;font-size:.72rem;text-align:left;white-space:pre;overflow-x:auto;background:rgba(0,0,0,.3);border-radius:10px;padding:10px;margin:0 0 10px;color:rgba(255,255,255,.75);max-height:36vh;overflow-y:auto}
 .EX6{text-align:left;font-family:monospace;font-size:.78rem;max-height:46vh;overflow:auto;border:1px solid rgba(255,255,255,.09);border-radius:var(--r-sm);background:rgba(0,0,0,.2)}
 .EX6 div{padding:4px 8px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.05);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.EX6 div:hover{background:rgba(255,255,255,.07)}
-.EX6 div.on{background:rgba(var(--accent-2-rgb),.18)}
+.EX6 div:hover{background:var(--RD_BH)}
+.EX6 div.on{background:var(--RD_BS)}
 .EX6 i{color:rgba(255,255,255,.4);font-style:normal}
 .EX7{color:rgba(255,255,255,.45);font-size:.8em;margin:10px 0 0}
 .EX8{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px}
@@ -26,7 +24,7 @@
 <div style="font-size:2.8rem;margin:0 auto 4px;line-height:1.2">🏷️</div>
 <div class="EX0" id="ex-st">Editor de Metadatos</div>
 
-<div class="EX1" id="ex-drop">
+<div class="DZ1 EX1" id="ex-drop">
 <div style="font-size:2rem;line-height:1">📂</div>
 <b>Elegi uno o varios archivos, o arrastralos aca</b>
 <p>Foto, video, audio, PDF. Con varios se limpian todos de una. Nada sale de tu equipo.</p>
