@@ -124,7 +124,7 @@
 <div id="sk-pg" class="PG1"></div>
 <div id="SK_MORE" class="sk-more" role="status" aria-live="polite" hidden></div>
 <p class="SK_KL"><a href="https://klipy.com/" target="_blank" rel="noopener"><img src="web/adjuntos/Stickers_para_WhatsApp/KLIPY.svg" width="120" height="20" alt="Powered by KLIPY"></a></p>
-<p class="SK_NT" id="SK_DA">Descarga la App Creadora de Stickers<br><a class="RD_B1" href="#web/paginas/Install.html" data-apk target="_blank" rel="noopener">⬇️ Descargar la app</a><br><a href="web/js/lib/Binarios/LICENSE.txt" target="_blank" rel="noopener">Usa FFmpeg (LGPL): licencias y codigo fuente</a></p>
+<p class="SK_NT" id="SK_DA">Descarga la App Creadora de Stickers<br><a class="RD_B1" href="#web/paginas/ID=app-NB=Install.html" data-apk target="_blank" rel="noopener">⬇️ Descargar la app</a><br><a href="web/js/lib/Binarios/LICENSE.txt" target="_blank" rel="noopener">Usa FFmpeg (LGPL): licencias y codigo fuente</a></p>
 </section>
 <section id="SK_P" hidden>
 <p class="SK_TX">Subi fotos, GIF o videos y elegi un tramo de hasta <span data-sk-seconds>30</span>s en Recortar, o elegi stickers en Buscar.</p>
@@ -144,7 +144,7 @@
 </div>
 <dialog id="SK_ER" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p id="SK_EP" role="alert"></p></dialog>
 <dialog id="SK_GD" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p>✅ Listo</p><a id="SK_GW" class="RD_B1 GL_C lk-wa" href="#" target="_blank" rel="noopener">Entrar al Grupo</a><p>y Envia esto:<br><button type="button" id="SK_GC" class="RD_B1"></button></p></dialog>
-<dialog id="SK_AP" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p id="SK_AT"></p><p id="SK_AX" class="SK_TX" hidden></p><p id="SK_AM" hidden>Primero instala la app Che😻Agana</p><div class="SK_DF"><a id="SK_AL" class="RD_B1" href="#web/paginas/Install.html" data-apk target="_blank" rel="noopener">⬇️ Descargar la app</a><button type="button" id="SK_AO" class="RD_B1 GL_C">📲 Abrir la app</button><button type="button" id="SK_AW" class="RD_B1" hidden>🌐 Continuar en la web</button></div></dialog>
+<dialog id="SK_AP" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p id="SK_AT"></p><p id="SK_AX" class="SK_TX" hidden></p><p id="SK_AM" hidden>Primero instala la app Che😻Agana</p><div class="SK_DF"><a id="SK_AL" class="RD_B1" href="#web/paginas/ID=app-NB=Install.html" data-apk target="_blank" rel="noopener">⬇️ Descargar la app</a><button type="button" id="SK_AO" class="RD_B1 GL_C">📲 Abrir la app</button><button type="button" id="SK_AW" class="RD_B1" hidden>🌐 Continuar en la web</button></div></dialog>
 <dialog id="SK_CG" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><form method="dialog"><p><label for="SK_CA">Autor de tus packs</label></p><input type="text" id="SK_CA" maxlength="40" placeholder="✨CheAgana.com✨" autocomplete="off"><p class="SK_TX">Asi aparece en WhatsApp</p><div class="SK_DF"><button>✅ Guardar</button></div></form></dialog>
 <dialog id="SK_DG" class="DX1 SK_DG">
 <button data-x="1" aria-label="Cancelar">✕</button>
@@ -195,7 +195,7 @@
   const MAX_SECONDS=10,MAX_FPS=15;
   const KL_PAGE_SIZE=50,KL_KEEP_PAGES=6;
   const MA=/CheAgana\//.test(navigator.userAgent);
-  const AK=window.__CFG.apk||{v:'',u:'#web/paginas/Install.html'},AP=JSON.parse(window.__APP?.cfg()||'{}');
+  const AK=window.__CFG.apk||{v:'',u:'#web/paginas/ID=app-NB=Install.html'},AP=JSON.parse(window.__APP?.cfg()||'{}');
   const MU=true;
   const VID_MAX=MA?Math.min(10,MAX_SECONDS):MAX_SECONDS,VID_FPS=MAX_FPS,AU_S=MA?9.9:VID_MAX,MAXFR=Math.ceil(VID_MAX*VID_FPS),THM=512;
   const SK_MX=MA?30:6,GAP=8,PG_FALLBACK=6,TG_W=75;

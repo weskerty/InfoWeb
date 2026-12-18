@@ -18,7 +18,7 @@
       <p id="IA_3" hidden>Ya estas usando la app ✅</p>
       <a id="IA_2" class="RD_B1 GL_C" target="_blank" rel="noopener">🤖 Descargar APK</a>
       <p>Sin gastar saldo y con apps mas rapidas y con mas funciones.</p>
-      <p class="IN_2">Tambien se instala desde el navegador: en Chrome, menu ⋮ y Agregar a la pantalla principal. Ocupa casi nada y recibe notificaciones.</p>
+      <p class="IN_2">Tambien se instala desde el navegador: toca los 3 puntitos ⋮ y Instalar app o Agregar a la pantalla principal. Ocupa casi nada y recibe notificaciones.</p>
     </div>
     <input type="radio" name="IN_T" id="IN_W"><label for="IN_W">🪟 Windows</label>
     <div>
@@ -26,7 +26,7 @@
       <a id="IC_2" class="RD_B1 GL_C" target="_blank" rel="noopener">🪟 Descargar para Windows</a>
       <p>Sin gastar saldo y con apps mas rapidas y con mas funciones. Un doble clic y se instala, despues se actualiza solo. Windows 10 y 11.</p>
       <p class="IN_2">¿Windows dice que protegio tu PC? Toca Mas informacion y Ejecutar de todas formas: pasa con todo programa nuevo sin firma paga.</p>
-      <p class="IN_2">Tambien se instala desde el navegador: en Chrome o Edge, toca el icono de instalar al final de la barra de direcciones. Recibe notificaciones.</p>
+      <p class="IN_2">Tambien se instala desde el navegador: en Chrome o Edge, toca el icono de instalar al final de la barra de direcciones, o los 3 puntitos ⋮ y Instalar. Recibe notificaciones.</p>
     </div>
     <input type="radio" name="IN_T" id="IN_C"><label for="IN_C">🐧 Linux</label>
     <div>
@@ -36,7 +36,7 @@
       <button id="IL_2" class="RD_B1">📋 Copiar</button>
       <p>Sin gastar saldo y con apps mas rapidas y con mas funciones. Se instala en tu carpeta personal y despues se actualiza solo. PC de 64 bits.</p>
       <p class="IN_2">Para borrarla: cheagana --borrar</p>
-      <p class="IN_2">Tambien se instala desde el navegador: en Chrome o Edge, toca el icono de instalar al final de la barra de direcciones. Recibe notificaciones.</p>
+      <p class="IN_2">Tambien se instala desde el navegador: en Chrome o Edge, toca el icono de instalar al final de la barra de direcciones, o los 3 puntitos ⋮ y Instalar. Recibe notificaciones.</p>
     </div>
     <input type="radio" name="IN_T" id="IN_I"><label for="IN_I">🍎 iPhone / Mac</label>
     <div>
@@ -47,7 +47,7 @@
   <h3 style="display:flex;justify-content:center;">⬆️ Pruebalo ⬆️</h3>
   <p>y si no te gusta se desinstala como cualquier otra app 🤗</p>
   <div style="display:flex;justify-content:center;">
-    <img src="web/adjuntos/Install/UnInstall.avif"
+    <img src="web/adjuntos/app/UnInstall.avif"
     style="width:320px;height:120px;object-fit:cover;border-radius:12px">
   </div>
   <p class="IN_2"><a href="web/js/lib/Binarios/LICENSE.txt" target="_blank" rel="noopener">Programas que incluye la app: licencias y codigo fuente</a></p>

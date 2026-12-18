@@ -31,7 +31,7 @@
 <div id="DT_X" hidden>
 <p>😻 <b>Descarga Todo funciona en la app Che Agana, para Android, Windows y Linux.</b></p>
 <p class="DT_N" id="DT_XT">Baja musica y videos de casi cualquier pagina, directo en tu equipo.</p>
-<div class="DT_T"><a class="RD_B1" id="DT_XA">📲 Abrir en la app</a><a class="RD_B1" href="#web/paginas/Install.html">⬇️ Descargar la app</a></div>
+<div class="DT_T"><a class="RD_B1" id="DT_XA">📲 Abrir en la app</a><a class="RD_B1" href="#web/paginas/ID=app-NB=Install.html">⬇️ Descargar la app</a></div>
 </div>
 <div id="DT_P" hidden>
 <form id="DT_F"><input type="text" id="DT_Q" placeholder="Busca o pega enlaces, magnet o ed2k" autocomplete="off" enterkeyhint="search" aria-label="Buscar o pegar enlaces"><button type="submit" aria-label="Buscar">🔍</button></form>
