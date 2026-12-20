@@ -2,7 +2,7 @@
 
 <div style="text-align:center">
 <h2>Notas Anonimas 🤫</h2>
-<p>Escribi lo que quieras, sin cuenta y sin nombre, en General o en el muro de tu zona.<br><small>Todo lo que publiques es publico: queda en servidores abiertos y tambien se ve en la app bitchat.</small></p>
+<p>Escribi lo que quieras, sin cuenta y sin nombre, en el muro de tu pais o de tu zona.<br><small>Todo lo que publiques es publico: queda en servidores abiertos y tambien se ve en la app bitchat.</small></p>
 <div id="MU_W"></div>
 </div>
 
