@@ -547,8 +547,16 @@ async function IN1(v){
   }catch(e){}
 }
 
+const ZH='cheagana:z:',ZU=c=>[...new Set([...(c.r||[]),...PV])];
 function ZE1(c,v){
   if(TG(v,'g')!==c.i)return;
+  if(v.kind===30078){
+    const d=TG(v,'d')||'',i=d.slice(ZH.length);
+    if(!d.startsWith(ZH))return;
+    if(!v.content){if(N.verifyEvent(v))DE1(c,i,v.pubkey);return;}
+    try{v=JSON.parse(v.content);if(v&&v.kind===20000&&v.id===i&&Array.isArray(v.tags))ZE1(c,v);}catch(e){}
+    return;
+  }
   const z=c.o.get(v.pubkey),n=cut(TG(v,'n'),24).trim();
   if(v.kind!==20001){
     if(c.x.has(v.id))return MI1(c,{i:v.id});
@@ -562,7 +570,7 @@ function ZE1(c,v){
 async function ZO1(c){
   c.r=await ZR1(c.i);
   if(CU!==c)return;
-  SB1('zona',c.r,()=>[{kinds:[20000,20005],'#g':[c.i],since:NW()-21600,limit:150},{kinds:[20001],'#g':[c.i],since:NW()-300,limit:300}],v=>ZE1(c,v));
+  SB1('zona',ZU(c),()=>[{kinds:[20000,20005],'#g':[c.i],since:NW()-21600,limit:150},{kinds:[30078],'#g':[c.i],since:NW()-604800,limit:200},{kinds:[20001],'#g':[c.i],since:NW()-300,limit:300}],v=>ZE1(c,v));
 }
 
 let PT=0,PQ=0;
@@ -1204,6 +1212,7 @@ function SD1(c,o){
   if(c.k==='z'){
     v=N.finalizeEvent({kind:o.d?20005:20000,created_at:t/1000|0,tags:[['g',c.i],...T,['client','cheagana.com'],...(GP&&GP.startsWith(c.i)?[]:[['t','teleport']])],content:x},SK);
     ad();PB1(v,c.r||PV,st);
+    PB1(N.finalizeEvent({kind:30078,created_at:t/1000|0,tags:[['d',ZH+(o.d||v.id)],['g',c.i],['expiration',String((t/1000|0)+604800)]],content:o.d?'':JSON.stringify(v)},SK),ZU(c),()=>{});
   }else if(c.k==='s'){
     v=N.finalizeEvent({kind:k,created_at:t/1000|0,tags:[['p',c.p],...T],content:x},SK);
     ad();PB4(WR1(c.q,c.p,JSON.stringify(v),1059,1),st);
