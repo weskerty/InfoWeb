@@ -1,0 +1,91 @@
+<style>
+#content{padding:0;margin:0;max-width:none;overflow:visible;z-index:auto;transform:none;filter:none;animation:none;background:none;box-shadow:none}
+#content::before{display:none}
+#disqus-container,#ad-slot,#compartir-enlace{display:none!important}
+body.LN_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
+#LN_J{position:fixed;inset:0;z-index:1;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;background:#0b2a3a;color:#fff}
+.LN_C{position:absolute;inset:0;width:100%;height:100%;display:block}
+.LN_H{position:absolute;inset:0;pointer-events:none;display:none;font-size:13px;text-shadow:0 1px 3px #000}
+.LN_JU .LN_H{display:block}
+.LN_K,.LN_M{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px;text-align:center}
+.LN_K{background:linear-gradient(#17465c,#08202c)}
+.LN_K b{font-size:28px}
+.LN_G{animation:LN_P 1.2s ease-in-out infinite alternate}
+@keyframes LN_P{to{opacity:.35}}
+.LN_M{display:none;z-index:5;background:rgba(0,10,20,.28)}
+.LN_M.on{display:flex}
+.LN_CA{width:min(360px,100%);max-height:100%;overflow:auto;touch-action:pan-y;background:rgba(14,20,26,.86);border:1px solid var(--RD_L);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
+.LN_CA h2{margin:0;font-size:24px}
+.LN_CA p{margin:0}
+.LN_CA :is(button,input,select){min-height:44px;margin:0}
+.LN_CA input{width:100%;min-width:0;box-sizing:border-box;user-select:text;-webkit-user-select:text}
+.LN_GR{font-size:20px;font-weight:700;min-height:56px!important}
+.LN_L{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:6px}
+.LN_Q{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px}
+.LN_F{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.LN_LI{display:flex;flex-direction:column;gap:6px}
+.LN_ER{color:#ffd27a}
+.LN_CR{font-size:12px;opacity:.85;max-width:420px;line-height:1.5}
+.LN_CR a{color:inherit}
+.LN_ES{width:34px;height:34px;margin:6px auto;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:LN_V 1s linear infinite}
+@keyframes LN_V{to{transform:rotate(1turn)}}
+.LN_RE{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.42);border-radius:12px;padding:4px 12px;white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+.LN_CL{position:absolute;top:36px;left:50%;transform:translateX(-50%);opacity:.85}
+.LN_RA{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.36);border-radius:12px;padding:6px 10px;max-width:min(200px,38vw)}
+.LN_RA div{display:flex;align-items:center;gap:6px;line-height:1.5}
+.LN_RA span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.LN_RA i{width:8px;height:8px;border-radius:50%;flex:none}
+.LN_RA .yo{font-weight:700;color:#ffe08a}
+.LN_MI{position:absolute;top:8px;right:8px;width:118px;height:118px;border-radius:14px;opacity:.88}
+.LN_B{position:absolute;pointer-events:auto;touch-action:none;background:rgba(0,0,0,.38);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:50%;width:44px;height:44px;font-size:18px;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.LN_BM{top:132px;right:8px}
+.LN_BC{top:132px;right:60px}
+.LN_NO{position:absolute;left:8px;top:210px;display:flex;flex-direction:column;gap:3px;max-width:min(320px,60vw)}
+.LN_NO div{background:rgba(0,0,0,.36);border-radius:8px;padding:3px 8px;width:fit-content;overflow-wrap:anywhere}
+.LN_NO .ch{background:rgba(20,60,80,.7)}
+.LN_AV{position:absolute;top:21%;left:50%;transform:translateX(-50%);font-size:20px;font-weight:700;text-align:center;opacity:0;transition:opacity .3s;width:min(90vw,620px)}
+.LN_AV.on{opacity:1}
+.LN_BA{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.LN_BR{position:relative;width:118px;height:18px;border-radius:9px;overflow:hidden;background:rgba(0,0,0,.45)}
+.LN_BR i{position:absolute;inset:0;transform-origin:left;background:#3fae5a}
+.LN_BR.f i{background:#e39a21}
+.LN_BR.c i{background:#cf4a38}
+.LN_BR span{position:absolute;inset:0;z-index:1;font-size:11px;line-height:18px;text-align:center}
+.LN_BR.al{outline:2px solid #ff5a3c}
+.LN_MU{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;opacity:0;background:linear-gradient(45deg,transparent 46%,#fff 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,#fff 46% 54%,transparent 54%)}
+.LN_MU.on{opacity:.9}
+.LN_MR{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:26px;font-weight:700;background:rgba(60,0,0,.25)}
+.LN_MR.on{display:flex}
+.LN_N{position:absolute;left:0;top:0;text-align:center;font-size:12px;white-space:nowrap}
+.LN_N i{display:block;height:4px;width:54px;margin:2px auto 0;border-radius:2px;background:linear-gradient(90deg,#5fd37a calc(var(--v,1)*100%),rgba(0,0,0,.5) 0)}
+.LN_IN{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:min(420px,80vw);pointer-events:auto;user-select:text;-webkit-user-select:text;box-sizing:border-box}
+.LN_PA,.LN_BT{display:none}
+.LN_TO .LN_PA{display:block;position:absolute;left:22px;bottom:34px;width:138px;height:138px;border-radius:50%;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.3);pointer-events:auto;touch-action:none}
+.LN_PA i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(255,255,255,.4)}
+.LN_TO .LN_BT{display:block}
+.LN_BT .LN_B{width:62px;height:62px}
+.LN_BT .on{background:rgba(255,255,255,.4)}
+.LN_BT .LN_Tf{right:76px;bottom:38px;width:84px;height:84px;font-size:32px}
+.LN_BT .LN_Ti{right:166px;bottom:24px}
+.LN_BT .LN_Td{right:8px;bottom:24px}
+.LN_BT .LN_Tt{right:87px;bottom:130px}
+.LN_BT :is(.LN_Ti,.LN_Td){font-size:15px;background:linear-gradient(0deg,rgba(0,0,0,.38) calc(100% - var(--c,0)*100%),rgba(190,40,20,.65) 0)}
+.LN_TO .LN_BA{bottom:auto;top:58px}
+.LN_TO .LN_BR{width:84px}
+@media(orientation:portrait){
+.LN_JU .LN_RE{top:186px;max-width:88vw}
+.LN_CL{top:12px}
+.LN_JU .LN_BA{top:220px;bottom:auto}
+.LN_NO{top:248px}
+.LN_AV{top:36%}
+}
+@media(max-height:430px){.LN_NO{top:170px}.LN_MI{width:96px;height:96px}.LN_BM,.LN_BC{top:108px}}
+</style>
+<div id="LN_J" class="OS1"></div>
+
+<script>
+!function(){
+const j=document.getElementById('LN_J');
+import('/web/adjuntos/Lanchas/Lanchas.js').then(m=>{if(j.isConnected)return m.LN1(j)}).then(f=>{window.__LN=f&&f.z}).catch(()=>{j.textContent='Error Lanchas'});
+}();
+</script>
