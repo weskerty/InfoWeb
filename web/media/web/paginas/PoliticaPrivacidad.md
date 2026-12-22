@@ -81,6 +81,32 @@ Che Agana no se hace responsable por las garantias, calidad del producto y demas
 
 ---
 
+<details>
+  <summary style="font-size: 1.5em; font-weight: bold;">📱 Apps (Android, Windows y Linux)</summary>
+
+Las [apps de Che Agana](<#web/paginas/ID=app-NB=Install.html>) abren esta misma web y le suman funciones que trabajan en tu propio equipo. No tienen cuentas ni rastreadores.
+
+- **Programas adentro:** convierten y arman archivos (videos, audio, stickers) en tu equipo. No se suben a ningun servidor nuestro.
+- **Archivos:** lo que bajas queda en tu carpeta **Descargas/CheAgana**. La app nunca abre ni ejecuta sola un programa bajado; en Windows lo marca como "bajado de internet" para que Windows te avise antes de abrirlo.
+- **Secret Chat de fondo:** si usas el chat, la app lo sigue atendiendo minimizada para avisarte de mensajes nuevos (Android: notificacion fija "Chat abierto"; Windows y Linux: icono junto al reloj, arranca con el equipo). Los mensajes pasan por servidores publicos de Nostr, no por nuestros: los privados y las salas con clave van cifrados, las zonas son publicas. Esos servidores ven tu IP.
+- **Cerca (Bluetooth):** chat sin internet con gente cerca. Los equipos cercanos ven tu apodo y un identificador, y el tuyo puede llevar mensajes de otros (los privados van cerrados: nadie mas los lee). Al entrar pide tu ubicacion para unir la sala por zona (cerca de 1 km); si la negas, sigue solo por Bluetooth.
+- **Archivos entre personas:** algunos se pasan directo de equipo a equipo (por ejemplo archivos grandes del chat): la otra persona ve tu IP.
+- **Control PC:** solo entre tus equipos vinculados con un codigo. Ver la pantalla o controlar la PC se permite en el momento, en la PC.
+- **Navegador:** separado de esta web; al abrirse baja listas publicas contra publicidad (AdGuard y EasyList). Tus sesiones quedan en tu equipo.
+- **Che Code:** siempre te muestra el codigo con **Ejecutar** / **Cancelar** antes de correr algo.
+- **Actualizaciones:** Windows y Linux consultan una vez por dia en GitHub si hay version nueva y comprueban su firma antes de instalarla; Android te avisa en la app. GitHub ve tu IP; no se envia nada mas.
+- **Permisos de Android:** notificaciones (avisos), Bluetooth y ubicacion (Cerca), camara (leer QR), microfono (notas de voz y llamadas), captura de pantalla (Control PC), fotos, audio y video (elegir y guardar archivos), inicio con el telefono y sin ahorro de bateria (chat de fondo), Termux (Che Code, solo si tocas Ejecutar). Los que piden permiso se piden recien cuando usas esa funcion.
+
+Los programas libres que vienen adentro (FFmpeg y otros) tienen su codigo fuente publicado junto a cada version en [GitHub ↗️](https://github.com/weskerty/InfoWeb/releases).
+
+Borrar la app borra sus datos del equipo, salvo tus descargas.
+
+</details>
+
+</br>
+
+---
+
 La web usa [Cloudflare ↗️](https://www.cloudflare.com/privacypolicy/) y su servicio [Turnstile ↗️](https://www.cloudflare.com/turnstile-privacy-policy/) para frenar ataques malisiosos, y esos tienen sus propias politicas de privacidad.
 
 
