@@ -52,7 +52,7 @@ const $=i=>document.getElementById(i),AP=JSON.parse(window.__APP?.cfg()||'{}'),U
 if(!AP.rt){
   const go=()=>{location.href='cheagana://open#'+encodeURI(decodeURI(window.__RUTA))};
   $('DT_X').hidden=false;
-  if(/CheAgana\//.test(UA)){$('DT_XT').textContent='Tu version de la app todavia no puede descargar. Actualizala.';$('DT_XA').hidden=true;return}
+  if(/CheAgana\//.test(UA)){$('DT_XT').textContent=AP.os==='ios'?'En iPhone todavia no se puede descargar.':'Tu version de la app todavia no puede descargar. Actualizala.';$('DT_XA').hidden=true;return}
   if(!/Android/.test(UA)){$('DT_XA').hidden=true;return}
   $('DT_XA').onclick=go;
   if(!sessionStorage.DLA1){sessionStorage.DLA1=1;go()}
