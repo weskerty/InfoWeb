@@ -4,7 +4,7 @@
 #ctw{--ct-r:var(--r-md,16px);display:flex;flex-direction:column;gap:12px;position:relative}
 #ctw *{box-sizing:border-box}
 #ctw button{cursor:pointer;font-family:inherit}
-.ct-card{border:1px solid rgba(255,255,255,.1);border-radius:var(--ct-r);padding:14px}
+.ct-card{border:1px solid rgba(var(--W1),.1);border-radius:var(--ct-r);padding:14px}
 .ct-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .ct-h h3{margin:0;border:none!important;font-size:1rem;flex:1}
 .RD_B1:disabled{opacity:.4;cursor:not-allowed}
@@ -12,9 +12,9 @@
 .ct-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #ct-qr{text-align:center}
 #ct-code{text-align:center;font-size:1.6rem;font-weight:700;letter-spacing:.09em;margin:10px 0 2px}
-#ct-hint{text-align:center;font-size:.76rem;color:rgba(255,255,255,.55);margin-bottom:12px}
+#ct-hint{text-align:center;font-size:.76rem;color:rgba(var(--W1),.55);margin-bottom:12px}
 #ct-join{flex:1;min-width:150px}
-#ct-wait{display:none;text-align:center;padding:20px 10px;font-size:.95rem;color:rgba(255,255,255,.72)}
+#ct-wait{display:none;text-align:center;padding:20px 10px;font-size:.95rem;color:rgba(var(--W1),.72)}
 #ct-wait.on{display:block}
 #ct-send.off{display:none}
 #ct-main{display:none}
@@ -32,27 +32,27 @@
 #ct-link{width:100%;margin-bottom:8px}
 #ct-video{width:100%;max-height:64vh;background:#000;border-radius:var(--ct-r);display:none}
 #ct-video.on{display:block}
-#ct-msg{font-size:.82rem;padding:9px 12px;border-radius:var(--ct-r);background:rgba(255,255,255,.06);margin-top:8px;display:none}
+#ct-msg{font-size:.82rem;padding:9px 12px;border-radius:var(--ct-r);background:rgba(var(--W1),.06);margin-top:8px;display:none}
 #ct-msg.on{display:block}
-#ct-msg.err{background:rgba(248,113,113,.18);color:#fca5a5}
+#ct-msg.err{background:rgba(248,113,113,.18);color:var(--RD_RJ,#fca5a5)}
 #ct-bar{display:none}
 #ct-bar.on{display:block}
 #ct-stop-w{display:none;margin-top:8px}
 #ct-stop-w.on{display:flex}
-#ct-rc{display:none;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+#ct-rc{display:none;margin-top:10px;padding-top:10px;border-top:1px solid rgba(var(--W1),.1)}
 #ct-rc.on{display:block}
-#ct-rc-t{font-size:.75rem;color:rgba(255,255,255,.6);white-space:nowrap;margin-left:auto}
+#ct-rc-t{font-size:.75rem;color:rgba(var(--W1),.6);white-space:nowrap;margin-left:auto}
 #ct-rc-s{width:100%;margin-top:8px}
-#ct-rc-d{font-size:.68rem;color:rgba(255,255,255,.45);text-align:center;margin-top:6px;min-height:1em}
-#ct-wt{display:none;position:absolute;inset:-8px;z-index:60;background:rgba(12,12,14,.72);flex-direction:column;align-items:center;justify-content:center;gap:12px;border-radius:var(--ct-r);text-align:center;padding:16px}
+#ct-rc-d{font-size:.68rem;color:rgba(var(--W1),.45);text-align:center;margin-top:6px;min-height:1em}
+#ct-wt{display:none;position:absolute;inset:-8px;z-index:60;background:rgba(12,12,14,.72);flex-direction:column;align-items:center;justify-content:center;gap:12px;border-radius:var(--ct-r);text-align:center;padding:16px;color:#fff}
 #ct-wt.on{display:flex}
 #ct-wt img{width:56px;height:56px;object-fit:contain}
-#ct-wt-t{font-size:.85rem;color:rgba(255,255,255,.85);max-width:80%}
-#ct-ch{display:none;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+#ct-wt-t{font-size:.85rem;color:rgba(var(--W1),.85);max-width:80%}
+#ct-ch{display:none;margin-top:10px;padding-top:10px;border-top:1px solid rgba(var(--W1),.1)}
 #ct-ch.on{display:block}
 #ct-ch-h{display:flex;gap:8px;align-items:center;margin-bottom:8px}
-#ct-ch-f{flex:1;min-width:0;padding:8px 12px;border-radius:var(--ct-r);border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.25);color:#fff;font-size:.85rem}
-#ct-ch-n{font-size:.72rem;color:rgba(255,255,255,.55);white-space:nowrap}
+#ct-ch-f{flex:1;min-width:0;padding:8px 12px;border-radius:var(--ct-r);border:1px solid rgba(var(--W1),.15);background:var(--RD_PI,rgba(0,0,0,.25));color:var(--RD_F);font-size:.85rem}
+#ct-ch-n{font-size:.72rem;color:rgba(var(--W1),.55);white-space:nowrap}
 #ct-ch-g{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-height:48vh;overflow-y:auto;padding:2px}
 .ct-hid{display:none}
 </style>

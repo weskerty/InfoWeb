@@ -1,17 +1,17 @@
 <div style="text-align:center;position:relative;padding-top:0;margin-top:0" id="sb-app">
 <style>
 .SB0{font-size:2.8rem;line-height:1.2;margin:0 auto 4px}
-.SB1{width:38px;height:38px;object-fit:cover;border-radius:9px;display:block;margin:0 auto;background:rgba(255,255,255,.07)}
+.SB1{width:38px;height:38px;object-fit:cover;border-radius:9px;display:block;margin:0 auto;background:rgba(var(--W1),.07)}
 .SB2{max-width:56px;overflow:hidden;text-overflow:ellipsis}
-.SB3{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:rgba(20,20,24,.95);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:8px 18px;z-index:10000;pointer-events:none;opacity:0;transition:opacity .2s}
+.SB3{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:rgba(20,20,24,.95);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:8px 18px;z-index:10000;pointer-events:none;opacity:0;transition:opacity .2s;color:#fff}
 .SB3.on{opacity:1}
-.SB4{color:rgba(255,255,255,.75);font-size:1.3em;font-weight:600;margin:6px 0 16px}
-.SB5{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:var(--r-md);padding:14px;margin:0 0 14px;color:rgba(255,255,255,.7)}
-.SB6{color:rgba(255,255,255,.5);font-size:.9em;margin:14px 0}
+.SB4{color:rgba(var(--W1),.75);font-size:1.3em;font-weight:600;margin:6px 0 16px}
+.SB5{background:rgba(var(--W1),.05);border:1px solid rgba(var(--W1),.09);border-radius:var(--r-md);padding:14px;margin:0 0 14px;color:rgba(var(--W1),.7)}
+.SB6{color:rgba(var(--W1),.5);font-size:.9em;margin:14px 0}
 .SB7{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
 .SB8{width:100%;max-width:150px;border-radius:var(--r-sm);margin:8px auto 0;display:none}
-.SB9{font-size:.82rem;color:rgba(255,255,255,.55);margin:2px 0 0;word-break:break-word}
-#sb-dlg label{display:block;text-align:left;font-size:.72rem;color:rgba(255,255,255,.55);letter-spacing:.03em;margin:10px 0 3px}
+.SB9{font-size:.82rem;color:rgba(var(--W1),.55);margin:2px 0 0;word-break:break-word}
+#sb-dlg label{display:block;text-align:left;font-size:.72rem;color:rgba(var(--W1),.55);letter-spacing:.03em;margin:10px 0 3px}
 #sb-dlg input{width:100%;box-sizing:border-box}
 #sb-dlg{max-width:380px;width:calc(100% - 28px)}
 </style>

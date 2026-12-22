@@ -1,6 +1,6 @@
 <div style="text-align:center;position:relative;padding-top:0;margin-top:0">
 <style>
-.pw-st{color:rgba(255,255,255,.75);font-size:1.3em;font-weight:600;margin:10px 0 22px;min-height:1.6em;transition:color .2s}
+.pw-st{color:rgba(var(--W1),.75);font-size:1.3em;font-weight:600;margin:10px 0 22px;min-height:1.6em;transition:color .2s}
 .pw-st.act{color:var(--RD_F)}
 .pw-st.ok{color:rgba(37,211,102,.9)}
 .pw-st.er{color:rgba(239,68,68,.9)}
@@ -8,22 +8,22 @@
 .pw-bar{display:flex;align-items:center;gap:8px;background:var(--RD_C);border:1px solid var(--RD_L);border-radius:24px;box-shadow:var(--GL_WL);padding:10px 16px;margin-bottom:14px;position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s;max-width:420px;margin-left:auto;margin-right:auto}
 .pw-bar:focus-within{border-color:rgba(var(--accent-rgb),.6);box-shadow:var(--GL_WL),0 0 0 3px rgba(var(--accent-rgb),.25)}
 .pw-bar input{flex:1;background:none;border:none;outline:none;color:var(--RD_F);font-size:.9em;min-width:0;font-family:inherit;box-shadow:none}
-.pw-bar input::placeholder{color:rgba(255,255,255,.4)}
-.pw-ib{background:none;border:none;color:white;cursor:pointer;font-size:1.1rem;flex-shrink:0;padding:0 2px;opacity:.7;transition:opacity .2s,transform .2s;line-height:1;font-family:inherit}
+.pw-bar input::placeholder{color:rgba(var(--W1),.4)}
+.pw-ib{background:none;border:none;color:var(--RD_F);cursor:pointer;font-size:1.1rem;flex-shrink:0;padding:0 2px;opacity:.7;transition:opacity .2s,transform .2s;line-height:1;font-family:inherit}
 .pw-ib:hover{opacity:1;transform:scale(1.1)}
 .pw-ib:disabled{opacity:.3;cursor:not-allowed;transform:none}
-.pw-note{color:rgba(255,255,255,.38);font-size:.76em;max-width:380px;margin:0 auto 16px;line-height:1.5}
-.pw-card{border-radius:14px;padding:14px 16px;margin:8px auto;max-width:420px;text-align:left;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06)}
+.pw-note{color:rgba(var(--W1),.38);font-size:.76em;max-width:380px;margin:0 auto 16px;line-height:1.5}
+.pw-card{border-radius:14px;padding:14px 16px;margin:8px auto;max-width:420px;text-align:left;border:1px solid rgba(var(--W1),.13);background:rgba(var(--W1),.06)}
 .pw-card.g{border-color:rgba(37,211,102,.4);background:rgba(37,211,102,.08)}
 .pw-card.r{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.08)}
-.pw-ch{font-weight:700;font-size:1em;margin-bottom:6px;display:flex;align-items:center;gap:8px;color:#fff}
-.pw-cd{font-size:.82em;color:rgba(255,255,255,.6);line-height:1.55}
+.pw-ch{font-weight:700;font-size:1em;margin-bottom:6px;display:flex;align-items:center;gap:8px;color:var(--RD_F)}
+.pw-cd{font-size:.82em;color:rgba(var(--W1),.6);line-height:1.55}
 .pw-gen-row{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
-.pw-gen-row label{color:rgba(255,255,255,.7);font-size:.85em}
-.pw-gen-row input[type=number]{width:64px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:10px;color:#fff;padding:6px 8px;font-family:inherit;text-align:center}
+.pw-gen-row label{color:rgba(var(--W1),.7);font-size:.85em}
+.pw-gen-row input[type=number]{width:64px;background:rgba(var(--W1),.08);border:1px solid rgba(var(--W1),.13);border-radius:10px;color:var(--RD_F);padding:6px 8px;font-family:inherit;text-align:center}
 .pw-ck{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
-.pw-ck label{display:flex;align-items:center;gap:5px;color:rgba(255,255,255,.7);font-size:.82em;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:5px 12px;cursor:pointer}
-.pw-out{font-family:monospace;font-size:1.05em;word-break:break-all;color:#fff;background:rgba(0,0,0,.25);border-radius:10px;padding:10px 12px;margin-top:8px;min-height:1.4em;user-select:all}
+.pw-ck label{display:flex;align-items:center;gap:5px;color:rgba(var(--W1),.7);font-size:.82em;background:rgba(var(--W1),.05);border:1px solid rgba(var(--W1),.1);border-radius:16px;padding:5px 12px;cursor:pointer}
+.pw-out{font-family:monospace;font-size:1.05em;word-break:break-all;color:var(--RD_F);background:var(--RD_PI,rgba(0,0,0,.25));border-radius:10px;padding:10px 12px;margin-top:8px;min-height:1.4em;user-select:all}
 </style>
 
 <div style="font-size:2.8rem;margin:0 auto 4px;line-height:1.2">🔐</div>

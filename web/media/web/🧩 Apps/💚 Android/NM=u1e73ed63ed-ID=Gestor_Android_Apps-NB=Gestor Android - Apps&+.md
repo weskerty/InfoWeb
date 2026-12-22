@@ -23,7 +23,7 @@
 .GA1 .GA_HE p{margin:0}
 #adbDev{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;justify-content:center;margin:0 0 14px}
 .adbPh{width:130px;flex-shrink:0;border:3px solid rgba(255,255,255,.35);border-radius:20px;padding:8px 4px 12px;background:#000;cursor:pointer}
-.adbPh::before{content:'';display:block;width:34px;height:4px;border-radius:2px;background:rgba(255,255,255,.3);margin:0 auto 6px}
+.adbPh::before{content:'';display:block;width:34px;height:4px;border-radius:2px;background:rgba(var(--W1),.3);margin:0 auto 6px}
 .adbPh img{width:100%;min-height:200px;display:block;border-radius:6px;background:#111}
 #adbDevI{flex:1;min-width:190px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.85em;margin:0}
 #adbDevI dt{opacity:.65}
@@ -32,7 +32,7 @@
 .adbAp::before{content:none}
 .adbAp{cursor:pointer}
 .adbAp.off{opacity:.55}
-.adbAp-i{width:58px;height:58px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;background:rgba(0,0,0,.25);flex-shrink:0}
+.adbAp-i{width:58px;height:58px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;background:var(--RD_PI,rgba(0,0,0,.25));flex-shrink:0}
 .BMD1>img.adbAp-i{padding:8px;object-fit:contain}
 .adbAp .BMD1-CN{padding-right:8px}
 .GA1 .BMD1-CN p{font-size:.82rem;line-height:1.4;color:var(--RD_MF)}
@@ -75,7 +75,7 @@
 #adbScrHold canvas{display:block;max-width:100%;max-height:75vh;touch-action:none;border-radius:10px}
 #adbScrHold:focus-visible canvas{outline:2px solid var(--ok)}
 .GA_KF{margin-top:12px}
-.GA_LG{height:240px;margin:0 0 10px;padding:10px 12px;overflow-y:auto;border:1px solid var(--RD_L);border-radius:10px;background:rgba(0,0,0,.35);font-size:.8em;white-space:pre-wrap;word-break:break-all}
+.GA_LG{height:240px;margin:0 0 10px;padding:10px 12px;overflow-y:auto;border:1px solid var(--RD_L);border-radius:10px;background:var(--RD_PI,rgba(0,0,0,.35));font-size:.8em;white-space:pre-wrap;word-break:break-all}
 .GA_PVM{text-align:center}
 .GA_PVM :is(img,video){display:block;max-width:100%;max-height:60vh;margin:0 auto 12px;border-radius:10px}
 .GA_PVM audio{width:100%;margin:0 0 12px}
@@ -85,7 +85,7 @@
 #adbStOv{position:absolute;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgba(0,0,0,.25);border-radius:inherit}
 body.low-perf #adbStOv{backdrop-filter:none;background:var(--rdm-bg)}
 #adbStOv img{width:56px;height:56px}
-#adbStOv span{color:#fff;font-size:.95em}
+#adbStOv span{color:var(--RD_F);font-size:.95em}
 @media(orientation:landscape){.GA_L{grid-template-columns:168px minmax(0,1fr)}.GA1 .GA_NV{position:sticky;top:12px}}
 @media(orientation:portrait){.GA1 .GA_NV{grid-template-columns:repeat(4,minmax(0,1fr));padding:8px}.GA1 .GA_NV button{flex-direction:column;justify-content:center;gap:4px;min-height:60px;padding:6px 2px;font-size:.72rem}.GA_M{padding:14px 12px}.GA_FA{margin-right:30px}}
 </style>

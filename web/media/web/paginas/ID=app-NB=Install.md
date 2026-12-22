@@ -1,12 +1,12 @@
 <div style="text-align:center;">
 <style>
-.app-btn{margin:10px auto 0;padding:8px 18px;border-radius:20px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);font-size:.78rem;letter-spacing:.05em;cursor:pointer;transition:background .2s,transform .15s}
-.app-btn:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
+.app-btn{margin:10px auto 0;padding:8px 18px;border-radius:20px;border:1px solid rgba(var(--W1),.2);background:rgba(var(--W1),.08);color:rgba(var(--W1),.85);font-size:.78rem;letter-spacing:.05em;cursor:pointer;transition:background .2s,transform .15s}
+.app-btn:hover{background:rgba(var(--W1),.16);transform:translateY(-1px)}
 .app-btn:disabled{opacity:.5;cursor:default;transform:none}
 #IN_T{justify-content:center}
 #IN_T>div>p{max-width:460px;margin:12px auto}
 .IN_2{font-size:.8rem;opacity:.8}
-#IL_1{display:block;max-width:460px;margin:12px auto;padding:12px;border-radius:12px;background:#000;overflow-x:auto;white-space:nowrap}
+#IL_1{display:block;max-width:460px;margin:12px auto;padding:12px;border-radius:12px;background:#000;overflow-x:auto;white-space:nowrap;color:#fff}
 </style>
 
 <div id="INS_W">

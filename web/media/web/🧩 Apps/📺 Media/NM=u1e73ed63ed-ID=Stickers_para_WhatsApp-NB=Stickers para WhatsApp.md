@@ -36,7 +36,7 @@
 .SK_CW>img{position:absolute;max-width:none;object-fit:fill}
 .SK_FI>.SK_CW{width:100%;height:100%}
 .SK_TI .SK_CW{width:40px;height:40px;border-radius:8px}
-.sc-rm{position:absolute;top:4px;right:4px;width:28px;height:28px;padding:0;border:0;border-radius:8px;background:rgba(0,0,0,.65);color:var(--RD_F);cursor:pointer;line-height:1}
+.sc-rm{position:absolute;top:4px;right:4px;width:28px;height:28px;padding:0;border:0;border-radius:8px;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;line-height:1}
 .SK_BG{position:absolute;top:4px;left:6px;font-size:1.1em}
 .SK_TO{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;margin-right:30px}
 .SK_TO button{justify-content:flex-start;padding:6px 12px}
@@ -72,7 +72,7 @@
 .sc-ov-it{position:absolute;touch-action:none;user-select:none;cursor:move}
 .sc-ov-it img{display:block;pointer-events:none;border-radius:4px}
 .sc-ov-it.ov-sel{outline:2px solid var(--ok);outline-offset:2px;border-radius:4px}
-.ov-rm{position:absolute;top:-9px;right:-9px;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.85);color:var(--RD_F);font-size:11px;cursor:pointer;z-index:2;line-height:1}
+.ov-rm{position:absolute;top:-9px;right:-9px;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.85);color:#fff;font-size:11px;cursor:pointer;z-index:2;line-height:1}
 .sc-ov-szrow{display:flex;align-items:center;gap:8px;justify-content:center}
 .sc-ov-szrow span{color:var(--RD_MF);font-size:.82em;min-width:52px}
 .sc-ov-res{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-height:180px;overflow-y:auto}

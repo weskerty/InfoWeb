@@ -1,19 +1,19 @@
 <style data-content>
 #AN_wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;max-width:600px;margin:0 auto}
 #AN_barra{width:100%;text-align:center;font-size:.9em;opacity:.8}
-#AN_timer{width:100%;height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+#AN_timer{width:100%;height:6px;background:rgba(var(--W1),.15);border-radius:3px;overflow:hidden}
 #AN_timerBar{height:100%;width:100%;background:currentColor;transition:width 1s linear}
 #AN_pregunta{font-size:1.3em;font-weight:600;text-align:center}
 #AN_explica{font-size:.9em;opacity:.85;text-align:center;max-width:500px;line-height:1.5}
 #AN_explica a{color:inherit}
 #AN_inicio{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
-#AN_iniciarBtn{padding:12px 24px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);cursor:pointer;font-size:1em}
+#AN_iniciarBtn{padding:12px 24px;border-radius:10px;border:1px solid rgba(var(--W1),.3);background:rgba(var(--W1),.08);cursor:pointer;font-size:1em}
 #AN_opciones{display:flex;flex-direction:column;gap:10px;width:100%}
-.AN_op{padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:inherit;font:inherit;cursor:pointer;text-align:center;transition:background .2s}
-.AN_op:hover{background:rgba(255,255,255,.12)}
+.AN_op{padding:14px;border-radius:12px;border:1px solid rgba(var(--W1),.2);background:rgba(var(--W1),.05);color:inherit;font:inherit;cursor:pointer;text-align:center;transition:background .2s}
+.AN_op:hover{background:rgba(var(--W1),.12)}
 #AN_final{text-align:center;display:flex;flex-direction:column;gap:12px}
 #AN_estrellas{font-size:2em}
-#AN_reintentar{padding:10px 20px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);cursor:pointer}
+#AN_reintentar{padding:10px 20px;border-radius:10px;border:1px solid rgba(var(--W1),.3);background:rgba(var(--W1),.08);cursor:pointer}
 </style>
 
 <div id="AN_wrap">

@@ -1,17 +1,17 @@
 <div style="text-align:center;position:relative;padding-top:0;margin-top:0">
 <style>
-.da-st{color:rgba(255,255,255,.75);font-size:1.3em;font-weight:600;margin:10px 0 6px}
-.da-nt{color:rgba(255,255,255,.45);font-size:.8em;max-width:420px;margin:0 auto 16px;line-height:1.5}
+.da-st{color:rgba(var(--W1),.75);font-size:1.3em;font-weight:600;margin:10px 0 6px}
+.da-nt{color:rgba(var(--W1),.45);font-size:.8em;max-width:420px;margin:0 auto 16px;line-height:1.5}
 .da-dz{max-width:420px;margin:0 auto 14px}
-.da-cd{border-radius:14px;padding:14px 16px;margin:10px auto;max-width:520px;text-align:left;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06)}
+.da-cd{border-radius:14px;padding:14px 16px;margin:10px auto;max-width:520px;text-align:left;border:1px solid rgba(var(--W1),.13);background:rgba(var(--W1),.06)}
 .da-cd.wr{border-color:rgba(251,191,36,.5)}
-.da-nm{font-weight:700;color:#fff;word-break:break-all;margin-bottom:6px}
+.da-nm{font-weight:700;color:var(--RD_F);word-break:break-all;margin-bottom:6px}
 .da-av{color:var(--warn);font-size:.85em}
 .da-av:empty{display:none}
-.da-h{font-size:.72em;letter-spacing:.08em;color:rgba(255,255,255,.45);margin:12px 0 4px;text-transform:uppercase}
+.da-h{font-size:.72em;letter-spacing:.08em;color:rgba(var(--W1),.45);margin:12px 0 4px;text-transform:uppercase}
 .da-r{display:flex;gap:10px;font-size:.85em;line-height:1.5}
-.da-r b{flex:0 0 105px;color:rgba(255,255,255,.55);font-weight:500}
-.da-r span{color:#fff;word-break:break-word;min-width:0}
+.da-r b{flex:0 0 105px;color:rgba(var(--W1),.55);font-weight:500}
+.da-r span{color:var(--RD_F);word-break:break-word;min-width:0}
 .da-mono{font-family:monospace;font-size:.9em;word-break:break-all!important;user-select:all}
 .da-cd .wait-anim{width:40px;height:40px}
 </style>

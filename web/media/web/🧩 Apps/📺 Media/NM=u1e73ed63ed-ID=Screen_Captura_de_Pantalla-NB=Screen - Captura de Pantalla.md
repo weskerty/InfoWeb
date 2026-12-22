@@ -42,13 +42,13 @@
 <div id="GP_shotCd" class="hide"></div>
 
 <style>
-#GP_stageWrap{position:relative;width:100%;border-radius:var(--r-md);overflow:hidden;background:rgba(0,0,0,.4);margin:14px 0}
+#GP_stageWrap{position:relative;width:100%;border-radius:var(--r-md);overflow:hidden;background:rgba(0,0,0,.4);margin:14px 0;color:#fff}
 #GP_stage{width:100%;display:block}
-#GP_camBox{position:absolute;width:180px;height:135px;top:12px;left:12px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,.4);box-shadow:0 6px 18px rgba(0,0,0,.4);cursor:move}
+#GP_camBox{position:absolute;width:180px;height:135px;top:12px;left:12px;border-radius:50%;overflow:hidden;border:2px solid rgba(var(--W1),.4);box-shadow:0 6px 18px rgba(0,0,0,.4);cursor:move}
 #GP_camBox.GP_rect{border-radius:var(--r-sm)}
 #GP_camVid{width:100%;height:100%;object-fit:cover;pointer-events:none}
-#GP_camRs{position:absolute;right:2px;bottom:2px;width:14px;height:14px;cursor:nwse-resize;background:rgba(255,255,255,.5);border-radius:3px}
-#GP_badge{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.55);padding:6px 12px;border-radius:20px;font-size:.85em}
+#GP_camRs{position:absolute;right:2px;bottom:2px;width:14px;height:14px;cursor:nwse-resize;background:rgba(var(--W1),.5);border-radius:3px}
+#GP_badge{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.55);padding:6px 12px;border-radius:20px;font-size:.85em;color:#fff}
 #GP_dot{width:9px;height:9px;border-radius:50%;background:var(--err);animation:GP_pulse 1.2s infinite}
 @keyframes GP_pulse{0%,100%{opacity:1}50%{opacity:.3}}
 .GP_row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}

@@ -1,22 +1,22 @@
 <div style="text-align:center;position:relative;padding-top:0;margin-top:0" id="ex-app">
 <style>
-.EX0{color:rgba(255,255,255,.75);font-size:1.3em;font-weight:600;margin:10px 0 18px;min-height:1.5em;overflow-wrap:break-word}
+.EX0{color:rgba(var(--W1),.75);font-size:1.3em;font-weight:600;margin:10px 0 18px;min-height:1.5em;overflow-wrap:break-word}
 .EX1 p{margin:0;font-size:.85em}
 .EX2{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px;text-align:left;margin-bottom:12px}
-.EX3{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:var(--r-sm);padding:10px 12px}
-.EX3 b{display:block;font-size:.72rem;color:rgba(255,255,255,.5);font-weight:400;letter-spacing:.03em;margin-bottom:3px}
+.EX3{background:rgba(var(--W1),.05);border:1px solid rgba(var(--W1),.09);border-radius:var(--r-sm);padding:10px 12px}
+.EX3 b{display:block;font-size:.72rem;color:rgba(var(--W1),.5);font-weight:400;letter-spacing:.03em;margin-bottom:3px}
 .EX3 span{font-size:1rem;font-weight:600;overflow-wrap:break-word}
 .EX4{display:grid;gap:3px;text-align:left;margin-bottom:8px}
-.EX4 label{font-size:.72rem;color:rgba(255,255,255,.5);letter-spacing:.03em}
+.EX4 label{font-size:.72rem;color:rgba(var(--W1),.5);letter-spacing:.03em}
 .EX4 input{width:100%;font-size:.85em}
 .EX4 input[readonly]{opacity:.55}
-.EX5{font-family:monospace;font-size:.72rem;text-align:left;white-space:pre;overflow-x:auto;background:rgba(0,0,0,.3);border-radius:10px;padding:10px;margin:0 0 10px;color:rgba(255,255,255,.75);max-height:36vh;overflow-y:auto}
-.EX6{text-align:left;font-family:monospace;font-size:.78rem;max-height:46vh;overflow:auto;border:1px solid rgba(255,255,255,.09);border-radius:var(--r-sm);background:rgba(0,0,0,.2)}
-.EX6 div{padding:4px 8px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.05);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.EX5{font-family:monospace;font-size:.72rem;text-align:left;white-space:pre;overflow-x:auto;background:var(--RD_PI,rgba(0,0,0,.3));border-radius:10px;padding:10px;margin:0 0 10px;color:rgba(var(--W1),.75);max-height:36vh;overflow-y:auto}
+.EX6{text-align:left;font-family:monospace;font-size:.78rem;max-height:46vh;overflow:auto;border:1px solid rgba(var(--W1),.09);border-radius:var(--r-sm);background:var(--RD_PI,rgba(0,0,0,.2))}
+.EX6 div{padding:4px 8px;cursor:pointer;border-bottom:1px solid rgba(var(--W1),.05);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .EX6 div:hover{background:var(--RD_BH)}
 .EX6 div.on{background:var(--RD_BS)}
-.EX6 i{color:rgba(255,255,255,.4);font-style:normal}
-.EX7{color:rgba(255,255,255,.45);font-size:.8em;margin:10px 0 0}
+.EX6 i{color:rgba(var(--W1),.4);font-style:normal}
+.EX7{color:rgba(var(--W1),.45);font-size:.8em;margin:10px 0 0}
 .EX8{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px}
 .EX9{font-family:monospace;font-size:.78rem;width:100%;min-height:120px;resize:vertical;white-space:pre;overflow-wrap:normal}
 </style>

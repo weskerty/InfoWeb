@@ -21,7 +21,7 @@
   min-height:100vh;
   font-family:var(--e-mono);
   color:var(--e-txt);
-  background:transparent;
+  background:var(--OS_F,transparent);
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -190,7 +190,7 @@ h2{
 #ES_status{font-size:.7rem;color:#ffffff33;text-align:right;letter-spacing:1px;}
 </style>
 
-<div id="ES_W">
+<div id="ES_W" class="OS1">
 
   <div id="ES_s_lobby" class="ES_screen ES_act">
     <h1>ESPÍA</h1>

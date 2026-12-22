@@ -17,7 +17,7 @@
 .stick-label{position:absolute;bottom:-20px;width:100%;text-align:center;font-size:10px;color:rgba(255,255,255,.3);font-family:Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
 </style>
 
-<canvas id="gameCanvas"></canvas>
+<canvas id="gameCanvas" class="OS1"></canvas>
 <div id="vtKills">KILLS 0</div>
 <div id="vtNet">NET: conectando...</div>
 <button id="muteBtn" title="Mute">🔊</button>

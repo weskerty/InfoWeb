@@ -1,6 +1,6 @@
 <style>
-.gsi-warn{color:#ffb300}
-#gsiLog{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;height:220px;overflow-y:auto;font-size:.8em;white-space:pre-wrap;margin:10px 0;font-family:monospace}
+.gsi-warn{color:var(--RD_AM,#ffb300)}
+#gsiLog{background:var(--RD_PI,rgba(0,0,0,.35));border:1px solid rgba(var(--W1),.14);border-radius:10px;padding:10px 12px;height:220px;overflow-y:auto;font-size:.8em;white-space:pre-wrap;margin:10px 0;font-family:monospace}
 .gsi-optrow{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}
 .gsi-chips{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9em;opacity:.9}
 #gsiProgWrap{display:none;margin:10px 0}
@@ -9,13 +9,13 @@
 .gsi-optst{opacity:.7;font-size:.85em}
 #gsiSlotBox{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
 #gsiSlotBox label{cursor:pointer}
-.gsi-inp{flex:1;min-width:220px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 12px;color:#fff;font-family:inherit}
+.gsi-inp{flex:1;min-width:220px;background:rgba(var(--W1),.06);border:1px solid rgba(var(--W1),.14);border-radius:10px;padding:8px 12px;color:var(--RD_F);font-family:inherit}
 .gsi-wrap h3{margin-top:22px}
 .gsi-wrap{position:relative}
 #gsiStOv{position:absolute;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgba(0,0,0,.25);border-radius:12px}
 body.low-perf #gsiStOv{backdrop-filter:none;background:var(--rdm-bg)}
 #gsiStOv img{width:56px;height:56px}
-#gsiStOv span{color:#fff;font-size:.95em}
+#gsiStOv span{color:var(--RD_F);font-size:.95em}
 </style>
 <div class="gsi-wrap">
 <h2>Instalador GSI - NO PROBADO PELIGROSO USA FASTBOOT</h2>

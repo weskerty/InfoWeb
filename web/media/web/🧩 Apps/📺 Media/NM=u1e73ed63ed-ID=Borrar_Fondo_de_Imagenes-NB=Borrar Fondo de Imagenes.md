@@ -1,23 +1,23 @@
 <div style="text-align:center;position:relative;padding-top:0;margin-top:0">
 <style>
-.bf-st{color:rgba(255,255,255,.75);font-size:1.3em;font-weight:600;margin:10px 0 6px}
-.bf-nt{color:rgba(255,255,255,.45);font-size:.8em;max-width:460px;margin:0 auto 16px;line-height:1.5}
+.bf-st{color:rgba(var(--W1),.75);font-size:1.3em;font-weight:600;margin:10px 0 6px}
+.bf-nt{color:rgba(var(--W1),.45);font-size:.8em;max-width:460px;margin:0 auto 16px;line-height:1.5}
 .bf-dz{max-width:420px;margin:0 auto 12px}
-.bf-pn{max-width:560px;margin:0 auto 12px;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.04);text-align:left}
-.bf-pn summary{cursor:pointer;color:rgba(255,255,255,.8);font-weight:600}
-.bf-op{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin-top:8px;color:rgba(255,255,255,.75);font-size:.85em}
-.bf-op select,.bf-op input[type=color]{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:8px;color:#fff;padding:4px 6px;font-family:inherit;max-width:100%}
-.bf-in{color:rgba(255,255,255,.5);font-size:.78em;margin-top:6px;line-height:1.6}
+.bf-pn{max-width:560px;margin:0 auto 12px;padding:10px 12px;border-radius:14px;border:1px solid rgba(var(--W1),.13);background:rgba(var(--W1),.04);text-align:left}
+.bf-pn summary{cursor:pointer;color:rgba(var(--W1),.8);font-weight:600}
+.bf-op{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin-top:8px;color:rgba(var(--W1),.75);font-size:.85em}
+.bf-op select,.bf-op input[type=color]{background:rgba(var(--W1),.08);border:1px solid rgba(var(--W1),.15);border-radius:8px;color:var(--RD_F);padding:4px 6px;font-family:inherit;max-width:100%}
+.bf-in{color:rgba(var(--W1),.5);font-size:.78em;margin-top:6px;line-height:1.6}
 .bf-in a{color:inherit}
 .bf-ac{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 auto 10px}
 .bf-ac:empty{display:none}
 .bf-ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;max-width:900px;margin:0 auto}
-.bf-cd{border-radius:14px;padding:10px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);text-align:left;min-width:0}
+.bf-cd{border-radius:14px;padding:10px;border:1px solid rgba(var(--W1),.13);background:rgba(var(--W1),.06);text-align:left;min-width:0}
 .bf-iw{position:relative}
 .bf-iw .wait-anim{position:absolute;inset:0;margin:auto}
 .bf-im{display:block;width:100%;height:240px;object-fit:contain;border-radius:8px;background:repeating-conic-gradient(#777 0 25%,#aaa 0 50%) 0 0/16px 16px}
-.bf-nm{font-weight:700;color:#fff;word-break:break-all;margin-top:6px;font-size:.9em}
-.bf-ms{color:rgba(255,255,255,.55);font-size:.78em;margin:2px 0 6px;line-height:1.4}
+.bf-nm{font-weight:700;color:var(--RD_F);word-break:break-all;margin-top:6px;font-size:.9em}
+.bf-ms{color:rgba(var(--W1),.55);font-size:.78em;margin:2px 0 6px;line-height:1.4}
 .bf-cd .bf-ac{justify-content:flex-start;margin:0}
 </style>
 <div style="font-size:2.8rem;margin:0 auto 4px;line-height:1.2">✂️</div>

@@ -1,6 +1,6 @@
 <h2 class="NB_TT">🎬 AmuTok</h2>
 <p>Videos de Divine, PeerTube y Loops, uno tras otro. En la app tambien YouTube. Gratis y sin cuenta.</p>
-<div id="AT1">
+<div id="AT1" class="OS1">
 <style>
 #AT1{position:fixed;inset:0;z-index:1;background:#000;color:#fff}
 #AT1 [hidden]{display:none!important}

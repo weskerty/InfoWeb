@@ -4,7 +4,7 @@
 #RM_W .RM_R{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 #RM_O{box-sizing:border-box;min-height:7.5em;padding:8px;text-align:left;white-space:pre-wrap;word-break:break-word;border:1px solid currentColor;border-radius:4px;border-color:rgba(128,128,128,.5)}
 #RM_O:empty::before{content:'Resultado';opacity:.5}
-#RM_O a{color:#53bdeb;cursor:pointer;font-weight:600}
+#RM_O a{color:var(--RD_AZ,#53bdeb);cursor:pointer;font-weight:600}
 #RM_M{margin:0;font-size:.8rem;opacity:.8}
 </style>
 <div id="RM_W">

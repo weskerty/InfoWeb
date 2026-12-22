@@ -3,7 +3,7 @@
 .CQ1{text-align:center}
 #CQ_D h2{margin:0 44px 8px}
 #CQ_D p{white-space:pre-line;margin:8px 0 14px}
-#CQ_D pre{max-height:38vh;overflow:auto;text-align:left;font-size:.75rem;line-height:1.45;white-space:pre;margin:14px 0 0;padding:12px;border:1px solid var(--RD_L);border-radius:12px;background:rgba(0,0,0,.35)}
+#CQ_D pre{max-height:38vh;overflow:auto;text-align:left;font-size:.75rem;line-height:1.45;white-space:pre;margin:14px 0 0;padding:12px;border:1px solid var(--RD_L);border-radius:12px;background:var(--RD_PI,rgba(0,0,0,.35))}
 #CQ_M{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px}
 #CQ_M code{word-break:break-all;user-select:all}
 #CQ_M:empty{display:none}

@@ -1,38 +1,38 @@
 <style>
-.nv-top{padding:16px 4px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.13);margin-bottom:16px}
+.nv-top{padding:16px 4px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(var(--W1),.13);margin-bottom:16px}
 .nv-top h3{margin:0}
 .nv-top>div{flex:1;min-width:0}
-.nv-top span{font-size:.78em;color:rgba(255,255,255,.5);display:block;margin-top:2px}
-.nv-sec{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:var(--r-md);padding:16px;margin-bottom:14px}
-.nv-sec h4{margin:0 0 10px;font-size:.78em;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;border:none;padding:0}
+.nv-top span{font-size:.78em;color:rgba(var(--W1),.5);display:block;margin-top:2px}
+.nv-sec{background:rgba(var(--W1),.04);border:1px solid rgba(var(--W1),.09);border-radius:var(--r-md);padding:16px;margin-bottom:14px}
+.nv-sec h4{margin:0 0 10px;font-size:.78em;color:rgba(var(--W1),.5);text-transform:uppercase;letter-spacing:.08em;border:none;padding:0}
 .nv-fg{margin-bottom:0}
 .nv-fg input{width:100%}
 #nv-list .BMD1{cursor:pointer}
 .NV_I1{width:58px;height:58px;display:flex;align-items:center;justify-content:center;font-size:1.7em;flex-shrink:0}
 .NV_F1{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;border:0;padding:0}
-.nv-empty{text-align:center;color:rgba(255,255,255,.5);padding:30px 10px;font-size:.9em}
+.nv-empty{text-align:center;color:rgba(var(--W1),.5);padding:30px 10px;font-size:.9em}
 .nv-nr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .nv-nr .nv-fg{flex:1;min-width:120px}
 .nv-recbar{display:flex;gap:6px;flex-shrink:0}
-.nv-recst{text-align:center;font-size:.8em;color:rgba(255,255,255,.5);margin-top:6px;min-height:1.2em}
-.nv-recst.on{color:#f87171}
+.nv-recst{text-align:center;font-size:.8em;color:rgba(var(--W1),.5);margin-top:6px;min-height:1.2em}
+.nv-recst.on{color:var(--RD_RJ,#f87171)}
 .BS2-CN{width:40px;height:40px;padding:0;margin:0;border-radius:var(--r-sm)}
 .BS2-CN .BS4{font-size:1.3em}
-.nv-savest{text-align:center;font-size:.72em;color:rgba(255,255,255,.4);margin-top:6px}
+.nv-savest{text-align:center;font-size:.72em;color:rgba(var(--W1),.4);margin-top:6px}
 .nv-msg{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:rgba(20,20,25,.92);border:1px solid rgba(255,255,255,.15);border-radius:30px;padding:9px 18px;font-size:.82em;color:#fff;z-index:9999;pointer-events:none;white-space:nowrap;max-width:88vw;overflow:hidden;text-overflow:ellipsis}
-.nv-msg.err{border-color:rgba(248,113,113,.5);color:#fca5a5}
-.nv-msg.warn{border-color:rgba(251,191,36,.5);color:#fbbf24}
+.nv-msg.err{border-color:rgba(248,113,113,.5);color:var(--RD_RJ,#fca5a5)}
+.nv-msg.warn{border-color:rgba(251,191,36,.5);color:var(--RD_AM,#fbbf24)}
 .nv-read{padding:0 2px}
 .nv-read img{border-radius:var(--r-sm);display:block;margin:8px 0}
 .nv-read audio,.nv-read video{width:100%;display:block;margin:10px 0}
 #nv-mde{margin-bottom:14px}
 #nv-mde .EasyMDEContainer{background:transparent!important;border-radius:10px;overflow:hidden}
-#nv-mde .CodeMirror{background:rgba(255,255,255,.04)!important;color:#fff!important;height:auto!important;min-height:160px;border-radius:0 0 10px 10px!important;border:1px solid rgba(255,255,255,.15)!important;border-top:none!important}
+#nv-mde .CodeMirror{background:rgba(var(--W1),.04)!important;color:var(--RD_F)!important;height:auto!important;min-height:160px;border-radius:0 0 10px 10px!important;border:1px solid rgba(var(--W1),.15)!important;border-top:none!important}
 #nv-mde .CodeMirror-scroll{overflow:visible!important;height:auto!important}
 #nv-mde .CodeMirror-cursor{border-color:#fff!important}
-#nv-mde .editor-toolbar{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.15)!important;border-bottom:none!important;border-radius:10px 10px 0 0!important}
-#nv-mde .editor-toolbar button{color:rgba(255,255,255,.6)!important;background:transparent!important}
-#nv-mde .editor-toolbar button:hover,#nv-mde .editor-toolbar button.active{background:rgba(255,255,255,.1)!important}
+#nv-mde .editor-toolbar{background:rgba(var(--W1),.04)!important;border:1px solid rgba(var(--W1),.15)!important;border-bottom:none!important;border-radius:10px 10px 0 0!important}
+#nv-mde .editor-toolbar button{color:rgba(var(--W1),.6)!important;background:transparent!important}
+#nv-mde .editor-toolbar button:hover,#nv-mde .editor-toolbar button.active{background:rgba(var(--W1),.1)!important}
 </style>
 
 <div id="nv-scr-list">

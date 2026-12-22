@@ -3,10 +3,10 @@ Usa el telefono como parlante de la PC, manda el microfono o la camara, comparte
 <style>
 #cpw{--cp-r:var(--r-md,16px);display:flex;flex-direction:column;gap:12px}
 #cpw *{box-sizing:border-box}
-.cp-c{border:1px solid rgba(255,255,255,.1);border-radius:var(--cp-r);padding:14px}
+.cp-c{border:1px solid rgba(var(--W1),.1);border-radius:var(--cp-r);padding:14px}
 .cp-c h3{margin:0 0 10px;border:none!important;font-size:1rem}
 .cp-r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.cp-h{font-size:.76rem;color:rgba(255,255,255,.55);margin:8px 0}
+.cp-h{font-size:.76rem;color:rgba(var(--W1),.55);margin:8px 0}
 #cp-qr{text-align:center}
 #cp-cd{text-align:center;font-size:1.6rem;font-weight:700;letter-spacing:.09em;margin:10px 0 2px}
 #cp-in{flex:1;min-width:150px}
@@ -18,9 +18,9 @@ Usa el telefono como parlante de la PC, manda el microfono o la camara, comparte
 #cp-pad{margin-top:8px}
 #cp-tx{flex:1;min-width:120px}
 #cp-cf{margin-top:10px;font-size:.85rem}
-#cp-msg{font-size:.82rem;padding:9px 12px;border-radius:var(--cp-r);background:rgba(255,255,255,.06)}
+#cp-msg{font-size:.82rem;padding:9px 12px;border-radius:var(--cp-r);background:rgba(var(--W1),.06)}
 #cp-msg:empty{display:none}
-#cp-msg.err{background:rgba(248,113,113,.18);color:#fca5a5}
+#cp-msg.err{background:rgba(248,113,113,.18);color:var(--RD_RJ,#fca5a5)}
 #cp-ask{position:fixed;inset:0;z-index:950;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:20px}
 #cp-ask>div{background:var(--RD_S);border-radius:var(--cp-r);padding:20px;max-width:380px;text-align:center}
 #cpw [hidden]{display:none!important}

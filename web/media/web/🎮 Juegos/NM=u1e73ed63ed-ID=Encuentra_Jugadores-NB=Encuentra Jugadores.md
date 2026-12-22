@@ -1,19 +1,19 @@
 <style>
 .EJ1{display:flex;flex-direction:column;gap:6px;margin:14px 0}
 .EJ2 h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.EJ3{font-size:.55em;font-weight:400;color:rgba(255,255,255,.45);letter-spacing:.06em;flex-shrink:0}
+.EJ3{font-size:.55em;font-weight:400;color:rgba(var(--W1),.45);letter-spacing:.06em;flex-shrink:0}
 .EJ4{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
-.EJ5{display:flex;gap:11px;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);transition:border-color .2s}
-.EJ5:hover{border-color:rgba(255,255,255,.18)}
+.EJ5{display:flex;gap:11px;padding:12px;border-radius:14px;background:rgba(var(--W1),.04);border:1px solid rgba(var(--W1),.09);transition:border-color .2s}
+.EJ5:hover{border-color:rgba(var(--W1),.18)}
 .EJ6{width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0}
 .EJ7{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px;justify-content:center}
-.EJ8{font-size:.85em;color:rgba(255,255,255,.6);line-height:1.45;margin:0;overflow-wrap:break-word}
+.EJ8{font-size:.85em;color:rgba(var(--W1),.6);line-height:1.45;margin:0;overflow-wrap:break-word}
 .EJ9{display:flex;gap:6px;flex-wrap:wrap}
-.EJ0{color:rgba(255,255,255,.4);font-size:.9em;text-align:center;padding:30px 0}
+.EJ0{color:rgba(var(--W1),.4);font-size:.9em;text-align:center;padding:30px 0}
 </style>
 
-<h1 style="margin:0 0 6px;font-size:1.4em;font-weight:700;color:#fff">🎮 Encuentra Jugadores</h1>
-<p style="margin:0 0 14px;font-size:.88em;color:rgba(255,255,255,.45)">Gente buscando con quien jugar.</p>
+<h1 style="margin:0 0 6px;font-size:1.4em;font-weight:700;color:var(--RD_F)">🎮 Encuentra Jugadores</h1>
+<p style="margin:0 0 14px;font-size:.88em;color:rgba(var(--W1),.45)">Gente buscando con quien jugar.</p>
 
 <div id="EJ_W1" class="EJ1"><p class="EJ0">Cargando...</p></div>
 

@@ -1,19 +1,19 @@
 <style data-content>
 #FL_wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;max-width:600px;margin:0 auto}
 #FL_barra{width:100%;text-align:center;font-size:.9em;opacity:.8}
-#FL_timer{width:100%;height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+#FL_timer{width:100%;height:6px;background:rgba(var(--W1),.15);border-radius:3px;overflow:hidden}
 #FL_timerBar{height:100%;width:100%;background:currentColor;transition:width 1s linear}
 #FL_pregunta{font-size:1.2em;font-weight:600;text-align:center;line-height:1.4}
 #FL_explica{font-size:.9em;opacity:.85;text-align:center;max-width:500px;line-height:1.5}
 #FL_explica a{color:inherit}
 #FL_inicio{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
-#FL_iniciarBtn{padding:12px 24px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);cursor:pointer;font-size:1em}
+#FL_iniciarBtn{padding:12px 24px;border-radius:10px;border:1px solid rgba(var(--W1),.3);background:rgba(var(--W1),.08);cursor:pointer;font-size:1em}
 #FL_opciones{display:flex;gap:12px;width:100%}
-.FL_op{flex:1;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:inherit;font:inherit;cursor:pointer;text-align:center;transition:background .2s}
-.FL_op:hover{background:rgba(255,255,255,.12)}
+.FL_op{flex:1;padding:14px;border-radius:12px;border:1px solid rgba(var(--W1),.2);background:rgba(var(--W1),.05);color:inherit;font:inherit;cursor:pointer;text-align:center;transition:background .2s}
+.FL_op:hover{background:rgba(var(--W1),.12)}
 #FL_final{flex:1;text-align:center;display:flex;flex-direction:column;gap:12px}
 #FL_estrellas{font-size:2em}
-#FL_reintentar{padding:10px 20px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);cursor:pointer}
+#FL_reintentar{padding:10px 20px;border-radius:10px;border:1px solid rgba(var(--W1),.3);background:rgba(var(--W1),.08);cursor:pointer}
 </style>
 
 <div id="FL_wrap">

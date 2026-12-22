@@ -1,17 +1,17 @@
 <div style="text-align:center;position:relative;padding-top:0;margin-top:0">
 <style>
-.vl-st{color:rgba(255,255,255,.75);font-size:1.3em;font-weight:600;margin:10px 0 6px}
-.vl-nt{color:rgba(255,255,255,.45);font-size:.8em;max-width:440px;margin:0 auto 14px;line-height:1.5}
+.vl-st{color:rgba(var(--W1),.75);font-size:1.3em;font-weight:600;margin:10px 0 6px}
+.vl-nt{color:rgba(var(--W1),.45);font-size:.8em;max-width:440px;margin:0 auto 14px;line-height:1.5}
 .vl-bt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 auto 14px}
 .vl-gr{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:440px;margin:0 auto 10px}
-.vl-k{border-radius:14px;padding:12px 8px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06)}
-.vl-k small{display:block;color:rgba(255,255,255,.5);font-size:.75em;letter-spacing:.06em;text-transform:uppercase}
-.vl-k b{display:block;color:#fff;font-size:1.7em;font-weight:700;line-height:1.3}
-.vl-k span{color:rgba(255,255,255,.5);font-size:.8em}
-.vl-ms{color:rgba(255,255,255,.65);font-size:.85em;min-height:1.3em;margin:6px auto}
-.vl-bx{border-radius:14px;padding:12px 14px;margin:10px auto;max-width:440px;text-align:left;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);font-size:.88em;color:#fff}
+.vl-k{border-radius:14px;padding:12px 8px;border:1px solid rgba(var(--W1),.13);background:rgba(var(--W1),.06)}
+.vl-k small{display:block;color:rgba(var(--W1),.5);font-size:.75em;letter-spacing:.06em;text-transform:uppercase}
+.vl-k b{display:block;color:var(--RD_F);font-size:1.7em;font-weight:700;line-height:1.3}
+.vl-k span{color:rgba(var(--W1),.5);font-size:.8em}
+.vl-ms{color:rgba(var(--W1),.65);font-size:.85em;min-height:1.3em;margin:6px auto}
+.vl-bx{border-radius:14px;padding:12px 14px;margin:10px auto;max-width:440px;text-align:left;border:1px solid rgba(var(--W1),.13);background:rgba(var(--W1),.06);font-size:.88em;color:var(--RD_F)}
 .vl-bx:empty{display:none}
-.vl-h{font-size:.72em;letter-spacing:.08em;color:rgba(255,255,255,.45);margin:0 0 6px;text-transform:uppercase}
+.vl-h{font-size:.72em;letter-spacing:.08em;color:rgba(var(--W1),.45);margin:0 0 6px;text-transform:uppercase}
 .vl-r{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
 .vl-c0,.vl-c1{color:var(--err)}
 .vl-c2{color:var(--warn)}

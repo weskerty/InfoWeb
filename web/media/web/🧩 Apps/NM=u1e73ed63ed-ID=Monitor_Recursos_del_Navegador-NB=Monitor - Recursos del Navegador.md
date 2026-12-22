@@ -3,14 +3,14 @@
 
 <div style="text-align:center;position:relative;padding-top:0;margin-top:0" id="ht-app">
 <style>
-.HT0{color:rgba(255,255,255,.75);font-size:1.3em;font-weight:600;margin:10px 0 18px}
+.HT0{color:rgba(var(--W1),.75);font-size:1.3em;font-weight:600;margin:10px 0 18px}
 .HT1{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px;text-align:left}
-.HT2{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:var(--r-sm);padding:10px 12px}
-.HT3{font-size:.72rem;color:rgba(255,255,255,.5);letter-spacing:.03em;margin-bottom:3px}
+.HT2{background:rgba(var(--W1),.05);border:1px solid rgba(var(--W1),.09);border-radius:var(--r-sm);padding:10px 12px}
+.HT3{font-size:.72rem;color:rgba(var(--W1),.5);letter-spacing:.03em;margin-bottom:3px}
 .HT4{font-size:1.2rem;font-weight:600;line-height:1.25;overflow-wrap:break-word}
-.HT5{height:5px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}
+.HT5{height:5px;border-radius:3px;background:rgba(var(--W1),.1);margin-top:8px;overflow:hidden}
 .HT6{height:100%;width:0;border-radius:3px;background:var(--ok);transition:width .4s ease,background .4s ease}
-.HT7{color:rgba(255,255,255,.45);font-size:.8em;margin:10px 0 0}
+.HT7{color:rgba(var(--W1),.45);font-size:.8em;margin:10px 0 0}
 .HT8{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px}
 .HT9{font-size:.9rem}
 @media (prefers-reduced-motion:reduce){.HT6{transition:none}}

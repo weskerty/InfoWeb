@@ -61,16 +61,16 @@
 .DS_printer{height:70px;display:flex;align-items:flex-end;justify-content:center}
 .DS_body{font-size:2.6em;line-height:1}
 .DS_bagRow{font-size:.9em;min-height:1.2em}
-.DS_workRow{font-size:.85em;color:rgba(255,255,255,.7);margin-bottom:4px}
+.DS_workRow{font-size:.85em;color:rgba(var(--W1),.7);margin-bottom:4px}
 .DS_billLine{font-size:1em;min-height:1.3em;letter-spacing:1px;white-space:nowrap;overflow:hidden}
 .DS_billLine span{display:inline-block;animation:DS_fall .3s ease-out}
 @keyframes DS_fall{from{opacity:0;transform:translateY(-10px) scale(.5)}to{opacity:1;transform:translateY(0) scale(1)}}
-.DS_rate{font-size:.8em;color:rgba(255,255,255,.55);margin-top:4px}
+.DS_rate{font-size:.8em;color:rgba(var(--W1),.55);margin-top:4px}
 .DS_counter{margin-top:4px;font-size:1.3em;font-weight:700;word-break:break-all}
 .DS_pauseRow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:20px 0}
-.DS_pauseNote{font-size:.82em;color:rgba(255,255,255,.55);max-width:280px;text-align:left}
+.DS_pauseNote{font-size:.82em;color:rgba(var(--W1),.55);max-width:280px;text-align:left}
 #DS_milestones{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.DS_chip{padding:6px 10px;border-radius:20px;background:rgba(255,255,255,.08);font-size:.82em;opacity:.4}
+.DS_chip{padding:6px 10px;border-radius:20px;background:rgba(var(--W1),.08);font-size:.82em;opacity:.4}
 .DS_chip.hit{opacity:1;background:rgba(123,227,168,.18)}
 #DS_buyPop{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:5em;z-index:50;animation:DS_popFx .9s ease-out forwards;pointer-events:none}
 @keyframes DS_popFx{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.2)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}

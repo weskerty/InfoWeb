@@ -17,7 +17,7 @@
   min-height:220px;
   overflow:hidden;
   font-family:'Courier New',monospace;
-  background:transparent;
+  background:var(--OS_F,transparent);
   user-select:none;
   -webkit-user-select:none;
   touch-action:none;
@@ -111,7 +111,7 @@
 #FB_MUTE.FB_muted{border-color:var(--fb-danger);color:var(--fb-danger);}
 </style>
 
-<div id="FB_W">
+<div id="FB_W" class="OS1">
   <canvas id="FB_CV"></canvas>
   <div id="FB_HUD">
     <div id="FB_SC">0</div>

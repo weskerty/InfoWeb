@@ -1,17 +1,17 @@
 <div style="text-align:center;position:relative;padding-top:0;margin-top:0">
 <style>
-.cj-st{color:rgba(255,255,255,.75);font-size:1.3em;font-weight:600;margin:10px 0 6px}
-.cj-nt{color:rgba(255,255,255,.45);font-size:.8em;max-width:440px;margin:0 auto 16px;line-height:1.5}
+.cj-st{color:rgba(var(--W1),.75);font-size:1.3em;font-weight:600;margin:10px 0 6px}
+.cj-nt{color:rgba(var(--W1),.45);font-size:.8em;max-width:440px;margin:0 auto 16px;line-height:1.5}
 .cj-dz{max-width:420px;margin:0 auto 12px}
-.cj-op{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;max-width:520px;margin:0 auto 12px;color:rgba(255,255,255,.75);font-size:.85em}
-.cj-op select,.cj-op input[type=number]{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:8px;color:#fff;padding:4px 6px;font-family:inherit}
+.cj-op{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;max-width:520px;margin:0 auto 12px;color:rgba(var(--W1),.75);font-size:.85em}
+.cj-op select,.cj-op input[type=number]{background:rgba(var(--W1),.08);border:1px solid rgba(var(--W1),.15);border-radius:8px;color:var(--RD_F);padding:4px 6px;font-family:inherit}
 .cj-op input[type=number]{width:70px}
 .cj-ac{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 auto 10px}
 .cj-ac:empty{display:none}
-.cj-cd{display:flex;gap:12px;align-items:center;border-radius:14px;padding:10px 12px;margin:8px auto;max-width:560px;text-align:left;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06)}
+.cj-cd{display:flex;gap:12px;align-items:center;border-radius:14px;padding:10px 12px;margin:8px auto;max-width:560px;text-align:left;border:1px solid rgba(var(--W1),.13);background:rgba(var(--W1),.06)}
 .cj-cd img.cj-tb{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:0 0 64px;background:#111}
-.cj-in{flex:1;min-width:0;font-size:.82em;color:rgba(255,255,255,.6);line-height:1.5}
-.cj-in b{display:block;color:#fff;font-size:1.05em;word-break:break-all}
+.cj-in{flex:1;min-width:0;font-size:.82em;color:rgba(var(--W1),.6);line-height:1.5}
+.cj-in b{display:block;color:var(--RD_F);font-size:1.05em;word-break:break-all}
 .cj-ok{color:var(--ok)}
 .cj-up{color:var(--warn)}
 .cj-cd a{flex:0 0 auto;font-size:1.4em;text-decoration:none}
