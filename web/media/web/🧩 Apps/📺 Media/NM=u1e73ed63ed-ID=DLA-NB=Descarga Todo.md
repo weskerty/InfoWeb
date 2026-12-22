@@ -554,7 +554,7 @@ def EI(q):
         return {'r': 1}
     try:
         AT()
-    except FileNotFoundError:
+    except OSError:
         raise Exception('eMule arrancando, espera')
     if a == 'c':
         v = ES(q['s'])

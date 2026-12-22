@@ -6,7 +6,7 @@
 #IN_T{justify-content:center}
 #IN_T>div>p{max-width:460px;margin:12px auto}
 .IN_2{font-size:.8rem;opacity:.8}
-#IL_1{display:block;max-width:460px;margin:12px auto;padding:12px;border-radius:12px;background:#000;overflow-x:auto;white-space:nowrap;color:#fff}
+#IL_1,.IL_1{display:block;max-width:460px;margin:12px auto;padding:12px;border-radius:12px;background:#000;overflow-x:auto;white-space:nowrap;color:#fff}
 </style>
 
 <div id="INS_W">
@@ -40,7 +40,14 @@
     </div>
     <input type="radio" name="IN_T" id="IN_I"><label for="IN_I">🍎 iPhone / Mac</label>
     <div>
-      <p>En Safari: toca Compartir ⬆️ y despues Agregar a inicio. En Mac, al Dock. Ocupa casi nada y recibe notificaciones.</p>
+      <p id="IO_3" hidden>Ya estas usando la app ✅</p>
+      <a id="IO_2" class="RD_B1 GL_C">🍎 Agregar a AltStore</a>
+      <p>Sin gastar saldo y con apps mas rapidas y con mas funciones. iPhone con iOS 16 o mas, sin jailbreak.</p>
+      <p class="IN_2">¿Usas SideStore, Feather u otra? Agrega esta fuente:</p>
+      <code id="IO_1" class="IL_1">https://cheagana.com/ios.json</code>
+      <button id="IO_4" class="RD_B1">📋 Copiar</button> <a class="RD_B1" href="https://github.com/weskerty/InfoWeb/releases/latest/download/CheAgana.ipa" target="_blank" rel="noopener">⬇️ IPA</a>
+      <p class="IN_2">Tambien se instala desde Safari: toca Compartir ⬆️ y despues Agregar a inicio. En Mac, al Dock. Ocupa casi nada y recibe notificaciones.</p>
+      <p class="IN_2"><a href="web/js/lib/Binarios/LICENSE-iOS.txt" target="_blank" rel="noopener">Programas que incluye la app de iPhone: licencias</a></p>
     </div>
   </div>
   <button id="PI" class="RD_B1" style="display:none">📲 Instalar desde aqui</button>
@@ -72,10 +79,11 @@
   document.getElementById('IA_2').href=window.__CFG.apk.u;
   document.getElementById('IC_2').href=window.__CFG.pc.u;
   const w=/CheAganaPC\//.test(u);
-  document.getElementById('IA_3').hidden=!/CheAgana\//.test(u);
+  document.getElementById('IA_3').hidden=!/CheAgana\//.test(u)||i;
   for(const [k,v] of [['IC_3',/Windows/.test(u)],['IL_3',!/Windows/.test(u)]])document.getElementById(k).hidden=!w||!v;
-  const b=document.getElementById('IL_2');
-  b.onclick=()=>navigator.clipboard.writeText(document.getElementById('IL_1').textContent).then(()=>b.textContent='✅ Copiado');
+  for(const [k,c] of [['IL_2','IL_1'],['IO_4','IO_1']]){const b=document.getElementById(k);b.onclick=()=>navigator.clipboard.writeText(document.getElementById(c).textContent).then(()=>b.textContent='✅ Copiado');}
+  document.getElementById('IO_2').href='altstore://source?url='+encodeURIComponent(document.getElementById('IO_1').textContent);
+  document.getElementById('IO_3').hidden=JSON.parse(window.__APP?.cfg()||'{}').os!=='ios';
   if(w){document.getElementById('NT_W').style.display='none';return;}
 
   (async()=>{
