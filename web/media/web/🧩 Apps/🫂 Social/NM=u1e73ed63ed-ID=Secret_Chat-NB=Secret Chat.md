@@ -34,7 +34,8 @@
 .cw-msg{display:flex;gap:8px;max-width:84%;align-items:flex-end}
 .cw-msg.me{flex-direction:row-reverse;align-self:flex-end}
 .cw-msg>div:last-child{min-width:0}
-.cw-msg .cw-avi{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.55rem;font-weight:700;flex-shrink:0;overflow:hidden;color:#111}
+.cw-msg .cw-avi{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.55rem;font-weight:700;flex-shrink:0;overflow:hidden;color:#111;position:relative}
+.cw-avi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cw-msg-b{padding:8px 12px;border-radius:16px;font-size:.88rem;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap;background:rgba(var(--W1),.06);cursor:pointer}
 .cw-msg.me .cw-msg-b{background:var(--RD_BS);border-bottom-right-radius:4px}
 .cw-msg:not(.me) .cw-msg-b{border-bottom-left-radius:4px}
@@ -694,6 +695,7 @@ function RE1(c,m){
   if(!m.me){
     const n=mk('div','cw-msg-nm',m.a?'IA':m.n),v=mk('div','cw-avi',(m.a?'IA':m.n).slice(0,2).toUpperCase());
     n.style.color=v.style.background=o;b.style.background=o+'26';
+    if(!m.a&&S){const i=mk('img');i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.onerror=()=>i.remove();i.src=S.SL_AV(m.p);v.append(i);}
     if(!m.a&&!PV1(c))n.append(mk('span','cw-tg',' #'+m.p.slice(-4)));
     d.append(v);w.append(n);
   }
