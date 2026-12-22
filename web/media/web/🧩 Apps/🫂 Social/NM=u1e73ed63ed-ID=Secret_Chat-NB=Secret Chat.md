@@ -280,15 +280,15 @@ const LJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){ret
 const imgB=(b,c)=>{const i=mk('img',c),u=URL.createObjectURL(b);i.onload=i.onerror=()=>URL.revokeObjectURL(u);i.src=u;return i;};
 const dlBlob=(b,n)=>{const u=URL.createObjectURL(b),a=mk('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);};
 const SL=()=>import('/web/js/lib/Salas.js');
-let GE1,GD1,ZC1,ZN2,ZP={},ZV,ZN1,ZR1,NW,MS0,TE,TD,RB,HX,UH,B6,U6,TG,IH,cut,PV1,CT0,RX1,MV5,NF1,QP1,KY1,PM,UU1,BX1,RD0;
-const ZM=Promise.all([import('/web/js/lib/Zonas.js'),import('/web/js/lib/Chat.js'),import('/web/js/lib/Salas.js').then(s=>s.SL_T0)]).then(([m,c])=>{({GE1,GD1,ZC1,ZN2,ZP,ZV,ZN1}=m);ZR1=g=>m.ZR1(g,PV);({NW,MS0,TE,TD,RB,HX,UH,B6,U6,TG,IH,cut,PV1,CT0,RX1,MV5,NF1,QP1,KY1,PM,UU1,BX1,RD0}=C1=c);});
+let GE1,GD1,ZC1,ZN2,ZP={},ZV,ZN1,ZR1,NW,MS0,TE,TD,RB,HX,UH,B6,U6,TG,IH,cut,PV1,CT0,RX1,MV5,NF1,QP1,KY1,PM,UU1,BX1,RD0,CZ1;
+const ZM=Promise.all([import('/web/js/lib/Zonas.js'),import('/web/js/lib/Chat.js'),import('/web/js/lib/Salas.js').then(s=>s.SL_T0),import('/web/js/lib/Capas.js')]).then(([m,c,,k])=>{CZ1=k.CZ1;({GE1,GD1,ZC1,ZN2,ZP,ZV,ZN1}=m);ZR1=g=>m.ZR1(g,PV);({NW,MS0,TE,TD,RB,HX,UH,B6,U6,TG,IH,cut,PV1,CT0,RX1,MV5,NF1,QP1,KY1,PM,UU1,BX1,RD0}=C1=c);});
 const ME1=v=>C1.ME1(v,PK),AX1=m=>C1.AX1(m,NK),MN1=m=>C1.MN1(m,NK),WR1=(...a)=>C1.WR1(N,...a),CK1=p=>KC.CK1(p),GW1=(...a)=>KC.GW1(...a);
 const MK=c=>c.k==='b'||c.k==='m';
 
 const DQ=$('disqus-container'),DQD=DQ&&DQ.style.display;
 if(DQ)DQ.style.display='none';
 
-let FI=false,WM=null,N=null,NP=null,SK=null,PK='',CU=null,TK=null,NK=LS1('cw_n')||'',BL={m:LJ('cw_bl',{}),has(p){const b=this.m[p];return !!b&&b[0]>Date.now()/1e3;},sv(){for(const p in this.m)if(!this.has(p))delete this.m[p];LS2('cw_bl',JSON.stringify(this.m));if(MO)MO.st();}};
+let FI=false,WM=null,N=null,NP=null,SK=null,PK='',CU=null,CQ=null,NK=LS1('cw_n')||'',BL={m:LJ('cw_bl',{}),has(p){const b=this.m[p];return !!b&&b[0]>Date.now()/1e3;},sv(){for(const p in this.m)if(!this.has(p))delete this.m[p];LS2('cw_bl',JSON.stringify(this.m));if(MO)MO.st();}};
 const T1=Date.now(),T0=()=>NW()-((Date.now()-T1)/1e3|0);
 const CH=LJ('cw_l',[]).map(NC0);
 function NC0(c){return{v:0,...c,...(c.k==='b'?{n:'Cerca'}:{}),m:[],x:new Map(),d:new Map(),o:new Map(),R:new Map(),g:new Set(),A:new Map(),v0:c.v||0,u0:c.u||0};}
@@ -324,8 +324,8 @@ function showToast(m,a){
   clearTimeout(TT);TT=setTimeout(()=>t.classList.remove('show'),4000);
 }
 $('cw-toast').onclick=()=>{if(TA)TA();$('cw-toast').classList.remove('show');};
-const DO=id=>{$(id).showModal();document.body.style.overflow='hidden';},DC=id=>$(id).close();
-document.querySelectorAll('dialog.cw-dlg').forEach(d=>d.addEventListener('close',()=>{document.body.style.overflow='';}));
+const DO=id=>{const d=$(id);d.showModal();document.body.style.overflow='hidden';d.q=CZ1(()=>DC(id));},DC=id=>{const d=$(id);if(d.q)d.q();d.q=null;d.close();};
+document.querySelectorAll('dialog.cw-dlg').forEach(d=>d.addEventListener('close',()=>{if(d.open)return;if(d.q)d.q();d.q=null;document.body.style.overflow='';}));
 
 function NK1(f){
   if(NK)return f();
@@ -1321,9 +1321,11 @@ const MB1=()=>{$('cw-sn').textContent=MR||$('cw-mi').value.trim()||!self.MediaRe
 $('cw-rx').onclick=()=>GR2(0);
 MB1();
 
-let VW='msgs';
+let VW='msgs',VQ=null;
 function setView(v){
   VW=v;
+  if(v!=='msgs')VQ=VQ||CZ1(()=>setView('msgs'));
+  else if(VQ){VQ();VQ=null;}
   $('cw-participants').classList.toggle('on',v==='participants');
   $('cw-sp').classList.toggle('on',v==='stickers');
   $('cw-msgs').classList.toggle('hid',v!=='msgs');
@@ -1358,10 +1360,8 @@ let PI=0;
 async function EN1(c){
   try{if(MK(c))await MB0();else{await NL1();if(c.k==='s')await RO1(c);}}catch(e){return MK(c)?BT9(e):showToast('Error de conexion');}
   if(FI||CU===c)return;
-  const h=CU&&history.state&&history.state.CW===TK;
   if(CU)LE1();
-  CU=c;TK=Math.random();
-  const s=h?window.__HS2:window.__HS3;if(s)s('CW',TK);
+  CU=c;CQ=CZ1(LE1);
   UB1('ac');$('cw-si').value='';
   $('cw-ch-nm').textContent=c.n;
   $('cw-ch-inv').style.display=/[pbm]/.test(c.k)?'none':'';$('cw-bp').style.display=PV1(c)?'none':'';$('cw-mb').style.display=c.k==='z'?'':'none';
@@ -1383,10 +1383,10 @@ async function EN1(c){
 }
 function LE1(){
   const c=CU;if(!c)return;
-  GR2(0);IA_OF1();
+  CQ();GR2(0);IA_OF1();
   if(self.speechSynthesis)speechSynthesis.cancel();
   if(c.k==='s')PS1(c,[['x','1']]);
-  UB1('zona');clearInterval(PI);MW1(false);
+  UB1('zona');clearInterval(PI);setView('msgs');
   CU=null;c.o.clear();
   c.m.forEach(m=>{m.e=null;});
   if(c.k==='z'){c.m=[];c.x.clear();}
@@ -1395,14 +1395,8 @@ function LE1(){
   $('cw-chat').classList.remove('on');$('cw-lobby').classList.remove('hid');
   SV1();LB1();
 }
-$('cw-bk').onclick=()=>{if(history.state&&history.state.CW===TK)history.back();else LE1();};
-const HB=e=>{
-  if(/^~/.test(e.detail&&e.detail.a||''))return AB1(e.detail.a);
-  if(!CU||history.state&&history.state.CW===TK)return;
-  const d=document.querySelectorAll('dialog.cw-dlg[open]');
-  if(!d.length||!window.__HS3)return LE1();
-  d.forEach(x=>x.close());window.__HS3('CW',TK);
-};
+$('cw-bk').onclick=LE1;
+const HB=e=>{if(/^~/.test(e.detail&&e.detail.a||''))AB1(e.detail.a);};
 DOC.addEventListener('contentState',HB);
 
 const IC=c=>c.k==='z'?'z-'+c.i:c.i;
@@ -1518,13 +1512,13 @@ $('cw-ad-ok').onclick=async()=>{
   });
 };
 
-let QR=null;
+let QR=null,SQ=null;
 const QK=c=>{if(c)Promise.resolve().then(()=>c.stop()).catch(()=>{}).then(()=>{try{c.clear();}catch(e){}});};
-function QX2(){const c=QR;QR=null;QK(c);if($('cw-sc').classList.contains('on')){$('cw-sc').classList.remove('on');DO('cw-m-add');}}
+function QX2(){const c=QR;QR=null;QK(c);if(SQ){SQ();SQ=null;}if($('cw-sc').classList.contains('on')){$('cw-sc').classList.remove('on');DO('cw-m-add');}}
 $('cw-sx').onclick=QX2;
 $('cw-ad-sc').onclick=async()=>{
   if(QR)return;
-  DC('cw-m-add');$('cw-sc').classList.add('on');
+  DC('cw-m-add');$('cw-sc').classList.add('on');SQ=CZ1(QX2);
   try{
     await NL1();
     if(!self.Html5Qrcode)await new Promise((a,b)=>{const e=mk('script');e.src='web/js/lib/Html5Qrcode/html5-qrcode.min.js';e.onload=a;e.onerror=b;document.head.appendChild(e);});
