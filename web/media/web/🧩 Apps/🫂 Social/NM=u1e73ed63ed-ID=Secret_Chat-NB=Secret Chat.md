@@ -1775,7 +1775,8 @@ ZM.then(()=>{
 </script>
 
 <script type="text/node" id="motor">
-import fs from'node:fs';import{resolve as D}from'node:path';import{pathToFileURL as U}from'node:url';
+import fs from'node:fs';import{resolve as D}from'node:path';import{pathToFileURL as U}from'node:url';import{setPriority}from'node:os';
+try{setPriority(10);}catch(e){}
 const O=(process.env.CA_WEB||'https://cheagana.com')+'/web/js/lib/',L=f=>{try{return fs.readFileSync(D(f),'utf8');}catch(e){return'';}},W=(f,t)=>{fs.writeFileSync(D(f+'.t'),t,{mode:0o600});fs.renameSync(D(f+'.t'),D(f));};
 process.on('unhandledRejection',()=>{});
 async function G(){
