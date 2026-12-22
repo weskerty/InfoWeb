@@ -1,26 +1,5 @@
+<link rel="stylesheet" href="web/js/lib/Gestor.css">
 <style>
-.GA1{text-align:left}
-.GA1 [hidden]{display:none!important}
-.GA_H{margin:0 0 14px}
-.GA_L{display:grid;gap:12px;align-items:start}
-.GA1 .GA_NV{display:grid;gap:6px;padding:10px;border:1px solid var(--RD_L);border-radius:16px;box-shadow:var(--RD_SH)}
-.GA1 .GA_NV button{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;min-height:42px;padding:0 12px;border-radius:10px;font:500 .92rem var(--font);white-space:nowrap}
-.GA_NV b{font-weight:400;font-size:1.2rem;line-height:1}
-.GA1 button:disabled{opacity:.4;cursor:default}
-.GA_M{position:relative;min-width:0;min-height:340px;padding:16px;border:1px solid var(--RD_L);border-radius:16px;box-shadow:var(--RD_SH)}
-.GA1 .GA_ST{margin:0 0 14px;padding:8px 12px;border-radius:10px;background:var(--RD_M);color:var(--RD_F2);font-size:.88rem;line-height:1.4;overflow-wrap:anywhere}
-.GA1 .GA_TX{margin:0 0 12px;color:var(--RD_MF);font-size:.9rem;line-height:1.5}
-.GA1 h3{margin:18px 0 10px;font-size:1.05rem}
-.GA1 section>h3:first-child{margin-top:0}
-.GA_TB{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
-.GA_TB input{flex:1 1 160px;min-width:0}
-.GA_PR{margin:0 0 14px;padding:10px 12px;border:1px solid var(--RD_L);border-radius:12px}
-.GA1 .GA_PR p{margin:0;font-size:.85rem;line-height:1.4;color:var(--RD_F2);overflow-wrap:anywhere}
-.GA_PB{height:8px;margin:8px 0;border-radius:4px;background:var(--RD_M);overflow:hidden}
-.GA_PB>i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
-.GA_HE{display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px 0 18px;text-align:center}
-.GA_HE>b{font-size:3rem;font-weight:400;line-height:1}
-.GA1 .GA_HE p{margin:0}
 #adbDev{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;justify-content:center;margin:0 0 14px}
 .adbPh{width:130px;flex-shrink:0;border:3px solid rgba(255,255,255,.35);border-radius:20px;padding:8px 4px 12px;background:#000;cursor:pointer}
 .adbPh::before{content:'';display:block;width:34px;height:4px;border-radius:2px;background:rgba(var(--W1),.3);margin:0 auto 6px}
@@ -28,7 +7,6 @@
 #adbDevI{flex:1;min-width:190px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.85em;margin:0}
 #adbDevI dt{opacity:.65}
 #adbDevI dd{margin:0}
-.GA_AC{justify-content:center}
 .adbAp::before{content:none}
 .adbAp{cursor:pointer}
 .adbAp.off{opacity:.55}
@@ -63,31 +41,21 @@
 .GA_FA span{flex:1 1 100%;color:var(--RD_MF);font-size:.82rem}
 .GA_FA i{font-style:normal}
 @media(max-width:480px){.GA_FA i{display:none}.GA_FA button{flex:1 1 0;min-width:0;padding-inline:0}}
-.GA_BK{display:grid;gap:8px;margin:0 0 14px}
-.GA_BK>label,.GA_BK>div{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--RD_L);border-radius:14px}
-.GA_BK>label{cursor:pointer}
-.GA_BK span{flex:1;min-width:0}
-.GA_BK b{display:block;font-weight:500}
-.GA_BK small{display:block;color:var(--RD_MF);font-size:.78rem;overflow-wrap:anywhere}
 .GA_SC{text-align:center}
 .GA_KB{justify-content:center}
 #adbScrHold{display:inline-block;max-width:100%;outline:none;touch-action:none}
 #adbScrHold canvas{display:block;max-width:100%;max-height:75vh;touch-action:none;border-radius:10px}
 #adbScrHold:focus-visible canvas{outline:2px solid var(--ok)}
-.GA_KF{margin-top:12px}
-.GA_LG{height:240px;margin:0 0 10px;padding:10px 12px;overflow-y:auto;border:1px solid var(--RD_L);border-radius:10px;background:var(--RD_PI,rgba(0,0,0,.35));font-size:.8em;white-space:pre-wrap;word-break:break-all}
+.GA_TB.GA_KF{margin-top:12px}
 .GA_PVM{text-align:center}
 .GA_PVM :is(img,video){display:block;max-width:100%;max-height:60vh;margin:0 auto 12px;border-radius:10px}
 .GA_PVM audio{width:100%;margin:0 0 12px}
 .GA_PVM .GA_LG{text-align:left}
-.GA_SD{width:min(360px,calc(100vw - 32px))}
-.GA_RBL{display:grid;gap:8px}
 #adbStOv{position:absolute;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgba(0,0,0,.25);border-radius:inherit}
 body.low-perf #adbStOv{backdrop-filter:none;background:var(--rdm-bg)}
 #adbStOv img{width:56px;height:56px}
 #adbStOv span{color:var(--RD_F);font-size:.95em}
-@media(orientation:landscape){.GA_L{grid-template-columns:168px minmax(0,1fr)}.GA1 .GA_NV{position:sticky;top:12px}}
-@media(orientation:portrait){.GA1 .GA_NV{grid-template-columns:repeat(4,minmax(0,1fr));padding:8px}.GA1 .GA_NV button{flex-direction:column;justify-content:center;gap:4px;min-height:60px;padding:6px 2px;font-size:.72rem}.GA_M{padding:14px 12px}.GA_FA{margin-right:30px}}
+@media(orientation:portrait){.GA_FA{margin-right:30px}}
 </style>
 <div class="GA1" id="GA1">
 <h2 class="NB_TT GA_H">💚 Gestor Android</h2>
@@ -117,6 +85,7 @@ body.low-perf #adbStOv{backdrop-filter:none;background:var(--rdm-bg)}
 </ol>
 </details>
 <p class="GA_TX">Pantalla rota con TWRP instalado: <button type="button" id="adbBtnRep">🩹 Reparar acceso</button></p>
+<p class="GA_TX">Telefono en modo Fastboot: <a href="#web/🧩 Apps/💚 Android/NM=u1e73ed63ed-ID=GSInstaller-NB=Gestor Fastboot.html">⚡ Gestor Fastboot</a></p>
 </div>
 <div id="GA_D1" hidden>
 <div id="adbDev"><div class="adbPh" title="Actualizar captura"><img id="adbPhImg" alt="Pantalla del telefono"></div><dl id="adbDevI"></dl></div>
@@ -268,7 +237,7 @@ function FN0(s){return String(s).replace(/[\\/:*?"<>|\x00-\x1f]/g,"_").trim()||"
 function dl(b,n){const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),15000)}
 async function rdB(st){const r=st.getReader(),c=[];for(;;){const{done,value}=await r.read();if(done)break;c.push(value)}return new Blob(c)}
 async function syncDo(f){const sy=await A1.sync();try{return await f(sy)}finally{await sy.dispose()}}
-function zjs(){return ZJ1||(ZJ1=import("https://cdn.jsdelivr.net/npm/@zip.js/zip.js@2.24.0/+esm"))}
+function zjs(){return ZJ1||(ZJ1=import("https://cdn.jsdelivr.net/npm/@zip.js/zip.js@2.28.0/+esm"))}
 function secs(o,ks){const sec={};let cur=null;const re=new RegExp("^@("+ks+")\\s*$");for(const ln of o.split("\n")){const m=ln.match(re);if(m){cur=m[1];sec[cur]=[];continue}if(cur)sec[cur].push(ln)}return sec}
 async function runSh(cmd){return await A1.subprocess.noneProtocol.spawnWaitText(cmd)}
 function parsePkgs(txt){const a=[];for(const ln of txt.split("\n")){const m=ln.match(/^package:(\S+)/);if(m)a.push(m[1])}return a}
