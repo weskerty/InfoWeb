@@ -237,7 +237,7 @@ Tambien podes ver las noticias del MADES aca abajo:
 <button id="rv-btn" style="display:none" onclick="rvOpen()">Ver todas →</button>
 
 <dialog id="rv-ov">
-  <button id="rv-x" onclick="rvClose()">✕</button>
+  <button data-x onclick="rvClose()">✕</button>
   <div id="rv-f"></div>
   <div id="rv-sentinel"></div>
 </dialog>
@@ -286,16 +286,7 @@ Tambien podes ver las noticias del MADES aca abajo:
 }
 #rv-btn:hover{background:rgba(var(--W1),.09);transform:translateY(-1px)}
 
-#rv-ov{max-height:calc(100vh - 40px);overflow-y:auto;position:relative}
-
-#rv-x{
-  position:sticky;top:10px;float:right;z-index:2;
-  width:34px;height:34px;border:none;border-radius:10px;
-  background:rgba(var(--W1),.09);color:var(--RD_F);font-size:.95em;cursor:pointer;
-  transition:background .18s,transform .15s;
-  margin-bottom:-44px;
-}
-#rv-x:hover{background:rgba(var(--W1),.18);transform:scale(1.06)}
+#rv-ov{max-height:calc(100vh - 40px);overflow-y:auto}
 
 #rv-f{display:flex;flex-direction:column;gap:10px}
 
