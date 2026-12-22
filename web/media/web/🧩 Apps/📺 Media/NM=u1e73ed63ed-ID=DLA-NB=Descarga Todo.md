@@ -411,6 +411,7 @@ class AM:
     u = ''
     t = ''
     h = ''
+    n = os.environ.get('CA_NJ')
 
 
 def AQ(m, p, d=None):
@@ -423,6 +424,15 @@ def AQ(m, p, d=None):
 def AL(n):
     for _ in range(n):
         try:
+            if AM.n:
+                with open(AM.n) as f:
+                    k = json.load(f)
+                AM.u, AM.t = k['url'], k['token']
+                e = AQ('GET', '/status')
+                if e.get('server') or (e.get('kad') or {}).get('connected'):
+                    return
+                time.sleep(1)
+                continue
             with open(os.environ['CA_AM'] + '/k') as f:
                 k = json.load(f)
             AM.u = f"http://127.0.0.1:{k['h']}/api/v1"
@@ -444,12 +454,16 @@ def AS(q):
     if XO(q['q']):
         return []
     AL(60)
-    i = AQ('POST', '/search', {'query': q['q'][:120], 'type': 'all'})['search_id']
+    i = AQ('POST', '/searches', {'query': q['q'][:120], 'scope': 'global'})['id'] if AM.n else AQ('POST', '/search', {'query': q['q'][:120], 'type': 'all'})['search_id']
     t = time.time()
     o = []
     while True:
         time.sleep(2 if o or time.time() - t > 8 else 10)
-        d = AQ('GET', f'/search/{i}/results?limit=1000')
+        if AM.n:
+            d = AQ('GET', f'/searches/{i}')
+            d = {'results': [{'name': x['name'], 'size_bytes': x['size'], 'hash': x['hash'].lower(), 'sources': {'total': x['sources']}, 'media': {'duration_seconds': (x.get('media') or {}).get('length')}} for x in d['results'] if not x.get('spam')], 'progress': {'state': 'running' if d['running'] else 'done'}}
+        else:
+            d = AQ('GET', f'/search/{i}/results?limit=1000')
         L = [{**AE(x['name'], x['size_bytes'], x['hash']), 's': x['sources']['total'], 'd': (x.get('media') or {}).get('duration_seconds')} for x in d['results'] if x['sources']['total'] >= 40 and not re.match(r'\[\w+ emule-qt\.org\]', x['name']) and not XO(x['name'])]
         K = [x['u'] for x in o]
         L = sorted(L, key=lambda x: (K.index(x['u']) if x['u'] in K else 99, -x['s']))[:q.get('n') or 5]
@@ -458,12 +472,14 @@ def AS(q):
             TX(f='em', l=o)
         if d['progress']['state'] != 'running' or time.time() - t > 45:
             break
-    AQ('DELETE', f'/search/{i}')
+    AQ('DELETE', f'/searches/{i}' if AM.n else f'/search/{i}')
     return o
 
 
 def AP(q):
     AL(60)
+    if AM.n:
+        return [AE(x['name'], x['size'], x['hash'].lower()) for x in AQ('GET', '/downloads') if x['status'] != 'complete']
     return [AE(x['name'], x['size_bytes'], x['hash']) for x in AQ('GET', '/downloads')['downloads']]
 
 
@@ -479,7 +495,12 @@ def AD(q):
         try:
             if not c:
                 AL(1 << 30)
-                if not v and not any(x['hash'] == h for x in AQ('GET', '/downloads?status=all')['downloads']):
+                if AM.n and not v and not any(x['hash'].lower() == h for x in AQ('GET', '/downloads')):
+                    try:
+                        AQ('POST', '/downloads', {'links': [q['u']]})
+                    except ur.HTTPError:
+                        raise Exception('ya esta en Descargas')
+                if not AM.n and not v and not any(x['hash'] == h for x in AQ('GET', '/downloads?status=all')['downloads']):
                     r = AQ('POST', '/downloads', {'links': [q['u']]})['results'][0]
                     if not r['ok']:
                         raise Exception('ya esta en Descargas')
@@ -487,9 +508,14 @@ def AD(q):
                 AM.h = h
                 c = v = 1
             d = AQ('GET', '/downloads/' + h)
+            if AM.n:
+                d = {'status': 'completed' if d['status'] == 'complete' else d['status'], 'completed_bytes': d['completed'], 'speed_bytes_per_second': d['bytesPerSecond'], 'sources': {'total': d['sources']}}
             if d['status'] == 'completed':
                 AM.h = ''
-                AQ('POST', '/downloads_clear_completed', {'hash': h})
+                if AM.n:
+                    AQ('DELETE', '/downloads/completed/' + h)
+                else:
+                    AQ('POST', '/downloads_clear_completed', {'hash': h})
                 TX(n=1)
                 return 1
             TX(w=[n, d['completed_bytes'], z, d['speed_bytes_per_second'], False, 1], s=d['sources']['total'])
