@@ -54,6 +54,8 @@ body.LN_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .LN_BR.al{outline:2px solid #ff5a3c}
 .LN_MU{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;opacity:0;background:linear-gradient(45deg,transparent 46%,#fff 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,#fff 46% 54%,transparent 54%)}
 .LN_MU.on{opacity:.9}
+.LN_PU{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;box-sizing:border-box;border:2px solid rgba(255,255,255,.85);border-radius:50%;background:radial-gradient(#fff 0 1.6px,transparent 2.2px);filter:drop-shadow(0 0 2px #000)}
+.LN_PU.la{border-radius:4px;border-color:#ffb547}
 .LN_MR{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:26px;font-weight:700;background:rgba(60,0,0,.25)}
 .LN_MR.on{display:flex}
 .LN_N{position:absolute;left:0;top:0;text-align:center;font-size:12px;white-space:nowrap}
