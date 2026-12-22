@@ -281,7 +281,7 @@ const imgB=(b,c)=>{const i=mk('img',c),u=URL.createObjectURL(b);i.onload=i.onerr
 const dlBlob=(b,n)=>{const u=URL.createObjectURL(b),a=mk('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);};
 const SL=()=>import('/web/js/lib/Salas.js');
 let GE1,GD1,ZC1,ZN2,ZP={},ZV,ZN1,ZR1,NW,MS0,TE,TD,RB,HX,UH,B6,U6,TG,IH,cut,PV1,CT0,RX1,MV5,NF1,QP1,KY1,PM,UU1,BX1,RD0,CZ1;
-const ZM=Promise.all([import('/web/js/lib/Zonas.js'),import('/web/js/lib/Chat.js'),import('/web/js/lib/Salas.js').then(s=>s.SL_T0),import('/web/js/lib/Capas.js')]).then(([m,c,,k])=>{CZ1=k.CZ1;({GE1,GD1,ZC1,ZN2,ZP,ZV,ZN1}=m);ZR1=g=>m.ZR1(g,PV);({NW,MS0,TE,TD,RB,HX,UH,B6,U6,TG,IH,cut,PV1,CT0,RX1,MV5,NF1,QP1,KY1,PM,UU1,BX1,RD0}=C1=c);});
+const ZM=Promise.all([import('/web/js/lib/Zonas.js'),import('/web/js/lib/Chat.js'),import('/web/js/lib/Salas.js').then(s=>s.SL_T0),import('/web/js/lib/Atras.js')]).then(([m,c,,k])=>{CZ1=k.CZ1;({GE1,GD1,ZC1,ZN2,ZP,ZV,ZN1}=m);ZR1=g=>m.ZR1(g,PV);({NW,MS0,TE,TD,RB,HX,UH,B6,U6,TG,IH,cut,PV1,CT0,RX1,MV5,NF1,QP1,KY1,PM,UU1,BX1,RD0}=C1=c);});
 const ME1=v=>C1.ME1(v,PK),AX1=m=>C1.AX1(m,NK),MN1=m=>C1.MN1(m,NK),WR1=(...a)=>C1.WR1(N,...a),CK1=p=>KC.CK1(p),GW1=(...a)=>KC.GW1(...a);
 const MK=c=>c.k==='b'||c.k==='m';
 
