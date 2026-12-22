@@ -502,11 +502,13 @@ def AD(q):
 
 
 def BT(u, *a):
+    if not re.match(r'magnet:\?|https?://', u, re.I):
+        raise Exception('enlace')
     try:
         t = ur.urlopen('https://cdn.jsdelivr.net/gh/ngosang/trackerslist@master/trackers_best.txt', timeout=8).read().decode().split()
     except OSError:
         t = []
-    return sp.Popen([os.environ['CA_BIN'] + '/aria2c', '-d', 'bt', '--file-allocation=none', '--async-dns=false', '--summary-interval=1', '--console-log-level=error', '--enable-color=false', '--human-readable=false', f'--dht-file-path={H}/dht.dat', '--bt-tracker=' + ','.join(t), '--ca-certificate=' + os.environ['SSL_CERT_FILE'], *a, u], stdout=sp.PIPE, stderr=sp.STDOUT, text=True, errors='replace')
+    return sp.Popen([os.environ['CA_BIN'] + '/aria2c', '--no-conf=true', '-d', 'bt', '--file-allocation=none', '--async-dns=false', '--summary-interval=1', '--console-log-level=error', '--enable-color=false', '--human-readable=false', f'--dht-file-path={H}/dht.dat', '--bt-tracker=' + ','.join(t), '--ca-certificate=' + os.environ['SSL_CERT_FILE'], *a, '--', u], stdout=sp.PIPE, stderr=sp.STDOUT, text=True, errors='replace')
 
 
 def BC(b, i=0):
