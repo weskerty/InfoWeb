@@ -247,7 +247,7 @@ const KC=async(o={})=>{
       el('div',{class:'DT_T'},EB('⬇️ Exportar',EX),EB('⬆️ Importar',()=>FI.click()))
     );
   };
-  const EL=async()=>{try{ER(await EA({}))}catch(e){EE('⚠️ Error eMule: '+e.message)}};
+  const EL=async()=>{try{ER(await EA({}));if($('DT_EE').textContent.startsWith('⚠️ eMule:'))EE('')}catch(e){EE('⚠️ eMule: '+e.message)}};
   const EC=async(o,m)=>{EE('...');try{await EA(o);EE(m);setTimeout(EL,2500)}catch(e){EE('⚠️ '+e.message)}};
   const EX=async()=>{
     EE('...');
@@ -272,7 +272,7 @@ const KC=async(o={})=>{
   EP.ontoggle=async()=>{
     ST();
     if(!EP.open)return;
-    if(AP.am===1){EI.replaceChildren();return EE('eMule se prende la primera vez que buscas o bajas algo.')}
+    if(JSON.parse(window.__APP.cfg()).am===1){EI.replaceChildren();return EE('eMule se prende la primera vez que buscas o bajas algo.')}
     EE('');EI.replaceChildren(el('p',{class:'DT_N',textContent:'Cargando'}));
     await window.__AP1;await window.EM1('u').catch(()=>{});
     EL();ET=setInterval(()=>{if(!KD.open||GONE)return ST();EL()},8000);
@@ -522,7 +522,7 @@ def ES(s):
 
 def EI(q):
     a = q.get('a') or ''
-    D = os.path.dirname(AM.n) if AM.n else os.environ['CA_AM'] + '/c'
+    D = os.path.dirname(AM.n) + '/config' if AM.n else os.environ['CA_AM'] + '/c'
     if a == 'x':
         b = io.BytesIO()
         with zipfile.ZipFile(b, 'w', zipfile.ZIP_DEFLATED) as z:
@@ -552,7 +552,10 @@ def EI(q):
             AT()
             AQ('POST', '/import/emule', {'path': os.path.abspath(t), 'dryRun': False, 'identity': True})
         return {'r': 1}
-    AT()
+    try:
+        AT()
+    except FileNotFoundError:
+        raise Exception('eMule arrancando, espera')
     if a == 'c':
         v = ES(q['s'])
         AQ('POST', '/servers/connect', {'address': v}) if AM.n else AQ('POST', f'/servers/by-address/{v}/connect')
@@ -576,7 +579,7 @@ def EI(q):
         o['n'] = [{'a': x['address'], 'n': x['name'], 'u': x['user_count'], 'p': x['ping_ms']} for x in n]
         F = [(x['name'], x['size_bytes'], x['uploaded_bytes_total']) for x in AQ('GET', '/shared')['shared']]
         U = [(x['name'] or '', x.get('upload_file_name') or '', x['upload_speed_bytes_per_second']) for x in AQ('GET', '/clients?activity=uploading')['clients']]
-    o['n'] = sorted(o['n'], key=lambda x: -(x['u'] or 0))[:40]
+    o['n'] = sorted(o['n'], key=lambda x: (x['a'] != o['a'], -(x['u'] or 0)))[:40]
     F = sorted((x for x in F if not XO(x[0])), key=lambda x: x[0].lower())
     o['sf'] = len(F)
     o['sh'] = [{'n': x[0], 'z': x[1], 't': x[2]} for x in F[:200]]

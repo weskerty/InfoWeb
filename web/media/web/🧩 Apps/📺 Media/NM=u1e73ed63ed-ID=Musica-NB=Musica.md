@@ -344,7 +344,7 @@ def PR(p):
     try:
         j = json.loads(sp.run([FQ, '-v', 'error', '-show_entries', 'format=duration:format_tags=title,artist,album:stream=codec_type:stream_tags=title,artist,album', '-of', 'json', p], stdout=sp.PIPE, stderr=sp.DEVNULL, timeout=40).stdout or b'{}')
     except Exception:
-        return ['', '', '', 0, 0]
+        return None
     f = j.get('format') or {}
     s = j.get('streams') or []
     t = {}
@@ -377,7 +377,8 @@ def LS(q):
     N = {}
 
     def W(p):
-        N[p] = [F[p][0]] + PR(p)
+        r = PR(p)
+        N[p] = [F[p][0] if r else ''] + (r or ['', '', '', 0, 0])
 
     with ThreadPoolExecutor(1 if IO else 3) as e:
         for k, _ in enumerate(e.map(W, P), 1):
