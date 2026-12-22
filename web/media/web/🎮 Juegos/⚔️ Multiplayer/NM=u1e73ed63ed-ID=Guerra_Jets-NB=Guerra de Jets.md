@@ -101,10 +101,8 @@ body.JT_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 }
 @media(max-height:430px){.JT_NO{top:170px}.JT_MI{width:96px;height:96px}:is(.JT_BM,.JT_BC,.JT_BV,.JT_BJ){top:108px}}
 .JT_BR.c{--c1:linear-gradient(90deg,#f2b13a,#e0452f) 0 0/112px 100%}
-.JT_FC{width:auto;font-size:17px;letter-spacing:1px}
+.JT_FC{width:auto;white-space:nowrap;font-size:17px;letter-spacing:1px}
 .JT_VE{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);font-weight:700;font-size:15px;white-space:nowrap}
-.JT_AL{position:absolute;top:27%;left:0;right:0;text-align:center;font-size:24px;font-weight:800;color:#ffd24a;text-shadow:0 0 6px #000,0 1px 3px #000}
-.JT_AL.ro{color:#ff5a3c;font-size:28px}
 .JT_AV{top:17%}
 .JT_N{width:0;height:0;overflow:visible}
 .JT_N>*{position:absolute;left:0;top:0;display:block;max-width:none}
@@ -125,7 +123,7 @@ body.JT_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .JT_TO .JT_VE{bottom:14px}
 .JT_Tl::after{content:attr(data-n);position:absolute;right:4px;top:2px;font-size:15px;font-weight:800;color:#ffd24a;text-shadow:0 0 3px #000}
 .JT_TO .JT_AV{top:96px}
-.JT_TO .JT_AL{top:128px;font-size:20px}
+.JT_F input[type=range]{flex:1;min-width:0;max-width:190px}
 </style>
 <div id="JT_J" class="OS1"><div class="JT_K"><b>✈️ Guerra de Jets</b><p>Juego gratis de aviones F-16 en 3D sobre Asuncion para jugar online con hasta 8 personas o contra bots: metralla, misiles guiados, alarma de misil, alas que se rompen y chat de voz. Sin instalar nada, en celular y PC.</p></div></div>
 
