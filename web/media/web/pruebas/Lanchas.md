@@ -40,6 +40,13 @@ body.LN_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .LN_B{position:absolute;pointer-events:auto;touch-action:none;background:rgba(0,0,0,.38);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:50%;width:44px;height:44px;font-size:18px;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .LN_BM{top:132px;right:8px}
 .LN_BC{top:132px;right:60px}
+.LN_BV{top:132px;right:112px}
+.LN_BJ{top:132px;right:164px}
+.LN_H .LN_BV.ha{border:2px solid #5fd37a}
+.LN_BV.no::after{content:'🚫';position:absolute;right:-3px;bottom:-3px;font-size:21px;line-height:1}
+.LN_JG{display:flex;align-items:center;gap:8px}
+.LN_JG span{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.LN_RA .v{flex:none}
 .LN_NO{position:absolute;left:8px;top:210px;display:flex;flex-direction:column;gap:3px;max-width:min(320px,60vw)}
 .LN_NO div{border-radius:8px;padding:3px 8px;width:fit-content;overflow-wrap:anywhere}
 .LN_NO .ch{background:var(--RD_NB)}
@@ -57,10 +64,8 @@ body.LN_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .LN_BR.v{--c1:hsl(var(--h,125) 62% 46%)}
 .LN_BR.f{--c1:#f0a52c}
 .LN_BR.c{--c1:linear-gradient(90deg,#f2b13a,#e0452f) 0 0/112px 100%}
-.LN_BR.q{--c1:#8e8e93}
-.LN_BR.q .LN_PI{width:34px}
-.LN_BR.q.li{--c1:#e9edf0}
-.LN_BR.q.li span{color:var(--RD_F)}
+.LN_BT :is(.LN_Ti,.LN_Td),.LN_FC{font-family:'Fluent Emoji Color',sans-serif}
+.LN_FC{font-size:20px;line-height:1;width:24px;text-align:center}
 .LN_BR.al .LN_PI{animation:LN_P .4s ease-in-out infinite alternate}
 .LN_MU{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;opacity:0;background:linear-gradient(45deg,transparent 46%,#fff 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,#fff 46% 54%,transparent 54%)}
 .LN_MU.on{opacity:.9}
@@ -81,9 +86,9 @@ body.LN_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .LN_BT .LN_Ti{right:166px;bottom:24px}
 .LN_BT .LN_Td{right:8px;bottom:24px}
 .LN_BT .LN_Tt{right:87px;bottom:130px}
-.LN_BT :is(.LN_Ti,.LN_Td){font-size:15px;background:linear-gradient(0deg,rgba(0,0,0,.38) calc(100% - var(--c,0)*100%),rgba(190,40,20,.65) 0)}
+.LN_BT :is(.LN_Ti,.LN_Td){font-size:15px}
 .LN_TO .LN_BA{bottom:auto;top:58px}
-.LN_TO .LN_BR.q{display:none}
+.LN_TO .LN_FC{display:none}
 .LN_TO .LN_PI{width:64px}
 .LN_TO .LN_BR.c{--c1:linear-gradient(90deg,#f2b13a,#e0452f) 0 0/64px 100%}
 .LN_TO .LN_BA{gap:10px;padding:7px 12px}
@@ -94,7 +99,7 @@ body.LN_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .LN_NO{top:266px}
 .LN_AV{top:36%}
 }
-@media(max-height:430px){.LN_NO{top:170px}.LN_MI{width:96px;height:96px}.LN_BM,.LN_BC{top:108px}}
+@media(max-height:430px){.LN_NO{top:170px}.LN_MI{width:96px;height:96px}:is(.LN_BM,.LN_BC,.LN_BV,.LN_BJ){top:108px}}
 </style>
 <div id="LN_J" class="OS1"></div>
 
