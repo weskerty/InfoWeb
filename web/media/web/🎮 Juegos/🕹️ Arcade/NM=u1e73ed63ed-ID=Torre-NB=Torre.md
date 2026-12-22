@@ -11,7 +11,7 @@
 const a=document.getElementById('TW_C'),c=a.getContext('2d');
 const RG=(s,n)=>Array.from({length:n},(_,i)=>String.fromCodePoint(s+i));
 const EM=[...RG(0x1F345,59),...RG(0x1F400,63)];
-const TW_W=`rgba(${getComputedStyle(document.body).getPropertyValue('--W1')},.8)`;
+const TW_W=`rgba(${getComputedStyle(document.body).getPropertyValue('--F1')},.8)`;
 let W=0,DR=1,E,h,p,L,Y0,Gv,B=[],bl=null,PY=0,cy=0,sg=1,go=0,sc=0,TL=0,TV=0,TF=0,tt=0,sw=0,id=0,lt=performance.now(),best=+localStorage.getItem('TW_B')||0,SM=new Map();
 const SG=(e,s)=>{const z=Math.ceil(s*1.4*DR),o=new OffscreenCanvas(z,z),x=o.getContext('2d');x.font=`${s*DR}px sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(e,z/2,z/2);return o};
 const GS=(e,s)=>{const k=e+s;let o=SM.get(k);if(!o)SM.set(k,o=SG(e,s));return o};
