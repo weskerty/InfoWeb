@@ -25,6 +25,15 @@
 .DT_M>*{width:100%;height:100%;object-fit:contain;display:block;margin:0;border-radius:0}
 .DT_M>.wait-anim{position:absolute;inset:0;margin:auto;width:56px;height:56px}
 #DT_W img{margin:0 auto 8px}
+#DT_EM{text-align:left;margin:14px 0 0}
+#DT_EM summary{cursor:pointer;font-weight:600;text-align:center}
+#DT_EM h4{margin:12px 0 4px;font-size:.9rem}
+#DT_EM p{margin:4px 0}
+.DT_EL{list-style:none;padding:0;margin:0 0 8px;max-height:220px;overflow:auto;font-size:.82rem}
+.DT_EL li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid rgba(var(--W1),.08);overflow-wrap:anywhere}
+.DT_EL li::before{content:none}
+.DT_EL button{flex:none;padding:4px 10px;min-height:0}
+#DT_EM .DT_T input{flex:1;min-width:0;margin:0}
 #DT_KT{width:100%;resize:vertical;font:12px/1.4 monospace;white-space:pre;overflow:auto}
 </style>
 <h2 class="NB_TT">⬇️ Descarga Todo</h2>
@@ -40,10 +49,10 @@
 <p id="DT_E" hidden></p>
 <div class="DT_T" id="DT_H" hidden></div>
 <div id="DT_L"></div>
-<p class="DT_N">Se guarda en Descargas y sigue aunque minimices la app.<span id="DT_AK"> ¿Tu telefono la cierra igual? Desde una PC, toca Anti-Kill en <a href="#web/🧩 Apps/💚 Android/NM=u1e73ed63ed-ID=Gestor_Android_Apps-NB=Gestor Android - Apps&amp;+.html">Gestor Android</a>.</span></p>
+<p class="DT_N">Se guarda en Descargas y sigue aunque minimices la app. Escucha tu musica en <a href="#web/🧩 Apps/📺 Media/NM=u1e73ed63ed-ID=Musica-NB=Musica.html">🎧 Musica</a>.<span id="DT_AK"> ¿Tu telefono la cierra igual? Desde una PC, toca Anti-Kill en <a href="#web/🧩 Apps/💚 Android/NM=u1e73ed63ed-ID=Gestor_Android_Apps-NB=Gestor Android - Apps&amp;+.html">Gestor Android</a>.</span></p>
 </div>
 <dialog class="DX1" id="DT_G"><button data-x="1" aria-label="Cerrar">✕</button><div class="DT_M" id="DT_GM"></div><h3 id="DT_GT"></h3><p class="DT_N" id="DT_GI"></p><div class="DT_T" id="DT_GB"></div></dialog>
-<dialog class="DX1" id="DT_K"><button data-x="1" aria-label="Cerrar">✕</button><form method="dialog"><p><label for="DT_KT">🍪 Cookies</label></p><textarea id="DT_KT" rows="6" placeholder="Pega aqui tu cookies.txt (formato Netscape)" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="DT_KE" role="status"></p><p class="DT_N">Para bajar lo que solo ves con tu cuenta. Se guardan solo en este equipo. Son tu sesion abierta: usa una cuenta secundaria.</p><p class="DT_N" id="DT_KF" hidden><label><input type="checkbox"> 🦊 Usar la sesion de Firefox de esta PC (en vez de las cookies)</label></p><p class="DT_N" id="DT_KV" hidden>O entra a tu cuenta en el Navegador de la app y toca 🔑. <button type="button">🌐 Abrir Navegador</button></p><div class="DT_T"><button>✅ Guardar</button><button type="button" id="DT_KB">🗑️ Borrar</button></div></form></dialog>
+<dialog class="DX1" id="DT_K"><button data-x="1" aria-label="Cerrar">✕</button><form method="dialog"><p><label for="DT_KT">🍪 Cookies</label></p><textarea id="DT_KT" rows="6" placeholder="Pega aqui tu cookies.txt (formato Netscape)" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="DT_KE" role="status"></p><p class="DT_N">Para bajar lo que solo ves con tu cuenta. Se guardan solo en este equipo. Son tu sesion abierta: usa una cuenta secundaria.</p><p class="DT_N" id="DT_KF" hidden><label><input type="checkbox"> 🦊 Usar la sesion de Firefox de esta PC (en vez de las cookies)</label></p><p class="DT_N" id="DT_KV" hidden>O entra a tu cuenta en el Navegador de la app y toca 🔑. <button type="button">🌐 Abrir Navegador</button></p><div class="DT_T"><button>✅ Guardar</button><button type="button" id="DT_KB">🗑️ Borrar</button></div></form><details id="DT_EM" hidden><summary>🐴 eMule</summary><div id="DT_EI"></div><p id="DT_EE" role="status"></p><input type="file" id="DT_EF" accept=".zip,application/zip" hidden></details></dialog>
 </div>
 
 <script>
@@ -99,7 +108,6 @@ G.d=JD;
 async function BJ(q,t){
   const j={q:{...q,o:'d'},t:t||q.u,w:['',0,0,0],s:'on',n:0};
   G.J.set(++G.n,j);G.d();
-  if(AP.os==='ios'&&/^magnet:|^[^?#]+\.torrent([?#]|$)/i.test(q.u)){j.s='er';j.e='Torrent no disponible en iPhone';return G.d()}
   if(/^ed2k/i.test(q.u)){await window.__AP1;if(!window.EM1||!AP.am){j.s='er';j.e='Actualiza la app para bajar de aMule';return G.d()}const r=await window.EM1('d');if(r==='p'){j.s='er';j.e='Falta el permiso de archivos';return G.d()}if(r==='0')q.w=1}
   j.c=await run(j.q,o=>{
     if(o.w){if(o.w[1]||o.w[0]!==j.w[0])j.x=o.w[5]&&!o.w[3]?'Buscando fuentes'+(o.w[1]?' · '+Math.round(o.w[1]*100/o.w[2])+'%':''):'';j.w=o.w;j.l=o.w[4]}
@@ -209,7 +217,7 @@ const KC=async(o={})=>{
   try{const {d:r,b}=await(await run({o:'c',...o})).r;if(o.c)KT.value='';$('DT_KB').hidden=!r.length;$('DT_KF').querySelector('input').checked=b;KE(b?'🦊 Usando tu sesion de Firefox':r.length?'✅ Cargadas: '+r.slice(0,6).join(', ')+(r.length>6?' y '+(r.length-6)+' mas':''):'Sin cookies')}catch(e){KE('⚠️ Error Cookies: '+e.message)}
 };
 {
-  const b=el('button',{class:'_nb r',textContent:'⚙️',ariaLabel:'Cookies',onclick:()=>{KT.value='';KD.showModal();KC()}});
+  const b=el('button',{class:'_nb r',textContent:'⚙️',ariaLabel:'Ajustes',onclick:()=>{KT.value='';KD.showModal();KC()}});
   KD.querySelector('[data-x]').onclick=()=>KD.close();
   KD.querySelector('form').onsubmit=e=>{e.preventDefault();const v=KT.value.trim();if(v)KC({c:v})};
   $('DT_KB').onclick=()=>KC({c:''});
@@ -217,10 +225,65 @@ const KC=async(o={})=>{
   if(AP.nv){$('DT_KV').hidden=false;$('DT_KV').querySelector('button').onclick=()=>window.NV1?.().catch(e=>KE('⚠️ Error Navegador: '+e.message))}
   $('content').prepend(b);
 }
+{
+  const EP=$('DT_EM'),EI=$('DT_EI'),EE=m=>{$('DT_EE').textContent=m},FI=$('DT_EF');
+  let ET=0;
+  const nf=x=>Intl.NumberFormat('es').format(x||0),EB=(t,f)=>el('button',{type:'button',textContent:t,onclick:f});
+  const EA=async o=>(await run({o:'e',...o})).r;
+  const ER=r=>{
+    const L=el('ul',{class:'DT_EL'}),H=el('ul',{class:'DT_EL'}),U=el('ul',{class:'DT_EL'}),I=el('input',{type:'text',placeholder:'ed2k://|server|... o IP:puerto',autocomplete:'off',ariaLabel:'Servidor nuevo'});
+    for(const x of r.n)L.append(el('li',{},el('span',{textContent:(x.a===r.a?'✅ ':'')+(x.n||x.a)+' · '+nf(x.u)+' usuarios'}),x.a===r.a?'':EB('Conectar',()=>EC({a:'c',s:x.a},'Conectando...'))));
+    for(const x of r.sh)H.append(el('li',{textContent:x.n+' · '+gb(x.z)+(x.t?' · ⬆️ '+gb(x.t):'')}));
+    for(const x of r.up)U.append(el('li',{textContent:(x.n||'?')+' · '+x.f+' · '+mb(x.v)+'/s'}));
+    EI.replaceChildren(
+      el('p',{textContent:r.s?'🟢 '+r.s+(r.u?' · '+nf(r.u)+' usuarios':'')+' · '+(r.h?'HighID':'LowID'):r.c?'🟡 Conectando':'🔴 Sin servidor'}),
+      el('p',{textContent:r.k?'🟢 Kad · '+(r.f?'con firewall':'abierto')+(r.ku?' · '+nf(r.ku)+' usuarios':''):'🔴 Kad sin conexion'}),
+      el('h4',{textContent:'Servidores'}),L,
+      el('div',{class:'DT_T'},I,EB('➕ Agregar',()=>I.value.trim()&&EC({a:'n',s:I.value.trim()},'✅ Agregado'))),
+      el('h4',{textContent:'Compartidos ('+r.sf+')'}),r.sh.length?H:el('p',{class:'DT_N',textContent:'Lo que bajes a Descargas/CheAgana se comparte'}),
+      el('h4',{textContent:'Subiendo ahora ('+r.up.length+')'}),r.up.length?U:el('p',{class:'DT_N',textContent:'Nadie por ahora'}),
+      el('h4',{textContent:'Tu identidad'}),
+      el('p',{class:'DT_N',textContent:'Guardala para no perder tus creditos al cambiar de equipo. No uses la misma en dos equipos a la vez.'}),
+      el('div',{class:'DT_T'},EB('⬇️ Exportar',EX),EB('⬆️ Importar',()=>FI.click()))
+    );
+  };
+  const EL=async()=>{try{ER(await EA({}))}catch(e){EE('⚠️ Error eMule: '+e.message)}};
+  const EC=async(o,m)=>{EE('...');try{await EA(o);EE(m);setTimeout(EL,2500)}catch(e){EE('⚠️ '+e.message)}};
+  const EX=async()=>{
+    EE('...');
+    try{
+      const r=await EA({a:'x'});
+      if(r.p)return EE('✅ Guardado en Archivos > Che😻Agana > Identidad eMule');
+      el('a',{href:URL.createObjectURL(new Blob([Uint8Array.from(atob(r.b),c=>c.charCodeAt(0))],{type:'application/zip'})),download:'eMule-identidad.zip'}).click();
+      EE('✅ Guardado en Descargas');
+    }catch(e){EE('⚠️ '+e.message)}
+  };
+  FI.onchange=async()=>{
+    const f=FI.files[0];FI.value='';
+    if(!f||!confirm('Usar esta identidad en este equipo? eMule se reinicia.'))return;
+    EE('...');
+    try{
+      const b=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.slice(r.result.indexOf(',')+1));r.onerror=()=>no(r.error);r.readAsDataURL(f)});
+      await EA({a:'i',b});await window.EM1('r');
+      EE('✅ Identidad cargada. eMule se reinicia.');setTimeout(EL,8000);
+    }catch(e){EE('⚠️ '+e.message)}
+  };
+  const ST=()=>{clearInterval(ET);ET=0};
+  EP.ontoggle=async()=>{
+    ST();
+    if(!EP.open)return;
+    if(AP.am===1){EI.replaceChildren();return EE('eMule se prende la primera vez que buscas o bajas algo.')}
+    EE('');EI.replaceChildren(el('p',{class:'DT_N',textContent:'Cargando'}));
+    await window.__AP1;await window.EM1('u').catch(()=>{});
+    EL();ET=setInterval(()=>{if(!KD.open||GONE)return ST();EL()},8000);
+  };
+  KD.addEventListener('close',()=>{EP.open=false;ST()});
+  EP.hidden=!AP.am;
+}
 
 $('DT_F').onsubmit=e=>{e.preventDefault();const q=$('DT_Q').value.trim();if(q){$('DT_Q').blur();IN(q)}};
 $('DT_W').firstChild.src=WA;
-$('DT_P').hidden=false;$('DT_AK').hidden=!!AP.pc;LD();JD();
+$('DT_P').hidden=false;$('DT_AK').hidden=!!AP.pc||AP.os==='ios';LD();JD();
 if(AP.am===2&&!G.a){
   G.a=1;
   window.__AP1.then(()=>window.EM1('u')).then(async r=>{
@@ -422,29 +485,103 @@ def AQ(m, p, d=None):
     return json.loads(b) if b else {}
 
 
+def AT():
+    if AM.n:
+        with open(AM.n) as f:
+            k = json.load(f)
+        AM.u, AM.t = k['url'], k['token']
+        return
+    with open(os.environ['CA_AM'] + '/k') as f:
+        k = json.load(f)
+    AM.u = f"http://127.0.0.1:{k['h']}/api/v1"
+    AM.t = AQ('POST', '/auth/login?include_token=true', {'password': k['w']})['token']
+
+
 def AL(n):
     for _ in range(n):
         try:
-            if AM.n:
-                with open(AM.n) as f:
-                    k = json.load(f)
-                AM.u, AM.t = k['url'], k['token']
-                e = AQ('GET', '/status')
-                if e.get('server') or (e.get('kad') or {}).get('connected'):
-                    return
-                time.sleep(1)
-                continue
-            with open(os.environ['CA_AM'] + '/k') as f:
-                k = json.load(f)
-            AM.u = f"http://127.0.0.1:{k['h']}/api/v1"
-            AM.t = AQ('POST', '/auth/login?include_token=true', {'password': k['w']})['token']
+            AT()
             e = AQ('GET', '/status')
-            if 'connected' in (e['kad']['state'], e['ed2k']['state']):
+            if (e.get('server') or (e.get('kad') or {}).get('connected')) if AM.n else 'connected' in (e['kad']['state'], e['ed2k']['state']):
                 return
         except (OSError, ValueError, KeyError):
             pass
         time.sleep(1)
     raise Exception('aMule sin conexion')
+
+
+EF = ('cryptkey.dat', 'preferences.dat', 'clients.met', 'preferencesKad.dat')
+
+
+def ES(s):
+    m = re.match(r'ed2k://\|server\|([^|]+)\|(\d+)\|', s.strip(), re.I) or re.match(r'([\w.-]+):(\d{1,5})$', s.strip())
+    if not m or not 0 < int(m[2]) < 65536:
+        raise Exception('Pone ed2k://|server|... o IP:puerto')
+    return f'{m[1]}:{m[2]}'
+
+
+def EI(q):
+    a = q.get('a') or ''
+    D = os.path.dirname(AM.n) if AM.n else os.environ['CA_AM'] + '/c'
+    if a == 'x':
+        b = io.BytesIO()
+        with zipfile.ZipFile(b, 'w', zipfile.ZIP_DEFLATED) as z:
+            for x in EF:
+                if os.path.isfile(D + '/' + x):
+                    z.write(D + '/' + x, x)
+        if AM.n:
+            p = os.path.join(os.environ.get('CA_DL') or H, 'Identidad eMule')
+            os.makedirs(p, exist_ok=True)
+            with open(p + '/eMule-identidad.zip', 'wb') as f:
+                f.write(b.getvalue())
+            return {'p': 1}
+        return {'b': base64.b64encode(b.getvalue()).decode()}
+    if a == 'i':
+        z = zipfile.ZipFile(io.BytesIO(base64.b64decode(q['b'])))
+        L = {os.path.basename(x.filename): x for x in z.infolist() if os.path.basename(x.filename) in EF and x.file_size < 8 << 20}
+        if 'cryptkey.dat' not in L or 'preferences.dat' not in L:
+            raise Exception('No es una identidad de eMule')
+        t = os.path.join(H, 'id') if AM.n else os.environ['CA_AM'] + '/id'
+        os.makedirs(t, exist_ok=True)
+        for x in os.listdir(t):
+            os.remove(os.path.join(t, x))
+        for n, x in L.items():
+            with open(os.path.join(t, n), 'wb') as f:
+                f.write(z.read(x))
+        if AM.n:
+            AT()
+            AQ('POST', '/import/emule', {'path': os.path.abspath(t), 'dryRun': False, 'identity': True})
+        return {'r': 1}
+    AT()
+    if a == 'c':
+        v = ES(q['s'])
+        AQ('POST', '/servers/connect', {'address': v}) if AM.n else AQ('POST', f'/servers/by-address/{v}/connect')
+        return {}
+    if a == 'n':
+        AQ('POST', '/servers', {'address': ES(q['s'])})
+        return {}
+    s = AQ('GET', '/status')
+    if AM.n:
+        v, k = s.get('server') or {}, s.get('kad') or {}
+        o = {'s': v.get('name') or v.get('address') or '', 'a': v.get('address') or '', 'u': v.get('users') or 0, 'h': (not s.get('lowId')) if v else None, 'k': bool(k.get('connected')), 'f': k.get('firewalled'), 'ku': k.get('users') or 0}
+        o['n'] = [{'a': x['address'], 'n': x['name'], 'u': x['users'], 'p': x['ping']} for x in AQ('GET', '/servers')]
+        F = [(x['name'], x['size'], x['statistics']['totalTransferred']) for x in AQ('GET', '/shared')]
+        U = [(x.get('nick') or '', x['file'], x['bytesPerSecond']) for x in AQ('GET', '/uploads') if x['state'] == 'uploading']
+    else:
+        e, k = s['ed2k'], s['kad']
+        c = e['state'] == 'connected'
+        a = f"{e['server_ip']}:{e['server_port']}" if c else ''
+        n = AQ('GET', '/servers')['servers']
+        o = {'s': (e.get('server_name') or a) if c else '', 'a': a, 'u': next((x['user_count'] for x in n if x['address'] == a), 0), 'h': e['high_id'] if c else None, 'k': k['state'] == 'connected', 'f': k.get('firewalled_tcp'), 'ku': (k.get('network') or {}).get('user_count') or 0, 'c': e['state'] == 'connecting'}
+        o['n'] = [{'a': x['address'], 'n': x['name'], 'u': x['user_count'], 'p': x['ping_ms']} for x in n]
+        F = [(x['name'], x['size_bytes'], x['uploaded_bytes_total']) for x in AQ('GET', '/shared')['shared']]
+        U = [(x['name'] or '', x.get('upload_file_name') or '', x['upload_speed_bytes_per_second']) for x in AQ('GET', '/clients?activity=uploading')['clients']]
+    o['n'] = sorted(o['n'], key=lambda x: -(x['u'] or 0))[:40]
+    F = sorted((x for x in F if not XO(x[0])), key=lambda x: x[0].lower())
+    o['sf'] = len(F)
+    o['sh'] = [{'n': x[0], 'z': x[1], 't': x[2]} for x in F[:200]]
+    o['up'] = [{'n': x[0], 'f': x[1], 'v': x[2]} for x in U if not XO(x[1])]
+    return o
 
 
 def AE(n, z, h):
@@ -851,6 +988,11 @@ def main():
     os.setpgid(0, 0)
     r = len(sys.argv) > 1
     q = json.loads(sys.argv[1] if r else sys.stdin.readline())
+    if q['o'] == 'e':
+        try:
+            return TX(r=EI(q))
+        except Exception as e:
+            return TX(e=str(e)[:200])
     if q['o'] == 'c':
         try:
             b = q.get('b')
