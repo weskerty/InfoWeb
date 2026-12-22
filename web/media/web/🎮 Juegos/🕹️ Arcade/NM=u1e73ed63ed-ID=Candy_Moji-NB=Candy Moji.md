@@ -8,6 +8,7 @@
 </style>
 <script>
 !function(){
+const CM_W=getComputedStyle(document.body).getPropertyValue('--W1');
 const a=document.getElementById('CC_C'),c=a.getContext('2d');
 const EM=['\u{1F353}','\u{1F34A}','\u{1F34B}','\u{1F347}','\u{1F34F}','\u{1F36C}'];
 let W=0,DR=1,E,R,C,cs,bx,by,Gv,T=[],st='',pr=null,sel=null,ds=null,sc=0,mv=0,cas=0,lk=0,PP=[],id=0,lt=performance.now(),best=+localStorage.getItem('CC_B')||0,SPR=[],dv=1;
@@ -127,7 +128,7 @@ function D(){
 c.clearRect(0,0,W,E);
 c.textAlign='center';
 c.textBaseline='middle';
-if(sel){c.fillStyle='rgba(255,255,255,.28)';c.beginPath();c.arc(GX(sel[1]),GY(sel[0]),cs*.46,0,7);c.fill()}
+if(sel){c.fillStyle=`rgba(${CM_W},.28)`;c.beginPath();c.arc(GX(sel[1]),GY(sel[0]),cs*.46,0,7);c.fill()}
 for(const row of T)for(const t of row){
 if(!t)continue;
 c.globalAlpha=t.dy?t.al:1;

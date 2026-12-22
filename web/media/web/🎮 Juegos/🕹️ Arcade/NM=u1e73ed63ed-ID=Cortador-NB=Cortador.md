@@ -8,6 +8,7 @@
 </style>
 <script>
 !function(){
+const CO_W=getComputedStyle(document.body).getPropertyValue('--W1');
 const a=document.getElementById('CF_C'),c=a.getContext('2d'),RD=Math.PI*2;
 const EF=['\u{1F3ED}','\u2622\uFE0F','\u2623\uFE0F','\u{1F6E2}\uFE0F','\u{1F6AC}','\u{1F5D1}\uFE0F','\u{1F32B}\uFE0F','\u26FD','\u{1F525}','\u{1F697}','\u{1F964}','\u{1F50B}'],EC=['\u{1F431}','\u{1F408}','\u{1F63A}','\u{1F638}','\u{1F63B}','\u{1F640}','\u{1F639}','\u{1F63C}'];
 const PK=a=>a[Math.random()*a.length|0];
@@ -89,7 +90,7 @@ const n=performance.now();
 TR=TR.filter(p=>n-p.t<180);
 for(let i=1;i<TR.length;i++){
 const k=1-(n-TR[i].t)/180;
-c.strokeStyle=`rgba(255,255,255,${k})`;
+c.strokeStyle=`rgba(${CO_W},${k})`;
 c.lineWidth=2+k*6;
 c.beginPath();
 c.moveTo(TR[i-1].x,TR[i-1].y);
