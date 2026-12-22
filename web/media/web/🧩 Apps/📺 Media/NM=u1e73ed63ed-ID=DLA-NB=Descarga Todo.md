@@ -99,6 +99,7 @@ G.d=JD;
 async function BJ(q,t){
   const j={q:{...q,o:'d'},t:t||q.u,w:['',0,0,0],s:'on',n:0};
   G.J.set(++G.n,j);G.d();
+  if(AP.os==='ios'&&/^magnet:|^[^?#]+\.torrent([?#]|$)/i.test(q.u)){j.s='er';j.e='Torrent no disponible en iPhone';return G.d()}
   if(/^ed2k/i.test(q.u)){await window.__AP1;if(!window.EM1||!AP.am){j.s='er';j.e='Actualiza la app para bajar de aMule';return G.d()}const r=await window.EM1('d');if(r==='p'){j.s='er';j.e='Falta el permiso de archivos';return G.d()}if(r==='0')q.w=1}
   j.c=await run(j.q,o=>{
     if(o.w){if(o.w[1]||o.w[0]!==j.w[0])j.x=o.w[5]&&!o.w[3]?'Buscando fuentes'+(o.w[1]?' · '+Math.round(o.w[1]*100/o.w[2])+'%':''):'';j.w=o.w;j.l=o.w[4]}
@@ -464,7 +465,7 @@ def AS(q):
             d = {'results': [{'name': x['name'], 'size_bytes': x['size'], 'hash': x['hash'].lower(), 'sources': {'total': x['sources']}, 'media': {'duration_seconds': (x.get('media') or {}).get('length')}} for x in d['results'] if not x.get('spam')], 'progress': {'state': 'running' if d['running'] else 'done'}}
         else:
             d = AQ('GET', f'/search/{i}/results?limit=1000')
-        L = [{**AE(x['name'], x['size_bytes'], x['hash']), 's': x['sources']['total'], 'd': (x.get('media') or {}).get('duration_seconds')} for x in d['results'] if x['sources']['total'] >= 40 and not re.match(r'\[\w+ emule-qt\.org\]', x['name']) and not XO(x['name'])]
+        L = [{**AE(x['name'], x['size_bytes'], x['hash']), 's': x['sources']['total'], 'd': (x.get('media') or {}).get('duration_seconds')} for x in d['results'] if x['sources']['total'] >= (3 if AM.n else 40) and not re.match(r'\[\w+ emule-qt\.org\]', x['name']) and not XO(x['name'])]
         K = [x['u'] for x in o]
         L = sorted(L, key=lambda x: (K.index(x['u']) if x['u'] in K else 99, -x['s']))[:q.get('n') or 5]
         if L != o:
