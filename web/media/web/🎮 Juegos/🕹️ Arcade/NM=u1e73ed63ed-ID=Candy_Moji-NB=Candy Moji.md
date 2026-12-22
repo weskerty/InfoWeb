@@ -1,10 +1,10 @@
 <canvas id="CC_C"></canvas>
 <style>
-#content{padding:0;margin:0;max-width:none;overflow:visible;z-index:auto;transform:none;filter:none;animation:none}
+#content{padding:0;margin:0;max-width:none;overflow:visible;z-index:auto;transform:none;filter:none;animation:none;background:none;box-shadow:none}
 #content::before{display:none}
 #disqus-container,#ad-slot{display:none!important}
 #CC_C{position:fixed;inset:0;width:100%;height:100%;z-index:1;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#compartir-enlace{position:relative;z-index:2;padding-top:24px}
+#compartir-enlace{position:fixed;top:24px;left:16px;z-index:2}
 </style>
 <script>
 !function(){
@@ -150,7 +150,7 @@ c.fillText(`Mov ${mv}`,16,16);
 c.textAlign='center';
 c.fillText(sc,W/2,16);
 c.textAlign='right';
-c.fillText(`Mejor ${best}`,W-16,16);
+c.fillText(`Mejor ${best}`,W-(W<E?16:72),16);
 if(st=='over'){c.textAlign='center';c.textBaseline='middle';c.fillText('Fin',W/2,E*.42);c.fillText(`Puntos ${sc}`,W/2,E*.5);if(lk<=0)c.fillText('Toca para reiniciar',W/2,E*.58)}
 c.shadowBlur=0;
 }

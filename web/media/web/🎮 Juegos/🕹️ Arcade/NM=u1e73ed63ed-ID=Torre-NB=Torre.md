@@ -1,10 +1,10 @@
 <canvas id="TW_C"></canvas>
 <style>
-#content{padding:0;margin:0;max-width:none;overflow:visible;z-index:auto;transform:none;filter:none;animation:none}
+#content{padding:0;margin:0;max-width:none;overflow:visible;z-index:auto;transform:none;filter:none;animation:none;background:none;box-shadow:none}
 #content::before{display:none}
 #disqus-container,#ad-slot{display:none!important}
 #TW_C{position:fixed;inset:0;width:100%;height:100%;z-index:1;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#compartir-enlace{position:relative;z-index:2;padding-top:24px}
+#compartir-enlace{position:fixed;top:24px;left:16px;z-index:2}
 </style>
 <script>
 !function(){
@@ -110,7 +110,7 @@ c.textAlign='center';
 c.fillText(sc,W/2,16);
 if(!sc&&B.length==1)c.fillText('Toca para soltar',W/2,E*.93);
 c.textAlign='right';
-c.fillText(`Mejor ${best}`,W-16,16);
+c.fillText(`Mejor ${best}`,W-(W<E?16:72),16);
 c.shadowBlur=0;
 }
 function LP(t){
