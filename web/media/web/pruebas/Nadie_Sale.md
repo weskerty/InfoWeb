@@ -60,7 +60,7 @@ body.NS_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .NS_TO .NS_PA{display:block;position:absolute;left:22px;bottom:34px;width:138px;height:138px;border-radius:50%;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.3);pointer-events:auto;touch-action:none}
 .NS_PA i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(255,255,255,.4)}
 .NS_JG i{width:12px;height:12px;border-radius:50%;flex:none}
-.NS_NO{top:140px}
+.NS_NO{top:186px}
 .NS_AV{text-shadow:0 0 6px #000,0 1px 3px #000}
 .NS_RE.al{color:#ff6a5a;font-weight:700}
 .NS_BM{top:8px;right:8px}
@@ -103,7 +103,22 @@ body.NS_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .NS_BT .NS_Ta{right:32px;bottom:22px}
 .NS_TO .NS_BA{bottom:auto;top:42px;gap:9px;padding:6px 10px}
 .NS_TO .NS_PI{width:48px}
-.NS_MU :is(.NS_BA,.NS_PU,.NS_PA,.NS_Tl,.NS_Tc,.NS_Ta){display:none!important}
+.NS_CA{backdrop-filter:blur(6px)}
+.NS_GN{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.62) 100%)}
+.NS_ZO{position:absolute;left:50%;bottom:19%;transform:translateX(-50%);font-size:26px;letter-spacing:.35em;text-indent:.35em;text-transform:uppercase;font-weight:300;opacity:0;white-space:nowrap;text-shadow:0 0 12px #000}
+.NS_ZO.on{animation:NS_Z 3.4s ease-out}
+@keyframes NS_Z{0%{opacity:0;letter-spacing:.6em}18%,60%{opacity:.85;letter-spacing:.35em}100%{opacity:0}}
+.NS_BU{position:absolute;top:44px;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:7px;font-size:14px;opacity:.9}
+.NS_BU.on{display:flex}
+.NS_BU i{font-style:normal;font-size:17px;color:#f2c13a;line-height:1}
+.NS_TV{font:700 34px monospace;letter-spacing:.1em;background:#0a1410;color:#7dff9a;border-radius:10px;padding:8px;text-align:center}
+.NS_TG{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.NS_TG button{font-size:20px}
+.NS_BT .NS_Tb{right:192px;bottom:40px}
+.NS_Tb[hidden]{display:none}
+.NS_TO .NS_BU{top:88px}
+.NS_TO .NS_AV{top:36%;font-size:17px}
+.NS_MU :is(.NS_Tb,.NS_BU,.NS_BA,.NS_PU,.NS_PA,.NS_Tl,.NS_Tc,.NS_Ta){display:none!important}
 @media(orientation:portrait){
 .NS_RE{left:8px;transform:none}
 .NS_RA{top:58px;max-width:60vw}
@@ -112,6 +127,10 @@ body.NS_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .NS_NO{top:254px}
 .NS_AV{top:32%}
 .NS_US{top:56%}
+.NS_BU{top:46px;left:14px;transform:none}
+.NS_TO .NS_BU{top:44px}
+.NS_ZO{font-size:20px}
+.NS_BT .NS_Tb{right:112px;bottom:186px}
 }
 </style>
 <div id="NS_J" class="OS1"><div class="NS_K"><b>🔦 Nadie Sale</b><p>Juego gratis de terror en primera persona para jugar online con hasta 8 personas: misiones, monstruos, robots, un asesino infiltrado y chat de voz por cercania. Sin instalar nada, en celular y PC.</p></div></div>
