@@ -201,8 +201,7 @@ async function GD(e){
     if(r.e){DG.close();G.v={h:r.t||'Lista',u:e.u,e:r.e};return LD()}
     if(r.g){DG.close();return BJ({u:e.u,k:'v',sb:0,g:1},r.t)}
     Object.assign(e,{...r,u:e.u,t:r.t||e.t});tx();bt();
-    const s=r.p||r.m;M.replaceChildren(...ps());
-    if(s){const v=el('video',{controls:true,playsInline:true,preload:'metadata',poster:im(e),src:s});v.onerror=()=>{if(VI===t)M.replaceChildren(...ps())};M.replaceChildren(v)}
+    M.replaceChildren(...ps());
   }catch(x){if(VI===t&&!GONE){M.replaceChildren(...ps());$('DT_GI').textContent='⚠️ '+x.message}}
 }
 DG.querySelector('[data-x]').onclick=()=>DG.close();

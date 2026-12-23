@@ -10,13 +10,13 @@
 #MU_T{font-weight:600}
 #MU_A,.MU_Z,.MU1 .MU_X,.MU_N span{color:var(--RD_MF)}
 #MU_A{font-size:.85rem}
-#MU_R{width:100%;margin:6px 0 0;accent-color:var(--ok)}
+#MU_R{width:100%;margin:6px 0 0}
 .MU_Z{display:flex;justify-content:space-between;font-size:.75rem}
-.MU_B{display:flex;gap:6px;justify-content:center;margin:4px 0 0}
+.MU_B{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:4px 0 0}
 .MU_B button{min-width:44px;min-height:40px;padding:0 8px}
-.MU_B button.on{outline:2px solid var(--ok)}
-.MU_T{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap;justify-content:center}
+.MU_T{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap;justify-content:center;align-items:center}
 .MU_T input{flex:1;min-width:0;margin:0}
+#MU_VW{scroll-margin-top:76px}
 .MU1 ul{list-style:none;padding:0;margin:0;text-align:left}
 .MU1 li::before{content:none}
 #MU_L li{display:flex;gap:10px;align-items:center;padding:6px 4px;border-bottom:1px solid rgba(var(--W1),.08);cursor:pointer}
@@ -26,23 +26,39 @@
 .MU_N b,.MU_N span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .MU_N b{font-weight:600;font-size:.9rem}
 .MU_N span{font-size:.78rem}
+.MU_D{flex:none;min-width:36px;min-height:36px;padding:0}
+@media(hover:hover){#MU_L li:not(:hover,:focus-within) .MU_D{opacity:0}}
+@media(hover:none){.MU_D{display:none}}
 .MU1 .MU_X{font-size:.85rem;margin:8px 0}
-#MU_K{width:min(520px,calc(100vw - 24px))}
+.MU1 dialog{width:min(520px,calc(100vw - 24px))}
 #MU_K li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;overflow-wrap:anywhere}
+@media(orientation:landscape) and (min-width:760px){
+.MU1{max-width:1100px}
+.MU_G{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+#MU_P{position:sticky;top:76px;flex-direction:column;align-items:stretch;text-align:center;margin:0}
+#MU_C{width:100%;height:auto;aspect-ratio:1;font-size:6rem}
+}
 </style>
 <h2 class="NB_TT">🎧 Musica</h2>
+<div class="MU_G">
 <div id="MU_P">
 <div id="MU_C">🎧</div>
 <div id="MU_I"><div id="MU_T">Elegi una cancion</div><div id="MU_A"></div>
 <input type="range" id="MU_R" min="0" max="1" step="1" value="0" aria-label="Posicion">
 <div class="MU_Z"><span id="MU_Z1">0:00</span><span id="MU_Z2">0:00</span></div>
-<div class="MU_B"><button id="MU_BB" aria-label="Anterior">⏮️</button><button id="MU_BP" aria-label="Reproducir o pausar">▶️</button><button id="MU_BN" aria-label="Siguiente">⏭️</button><button id="MU_BS" aria-label="Aleatorio">🔀</button></div>
+<div class="MU_B"><button id="MU_BB" aria-label="Anterior">⏮️</button><button id="MU_BP" aria-label="Reproducir o pausar">▶️</button><button id="MU_BN" aria-label="Siguiente">⏭️</button></div>
+<div class="MU_B"><button id="MU_BS" aria-label="Aleatorio" aria-pressed="false">🔀</button><button id="MU_BR" aria-label="Repetir" aria-pressed="false">🔁</button><button id="MU_BT" aria-label="Apagar en" aria-pressed="false">⏲️</button><button id="MU_BD" aria-label="Borrar esta cancion" hidden>🗑️</button></div>
 </div>
 </div>
+<div>
 <div class="MU_T"><input type="search" id="MU_Q" placeholder="Buscar" aria-label="Buscar" autocomplete="off"><button id="MU_O" hidden>📂 Elegir carpeta</button><button id="MU_W" hidden></button></div>
+<div class="MU_T" id="MU_VW"><button data-v="c">🎵 Canciones</button><button data-v="a">🎤 Artistas</button><button data-v="b">💿 Albumes</button><select id="MU_S" aria-label="Ordenar"><option value="r">Recientes</option><option value="t">Titulo</option><option value="a">Artista</option><option value="b">Album</option></select></div>
+<div class="MU_T" id="MU_FL" hidden><button id="MU_FX"></button></div>
 <p class="MU_X" id="MU_E" role="status"></p>
 <p class="MU_X" id="MU_V" hidden>No hay musica todavia. Baja canciones con <a href="#web/🧩 Apps/📺 Media/NM=u1e73ed63ed-ID=DLA-NB=Descarga Todo.html">⬇️ Descarga Todo</a>.</p>
 <ul id="MU_L"></ul>
+</div>
+</div>
 <input type="file" id="MU_F" accept="audio/*,.mp3,.m4a,.opus,.ogg,.flac,.wav" multiple hidden>
 <dialog class="DX1" id="MU_K"><button data-x="1" aria-label="Cerrar">✕</button>
 <h3>📁 Carpetas</h3>
@@ -51,6 +67,10 @@
 <div class="MU_T"><input type="text" id="MU_KI" placeholder="Ruta de otra carpeta" autocomplete="off" aria-label="Ruta de otra carpeta"><button id="MU_KA" aria-label="Agregar">➕</button></div>
 <p class="MU_X" id="MU_KE" role="status"></p>
 </dialog>
+<dialog class="DX1" id="MU_H"><button data-x="1" aria-label="Cerrar">✕</button>
+<h3>⏲️ Apagar en</h3>
+<div class="MU_T" id="MU_HL"></div>
+</dialog>
 </div>
 
 <script>
@@ -58,9 +78,13 @@
 const $=i=>document.getElementById(i),AP=JSON.parse(window.__APP?.cfg()||'{}');
 const el=(t,o,...c)=>{const e=document.createElement(t);for(const k in o)k==='class'?e.className=o[k]:e[k]=o[k];e.append(...c);return e};
 const tm=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-const NA=!!(AP.mu&&AP.rt),PCM=!NA&&!!(AP.pc&&AP.rt),WEB=!NA&&!PCM,MSG=m=>{$('MU_E').textContent=m};
-const G=window.MU1??={a:new Audio(),q:[],i:-1,g:0,u:''},A=G.a;
-let L=G.L||[],V=[],GONE=0,PT=0,NS={},CQ=[],CT=0;
+const NA=!!(AP.mu&&AP.rt),PCM=!NA&&!!(AP.pc&&AP.rt),WEB=!NA&&!PCM,DEL=!WEB&&!!AP.cf,MSG=m=>{$('MU_E').textContent=m};
+const G=window.MU1??={a:new Audio(),q:[],i:-1,g:0,u:'',vw:'c',te:0},A=G.a;
+let L=G.L||[],V=[],GONE=0,PT=0,NS={},CQ=[],CT=0,AZ;
+import('/web/js/lib/Atras.js').then(m=>{AZ=m.CZ1},()=>{});
+const DO=d=>{d.showModal();const q=AZ?.(()=>d.close());d.onclose=()=>q?.()};
+const RPV=()=>+localStorage.MU4||0;
+const CO=new Intl.Collator('es',{sensitivity:'base',numeric:true}),SK={t:x=>x.t,a:x=>x.a+'\n'+x.b+'\n'+x.t,b:x=>x.b+'\n'+x.t};
 const run=async(q,l)=>{await window.__AP1;let r,m='';const c=window.CA1('Musica','mu',q,o=>{if('r' in o)r=o.r;else if(o.e)m=o.e;else l?.(o)});const x=await c.fin;if(r===undefined)throw new Error(m||'codigo '+x);return r};
 const OP=o=>window.OP1('u',JSON.stringify(o)).then(r=>{try{NS=JSON.parse(r)}catch{}MK()}).catch(e=>MSG('⚠️ Error Musica: '+e.message));
 const SB=x=>[x.a,x.d?tm(x.d):''].filter(Boolean).join(' · ');
@@ -71,45 +95,70 @@ const CB=async()=>{
   if(CQ.length&&!GONE)CB();
 };
 const IO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){IO.unobserve(e.target);CQ.push(e.target._x)}clearTimeout(CT);CT=setTimeout(CB,150)});
+const NL=()=>NA&&window.OP1('u',JSON.stringify({l:L.slice(0,3000).map(({p,t,a,b})=>({p,t,a,b}))})).catch(()=>{});
+const RO=(x,f,t,s,d)=>{
+  x._q=el('div',{class:'MU_Q',textContent:'🎵'});
+  const li=el('li',{onclick:f},x._q,el('div',{class:'MU_N'},el('b',{textContent:t}),el('span',{textContent:s})),d||'');
+  li._x=x;
+  if(x.i)CI(x,x.i);else if(x.c&&!WEB)IO.observe(li);
+  return li;
+};
 const RW=()=>{
-  const f=$('MU_Q').value.trim().toLowerCase(),U=$('MU_L'),F=document.createDocumentFragment();
-  V=f?L.filter(x=>(x.t+' '+x.a+' '+x.b).toLowerCase().includes(f)):L;
+  const f=$('MU_Q').value.trim().toLowerCase(),U=$('MU_L'),F=document.createDocumentFragment(),s=localStorage.MU3||'r',fl=G.fl,k=fl?'c':G.vw;
+  V=L.filter(x=>(!fl||x[fl.k]===fl.v)&&(!f||(x.t+' '+x.a+' '+x.b).toLowerCase().includes(f)));
+  if(SK[s])V.sort((a,b)=>CO.compare(SK[s](a),SK[s](b)));
   IO.disconnect();U.replaceChildren();
-  V.slice(0,500).forEach((x,i)=>{
-    x._q=el('div',{class:'MU_Q',textContent:'🎵'});
-    x._li=el('li',{onclick:()=>PL(V,i)},x._q,el('div',{class:'MU_N'},el('b',{textContent:x.t}),el('span',{textContent:SB(x)})));
-    x._li._x=x;
-    if(x.i)CI(x,x.i);else if(x.c&&!WEB)IO.observe(x._li);
-    F.append(x._li);
-  });
+  $('MU_S').value=s;
+  for(const b of $('MU_VW').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===G.vw);
+  $('MU_FL').hidden=!fl;
+  if(fl)$('MU_FX').textContent=(fl.k==='a'?'🎤 ':'💿 ')+(fl.v||(fl.k==='a'?'Sin artista':'Sin album'))+'  ✕';
+  let n;
+  if(k==='c'){
+    n=V.length;
+    V.slice(0,500).forEach((x,i)=>F.append(x._li=RO(x,()=>PL(V,i),x.t,SB(x),DEL&&el('button',{class:'RD_B1 MU_D',textContent:'🗑️',ariaLabel:'Borrar',onclick:e=>{e.stopPropagation();RM(x)}}))));
+  }else{
+    const M=new Map();
+    for(const x of V){const v=x[k]||'';M.has(v)?M.get(v).push(x):M.set(v,[x])}
+    n=M.size;
+    [...M].sort((a,b)=>CO.compare(a[0],b[0])).slice(0,500).forEach(([v,l])=>{
+      const li=RO(l.find(y=>y.i||y.c)||l[0],()=>{G.fl={k,v};RW();$('MU_VW').scrollIntoView({block:'nearest'})},v||(k==='a'?'Sin artista':'Sin album'),l.length+(l.length>1?' canciones':' cancion')+(k==='b'&&l[0].a?' · '+l[0].a:''));
+      li._g=1;F.append(li);
+    });
+  }
   U.append(F);
   $('MU_V').hidden=!!L.length||!G.ld;
-  MSG(L.length?V.length+' canciones'+(V.length>500?' (se ven 500, usa Buscar)':''):'');
+  MSG(L.length?n+(k==='c'?' canciones':k==='a'?' artistas':' albumes')+(n>500?' (se ven 500, usa Buscar)':''):'');
   G.cp=null;MK();
 };
 const UP=x=>{if(!x._li?.isConnected)return;x._li.querySelector('b').textContent=x.t;x._li.querySelector('span').textContent=SB(x);if(x.i)CI(x,x.i)};
-const MX=()=>{const s=NA?NS:G.q[G.i]||{};return NA?s:{p:s.p,t:s.t,a:s.a,r:!A.paused&&!!A.src,c:A.currentTime,d:A.duration}};
+const MX=()=>{const s=G.q[G.i]||{};return NA?NS:{p:s.p,t:s.t,a:s.a,r:!A.paused&&!!A.src,c:A.currentTime,d:A.duration,rp:RPV(),tm:G.te>0?(G.te-Date.now())/1e3:G.te}};
 const BC=async p=>{
-  const x=L.find(y=>y.p===p);
+  const x=L.find(y=>y.p===p),S=u=>{if(G.cp!==p)return;$('MU_C').replaceChildren(el('img',{src:u,alt:''}));if(!NA&&navigator.mediaSession?.metadata)navigator.mediaSession.metadata.artwork=[{src:u}]};
   $('MU_C').replaceChildren(x?.i?el('img',{src:x.i,alt:''}):'🎧');
-  if(!p||WEB||x&&!x.c)return;
-  try{await run({o:'c',p:[p],g:1},o=>{if(o.b&&G.cp===p){const u='data:image/jpeg;base64,'+o.b;$('MU_C').replaceChildren(el('img',{src:u,alt:''}));if(PCM&&'mediaSession' in navigator&&navigator.mediaSession.metadata)navigator.mediaSession.metadata.artwork=[{src:u}]}})}catch{}
+  if(!p||x&&!x.c&&!x.f)return;
+  if(WEB){const g=x?.f&&await TG(x.f);if(g?.c){const u=await TH(g.c,320);if(u)S(u)}return}
+  try{await run({o:'c',p:[p],g:1},o=>{if(o.b)S('data:image/jpeg;base64,'+o.b)})}catch{}
 };
 const MK=()=>{
   if(GONE)return;
-  const s=MX(),R=$('MU_R');
+  const s=MX(),R=$('MU_R'),r=RPV(),t=s.tm||0;
   $('MU_T').textContent=s.t||(s.p?s.p.split(/[\\/]/).pop():'Elegi una cancion');
   $('MU_A').textContent=s.a||'';
   $('MU_BP').textContent=s.r?'⏸️':'▶️';
   R.max=Math.max(1,Math.round(s.d||0));if(!R._d)R.value=Math.round(s.c||0);
   $('MU_Z1').textContent=tm(R._d?R.value:s.c);$('MU_Z2').textContent=tm(s.d);
-  $('MU_BS').classList.toggle('on',localStorage.MU2==='1');
-  if(s.p!==G.cp){G.cp=s.p;for(const l of $('MU_L').children)l.classList.toggle('on',l._x.p===s.p);BC(s.p)}
+  $('MU_BS').setAttribute('aria-pressed',localStorage.MU2==='1');
+  $('MU_BR').textContent=r===2?'🔂':'🔁';$('MU_BR').setAttribute('aria-pressed',r>0);
+  $('MU_BT').textContent=t>0?'⏲️ '+Math.ceil(t/60)+' min':t<0?'⏲️ 🎵':'⏲️';$('MU_BT').setAttribute('aria-pressed',t!==0);
+  $('MU_BR').hidden=$('MU_BT').hidden=NA&&!('rp' in NS);
+  $('MU_BD').hidden=!DEL||!s.p;
+  if(s.p!==G.cp){G.cp=s.p;for(const l of $('MU_L').children)l.classList.toggle('on',!l._g&&l._x.p===s.p);BC(s.p)}
 };
+const NXI=()=>RPV()===1&&G.i+1>=G.q.length?0:G.i+1;
 const MS=x=>{
   if(!('mediaSession' in navigator))return;
   navigator.mediaSession.metadata=new MediaMetadata({title:x.t,artist:x.a||'',album:x.b||'',artwork:x.i?[{src:x.i}]:[]});
-  for(const[a,f]of[['play',()=>A.play()],['pause',()=>A.pause()],['previoustrack',PV],['nexttrack',()=>PI(G.i+1)],['seekto',e=>{A.currentTime=e.seekTime}]])try{navigator.mediaSession.setActionHandler(a,f)}catch{}
+  for(const[a,f]of[['play',()=>A.play()],['pause',()=>A.pause()],['previoustrack',PV],['nexttrack',()=>PI(NXI())],['seekto',e=>{A.currentTime=e.seekTime}]])try{navigator.mediaSession.setActionHandler(a,f)}catch{}
 };
 const PI=async(k,n=0)=>{
   const x=G.q[k];
@@ -128,12 +177,29 @@ const PI=async(k,n=0)=>{
 const PV=()=>{if(A.currentTime>3||G.i<1)A.currentTime=0;else PI(G.i-1)};
 const PL=(q,i)=>{
   const s=localStorage.MU2==='1';
-  if(NA)return OP({q:q.map(({p,t,a,b})=>({p,t,a,b})),i,s:s?1:0});
+  if(NA)return OP({q:q.map(({p,t,a,b})=>({p,t,a,b})),i,s:s?1:0,rp:RPV()});
   const o=q.slice();let k=i;
   if(s){const f=o.splice(i,1);for(let j=o.length-1;j>0;j--){const r=Math.random()*(j+1)|0;[o[j],o[r]]=[o[r],o[j]]}o.unshift(...f);k=0}
   G.q=o;PI(k);
 };
-A.onended=()=>PI(G.i+1);
+const TZ=s=>{
+  if(NA)return OP({tm:s});
+  clearTimeout(G.th);G.te=s>0?Date.now()+s*1e3:s;
+  if(s>0)G.th=setTimeout(()=>{G.te=0;A.pause();MK()},s*1e3);
+  MK();
+};
+const RM=async x=>{
+  if(!x?.p)return;
+  try{await run({o:'x',p:x.p})}catch(e){if(e.message!=='cancelado')MSG('⚠️ Error Musica: '+e.message);return}
+  L=G.L=L.filter(y=>y.p!==x.p);
+  if(NA){NL();if(NS.p===x.p)OP(NS.r?{c:'n'}:{c:'x'})}
+  else{
+    const k=G.q.findIndex(y=>y.p===x.p);
+    if(k>-1){G.q.splice(k,1);if(k<G.i)G.i--;else if(k===G.i){if(A.paused){A.removeAttribute('src');A.load();URL.revokeObjectURL(G.u);G.u='';G.i=-1}else PI(k)}}
+  }
+  RW();
+};
+A.onended=()=>{if(G.te<0){G.te=0;return MK()}if(RPV()===2){A.currentTime=0;A.play()}else PI(NXI())};
 A.ontimeupdate=A.onplay=A.onpause=A.ondurationchange=MK;
 const NP=async()=>{
   if(GONE)return;
@@ -145,8 +211,7 @@ const LA=async()=>{
   if(NA&&AP.os!=='ios'&&!G.pm){G.pm=1;await window.__AP1;await window.OP1('u','{"pm":1}').catch(()=>{})}
   try{
     L=await run({o:'l'},o=>{if(o.p)MSG('Leyendo '+o.p[0]+' de '+o.p[1])});
-    G.L=L;G.ld=1;RW();
-    if(NA)window.OP1('u',JSON.stringify({l:L.slice(0,3000).map(({p,t,a,b})=>({p,t,a,b}))})).catch(()=>{});
+    G.L=L;G.ld=1;RW();NL();
   }catch(e){MSG('⚠️ Error Musica: '+e.message)}
 };
 
@@ -219,7 +284,7 @@ const OGG=async f=>{
   return o;
 };
 const TG=async f=>{try{const h=TL.decode(await RD(f,0,12));return h.startsWith('ID3')?await ID3(f):h.startsWith('fLaC')?await FLC(f):h.startsWith('OggS')?await OGG(f):h.slice(4,8)==='ftyp'?await MP4(f):{}}catch{return{}}};
-const TH=async b=>{try{const i=await createImageBitmap(b),k=160/Math.min(i.width,i.height),c=document.createElement('canvas');c.width=c.height=160;c.getContext('2d').drawImage(i,(160-i.width*k)/2,(160-i.height*k)/2,i.width*k,i.height*k);i.close();return c.toDataURL('image/jpeg',.8)}catch{return''}};
+const TH=async(b,z=160)=>{try{const i=await createImageBitmap(b),k=z/Math.min(i.width,i.height),c=document.createElement('canvas');c.width=c.height=z;c.getContext('2d').drawImage(i,(z-i.width*k)/2,(z-i.height*k)/2,i.width*k,i.height*k);i.close();return c.toDataURL('image/jpeg',.8)}catch{return''}};
 const WX=/\.(mp3|m4a|opus|ogg|oga|flac|wav|aac)$/i;
 const WD=async(h,o=[])=>{for await(const e of h.values()){if(e.kind==='file'){if(WX.test(e.name))o.push(await e.getFile())}else if(!e.name.startsWith('.'))await WD(e,o)}return o};
 const WL=async fs=>{
@@ -244,9 +309,17 @@ const KC=async(o={})=>{
 };
 
 $('MU_BP').onclick=()=>NA?(NS.n?OP({c:'t'}):PL(V,0)):!A.src?V.length&&PL(V,0):A.paused?A.play():A.pause();
-$('MU_BN').onclick=()=>NA?OP({c:'n'}):PI(G.i+1);
+$('MU_BN').onclick=()=>NA?OP({c:'n'}):PI(NXI());
 $('MU_BB').onclick=()=>NA?OP({c:'b'}):PV();
 $('MU_BS').onclick=()=>{localStorage.MU2=localStorage.MU2==='1'?'0':'1';MK()};
+$('MU_BR').onclick=()=>{const r=(RPV()+1)%3;localStorage.MU4=r;if(NA)OP({rp:r});MK()};
+$('MU_BT').onclick=()=>DO($('MU_H'));
+$('MU_BD').onclick=()=>RM({p:MX().p});
+$('MU_HL').append(...[[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'1 hora'],[90,'1 h 30 min'],[-1,'Al terminar la cancion'],[0,'Sin temporizador']].map(([m,t])=>el('button',{textContent:t,onclick:()=>{TZ(m>0?m*60:m);$('MU_H').close()}})));
+for(const d of[$('MU_K'),$('MU_H')])d.querySelector('[data-x]').onclick=()=>d.close();
+$('MU_VW').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v){G.vw=v;G.fl=null;RW()}};
+$('MU_S').onchange=()=>{localStorage.MU3=$('MU_S').value;RW()};
+$('MU_FX').onclick=()=>{G.fl=null;RW()};
 $('MU_R').oninput=()=>{$('MU_R')._d=1;MK()};
 $('MU_R').onchange=()=>{const v=+$('MU_R').value;$('MU_R')._d=0;NA?OP({k:v}):A.currentTime=v};
 {let t=0;$('MU_Q').oninput=()=>{clearTimeout(t);t=setTimeout(RW,150)}}
@@ -269,12 +342,11 @@ if(WEB){
 }else{
   if(G.L)RW();
   LA();
-  if(NA)window.__AP1.then(NP);
+  if(NA)window.__AP1.then(()=>OP({rp:RPV()})).then(NP);
   if(AP.os!=='ios'){
     const D=$('MU_K');
-    D.querySelector('[data-x]').onclick=()=>D.close();
     $('MU_KA').onclick=()=>{const d=$('MU_KI').value.trim();if(d)KC({a:'+',d})};
-    $('content').prepend(el('button',{class:'_nb r',textContent:'⚙️',ariaLabel:'Carpetas',onclick:()=>{D.showModal();KC()}}));
+    $('content').prepend(el('button',{class:'_nb r',textContent:'⚙️',ariaLabel:'Carpetas',onclick:()=>{DO(D);KC()}}));
   }
 }
 MK();
@@ -395,11 +467,14 @@ def LS(q):
     return L
 
 
+def CP(p, st, z):
+    return f"{MD}/c/{hashlib.sha1(f'{p}|{st.st_size}|{st.st_mtime}|{z}'.encode()).hexdigest()[:24]}.jpg"
+
+
 def CV(p, z):
     if not OK(p):
         return ''
-    st = os.stat(p)
-    f = f"{MD}/c/{hashlib.sha1(f'{p}|{st.st_size}|{st.st_mtime}|{z}'.encode()).hexdigest()[:24]}.jpg"
+    f = CP(p, os.stat(p), z)
     if not os.path.exists(f):
         t = f[:-4] + '.t.jpg'
         try:
@@ -424,6 +499,21 @@ def BY(p):
                 break
             TX(c=base64.b64encode(c).decode())
     return {'m': MT.get(os.path.splitext(p)[1].lower(), 'audio/mpeg')}
+
+
+def RM(p):
+    if not OK(p):
+        raise Exception('archivo')
+    if not CF(f'Borrar esta cancion?\n\n{os.path.basename(p)}'):
+        raise Exception('cancelado')
+    st = os.stat(p)
+    os.remove(p)
+    for z in (112, 320):
+        try:
+            os.remove(CP(p, st, z))
+        except OSError:
+            pass
+    return 1
 
 
 def SG():
@@ -461,6 +551,8 @@ def main():
             r = 1
         elif o == 'b':
             r = BY(q.get('p') or '')
+        elif o == 'x':
+            r = RM(q.get('p') or '')
         elif o == 'k':
             r = KD(q)
         else:
