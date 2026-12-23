@@ -127,7 +127,7 @@ const RW=()=>{
   }
   U.append(F);
   $('MU_V').hidden=!!L.length||!G.ld;
-  MSG(L.length?n+(k==='c'?' canciones':k==='a'?' artistas':' albumes')+(n>500?' (se ven 500, usa Buscar)':''):'');
+  MSG(L.length?n+(k==='c'?' cancion':k==='a'?' artista':' album')+(n===1?'':k==='a'?'s':'es')+(n>500?' (se ven 500, usa Buscar)':''):'');
   G.cp=null;MK();
 };
 const UP=x=>{if(!x._li?.isConnected)return;x._li.querySelector('b').textContent=x.t;x._li.querySelector('span').textContent=SB(x);if(x.i)CI(x,x.i)};
@@ -507,7 +507,10 @@ def RM(p):
     if not CF(f'Borrar esta cancion?\n\n{os.path.basename(p)}'):
         raise Exception('cancelado')
     st = os.stat(p)
-    os.remove(p)
+    try:
+        os.remove(p)
+    except OSError:
+        raise Exception('no se pudo borrar, borrala desde Archivos')
     for z in (112, 320):
         try:
             os.remove(CP(p, st, z))
