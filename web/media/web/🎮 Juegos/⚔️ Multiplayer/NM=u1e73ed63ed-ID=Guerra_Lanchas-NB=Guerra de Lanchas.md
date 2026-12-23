@@ -92,11 +92,18 @@ body.LN_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .LN_TO .LN_PI{width:64px}
 .LN_TO .LN_BR.c{--c1:linear-gradient(90deg,#f2b13a,#e0452f) 0 0/64px 100%}
 .LN_TO .LN_BA{gap:10px;padding:7px 12px}
+.LN_TO .LN_BA{top:42px}
+.LN_TO .LN_CL{top:76px}
+.LN_TO .LN_NO{top:calc(26px + var(--n,4)*20px)}
 @media(orientation:portrait){
-.LN_JU .LN_RE{top:186px;max-width:88vw}
-.LN_CL{top:12px}
-.LN_JU .LN_BA{top:222px;bottom:auto}
-.LN_NO{top:266px}
+.LN_JU .LN_RE{max-width:94vw}
+.LN_JU :is(.LN_RA,.LN_MI){top:42px}
+.LN_RA{max-width:33vw}
+.LN_JU .LN_BA{top:42px;bottom:auto;left:calc(50% + 2px);flex-direction:column;gap:5px;padding:7px 8px}
+.LN_JU .LN_PI{width:52px}
+.LN_JU .LN_CL{top:134px;left:auto;right:134px;transform:none;max-width:30vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.LN_JU :is(.LN_BM,.LN_BC,.LN_BV,.LN_BJ){top:166px}
+.LN_JU .LN_NO{top:calc(60px + var(--n,4)*20px);max-width:44vw}
 .LN_AV{top:36%}
 }
 @media(max-height:430px){.LN_NO{top:170px}.LN_MI{width:96px;height:96px}:is(.LN_BM,.LN_BC,.LN_BV,.LN_BJ){top:108px}}
