@@ -70,6 +70,8 @@ body.NS_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .NS_BR.v{--c1:#d8443a}
 .NS_BR.f{--c1:#4aa3e0}
 .NS_BR.c{--c1:#f2c13a}
+.NS_OC{display:none;white-space:nowrap;color:var(--RD_F)}
+.NS_OC.on{display:inline}
 .NS_PU{width:6px;height:6px;margin:-3px;border:0;background:#fff;opacity:.45}
 .NS_PU.on{width:14px;height:14px;margin:-7px;border:2px solid #fff;background:none;opacity:.95}
 .NS_US{position:absolute;left:50%;top:58%;transform:translateX(-50%);display:none;padding:6px 14px;border-radius:var(--r-md);background:rgba(0,0,0,.55);font-size:15px;white-space:nowrap;max-width:92vw;overflow:hidden}
