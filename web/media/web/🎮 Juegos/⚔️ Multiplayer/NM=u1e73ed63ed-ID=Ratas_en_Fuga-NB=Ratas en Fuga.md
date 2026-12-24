@@ -96,6 +96,11 @@ body.RF_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .RF_HB small{display:block;font-size:12px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
 .RF_HB.on{border-color:#f2b13a;background:rgba(242,177,58,.3)}
 .RF_HB.ce{opacity:.4}
+.RF_HB.ac{box-shadow:0 0 0 3px #4be08a;opacity:1}
+.RF_TB{display:flex;gap:6px}
+.RF_TB>*{flex:1;min-width:0;padding-inline:6px}
+.RF_LV{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:46vh;overflow:auto;touch-action:pan-y}
+.RF_LV button{font-size:13px;padding:6px 8px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .RF_HI{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);white-space:nowrap;text-shadow:0 0 4px #000,0 1px 3px #000}
 .RF_BL{position:absolute;right:8px;top:62px;display:flex;flex-direction:column;gap:6px}
 .RF_BL .RF_B{position:static}
@@ -109,7 +114,7 @@ body.RF_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .RF_TO .RF_NO{top:130px}
 @media(max-width:560px),(max-height:520px){.RF_HB{width:42px;height:48px;font-size:19px}.RF_HI{bottom:60px}.RF_TO.RF_R1 .RF_BA{left:8px;right:auto;bottom:auto;top:78px;transform:none;flex-wrap:wrap;width:182px}.RF_TO.RF_R1 .RF_BL button:not(:last-child){display:none}.RF_TO.RF_R1 .RF_HI{display:none}.RF_TO.RF_R1 :is(.RF_RA){top:184px}}
 </style>
-<div id="RF_J" class="OS1"><div class="RF_K"><b>🐀 Ratas en Fuga</b><p>Juego gratis de ratas que se escapan: guialas cavando, tendiendo puentes y frenando, solo o de a dos, o se vos la rata en 3D con hasta 8 personas y chat de voz. Sin instalar nada, en celular y PC.</p></div></div>
+<div id="RF_J" class="OS1"><div class="RF_K"><b>🐀 Ratas en Fuga</b><p>Juego online y gratis de ratas que se escapan. Guialas cavando, tendiendo puentes y frenando, solo o de a dos, o se vos la rata en 3D con hasta 8 personas y chat de voz. Mas de 200 niveles, sin instalar nada, en celular y PC.</p><p style="font-size:12px;opacity:.7">Niveles y musica: Lix, de Simon Naarmann y sus autores (CC0), adaptados</p></div></div>
 
 <script>
 !function(){
