@@ -25,6 +25,26 @@
 #cw-chat{display:none;flex-direction:column;overflow:hidden}
 #cw-chat.on{display:flex}
 #cw-lobby.hid{display:none}
+#cw-e0{display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px;text-align:center;color:rgba(var(--W1),.55);font-size:.85rem}
+#cw-e0 b{font-size:2.6rem;font-weight:400}
+body:has(#chatw.W2) .content{max-width:max(800px,min(1440px,calc(100vw - 48px)))}
+body:has(#chatw.W2) .markdown-content{max-width:none}
+#chatw.W2{display:grid;grid-template-columns:clamp(240px,30%,320px) minmax(0,1fr);gap:0}
+#chatw.W2>*{min-height:0}
+#chatw.W2 #cw-lobby{display:block;overflow-y:auto;overscroll-behavior:contain;border-right:1px solid rgba(var(--W1),.1)}
+#chatw.W2 #cw-chat{position:relative}
+#chatw.W2 #cw-chat:not(.on)+#cw-e0{display:flex}
+.cw-room.act{background:var(--RD_BS);border-color:var(--RD_BSB)}
+#chatw.W3 #cw-chat{padding-right:280px}
+#chatw.W3 :is(#cw-sp,#cw-participants){position:absolute;top:0;right:0;bottom:0;width:280px;border-left:1px solid rgba(var(--W1),.1)}
+#chatw.W3 #cw-sp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start}
+#chatw.W3 #cw-participants.on~#cw-sp,#chatw.W3 #cw-be{display:none}
+#chatw.W3 #cw-sp :is(.cw-sp-item,.cw-sp-add){width:auto;height:auto;aspect-ratio:1}
+#chatw.W3 :is(#cw-sp,#cw-participants)::before,#cw-sp:not(:has(.cw-sp-item:not([hidden])))::after{grid-column:1/-1;flex-basis:100%;font-size:.72rem;color:rgba(var(--W1),.55)}
+#chatw.W3 :is(#cw-sp,#cw-participants)::before{letter-spacing:.05em;text-transform:uppercase}
+#chatw.W3 #cw-sp::before{content:'Stickers'}
+#chatw.W3 #cw-participants::before{content:'En el chat'}
+#cw-sp:not(:has(.cw-sp-item:not([hidden])))::after{content:'Toca + para sumar una imagen como sticker'}
 #cw-ch-h{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid rgba(var(--W1),.1)}
 #cw-ch-tx{flex:1;min-width:0}
 #cw-ch-nm{font-size:.92rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -116,6 +136,9 @@ dialog.cw-dlg h3{margin:0 0 4px;font-size:1rem;border:none!important;overflow:hi
 
 @media(max-width:700px),(pointer:coarse){
 #cw-chat.on{position:fixed;inset:0;z-index:5;background:var(--RD_PP,rgb(10,16,13))}
+#chatw.W2:has(#cw-chat.on){position:fixed;inset:0;z-index:5;background:var(--RD_PP,rgb(10,16,13));padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+#chatw.W2:has(#cw-chat.on) #cw-lb-h{padding-top:calc(14px + env(safe-area-inset-top,0px))}
+#chatw.W2:has(#cw-chat.on) #cw-lobby{padding-bottom:env(safe-area-inset-bottom,0px)}
 #cw-ib{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
 #cw-ch-h{padding-top:calc(10px + env(safe-area-inset-top,0px))}
 body:has(#cw-chat.on){overflow:hidden}
@@ -206,6 +229,7 @@ body:has(#cw-chat.on) :is(.NB1,.NB_HD,.cb-bl){display:none}
       </div>
     </div>
   </div>
+  <div id="cw-e0"><b>💬</b>Elegi un chat de la lista o crea uno con +</div>
 </div>
 
 <div id="cw-toast"></div>
@@ -481,7 +505,7 @@ function DE1(c,i,p){
   if(m&&m.p===p&&!m.h){m.h=1;RR1(c,m);LBL();}
 }
 let LT=0,LU=0;
-function LBL(){if(!LT)LT=setTimeout(()=>{LT=0;if(!CU&&!FI)LB1();},150);}
+function LBL(){if(!LT)LT=setTimeout(()=>{LT=0;if((!CU||WD>1)&&!FI)LB1();},150);}
 function SVL(){if(!LU)LU=setTimeout(()=>{LU=0;SV1();},500);}
 
 async function RK1(c){
@@ -1320,19 +1344,20 @@ const MB1=()=>{$('cw-sn').textContent=MR||$('cw-mi').value.trim()||!self.MediaRe
 $('cw-rx').onclick=()=>GR2(0);
 MB1();
 
-let VW='msgs',VQ=null;
+let VW='msgs',VQ=null,WD=0;
 function setView(v){
   VW=v;
   if(v!=='msgs')VQ=VQ||CZ1(()=>setView('msgs'));
   else if(VQ){VQ();VQ=null;}
   $('cw-participants').classList.toggle('on',v==='participants');
   $('cw-sp').classList.toggle('on',v==='stickers');
-  $('cw-msgs').classList.toggle('hid',v!=='msgs');
+  VH();
   if(v==='participants')RP1();
   if(v==='stickers')SK_R();
   MW1(v==='muro');
   if(v==='msgs'){const g=$('cw-msgs');g.scrollTop=g.scrollHeight;}
 }
+function VH(){$('cw-msgs').classList.toggle('hid',WD>2?VW==='muro':VW!=='msgs');}
 let MW=null;
 function MW1(a){
   const e=$('cw-mu'),c=CU;
@@ -1361,7 +1386,7 @@ async function EN1(c){
   if(FI||CU===c)return;
   if(CU)LE1();
   CU=c;CQ=CZ1(LE1);
-  UB1('ac');$('cw-si').value='';
+  if(WD<2)UB1('ac');$('cw-si').value='';
   $('cw-ch-nm').textContent=c.n;
   $('cw-ch-inv').style.display=/[pbm]/.test(c.k)?'none':'';$('cw-bp').style.display=PV1(c)?'none':'';$('cw-mb').style.display=c.k==='z'?'':'none';
   $('cw-bi').style.display=c.k==='s'&&self.LanguageModel?'':'none';
@@ -1375,6 +1400,7 @@ async function EN1(c){
   if(c.m.length)c.v=Math.max(c.v,c.m[c.m.length-1].t);
   RD1(c);
   SV1();UI1();IA_UI1();SH1();
+  if(WD>1)LB1();if(WD>2)SK_R();
   if(c.k==='b')NZ2();
   if(c.k==='z')await ZO1(c);
   else setTimeout(()=>{if(CU===c&&(c.k==='b'||!c.m.length))c.y=SY1(c.k==='b'?'🌎 Te lee cualquiera que pase cerca y, por internet, la gente a ~1 km: tu zona queda a la vista. Los mensajes duran 7 dias y no se pueden borrar':c.k==='m'?'Si ahora no esta cerca, otros se lo llevan cerrado, hasta 7 dias':c.k==='p'?(c.f==='b'?'Solo le llega si tiene bitchat abierto en la misma zona':'Le llega aunque no este conectado'):c.w?'Sin mensajes todavia. Si esperabas una conversacion, revisa la contrasena':'Sin mensajes todavia. Se guardan 30 dias para los que entren despues');},3000);
@@ -1394,7 +1420,7 @@ function LE1(){
   $('cw-msgs').replaceChildren();QX1();
   $('cw-ia').classList.remove('on');$('cw-iv').classList.remove('on');
   $('cw-chat').classList.remove('on');$('cw-lobby').classList.remove('hid');
-  SV1();LB1();
+  SV1();LB1();if(VW1)VP();
 }
 $('cw-bk').onclick=LE1;
 const HB=e=>{
@@ -1412,8 +1438,8 @@ async function IV1(){
 }
 $('cw-ch-inv').onclick=()=>{const p=$('cw-iv');if(p.classList.contains('on'))p.classList.remove('on');else IV1();};
 
-function RW1(i,n,s,f,x){
-  const d=mk('div','cw-room'),t=mk('div','cw-room-tx');
+function RW1(i,n,s,f,x,a){
+  const d=mk('div','cw-room'+(a?' act':'')),t=mk('div','cw-room-tx');
   t.append(mk('div','cw-room-nm',n),mk('div','cw-room-sb',s));
   d.append(mk('div','cw-room-ic',i),t,...(x||[]));d.onclick=f;
   return d;
@@ -1432,7 +1458,7 @@ function LB1(){
       SV1();LB1();
     };
     x.push(r);
-    return RW1(c.k==='z'?'🌎':MK(c)?'📶':c.k==='p'?'🧑':c.w?'🔒':'🔗',c.n,m?(m.me?'Vos: ':PV1(c)?'':m.n+': ')+PM(m):c.k==='z'?'Sala publica #'+c.i:c.k==='b'?'Gente cerca, por Bluetooth':c.k==='m'?'Privado por Bluetooth':c.k==='p'?'Mensaje privado':'Sala privada',()=>NK1(()=>EN1(c)),x);
+    return RW1(c.k==='z'?'🌎':MK(c)?'📶':c.k==='p'?'🧑':c.w?'🔒':'🔗',c.n,m?(m.me?'Vos: ':PV1(c)?'':m.n+': ')+PM(m):c.k==='z'?'Sala publica #'+c.i:c.k==='b'?'Gente cerca, por Bluetooth':c.k==='m'?'Privado por Bluetooth':c.k==='p'?'Mensaje privado':'Sala privada',()=>NK1(()=>EN1(c)),x,c===CU);
   }));
   if(!A.length)l.append(mk('div','cw-empty',f?'Sin resultados':'Sin chats todavia. Toca + para crear una sala privada o entra a una publica.'));
   LZ1();
@@ -1445,7 +1471,7 @@ function ZX1(g){
   EN1(c);
 }
 function LZ1(){
-  const l=$('cw-zl'),f=$('cw-si').value.trim().toLowerCase().replace(/^#/,''),R=[],A=(g,n,s)=>R.push(RW1('🌎',n,s,()=>NK1(()=>ZX1(g))));
+  const l=$('cw-zl'),f=$('cw-si').value.trim().toLowerCase().replace(/^#/,''),R=[],A=(g,n,s)=>R.push(RW1('🌎',n,s,()=>NK1(()=>ZX1(g)),0,CU&&CU.k==='z'&&CU.i===g));
   $('cw-zp').setAttribute('aria-pressed',LV==='p');$('cw-zm').setAttribute('aria-pressed',LV==='m');$('cw-za').setAttribute('aria-pressed',LV==='a');
   if(f.length>1&&ZR.test(f))A(f,ZN1(f),'Entrar a la zona #'+f);
   if(LV==='p')Object.keys(ZP).forEach(g=>A(g,ZP[g],'#'+g));
@@ -1468,12 +1494,12 @@ $('cw-zm').onclick=()=>{
 $('cw-za').onclick=async()=>{
   LV='a';AZ.clear();LZ1();
   const[[a,b]]=await Promise.all([ZC1(),PL1()]),R=[...new Set(['6e','69','d2','9g','dr','9q','u0','gc','ez','sz','tt','xn','w4','ke'].flatMap(g=>ZN2(a.length?a:b,g,1)).concat(PV))];
-  if(LV!=='a'||CU||FI)return;
+  if(LV!=='a'||CU&&WD<2||FI)return;
   SB1('ac',R,()=>[{kinds:[20000],since:NW()-3600,limit:300},{kinds:[20001],since:NW()-300,limit:500}],v=>{
     const g=TG(v,'g');if(!g||!ZR.test(g))return;
     let z=AZ.get(g);if(!z)AZ.set(g,z={p:new Set(),m:new Set()});
     z.p.add(v.pubkey);if(v.kind===20000)z.m.add(v.id);
-    if(!AT)AT=setTimeout(()=>{AT=0;if(LV==='a'&&!CU&&!FI)LZ1();},1000);
+    if(!AT)AT=setTimeout(()=>{AT=0;if(LV==='a'&&(!CU||WD>1)&&!FI)LZ1();},1000);
   });
 };
 $('cw-si').oninput=LB1;
@@ -1720,15 +1746,21 @@ $('cw-share-discard').onclick=SH2;
 const SHE=e=>{e.preventDefault();SH0();};
 
 const VW1=self.visualViewport,MQ1=matchMedia('(max-width:700px),(pointer:coarse)'),VP=()=>{
-  const e=$('cw-chat'),s=e.style,f=CU&&MQ1.matches;
-  s.height=f?VW1.height+'px':CU?Math.max(320,innerHeight-e.getBoundingClientRect().top-scrollY-24)+'px':'';s.top=f?VW1.offsetTop+'px':'';
+  const w=innerWidth>=1200?3:innerWidth>700?2:1,r=$('chatw').classList;
+  if(w!==WD){
+    WD=w;r.toggle('W2',w>1);r.toggle('W3',w>2);
+    if(CU){if(w<2)UB1('ac');if(w>2&&VW==='stickers')setView('msgs');else VH();if(w>2)SK_R();LB1();}
+  }
+  const e=$(w>1?'chatw':'cw-chat'),s=e.style,o=$(w>1?'cw-chat':'chatw').style,f=CU&&MQ1.matches;
+  o.height=o.top='';
+  s.height=f?VW1.height+'px':CU||w>1?Math.max(320,innerHeight-e.getBoundingClientRect().top-scrollY-24)+'px':'';s.top=f?VW1.offsetTop+'px':'';
   if(CU&&VW==='msgs'){const g=$('cw-msgs');if(g.scrollHeight-g.scrollTop-g.clientHeight<400)g.scrollTop=g.scrollHeight;}
 },TP1=i=>{
   if(!CU||MQ1.matches)return;
   if(i)scrollTo(0,0);
   requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,0)));
 };
-if(VW1){VW1.addEventListener('resize',VP);VW1.addEventListener('scroll',VP);}
+if(VW1){VW1.addEventListener('resize',VP);VW1.addEventListener('scroll',VP);VP();}
 const VI=()=>{if(MO)MO.v(!document.hidden);if(!document.hidden){RV1();NZ2();if(CU){if(CU.m.length)CU.v=Math.max(CU.v,CU.m[CU.m.length-1].t);RD1(CU);PS1(CU);}}};
 document.addEventListener('visibilitychange',VI);
 window.addEventListener('online',RV1);
