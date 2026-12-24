@@ -74,7 +74,7 @@ const LX=/(?:https?:\/\/|magnet:\?)[^\s<>"]+|ed2k:\/\/\|file\|[^|\n]+\|\d+\|[0-9
 const XS={es:'En espera',am:'Conectando con aMule',wf:'Esperando Wi-Fi',bt:'Buscando fuentes',yt:'Preparando, solo la primera vez',aria2c:'Probando de otra forma',ExtractAudio:'Convirtiendo a mp3',Merger:'Uniendo video y audio'};
 const DR=/\.(mp4|mkv|webm|mov|avi|ts|m4v|mp3|m4a|aac|ogg|opus|wav|flac|m3u8|mpd|zip|rar|7z|apk|xapk|pdf|epub|docx?|xlsx?|pptx?|iso|exe|jpe?g|png|gif|webp)$/i;
 let GONE=0,SB=[],TK=0,VI=null;
-const AMO=()=>JSON.parse(window.__APP?.cfg()||'{}').am===3;
+const AMO=()=>window.AM3??JSON.parse(window.__APP?.cfg()||'{}').am===3;
 const el=(t,o,...c)=>{const e=document.createElement(t);for(const k in o)k==='class'?e.className=o[k]:e[k]=o[k];e.append(...c);return e};
 const tm=s=>{s=Math.round(s||0);const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
 const mb=b=>(b/1e6).toFixed(b<1e7?1:0)+' MB';
@@ -232,8 +232,8 @@ const KC=async(o={})=>{
   const nf=x=>Intl.NumberFormat('es').format(x||0),EB=(t,f)=>el('button',{type:'button',textContent:t,onclick:f});
   const EA=async o=>(await run({o:'e',...o})).r;
   const EO=new Set(),EK={},I=el('input',{type:'text',placeholder:'ed2k://|server|... o IP:puerto',autocomplete:'off',ariaLabel:'Servidor nuevo'});
-  const EZ=async v=>{EE('...');try{await window.EM1(v);await EP.ontoggle();EE(v==='x'?'':'✅ aMule prendido')}catch(e){EE('⚠️ '+e.message)}};
-  const EW=AP.ao?[el('p',{class:'DT_N',textContent:'Si tenes la app en varios equipos de la misma red, deja aMule prendido en uno solo: si no, chocan y quedan con firewall.'}),el('div',{class:'DT_T'},EB('⏻ Apagar aMule en este equipo',()=>confirm('Apagar aMule en este equipo? Deja de buscar, bajar y compartir por aMule hasta que lo prendas de nuevo aca.')&&EZ('x')))]:[];
+  const EZ=async v=>{EE('...');try{await window.EM1(v);window.AM3=v==='x';await EP.ontoggle();EE(v==='x'?'':'✅ aMule prendido')}catch(e){EE('⚠️ '+e.message)}};
+  const EW=AP.ao?[el('p',{class:'DT_N',textContent:'Si tenes la app en varios equipos de la misma red, deja aMule prendido en uno solo: si no, chocan y quedan con firewall.'}),el('div',{class:'DT_T'},EB('🔌 Apagar aMule en este equipo',()=>confirm('Apagar aMule en este equipo? Deja de buscar, bajar y compartir por aMule hasta que lo prendas de nuevo aca.')&&EZ('x')))]:[];
   const SC=(k,t,...c)=>{const d=el('details',{open:EO.has(k)},el('summary',{textContent:t}),...c);d.ontoggle=()=>EO[d.open?'add':'delete'](k);return d};
   const LS=(k,a,f)=>{const u=el('ul',{class:'DT_EL'},...a.map(f));u.dataset.k=k;return u};
   const ER=r=>{
@@ -276,9 +276,8 @@ const KC=async(o={})=>{
   EP.ontoggle=async()=>{
     ST();
     if(!EP.open)return;
-    const a=JSON.parse(window.__APP.cfg()).am;
-    if(a===3)return EI.replaceChildren(el('p',{textContent:'🔴 aMule apagado en este equipo: no busca, no baja ni comparte.'}),el('div',{class:'DT_T'},EB('⏻ Prender aMule',()=>EZ('y'))));
-    if(a===1){EI.replaceChildren(...EW);return EE('eMule se prende la primera vez que buscas o bajas algo.')}
+    if(AMO())return EI.replaceChildren(el('p',{textContent:'🔴 aMule apagado en este equipo: no busca, no baja ni comparte.'}),el('div',{class:'DT_T'},EB('🔌 Prender aMule',()=>EZ('y'))));
+    if(window.AM3==null&&JSON.parse(window.__APP.cfg()).am===1){EI.replaceChildren(...EW);return EE('eMule se prende la primera vez que buscas o bajas algo.')}
     EE('');EI.replaceChildren(el('p',{class:'DT_N',textContent:'Cargando'}));
     await window.__AP1;await window.EM1('u').catch(()=>{});
     EL();ET=setInterval(()=>{if(!KD.open||GONE)return ST();EL()},8000);
