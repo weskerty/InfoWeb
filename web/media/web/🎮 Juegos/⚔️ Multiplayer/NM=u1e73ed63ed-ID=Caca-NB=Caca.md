@@ -78,7 +78,7 @@ body.CA_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .CA_BT .on{outline:3px solid #f2b13a}
 .CA_BT .CA_Ts{right:20px;bottom:26px;width:84px;height:84px;font-size:34px}
 .CA_BT .CA_Tp{right:116px;bottom:22px}
-.CA_BT .CA_Tr{right:100px;bottom:98px}
+.CA_BT .CA_Tn{right:100px;bottom:98px}
 .CA_BT .CA_Td{right:24px;bottom:124px}
 .CA_TO .CA_NO{bottom:auto;top:150px}
 .CA_TO .CA_NI{max-width:26vw}
