@@ -1,5 +1,5 @@
 <style>
-#chatw{--cw-r-sm:var(--r-sm,12px);--cw-h:clamp(280px,calc(100dvh - 300px),780px);display:flex;flex-direction:column;gap:10px}
+#chatw{--cw-r-sm:var(--r-sm,12px);display:flex;flex-direction:column;gap:10px}
 #chatw *{box-sizing:border-box}
 
 #cw-lb-h{display:flex;align-items:center;gap:10px;padding:14px 16px}
@@ -29,7 +29,7 @@
 #cw-ch-tx{flex:1;min-width:0}
 #cw-ch-nm{font-size:.92rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #cw-ch-sb{font-size:.7rem;color:rgba(var(--W1),.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cw-msgs{overflow-y:auto;overscroll-behavior:contain;padding:12px 10px;display:flex;flex-direction:column;gap:6px;height:var(--cw-h)}
+#cw-msgs{overflow-y:auto;overscroll-behavior:contain;padding:12px 10px;display:flex;flex-direction:column;gap:6px;flex:1;min-height:0}
 #cw-msgs.hid{display:none}
 .cw-msg{display:flex;gap:8px;max-width:84%;align-items:flex-end}
 .cw-msg.me{flex-direction:row-reverse;align-self:flex-end}
@@ -66,10 +66,10 @@ body.low-perf .cw-flash .cw-msg-b{animation:none}
 .cw-msg-b.cw-st{background:transparent!important;padding:0}
 
 #cw-iw{border-top:1px solid rgba(var(--W1),.1)}
-#cw-mu{display:none;overflow-y:auto;overscroll-behavior:contain;padding:14px 12px;height:var(--cw-h)}
+#cw-mu{display:none;overflow-y:auto;overscroll-behavior:contain;padding:14px 12px;flex:1;min-height:0}
 #cw-mu.on{display:block}
 #cw-mu.on~#cw-iw{display:none}
-#cw-sp,#cw-participants{display:none;overflow-y:auto;padding:16px 12px;flex-wrap:wrap;gap:12px;align-content:flex-start;height:var(--cw-h)}
+#cw-sp,#cw-participants{display:none;overflow-y:auto;padding:16px 12px;flex-wrap:wrap;gap:12px;align-content:flex-start;flex:1;min-height:0}
 #cw-sp.on,#cw-participants.on{display:flex}
 .cw-sp-item{position:relative;width:64px;height:64px;border:none;background:rgba(var(--W1),.05);border-radius:var(--cw-r-sm);cursor:pointer;padding:0;overflow:hidden;flex-shrink:0}
 .cw-sp-item img{width:100%;height:100%;object-fit:contain}
@@ -116,7 +116,6 @@ dialog.cw-dlg h3{margin:0 0 4px;font-size:1rem;border:none!important;overflow:hi
 
 @media(max-width:700px),(pointer:coarse){
 #cw-chat.on{position:fixed;inset:0;z-index:5;background:var(--RD_PP,rgb(10,16,13))}
-#cw-chat.on :is(#cw-msgs,#cw-sp,#cw-participants,#cw-mu){flex:1;height:auto;min-height:0}
 #cw-ib{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
 #cw-ch-h{padding-top:calc(10px + env(safe-area-inset-top,0px))}
 body:has(#cw-chat.on){overflow:hidden}
@@ -1368,6 +1367,8 @@ async function EN1(c){
   $('cw-bi').style.display=c.k==='s'&&self.LanguageModel?'':'none';
   $('cw-cb').style.display=c.k==='p'&&c.f!=='b'&&self.RTCPeerConnection&&navigator.mediaDevices?'':'none';
   $('cw-lobby').classList.add('hid');$('cw-chat').classList.add('on');
+  if(!MQ1.matches)scrollTo(0,0);
+  if(VW1)VP();
   const g=$('cw-msgs');g.replaceChildren();
   c.m.forEach(m=>{m.r=0;g.append(m.e=RE1(c,m));});
   setView('msgs');
@@ -1715,10 +1716,10 @@ $('cw-share-send').onclick=async()=>{
 $('cw-share-discard').onclick=SH2;
 const SHE=e=>{e.preventDefault();SH0();};
 
-const VW1=self.visualViewport,VP=()=>{
-  const s=$('cw-chat').style,f=CU&&matchMedia('(max-width:700px),(pointer:coarse)').matches;
-  s.height=f?VW1.height+'px':'';s.top=f?VW1.offsetTop+'px':'';
-  if(f&&VW==='msgs'){const g=$('cw-msgs');if(g.scrollHeight-g.scrollTop-g.clientHeight<400)g.scrollTop=g.scrollHeight;}
+const VW1=self.visualViewport,MQ1=matchMedia('(max-width:700px),(pointer:coarse)'),VP=()=>{
+  const e=$('cw-chat'),s=e.style,f=CU&&MQ1.matches;
+  s.height=f?VW1.height+'px':CU?Math.max(320,innerHeight-e.getBoundingClientRect().top-scrollY-24)+'px':'';s.top=f?VW1.offsetTop+'px':'';
+  if(CU&&VW==='msgs'){const g=$('cw-msgs');if(g.scrollHeight-g.scrollTop-g.clientHeight<400)g.scrollTop=g.scrollHeight;}
 };
 if(VW1){VW1.addEventListener('resize',VP);VW1.addEventListener('scroll',VP);}
 const VI=()=>{if(MO)MO.v(!document.hidden);if(!document.hidden){RV1();NZ2();if(CU){if(CU.m.length)CU.v=Math.max(CU.v,CU.m[CU.m.length-1].t);RD1(CU);PS1(CU);}}};
