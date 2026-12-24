@@ -92,7 +92,7 @@ body.CA_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .CA_M .CA_CA{width:min(560px,100%);padding:12px}
 }
 </style>
-<div id="CA_J" class="OS1"><div class="CA_K"><b>💩 Caca</b><p>Juego de plataformas online y gratis: te tiraron por el inodoro y hay que escapar de la cloaca. Pegate a las paredes, resbala por los huecos, endurecete y aplasta ratas, solo o con otros y chat de voz. Sin instalar nada, en celular y PC.</p></div></div>
+<div id="CA_J" class="OS1"><div class="CA_K"><b>💩 Caca</b><p>Juego de plataformas online y gratis: te tiraron por el inodoro y hay que escapar de la cloaca. Pegate a las paredes, resbala por los huecos, endurecete y aplasta ratas en 21 niveles, o jugale a otros en versus: sumo, duelo, futbol, carrera y mas, hasta 8 personas con chat de voz. Sin instalar nada, en celular y PC.</p><p style="font-size:12px;opacity:.7">Mapas del mundo 2 y arenas: FreeGish (CC BY-SA 3.0), adaptados</p></div></div>
 
 <script>
 !function(){

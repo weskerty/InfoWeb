@@ -27,7 +27,8 @@
 #DT_W img{margin:0 auto 8px}
 #DT_EM{text-align:left;margin:14px 0 0}
 #DT_EM summary{cursor:pointer;font-weight:600;text-align:center}
-#DT_EM h4{margin:12px 0 4px;font-size:.9rem}
+#DT_EI details{margin:8px 0}
+#DT_EI summary{text-align:left;font-size:.92rem}
 #DT_EM p{margin:4px 0}
 .DT_EL{list-style:none;padding:0;margin:0 0 8px;max-height:220px;overflow:auto;font-size:.82rem}
 .DT_EL li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid rgba(var(--W1),.08);overflow-wrap:anywhere}
@@ -73,6 +74,7 @@ const LX=/(?:https?:\/\/|magnet:\?)[^\s<>"]+|ed2k:\/\/\|file\|[^|\n]+\|\d+\|[0-9
 const XS={es:'En espera',am:'Conectando con aMule',wf:'Esperando Wi-Fi',bt:'Buscando fuentes',yt:'Preparando, solo la primera vez',aria2c:'Probando de otra forma',ExtractAudio:'Convirtiendo a mp3',Merger:'Uniendo video y audio'};
 const DR=/\.(mp4|mkv|webm|mov|avi|ts|m4v|mp3|m4a|aac|ogg|opus|wav|flac|m3u8|mpd|zip|rar|7z|apk|xapk|pdf|epub|docx?|xlsx?|pptx?|iso|exe|jpe?g|png|gif|webp)$/i;
 let GONE=0,SB=[],TK=0,VI=null;
+const AMO=()=>JSON.parse(window.__APP?.cfg()||'{}').am===3;
 const el=(t,o,...c)=>{const e=document.createElement(t);for(const k in o)k==='class'?e.className=o[k]:e[k]=o[k];e.append(...c);return e};
 const tm=s=>{s=Math.round(s||0);const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
 const mb=b=>(b/1e6).toFixed(b<1e7?1:0)+' MB';
@@ -108,7 +110,7 @@ G.d=JD;
 async function BJ(q,t){
   const j={q:{...q,o:'d'},t:t||q.u,w:['',0,0,0],s:'on',n:0};
   G.J.set(++G.n,j);G.d();
-  if(/^ed2k/i.test(q.u)){await window.__AP1;if(!window.EM1||!AP.am){j.s='er';j.e='Actualiza la app para bajar de aMule';return G.d()}const r=await window.EM1('d');if(r==='p'){j.s='er';j.e='Falta el permiso de archivos';return G.d()}if(r==='0')q.w=1}
+  if(/^ed2k/i.test(q.u)){await window.__AP1;if(!window.EM1||!AP.am){j.s='er';j.e='Actualiza la app para bajar de aMule';return G.d()}if(AMO()){j.s='er';j.e='aMule apagado en este equipo. Prendelo en ⚙️ > eMule';return G.d()}const r=await window.EM1('d');if(r==='p'){j.s='er';j.e='Falta el permiso de archivos';return G.d()}if(r==='0')q.w=1}
   j.c=await run(j.q,o=>{
     if(o.w){if(o.w[1]||o.w[0]!==j.w[0])j.x=o.w[5]&&!o.w[3]?'Buscando fuentes'+(o.w[1]?' · '+Math.round(o.w[1]*100/o.w[2])+'%':''):'';j.w=o.w;j.l=o.w[4]}
     if(o.x)j.x=XS[o.x]||j.x;
@@ -151,7 +153,7 @@ async function SS(q){
       await PS.catch(()=>{});AG('dm',l);
     })()
   ].map(p=>p.catch(x=>E.push(x.message)));
-  const M=AP.am?window.__AP1.then(()=>window.EM1('u')).then(r=>{if(r==='1'&&ok())return PY({o:'m',q,n:5})}).catch(()=>{}):0;
+  const M=AP.am&&!AMO()?window.__AP1.then(()=>window.EM1('u')).then(r=>{if(r==='1'&&ok())return PY({o:'m',q,n:5})}).catch(()=>{}):0;
   await Promise.all(P);
   if(M&&ok()){WT('Buscando en aMule...');await M}
   if(!ok())return;
@@ -229,22 +231,25 @@ const KC=async(o={})=>{
   let ET=0;
   const nf=x=>Intl.NumberFormat('es').format(x||0),EB=(t,f)=>el('button',{type:'button',textContent:t,onclick:f});
   const EA=async o=>(await run({o:'e',...o})).r;
+  const EO=new Set(),EK={},I=el('input',{type:'text',placeholder:'ed2k://|server|... o IP:puerto',autocomplete:'off',ariaLabel:'Servidor nuevo'});
+  const EZ=async v=>{EE('...');try{await window.EM1(v);await EP.ontoggle();EE(v==='x'?'':'✅ aMule prendido')}catch(e){EE('⚠️ '+e.message)}};
+  const EW=AP.ao?[el('p',{class:'DT_N',textContent:'Si tenes la app en varios equipos de la misma red, deja aMule prendido en uno solo: si no, chocan y quedan con firewall.'}),el('div',{class:'DT_T'},EB('⏻ Apagar aMule en este equipo',()=>confirm('Apagar aMule en este equipo? Deja de buscar, bajar y compartir por aMule hasta que lo prendas de nuevo aca.')&&EZ('x')))]:[];
+  const SC=(k,t,...c)=>{const d=el('details',{open:EO.has(k)},el('summary',{textContent:t}),...c);d.ontoggle=()=>EO[d.open?'add':'delete'](k);return d};
+  const LS=(k,a,f)=>{const u=el('ul',{class:'DT_EL'},...a.map(f));u.dataset.k=k;return u};
   const ER=r=>{
-    const L=el('ul',{class:'DT_EL'}),H=el('ul',{class:'DT_EL'}),U=el('ul',{class:'DT_EL'}),I=el('input',{type:'text',placeholder:'ed2k://|server|... o IP:puerto',autocomplete:'off',ariaLabel:'Servidor nuevo'});
-    for(const x of r.n)L.append(el('li',{},el('span',{textContent:(x.a===r.a?'✅ ':'')+(x.n||x.a)+' · '+nf(x.u)+' usuarios'}),x.a===r.a?'':EB('Conectar',()=>EC({a:'c',s:x.a},'Conectando...'))));
-    for(const x of r.sh)H.append(el('li',{textContent:x.n+' · '+gb(x.z)+(x.t?' · ⬆️ '+gb(x.t):'')}));
-    for(const x of r.up)U.append(el('li',{textContent:(x.n||'?')+' · '+x.f+' · '+mb(x.v)+'/s'}));
+    EI.querySelectorAll('[data-k]').forEach(u=>EK[u.dataset.k]=u.scrollTop);
+    const w=r.s&&!r.h||r.k&&r.f;
     EI.replaceChildren(
-      el('p',{textContent:r.s?'🟢 '+r.s+(r.u?' · '+nf(r.u)+' usuarios':'')+' · '+(r.h?'HighID':'LowID'):r.c?'🟡 Conectando':'🔴 Sin servidor'}),
-      el('p',{textContent:r.k?'🟢 Kad · '+(r.f?'con firewall':'abierto')+(r.ku?' · '+nf(r.ku)+' usuarios':''):'🔴 Kad sin conexion'}),
-      el('h4',{textContent:'Servidores'}),L,
-      el('div',{class:'DT_T'},I,EB('➕ Agregar',()=>I.value.trim()&&EC({a:'n',s:I.value.trim()},'✅ Agregado'))),
-      el('h4',{textContent:'Compartidos ('+r.sf+')'}),r.sh.length?H:el('p',{class:'DT_N',textContent:'Lo que bajes a Descargas/CheAgana se comparte'}),
-      el('h4',{textContent:'Subiendo ahora ('+r.up.length+')'}),r.up.length?U:el('p',{class:'DT_N',textContent:'Nadie por ahora'}),
-      el('h4',{textContent:'Tu identidad'}),
-      el('p',{class:'DT_N',textContent:'Guardala para no perder tus creditos al cambiar de equipo. No uses la misma en dos equipos a la vez.'}),
-      el('div',{class:'DT_T'},EB('⬇️ Exportar',EX),EB('⬆️ Importar',()=>FI.click()))
+      el('p',{textContent:r.s?'🟢 Servidor '+r.s+(r.u?' · '+nf(r.u)+' usuarios':'')+(r.h?' · ID alta':' · 🟡 ID baja'):r.c?'🟡 Conectando a un servidor':'🔴 Sin servidor'}),
+      el('p',{textContent:r.k?(r.f?'🟡 Red Kad con firewall':'🟢 Red Kad abierta')+(r.ku?' · '+nf(r.ku)+' usuarios':''):'🔴 Red Kad sin conexion'}),
+      ...(w?[el('p',{class:'DT_N',textContent:'Con firewall o ID baja bajas mas lento y menos gente puede bajarte.'+(AP.ao?' Si otro equipo de esta red tiene la app, apaga aMule en uno (abajo).':'')})]:[]),
+      SC('n','🌐 Servidores ('+r.n.length+')',LS('n',r.n,x=>el('li',{},el('span',{textContent:(x.a===r.a?'✅ ':'')+(x.n||x.a)+' · '+nf(x.u)+' usuarios'}),x.a===r.a?'':EB('Conectar',()=>EC({a:'c',s:x.a},'Conectando...')))),el('div',{class:'DT_T'},I,EB('➕ Agregar',()=>I.value.trim()&&EC({a:'n',s:I.value.trim()},'✅ Agregado')))),
+      SC('h','📂 Compartidos ('+nf(r.sf)+')',el('p',{class:'DT_N',textContent:'Se comparte todo lo que bajes a Descargas/CheAgana.'+(r.sf>r.sh.length?' Aca se ven los primeros '+r.sh.length+'.':'')}),...(r.sh.length?[LS('h',r.sh,x=>el('li',{textContent:x.n+' · '+gb(x.z)+(x.t?' · ⬆️ '+gb(x.t):'')}))]:[])),
+      SC('u','⬆️ Subiendo ahora ('+r.up.length+')',r.up.length?LS('u',r.up,x=>el('li',{textContent:(x.n||'?')+' · '+x.f+' · '+mb(x.v)+'/s'})):el('p',{class:'DT_N',textContent:'Nadie por ahora'})),
+      SC('i','🪪 Tu identidad',el('p',{class:'DT_N',textContent:'Guardala para no perder tus creditos al cambiar de equipo. No uses la misma en dos equipos a la vez.'}),el('div',{class:'DT_T'},EB('⬇️ Exportar',EX),EB('⬆️ Importar',()=>FI.click()))),
+      ...EW
     );
+    EI.querySelectorAll('[data-k]').forEach(u=>u.scrollTop=EK[u.dataset.k]||0);
   };
   const EL=async()=>{try{ER(await EA({}));if($('DT_EE').textContent.startsWith('⚠️ eMule:'))EE('')}catch(e){EE('⚠️ eMule: '+e.message)}};
   const EC=async(o,m)=>{EE('...');try{await EA(o);EE(m);setTimeout(EL,2500)}catch(e){EE('⚠️ '+e.message)}};
@@ -271,7 +276,9 @@ const KC=async(o={})=>{
   EP.ontoggle=async()=>{
     ST();
     if(!EP.open)return;
-    if(JSON.parse(window.__APP.cfg()).am===1){EI.replaceChildren();return EE('eMule se prende la primera vez que buscas o bajas algo.')}
+    const a=JSON.parse(window.__APP.cfg()).am;
+    if(a===3)return EI.replaceChildren(el('p',{textContent:'🔴 aMule apagado en este equipo: no busca, no baja ni comparte.'}),el('div',{class:'DT_T'},EB('⏻ Prender aMule',()=>EZ('y'))));
+    if(a===1){EI.replaceChildren(...EW);return EE('eMule se prende la primera vez que buscas o bajas algo.')}
     EE('');EI.replaceChildren(el('p',{class:'DT_N',textContent:'Cargando'}));
     await window.__AP1;await window.EM1('u').catch(()=>{});
     EL();ET=setInterval(()=>{if(!KD.open||GONE)return ST();EL()},8000);

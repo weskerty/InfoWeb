@@ -296,6 +296,8 @@ body:has(#cw-chat.on) :is(.NB1,.NB_HD,.cb-bl){display:none}
   </div>
 </dialog>
 
+<script src="web/js/lib/Abrir.js"></script>
+
 <script>
 !function(){
 const HM=200,DOC=document.getElementById('content'),RU=decodeURI(window.__RUTA||''),MX=4000,EV_X=10485760,SX=1048576,IA_COL='#38bdf8';
@@ -1105,6 +1107,7 @@ function OP1(c,m,p){
     A('Responder',()=>QT1(m));
     if(m.x)A('Copiar texto',()=>navigator.clipboard.writeText(m.x).then(()=>showToast('Copiado'),()=>showToast('Error Portapapeles')));
     if(m.f&&m.f.b){
+      if(window.AA2)A('Abrir',()=>AA1(FN1(m.f,m.f.b),m.f.n).catch(e=>showToast('Error Abrir '+e.message)));
       A('Guardar archivo',()=>dlBlob(m.f.b,m.f.n));
       if(m.f.h)A('Agregar a mis stickers',()=>SK_S(m.f.h,m.f.b).then(()=>showToast('Sticker agregado'),()=>showToast('Error Sticker')));
       if(m.f.x)A('Borrar de este equipo',()=>FR1(c,m));
