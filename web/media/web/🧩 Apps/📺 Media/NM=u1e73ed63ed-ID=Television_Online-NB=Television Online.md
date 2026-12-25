@@ -57,7 +57,12 @@
 .ct-hid{display:none}
 </style>
 
-<div id="ctw">
+<div id="ct-x" class="ct-card">
+<p>📺 <b>Television Online funciona en la app Che Agana, para Android, Android TV, iPhone, Windows y Linux.</b></p>
+<p id="ct-xt">Manda videos, archivos y canales del telefono a la TV.</p>
+<div class="ct-row"><button class="RD_B1 ct-hid" id="ct-xa">📲 Abrir en la app</button><a class="RD_B1" href="#web/paginas/ID=app-NB=Install.html">⬇️ Descargar la app</a></div>
+</div>
+<div id="ctw" style="display:none">
 <div class="ct-card" id="ct-pair">
 <div class="ct-h"><h3>Conectar TV y telefono</h3></div>
 <div id="ct-qr"></div>
@@ -67,7 +72,7 @@
 <input id="ct-join" placeholder="Codigo, enlace, magnet o lista" autocomplete="off">
 <button class="RD_B1" id="ct-go">Unirse</button>
 <button class="RD_B1" id="ct-scan" title="Escanear con la camara">📷</button>
-<button class="RD_B1 ct-hid" id="ct-dv-b" title="TV de la casa (DLNA, Chromecast)">📡</button>
+<button class="RD_B1" id="ct-dv-b" title="TV de la casa (DLNA, Chromecast)">📡</button>
 </div>
 <div class="ct-row" id="ct-dv"></div>
 </div>
@@ -114,22 +119,31 @@
 const CTE=document.getElementById('ctw');
 if(!CTE)return;
 const $=i=>document.getElementById(i);
+const PRE=String(window.__AN1||'').trim().toUpperCase();
+if(!JSON.parse(window.__APP?.cfg()||'{}').cx){
+  if(/CheAgana\//.test(navigator.userAgent))$('ct-xt').textContent='Tu version de la app todavia no puede. Actualizala.';
+  else if(/Android/.test(navigator.userAgent)){
+    const go=()=>{location.href='cheagana://open#'+encodeURI(decodeURI(window.__RUTA))+(PRE?'#'+encodeURIComponent(PRE):'');};
+    $('ct-xa').classList.remove('ct-hid');
+    $('ct-xa').onclick=go;
+    if(!sessionStorage.CT1){sessionStorage.CT1=1;go();}
+  }
+  return;
+}
+$('ct-x').remove();
+CTE.style.display='';
 const CT_MB=209715200;
 const M_VN='/web/js/lib/Vincular.js',M_SL='/web/js/lib/Salas.js';
-const M_WT='https://cdn.jsdelivr.net/npm/webtorrent@3.0.21/dist/webtorrent.min.js';
-const M_HCS='https://cdn.jsdelivr.net/npm/hybrid-chunk-store@1.2.6/+esm';
 const M_HLS='https://cdn.jsdelivr.net/npm/hls.js@1.7.1/dist/hls.min.mjs';
 const M_DASH='https://cdn.jsdelivr.net/npm/dashjs@5.2.1/dist/modern/esm/dash.all.min.js';
 let V=null;
-let wt=null,HCS=null,curTorrent=null,scrStream=null,curCall=null;
-let dead=false,seedT=null;
+let scrStream=null,curCall=null,dead=false,FB=0,FR=null;
 let curURL=null,lastProg=-1,hls=null,localOn=false;
 const LK=()=>!!(V&&V.linked);
 let stIv=null,rst={p:true,ct:0,d:0},rcDrag=false,dsh=null;
 let rec=null,recCh=[],recIv=null,recT0=0;
-const AP=!!window.__APP||/CheAgana\//.test(navigator.userAgent),BX=AP&&(()=>{try{return JSON.parse(window.__APP.cfg()).cx;}catch(e){}})(),VOK=/^(h264|hevc|vp8|vp9|av1)$/,AOK=/^(aac|mp3|opus|vorbis|flac|)$/;
+const VOK=/^(h264|hevc|vp8|vp9|av1)$/,AOK=/^(aac|mp3|opus|vorbis|flac|)$/;
 let CX=null,CXK=0,CXW=new Map(),CXB='',CD=null,TQ=null,CO=0,CU=0,AU=null,YY=0;
-const PRE=String(window.__AN1||'').trim().toUpperCase();
 
 function msg(t,err){
   const e=$('ct-msg');
@@ -198,7 +212,7 @@ function chParse(txt){
       skip=false;h=null;continue;
     }
     if(l[0]==='#'){
-      if(l.startsWith('#KODIPROP')||!AP&&(l.startsWith('#EXTHTTP')||l.startsWith('#EXTVLCOPT')))skip=true;
+      if(l.startsWith('#KODIPROP'))skip=true;
       else if(l.startsWith('#EXTHTTP:')||l.startsWith('#EXTVLCOPT:')){
         h=h||{};
         const a=/http-user-agent=(.{1,300})/i.exec(l),b=/http-referr?er=(.{1,300})/i.exec(l);
@@ -283,7 +297,6 @@ function okURL(u){
   try{const x=new URL(u,location.href);return x.protocol==='https:'||x.protocol==='http:';}
   catch(e){return false;}
 }
-const WT_TR=['wss://tracker.webtorrent.dev','wss://tracker.openwebtorrent.com','wss://tracker.btorrent.xyz'];
 function isMag(u){return /^magnet:\?/i.test(String(u||'').trim());}
 function magName(u){
   try{
@@ -291,10 +304,6 @@ function magName(u){
     return (q.get('dn')||'').trim();
   }catch(e){return '';}
 }
-const VID_RE=/\.(mp4|webm|m4v|mov|mkv|avi)$/i;
-const SUB_RE=/\.(srt|vtt)$/i;
-const IMG_RE=/\.(jpg|jpeg|png|webp|avif|gif)$/i;
-let srvWT=null,srvNo=false,posterURL=null;
 function langScore(l){
   const L=String(l||'').toLowerCase().replace('_','-');
   if(L==='es'||L==='spa'||L==='spanish'||L==='espanol'||L==='español')return 2;
@@ -303,19 +312,6 @@ function langScore(l){
   if(/(^|[^a-z])(espanol|español|spanish|latino)([^a-z]|$)/.test(L))return 2;
   return -1;
 }
-function subLang(n){
-  const m=String(n).match(/[.\-_]([a-z]{2,3}(?:-[a-z0-9]{2,4})?)\.(srt|vtt)$/i);
-  return m?m[1]:'';
-}
-function pickVid(files){
-  return (files||[]).filter(f=>VID_RE.test(f.name)).sort((a,b)=>b.length-a.length);
-}
-function pickSub(files){
-  const c=(files||[]).filter(f=>SUB_RE.test(f.name)).map(f=>({f,s:langScore(subLang(f.name))})).filter(x=>x.s>=0);
-  if(!c.length)return null;
-  c.sort((a,b)=>b.s-a.s);
-  return c[0].f;
-}
 function srt2vtt(t){
   return 'WEBVTT\n\n'+String(t).replace(/\r/g,'').replace(/(\d\d:\d\d:\d\d),(\d{1,3})/g,'$1.$2');
 }
@@ -323,14 +319,9 @@ function clrSubs(){
   const v=$('ct-video');
   v.querySelectorAll('track').forEach(t=>{if(t.src&&t.src.slice(0,5)==='blob:')URL.revokeObjectURL(t.src);t.remove();});
 }
-function clrPoster(){
-  const v=$('ct-video');
-  v.removeAttribute('poster');
-  if(posterURL){URL.revokeObjectURL(posterURL);posterURL=null;}
-}
 async function addSub(f){
   try{
-    const raw=await f.text?await f.text():await(await f.blob()).text();
+    const raw=await f.text();
     const vtt=/^\s*WEBVTT/.test(raw)?raw:srt2vtt(raw);
     const url=URL.createObjectURL(new Blob([vtt],{type:'text/vtt'}));
     const tr=document.createElement('track');
@@ -371,31 +362,9 @@ function subEs(){
     }
   }catch(e){}
 }
-async function ensureSrv(){
-  if(srvWT)return srvWT;
-  if(srvNo)return null;
-  try{
-    if(!('serviceWorker' in navigator)){srvNo=true;return null;}
-    const reg=await navigator.serviceWorker.ready;
-    if(!reg||!reg.active){srvNo=true;return null;}
-    const c=await getWT();
-    if(!c){srvNo=true;return null;}
-    srvWT=c.createServer({controller:reg});
-    return srvWT;
-  }catch(e){srvNo=true;return null;}
-}
 function isHLS(u){return /\.m3u8($|[?#])/i.test(u);}
 function isDASH(u){return /\.mpd($|[?#])/i.test(u);}
 function killHLS(){if(hls){try{hls.destroy();}catch(e){}hls=null;}}
-function torKill(t){
-  return new Promise(r=>{
-    if(!t)return r();
-    let done=false;
-    const fin=()=>{if(!done){done=true;r();}};
-    setTimeout(fin,8000);
-    try{t.destroy({destroyStore:true},fin);}catch(e){fin();}
-  });
-}
 function killDASH(){if(dsh){try{dsh.destroy();}catch(e){}dsh=null;}}
 function dlBlob(blob,name){
   const u=URL.createObjectURL(blob);
@@ -504,7 +473,7 @@ async function initPeer(){
   if(V)return;
   const m=await import(M_VN);
   if(V)return;
-  V=m.VN1({px:'cast-',pin:'KD',qr:$('ct-qr'),cd:$('ct-code'),bc:'RD_B1',msg,open:onOpen,data:onData,stream:s=>playStream(s),lost:loseLink});
+  V=m.VN1({px:'cast-',pin:'KD',qr:$('ct-qr'),cd:$('ct-code'),bc:'RD_B1',msg,open:onOpen,data:onData,stream:s=>playStream(s),po:{b:1},bin:recvBin,lost:loseLink});
   await V.init();
 }
 function onOpen(){
@@ -608,7 +577,7 @@ function exitFS(){
   else if(document.webkitFullscreenElement&&document.webkitExitFullscreen)document.webkitExitFullscreen();
 }
 function vShow(){
-  if(AP&&window.__CS)window.__CS.postMessage('S:1');
+  if(window.__CS)window.__CS.postMessage('S:1');
   $('ct-video').classList.add('on');
   $('ct-stop-w').classList.add('on');
   $('ct-fs').classList.remove('ct-hid');
@@ -711,7 +680,7 @@ async function tryYT(u,y){
   return !!d.p&&await tryNat(d.p,15000);
 }
 async function sendLink(u,h){
-  if(AP&&!h&&!isMed(u)){
+  if(!h&&!isMed(u)){
     wtOn();msg('Buscando el video, tarda unos segundos...');
     const d=await ytI(u,1080);
     wtOff();
@@ -839,15 +808,15 @@ async function playLink(u,o){
   try{
     if(o.a){
       msg('Cargando video...');
-      if(await dual(u,o.a)||AP&&o.o&&await tryYT(o.o,y))msg('');else ctNo();
+      if(await dual(u,o.a)||o.o&&await tryYT(o.o,y))msg('');else ctNo();
       return;
     }
-    if(BX&&o.h){
+    if(o.h){
       msg('Cargando canal...');
       const r=await cx({o:'h',u,h:o.h});
       if(r.u&&(await tryHLS(CXB+r.u)||await tryNat(CXB+r.u,8000))){msg('');return;}
     }
-    if(AP&&!isMed(u)&&await tryYT(u,y)){msg('');return;}
+    if(!isMed(u)&&await tryYT(u,y)){msg('');return;}
     msg('Cargando enlace...');
     if(await tryNat(u)){msg('');return;}
     if(isDASH(u)){
@@ -863,7 +832,7 @@ async function playLink(u,o){
       msg('Probando modo stream...');
       if(await tryHLS(u)){msg('');return;}
     }
-    if(AP&&o.o&&await tryYT(o.o,y)){msg('');return;}
+    if(o.o&&await tryYT(o.o,y)){msg('');return;}
     ctNo();
   }finally{wtOff();}
 }
@@ -871,7 +840,7 @@ function ctNo(){
   const v=$('ct-video');
   auOff();
   v.removeAttribute('src');v.load();v.classList.remove('on');
-  msg('Enlace no compatible'+(AP?'':'. Con la app Che😻Agana se ven YouTube y mas'),true);
+  msg('Enlace no compatible',true);
 }
 
 async function opfsDir(){
@@ -879,15 +848,13 @@ async function opfsDir(){
   const apps=await root.getDirectoryHandle('Apps',{create:true});
   return await apps.getDirectoryHandle('Cast',{create:true});
 }
-async function opfsGet(name){
-  const dir=await opfsDir();
-  return await(await dir.getFileHandle(name)).getFile();
+async function opfsNew(n){
+  const h=await(await opfsDir()).getFileHandle(n,{create:true});
+  return{h,w:await h.createWritable()};
 }
-async function opfsSave(f,name){
-  const dir=await opfsDir();
-  const fh=await dir.getFileHandle(name,{create:true});
-  await f.stream().pipeTo(await fh.createWritable());
-  return await fh.getFile();
+function memNew(){
+  const k=[];
+  return{h:{getFile:()=>new Blob(k)},w:{write(x){k.push(new Blob([x]));},close(){},abort(){}}};
 }
 async function opfsClear(){
   try{
@@ -897,128 +864,52 @@ async function opfsClear(){
   }catch(e){}
 }
 
-async function getWT(){
-  if(wt)return wt;
-  const[a,b]=await Promise.all([import(M_WT),import(M_HCS)]);
-  HCS=b.default||b;
-  wt=new(a.default||a)();
-  wt.on('error',e=>msg('Error Archivo '+(e&&e.message?e.message:''),true));
-  return wt;
-}
 async function sendFile(f){
-  msg('Preparando archivo...');
-  wtOn();
-  let c=null;
-  try{c=await getWT();}
-  catch(e){wtOff();msg('No se pudo preparar el envio',true);return;}
-  if(seedT){try{seedT.destroy({destroyStore:true});}catch(e){}seedT=null;}
+  const c=V&&V.one(),n=++FB;
+  if(!c||!c.db||c.db.readyState!=='open'){msg('Sin conexion',true);return;}
+  c.db.bufferedAmountLowThreshold=1<<20;
+  c.db.send(JSON.stringify({n:f.name,s:f.size}));
+  msg('Enviando archivo');bar(0);
   try{
-  c.seed(f,{name:f.name,store:HCS,destroyStoreOnDestroy:true,announce:WT_TR},t=>{
-    seedT=t;
-    send({t:'file',magnet:t.magnetURI,name:f.name,mime:f.type||''});
-    msg('Esperando que la TV empiece a descargar');
-    wtOff();
-    bar(0);
-  });
-  }catch(e){wtOff();msg('No se pudo preparar el envio',true);}
+    for(let o=0;o<f.size;){
+      while(c.db.bufferedAmount>8<<20)await new Promise(r=>{c.db.onbufferedamountlow=r;setTimeout(r,250);});
+      const b=await f.slice(o,o+65536).arrayBuffer();
+      if(n!==FB)return;
+      c.db.send(b);o+=b.byteLength;
+    }
+  }catch(e){if(n===FB){bar(null);msg('Error Archivo, no se pudo enviar',true);}}
 }
-
-async function torStream(f,sub){
-  const srv=await ensureSrv();
-  if(!srv)return false;
-  const v=$('ct-video');
-  killHLS();killDASH();
-  vShow();
-  v.srcObject=null;
-  v.removeAttribute('src');
-  if(curURL){URL.revokeObjectURL(curURL);curURL=null;}
-  clrSubs();
-  msg('Preparando reproduccion...');
-  const p=vWait(75000);
-  try{f.streamTo(v);}catch(e){return false;}
-  const ok=await p;
-  if(!ok)return false;
-  if(sub)await addSub(sub);
-  subEs();
-  v.play().catch(()=>{});
-  return true;
-}
-async function recvFile(d){
-  if(BX){
-    msg('Buscando el torrent...');wtOn();bar(0);lastProg=-1;
-    const r=await cx({o:'t',u:d.magnet});
-    if(r.e){wtOff();bar(null);msg('Error Torrent '+r.e,true);}
+function recvBin(x){
+  if(typeof x==='string'){
+    let h;try{h=JSON.parse(x);}catch(e){return;}
+    stopAll(false);
+    const r=FR={s:+h.s||0,g:0,p:0};
+    r.q=opfsClear().then(()=>opfsNew('r'+Date.now()+(/\.[a-z0-9]{1,8}$/i.exec(h.n)||[''])[0])).catch(memNew).then(d=>{Object.assign(r,d);});
+    $('ct-stop-w').classList.add('on');
+    msg('Recibiendo, se vera cuando termine');bar(0);
     return;
   }
-  msg('Descargando, se vera cuando termine');
-  wtOn();
-  bar(0);
-  lastProg=-1;
-  let c;
-  try{c=await getWT();}catch(e){msg('No se pudo recibir el archivo',true);bar(null);return;}
-  if(curTorrent){const old=curTorrent;curTorrent=null;await torKill(old);}
-  try{
-    const prev=await c.get(d.magnet);
-    if(prev)await torKill(prev);
-  }catch(e){}
-  await opfsClear();
-  c.add(d.magnet,{store:HCS,destroyStoreOnDestroy:true,announce:WT_TR},async t=>{
-    curTorrent=t;
-    const vids=pickVid(t.files);
-    const f=vids[0]||t.files[0];
-    if(!f){msg('Error Archivo, torrent vacio',true);return;}
-    const sub=pickSub(t.files);
-    const img=(t.files||[]).find(x=>IMG_RE.test(x.name));
-    t.on('download',()=>{
-      const p=t.progress*100;
-      bar(p);
-      if(p-lastProg>=1){lastProg=p;send({t:'prog',v:p});}
-    });
-    if(img){
-      try{img.select(1);}catch(e){}
-      img.blob().then(b=>{
-        clrPoster();
-        posterURL=URL.createObjectURL(b);
-        $('ct-video').poster=posterURL;
-      }).catch(()=>{});
-    }
-    const strOk=await torStream(f,sub);
-    if(strOk){
-      try{t.deselect(0,t.pieces.length-1);}catch(e){}
-      try{f.select(1);}catch(e){}
-      if(sub)try{sub.select(1);}catch(e){}
-      if(img)try{img.select(1);}catch(e){}
-      wtOff();
-      msg('');
-      send({t:'fileok'});
-      return;
-    }
-    msg('Descargando, se vera cuando termine');
-    t.once('done',async()=>{
-      bar(null);
-      send({t:'fileok'});
-      try{
-        wtOff();
-        msg('Guardando...');
-        const ext=String(d.name||'').match(/\.[a-zA-Z0-9]{1,8}$/);
-        const nm='recibido'+(ext?ext[0]:'');
-        await opfsSave(f,nm);
-        const sb=sub?await(await sub.blob()).text().catch(()=>null):null;
-        curTorrent=null;
-        await torKill(t);
-        playSrc(URL.createObjectURL(await opfsGet(nm)));
-        if(sb){
-          const vtt=/^\s*WEBVTT/.test(sb)?sb:srt2vtt(sb);
-          const tr=document.createElement('track');
-          tr.kind='subtitles';tr.srclang='es';tr.label='Espanol';tr.default=true;
-          tr.src=URL.createObjectURL(new Blob([vtt],{type:'text/vtt'}));
-          $('ct-video').appendChild(tr);
-          subEs();
-        }
-        msg('');
-      }catch(e){msg('Error Archivo, no se pudo abrir',true);}
-    });
-  });
+  const r=FR;
+  if(!r)return;
+  r.g+=x.byteLength;
+  r.q=r.q.then(()=>r===FR&&r.w.write(x));
+  const p=Math.floor(r.g/r.s*100);
+  if(p>r.p){r.p=p;bar(p);send({t:'prog',v:p});}
+  if(r.g<r.s)return;
+  r.q.then(async()=>{
+    if(r!==FR)return;
+    await r.w.close();
+    const f=await r.h.getFile();
+    if(r!==FR)return;
+    FR=null;bar(null);msg('');
+    send({t:'fileok'});
+    if(!await tryNat(URL.createObjectURL(f)))msg('Formato no compatible',true);
+  }).catch(()=>{if(r===FR){stopAll(true);msg('Error Archivo, no se pudo guardar',true);}});
+}
+async function recvFile(d){
+  msg('Buscando el torrent...');wtOn();bar(0);lastProg=-1;
+  const r=await cx({o:'t',u:d.magnet});
+  if(r.e){wtOff();bar(null);msg('Error Torrent '+r.e,true);}
 }
 
 async function shareScreen(){
@@ -1036,15 +927,15 @@ async function shareScreen(){
 function stopAll(local){
   YY++;auOff();CO=0;CU=0;TQ=null;
   if(CX)cx({o:'tx'});
-  if(AP&&window.__CS)window.__CS.postMessage('S:0');
+  if(window.__CS)window.__CS.postMessage('S:0');
   if(scrStream){scrStream.getTracks().forEach(t=>t.stop());scrStream=null;}
   if(curCall){try{curCall.rm();}catch(e){}curCall=null;}
-  if(curTorrent){try{curTorrent.destroy({destroyStore:true});}catch(e){}curTorrent=null;}
+  FB++;
+  if(FR){const r=FR;FR=null;r.q.catch(()=>{}).then(()=>r.w.abort()).catch(()=>{}).then(opfsClear);}
   recStop();
   $('ct-rec').classList.add('ct-hid');
   killHLS();killDASH();
   clrSubs();
-  clrPoster();
   stStop();
   rcHide();
   wtOff();
@@ -1127,7 +1018,6 @@ $('ct-send-file').onclick=()=>$('ct-fi').click();
 $('ct-fi').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)sendFile(f);};
 $('ct-send-scr').onclick=shareScreen;
 $('ct-dv-b').onclick=cdFind;
-if(BX)$('ct-dv-b').classList.remove('ct-hid');
 $('ct-stop').onclick=()=>{
   stopAll(true);
   if(CD){
@@ -1150,8 +1040,6 @@ function teardown(){
   dead=true;
   stopAll(false);
   if(V){V.fin();V=null;}
-  if(seedT){try{seedT.destroy({destroyStore:true});}catch(e){}seedT=null;}
-  if(wt){try{wt.destroy();}catch(e){}wt=null;}
   opfsClear();
   CD=null;
   if(CX){CX.parar();CX=null;}
