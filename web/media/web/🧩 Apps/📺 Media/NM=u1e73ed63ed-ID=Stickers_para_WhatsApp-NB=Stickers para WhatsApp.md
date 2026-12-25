@@ -204,7 +204,7 @@
   const TG_D=(()=>{let d=new URLSearchParams(String(window.__AN1||'')).get('tgWebAppData')||'';try{if(d)sessionStorage.TG_D=d;else d=sessionStorage.TG_D||'';}catch{}return /(^|&)hash=/.test(d)?d:'';})();
   const ITEM=innerWidth<480?86:120;
   const MAX_SZ=20*1024*1024,DIM=512,TARGET=900*1024,AU_MX=700*1024,LA=490*1024,LS=95*1024;
-  const PB={t:TARGET,st:TARGET,s:1,max:MAX_SECONDS},PA={t:LA,st:LS,s:0,max:Math.min(10,MAX_SECONDS)},PT={t:TARGET,st:TG_SS,s:1,max:2.96};
+  const PB={t:TARGET,st:TARGET,s:1,max:MAX_SECONDS},PA={t:LA,st:LS,s:0,max:Math.min(10,MAX_SECONDS)},PT={t:3*1024*1024,st:TG_SS,s:1,max:VID_MAX};
   const ID_OK=typeof ImageDecoder!=='undefined';
   const WS_OK=(()=>{try{return new WebAssembly.Module(new Uint8Array([0,97,115,109,1,0,0,0]))instanceof WebAssembly.Module;}catch{return false;}})();
   const SD_RX=/^[a-f0-9]{12}$/;
@@ -2527,13 +2527,22 @@
     finally{form=null;SEND_DROP(op);if(!GONE)PD_C();}
   };
 
+  function TG_DU(a,t){
+    const u=new Uint8Array(a),w=new DataView(a);
+    for(let i=0;i<Math.min(u.length-11,4096);i++)if(u[i]===0x44&&u[i+1]===0x89&&(u[i+2]===0x84||u[i+2]===0x88)){
+      const f=u[i+2]===0x88,v=f?w.getFloat64(i+3):w.getFloat32(i+3),l=Math.log10(v/t);
+      if(v>0&&Math.abs(l-Math.round(l))<.02){const x=v*2.9/t;if(f)w.setFloat64(i+3,x);else w.setFloat32(i+3,x);return a;}
+    }
+    throw new Error('duracion');
+  }
   async function TG_V1(b){
     if(typeof ImageDecoder==='undefined'||typeof VideoEncoder==='undefined')throw new Error('webcodecs');
     const M=await import(TG_MB),d=new ImageDecoder({data:await b.arrayBuffer(),type:'image/webp',premultiplyAlpha:'none'});
     try{
       await d.completed;await d.tracks.ready;
       const n=d.tracks.selectedTrack.frameCount;
-      for(const br of [6e5,35e4,2e5,1e5]){
+      let br=6e5;
+      for(let k=0;k<6;k++){
         if(GONE)throw new Error('salida');
         const o=new M.Output({format:new M.WebMOutputFormat(),target:new M.BufferTarget()}),s=new M.VideoSampleSource({codec:'vp9',bitrate:br,alpha:'keep'});
         o.addVideoTrack(s,{frameRate:30});await o.start();
@@ -2543,7 +2552,9 @@
           await s.add(v);v.close();f.close();t+=u;
         }
         await o.finalize();
-        if(o.target.buffer.byteLength<=TG_VS)return new Blob([o.target.buffer],{type:'video/webm'});
+        const z=o.target.buffer.byteLength,nb=Math.max(2e4,Math.round(br*Math.min(.8,TG_VS*.9/z)));
+        if(z<=TG_VS)return new Blob([t>2.96?TG_DU(o.target.buffer,t):o.target.buffer],{type:'video/webm'});
+        if(nb===br)break;br=nb;
       }
       throw new Error('webm');
     }finally{d.close();}
