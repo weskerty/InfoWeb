@@ -212,7 +212,7 @@ async function BF_AP(c,m,st){
     if(!BF_S||BF_S.k!==m[0]){
       BF_SX();st('Preparando motor...');
       const k=m[0],s=await window.IA1(ID,'ia',{m:k,c:BF_FC(m),g:m[6]},o=>{
-        if(o.d){const[n,l,t]=o.d;BF_SC?.(t?`${n} ${Math.round(l/t*100)}% (${BF_SZ(t)}, una sola vez)`:n,t?l/t:null)}
+        if(o.d){const[n,l,t]=o.d;if(t&&t<1048576)return;BF_SC?.(t?`${n} ${Math.round(l/t*100)}% (${BF_SZ(t)}, una sola vez)`:n,t?l/t:null)}
         else if(o.p&&BF_S)BF_S.p=o.p;
       });
       BF_S={k,s,r:s.listo};
@@ -489,7 +489,7 @@ def MD(r,f):
 def SS(q):
     import onnxruntime as ort
     so=ort.SessionOptions();so.log_severity_level=3
-    if q.get('g') and 'DmlExecutionProvider' in ort.get_available_providers():
+    if q.get('g') and 'DmlExecutionProvider' in ort.get_available_providers() and not os.path.exists(os.path.join(H,'m',q['m'].replace('/','_'),'nogpu')):
         try:
             c,m=MD(q['m'],q['g']);so.enable_mem_pattern=False
             return ort.InferenceSession(m,so,providers=['DmlExecutionProvider','CPUExecutionProvider']),c,'gpu'
@@ -533,7 +533,8 @@ def main():
                 try:a,w,h=RN(S,C,base64.b64decode(q['i']))
                 except Exception:
                     if 'Dml' not in S.get_providers()[0]:raise
-                    S,C,p=SS({'m':Q['m'],'c':Q['c']});O(p=p);a,w,h=RN(S,C,base64.b64decode(q['i']))
+                    open(os.path.join(H,'m',Q['m'].replace('/','_'),'nogpu'),'w').close()
+                    S,C,p=SS({'m':Q['m'],'c':Q['c']});O(p=p);t=time.time();a,w,h=RN(S,C,base64.b64decode(q['i']))
                 O(o=base64.b64encode(a.tobytes()).decode(),w=w,h=h,ms=int((time.time()-t)*1000))
             elif 'l' in q:O(l=LS())
             elif 'x' in q:
