@@ -279,7 +279,7 @@ function BF_P1(c){
         catch(e){if(!au||en!=='webgpu')throw e;en='wasm';d=BF_RD(m[4],0);st('La placa de video fallo, probando con el procesador...');r=await BF_RN(c,m[0],d,en,st)}
         r.e=`Web, ${en==='webgpu'?'placa de video':'procesador'} ${d}`;
       }
-    }catch(e){if(g===c.q){c.s='er';st('Error Modelo '+String(e&&e.message||e).slice(0,160));BF_TH(c)}return}
+    }catch(e){if(g===c.q){c.s='er';{const t=String(e&&e.message||e);st(/out of memory|bad_alloc|memory access/i.test(t)?'Falta memoria en este equipo para este modelo':'Error Modelo '+t.slice(0,160))};BF_TH(c)}return}
     if(g!==c.q||!BF_C.includes(c))return;
     c.a=r.a;c.i=`${m[1]} · ${r.e} · ${(r.ms/1000).toFixed(1).replace('.',',')} s`;c.s='ok';
     await BF_R1(c);
@@ -539,10 +539,13 @@ def main():
             elif 'l' in q:O(l=LS())
             elif 'x' in q:
                 x=q['x']
-                if x=='':
-                    for d in os.listdir(H):
-                        if d.startswith('rt-'):shutil.rmtree(os.path.join(H,d),ignore_errors=True)
-                elif RR.match(x):shutil.rmtree(os.path.join(H,'m',x.replace('/','_')),ignore_errors=True)
+                if x=='' or RR.match(x):
+                    O(cf=['Borrar '+(x.split('/')[-1].replace('-ONNX','') if x else 'el motor')+' de este equipo?','x'])
+                    if sys.stdin.readline().strip()=='x1':
+                        if x=='':
+                            for d in os.listdir(H):
+                                if d.startswith('rt-'):shutil.rmtree(os.path.join(H,d),ignore_errors=True)
+                        else:shutil.rmtree(os.path.join(H,'m',x.replace('/','_')),ignore_errors=True)
                 O(l=LS())
         except Exception as e:O(e=str(e)[:200])
 main()
