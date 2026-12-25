@@ -123,11 +123,8 @@ body.JT_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .JT_RT{position:absolute;display:none;top:186px;right:8px;width:272px;height:152px;box-sizing:border-box;border:2px solid #ffb02e;border-radius:4px}
 .JT_RT.on{display:block}
 .JT_RT.ya{border-color:#ff2d1a;box-shadow:0 0 14px #ff2d1a}
-.JT_RT span{position:absolute;left:6px;bottom:4px;font-weight:800;font-size:15px}
-.JT_RT.mi{border-color:#5fd37a}
-.JT_RT::before,.JT_RT::after{content:'';position:absolute;inset:0;margin:auto;opacity:.75}
-.JT_RT::before{width:44%;height:1px;background:linear-gradient(90deg,#fff 34%,transparent 0 66%,#fff 0)}
-.JT_RT::after{height:60%;width:1px;background:linear-gradient(#fff 30%,transparent 0 70%,#fff 0)}
+.JT_RT span{position:absolute;left:6px;right:6px;top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800;font-size:15px}
+.JT_RT::before{content:'';position:absolute;inset:0;margin:auto;width:var(--s,20px);height:var(--s,20px);border:2px solid #ff2d1a;border-radius:50%;opacity:.75}
 .JT_NA::before{content:'+';width:auto;height:auto;border:0;left:0;top:0;transform:translate(-50%,-50%);font-size:24px;line-height:1;opacity:.85}
 .JT_BT .JT_Tv{right:176px;bottom:104px;width:52px;height:52px;font-size:22px}
 .JT_TO .JT_BA{top:42px}
