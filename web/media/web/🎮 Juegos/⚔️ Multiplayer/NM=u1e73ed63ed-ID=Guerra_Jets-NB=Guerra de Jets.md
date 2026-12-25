@@ -127,6 +127,8 @@ body.JT_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .JT_RT::before{content:'';position:absolute;inset:0;margin:auto;width:var(--s,20px);height:var(--s,20px);border:2px solid #ff2d1a;border-radius:50%;opacity:.75}
 .JT_NA::before{content:'+';width:auto;height:auto;border:0;left:0;top:0;transform:translate(-50%,-50%);font-size:24px;line-height:1;opacity:.85}
 .JT_BT .JT_Tv{right:176px;bottom:104px;width:52px;height:52px;font-size:22px}
+.JT_BT .JT_To{right:102px;bottom:132px;width:52px;height:52px;font-size:22px}
+.JT_PU.to{border-color:#ffb02e}
 .JT_TO .JT_BA{top:42px}
 .JT_TO .JT_VE{bottom:auto;top:80px;font-size:13px}
 .JT_TO .JT_AV{top:104px}
@@ -144,6 +146,7 @@ body.JT_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .JT_JU .JT_NO{top:216px;max-width:44vw}
 .JT_JU .JT_AV{top:30%}
 .JT_RT{top:216px;width:min(52vw,220px);height:124px}
+.JT_TO .JT_PA{left:6px;width:116px;height:116px}
 }
 .JT_F input[type=checkbox]{min-height:0;width:24px;height:24px}
 .JT_F input[type=range]{flex:1;min-width:0;max-width:190px}
