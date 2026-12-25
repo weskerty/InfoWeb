@@ -714,9 +714,11 @@ function bk(){
   if(BS)return BS;
   const p=(async()=>{
     await window.__AP1;
-    const t=window.CA1(ID,'cp',{},o=>{const w=o&&BW.get(o.i);if(!w)return;BW.delete(o.i);if('e' in o)w[1](new Error(String(o.e)));else w[0](o.r);});
+    let k;const rd=new Promise(r=>k=r);
+    const t=window.CA1(ID,'cp',{},o=>{if(o&&o.rd){k();return;}const w=o&&BW.get(o.i);if(!w)return;BW.delete(o.i);if('e' in o)w[1](new Error(String(o.e)));else w[0](o.r);});
     const F=()=>{if(BS===p)BS=null;BW.forEach(w=>w[1](new Error('Error Motor')));BW.clear();};
     t.fin.then(F,F);
+    await Promise.race([rd,t.fin.then(()=>{throw new Error('Error Motor');},()=>{throw new Error('Error Motor');})]);
     return t;
   })();
   BS=p;return p;
@@ -1169,7 +1171,7 @@ if(cEl)cEl.addEventListener('contentUnload',teardown,{once:true});
 </script>
 
 <script type="text/python" id="cp">
-import sys,os,json,base64,time,shutil,subprocess,re
+import sys,os,json,base64,time,shutil,subprocess,re,tempfile
 for s in (sys.stdin,sys.stdout):s.reconfigure(encoding='utf-8')
 W=os.name=='nt'
 H={}
@@ -1431,12 +1433,16 @@ def WX(h):
         try:os.remove(x[1])
         except OSError:pass
     return 1
+MK=os.path.join(tempfile.gettempdir(),'cheagana_cp_pm')
 def PM(v):
     if v:
-        if not VG(0)[1]:VS(0,mu=1);M[0]=1
+        if not VG(0)[1]:
+            VS(0,mu=1);M[0]=1;open(MK,'w').close()
     elif M[0]:
         M[0]=0
         if VG(0)[1]:VS(0,mu=0)
+        try:os.remove(MK)
+        except OSError:pass
     return 1
 def DO(q):
     o=q.get('o')
@@ -1466,6 +1472,11 @@ def DO(q):
     raise OSError('Orden')
 sys.stdin.readline()
 R0[:]=RT()
+if os.path.exists(MK):
+    M[0]=1
+    try:PM(0)
+    except Exception:pass
+O({'rd':1})
 try:
     for l in sys.stdin:
         l=l.strip()
