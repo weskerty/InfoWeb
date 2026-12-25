@@ -348,9 +348,12 @@ function NL1(){
     WM=w;
     N=await S.SL_N1();
     SK=UH(KE1());KC=C1.CI1(N,SK);PK=KC.PK;
+    if(!UW&&!FI)UW=S.SL_MW(P,N,HB1);
   }).catch(e=>{NP=null;throw e;}));
 }
 
+let UW=null;
+const XB1=(c,p)=>BL.has(p)||!PV1(c)&&!!S&&S.SL_BL().has(p),HB1=()=>{if(!FI&&CU&&!PV1(CU))CU.m.forEach(m=>{if(m.e&&!m.me&&XB1(CU,m.p))m.e.style.display='none';});};
 const SB1=(i,u,f,c)=>P.s(i,u,f,c),UB1=i=>{if(P)P.x(i);},PB1=(v,u,f)=>P.p(v,u,f),RV1=()=>{if(P)P.v();};
 
 let TT=null,TA=null;
@@ -492,7 +495,7 @@ function MI1(c,m){
   let j=c.m.length;while(j&&c.m[j-1].t>m.t)j--;
   c.x.set(m.i,m);c.m.splice(j,0,m);
   if(c.m.length>HM){const z=c.m.shift();c.x.delete(z.i);if(z.e)z.e.remove();}
-  const nv=(m.r||m.t>=T0()-2)&&!m.me&&!BL.has(m.p)&&!m.h;
+  const nv=(m.r||m.t>=T0()-2)&&!m.me&&!XB1(c,m.p)&&!m.h;
   if(c===CU){
     if(c.y){c.y.remove();c.y=null;}
     const g=$('cw-msgs'),bt=g.scrollHeight-g.scrollTop-g.clientHeight<90,nx=c.m[c.m.indexOf(m)+1];
@@ -726,7 +729,7 @@ function MT1(u){
 }
 function RE1(c,m){
   const d=mk('div','cw-msg'+(m.me?' me':'')),w=mk('div'),b=mk('div','cw-msg-b'),o=m.a?IA_COL:CO(m.p);
-  if(!m.me&&BL.has(m.p)){d.style.display='none';return d;}
+  if(!m.me&&XB1(c,m.p)){d.style.display='none';return d;}
   if(!m.me){
     const n=mk('div','cw-msg-nm',m.a?'IA':m.n),v=mk('div','cw-avi',(m.a?'IA':m.n).slice(0,2).toUpperCase());
     n.style.color=v.style.background=o;b.style.background=o+'26';
@@ -1130,6 +1133,7 @@ function OP1(c,m,p){
     }
     const h=BL.has(w);
     A(h?'Desbloquear a '+n:'Bloquear a '+n+' por 1 semana',()=>BK1(w,n,h));
+    if(c.k==='z'&&S&&S.SL_MK())A('🛡️ Ocultar para todos',()=>NL1().then(()=>S.SL_MP(P,N,[w],r=>showToast(r===1?'Oculto para todos':'Error al ocultar'))));
   }
   A('Cerrar',()=>{});
   DO('cw-m-op');
@@ -1808,7 +1812,7 @@ function TD1(){
   if(FI)return;
   if(CU)LE1();
   if(CA)LL6();
-  FI=true;QX2();clearTimeout(LU);SV1();
+  FI=true;QX2();clearTimeout(LU);SV1();if(UW)UW();
   clearInterval(WI);if(LW&&LW.release)LW.release();if(WT)WT.then(w=>w.destroy()).catch(()=>{});
   HC2('0');
   if(MO)MO.fin();else if(P)P.fin();
