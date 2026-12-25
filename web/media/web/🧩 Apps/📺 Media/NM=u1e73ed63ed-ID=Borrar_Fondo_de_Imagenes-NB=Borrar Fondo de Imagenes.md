@@ -540,8 +540,8 @@ def main():
             elif 'x' in q:
                 x=q['x']
                 if x=='' or RR.match(x):
-                    O(cf=['Borrar '+(x.split('/')[-1].replace('-ONNX','') if x else 'el motor')+' de este equipo?','x'])
-                    if sys.stdin.readline().strip()=='x1':
+                    k=os.urandom(16).hex();O(cf=['Borrar '+(x.split('/')[-1].replace('-ONNX','') if x else 'el motor')+' de este equipo?',k])
+                    if sys.stdin.readline().strip()==k+'1':
                         if x=='':
                             for d in os.listdir(H):
                                 if d.startswith('rt-'):shutil.rmtree(os.path.join(H,d),ignore_errors=True)
