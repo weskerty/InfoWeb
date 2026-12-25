@@ -21,7 +21,7 @@
 .cp-vw video{display:block;width:100%;max-height:70vh;object-fit:contain}
 .cp-vb{position:absolute;top:8px;right:8px;display:flex;gap:6px;line-height:1.4}
 .cp-vb button{min-height:0;padding:4px 10px}
-#cp-pv{min-height:40vh;outline:1px solid var(--RD_BSB);touch-action:none;user-select:none}
+#cp-pv{min-height:120px;outline:1px solid var(--RD_BSB);touch-action:none;user-select:none}
 .cp-fs{position:fixed!important;inset:0;z-index:10000;display:flex;flex-direction:column;margin:0!important;border-radius:0!important;background:#000}
 .cp-fs video{flex:1;min-height:0;height:100%;max-height:none}
 #cp-cv.cp-fs{gap:6px;padding:0 env(safe-area-inset-right) max(6px,env(safe-area-inset-bottom)) env(safe-area-inset-left)}
@@ -39,7 +39,7 @@
 .cp-k2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cp-big{min-height:72px;font-size:1.6rem}
 #CP1 #cp-hr{margin:0;font-size:2.6rem;font-weight:600;line-height:1.1}
-#cp-fe{margin:4px 0 0;color:var(--RD_MF);text-transform:capitalize}
+#cp-fe{margin:4px 0 0;color:var(--RD_MF)}
 .cp-pb{display:flex;justify-content:flex-end;gap:8px;margin:0 0 10px}
 .cp-wg{position:fixed;inset:0;z-index:10000;overflow:auto;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:var(--RD_B,#000)}
 .cp-wg .cp-tl{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
@@ -153,10 +153,10 @@
 <div class="GA_TB" data-c="mic"><button type="button" id="cp-mc">🎙️ Microfono de la PC</button></div>
 </div>
 <div class="cp-t" data-c="kx"><h3>📽️ Presentacion</h3>
-<div class="cp-k2"><button type="button" class="cp-big" data-q="lt">◀</button><button type="button" class="cp-big" data-q="rt">▶</button></div>
+<div class="cp-k2"><button type="button" class="RD_B1 cp-big" data-q="lt">◀</button><button type="button" class="RD_B1 cp-big" data-q="rt">▶</button></div>
 <div class="GA_TB"><button type="button" data-q="f5">▶️ Empezar</button><button type="button" data-q="bk">⬛ Negro</button><button type="button" data-q="esc">Salir</button></div>
 </div>
-<div class="cp-t" data-c="kx lk"><h3>⚡ Atajos</h3><div class="GA_TB"><button type="button" data-q="desk" data-c="kx">🗔 Escritorio</button><button type="button" data-q="alt" data-c="kx">⇆ Cambiar ventana</button><button type="button" id="cp-lk" data-c="lk">🔒 Bloquear</button></div></div>
+<div class="cp-t" data-c="kx lk"><h3>⚡ Atajos</h3><div class="GA_TB"><button type="button" data-q="desk" data-c="kx">🖥️ Escritorio</button><button type="button" data-q="alt" data-c="kx">⇆ Cambiar ventana</button><button type="button" id="cp-lk" data-c="lk">🔒 Bloquear</button></div></div>
 <div class="cp-t" data-c="cb ou"><h3>📋 Portapapeles y enlaces</h3>
 <div class="GA_TB" data-c="cb"><button type="button" id="cp-cg">📥 Traer de la PC</button><button type="button" id="cp-cs">📤 Mandar el mio</button></div>
 <div class="GA_TB"><input id="cp-cbi" placeholder="Texto o enlace" autocomplete="off"><button type="button" id="cp-cbs" data-c="cb">📋 Copiar en la PC</button><button type="button" id="cp-cbo" data-c="ou">🌐 Abrir en la PC</button></div>
@@ -768,7 +768,8 @@ function panUI(){
 function ckUI(){
   const d=new Date();
   $('cp-hr').textContent=d.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
-  $('cp-fe').textContent=d.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});
+  const f=d.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});
+  $('cp-fe').textContent=f.charAt(0).toUpperCase()+f.slice(1);
 }
 function panOn(){if(!PT){PTn=0;PT=setInterval(()=>{ckUI();if(++PTn%2===0)tick();},1000);}ckUI();tick();}
 function panOff(){clearInterval(PT);PT=0;}
