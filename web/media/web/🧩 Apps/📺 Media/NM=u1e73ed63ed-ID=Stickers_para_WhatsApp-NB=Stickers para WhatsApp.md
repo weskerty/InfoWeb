@@ -201,7 +201,9 @@
   const VID_MAX=MA?Math.min(10,MAX_SECONDS):MAX_SECONDS,VID_FPS=MAX_FPS,AU_S=MA?9.9:VID_MAX,MAXFR=Math.ceil(VID_MAX*VID_FPS),THM=512;
   const SK_MX=MA?30:6,PK_MX=50,GAP=8,PG_FALLBACK=6,TG_W=75;
   const TG_BOT='CheAganaStickersBot',TG_VS=256*1024,TG_SS=500*1024,TG_MB='https://cdn.jsdelivr.net/npm/mediabunny@1.66.3/dist/bundles/mediabunny.min.mjs';
-  const TG_D=(()=>{let d=new URLSearchParams(String(window.__AN1||'')).get('tgWebAppData')||'';try{if(d)sessionStorage.TG_D=d;else d=sessionStorage.TG_D||'';}catch{}return /(^|&)hash=/.test(d)?d:'';})();
+  const TG_A=new URLSearchParams(String(window.__AN1||'')),TG_N=TG_A.has('tgWebAppPlatform')||TG_A.has('tgWebAppVersion');
+  const TG_D=(()=>{let d=TG_A.get('tgWebAppData')||'';try{if(TG_N)sessionStorage.TG_D=d;else d=sessionStorage.TG_D||'';}catch{}return /(^|&)hash=/.test(d)?d:'';})();
+  const TG_M=(()=>{try{if(TG_N)sessionStorage.TG_M=1;return TG_N||!!sessionStorage.TG_M;}catch{return TG_N;}})(),TG_I=TG_M&&!/(^|&)query_id=/.test(TG_D);
   const ITEM=innerWidth<480?86:120;
   const MAX_SZ=20*1024*1024,DIM=512,TARGET=900*1024,AU_MX=700*1024,LA=490*1024,LS=95*1024;
   const PB={t:TARGET,st:TARGET,s:1,max:MAX_SECONDS},PA={t:LA,st:LS,s:0,max:Math.min(10,MAX_SECONDS)},PT={t:3*1024*1024,st:TG_SS,s:1,max:VID_MAX};
@@ -457,19 +459,22 @@
     c().catch(()=>{});
   }
 
-  function TG_E(t,d){if(!TG_D)return;try{const x=window.TelegramWebviewProxy;if(x)x.postEvent(t,JSON.stringify(d||{}));else if(window.external&&'notify' in window.external)window.external.notify(JSON.stringify({eventType:t,eventData:d}));else parent.postMessage(JSON.stringify({eventType:t,eventData:d}),'https://web.telegram.org');}catch{}}
+  function TG_S(c){TG_E('web_app_switch_inline_query',{query:c,chat_types:TG_I?[]:['users','groups','channels']});}
+  function TG_E(t,d){if(!TG_M)return;try{const x=window.TelegramWebviewProxy;if(x)x.postEvent(t,JSON.stringify(d||{}));else if(window.external&&'notify' in window.external)window.external.notify(JSON.stringify({eventType:t,eventData:d}));else parent.postMessage(JSON.stringify({eventType:t,eventData:d}),'https://web.telegram.org');}catch{}}
   function OK_T(j){
     if(GONE)return;
     SN_1();
     const w=$('SK_GW'),b=$('SK_GC'),g=$('SK_GT');
     w.className='RD_B1 GL_C lk-tg';w.onclick=null;
-    if(j.u){w.href='https://t.me/addstickers/'+j.u;w.textContent='Agregar pack';g.parentNode.hidden=true;TG_E('web_app_open_tg_link',{path_full:'/addstickers/'+j.u});}
+    const c=j.u?j.u.slice(1,13):j.c;
+    if(j.u){w.href='https://t.me/addstickers/'+j.u;w.textContent='Agregar pack';g.parentNode.hidden=true;if(!TG_I)TG_E('web_app_open_tg_link',{path_full:'/addstickers/'+j.u});}
     else{
       const m='/misticker@'+TG_BOT+' '+j.c;
       w.href='https://t.me/'+TG_BOT+'?start='+j.c;w.textContent='Abrir en Telegram';g.textContent='o en un grupo con el bot envia:';g.parentNode.hidden=false;b.textContent=m;
       b.onclick=()=>navigator.clipboard?.writeText(m).then(()=>{b.textContent='Copiado!';setTimeout(()=>{if(b.textContent==='Copiado!')b.textContent=m;},2000);}).catch(()=>{});
-      TG_E('web_app_open_tg_link',{path_full:'/'+TG_BOT+'?start='+j.c});
+      if(!TG_I)TG_E('web_app_open_tg_link',{path_full:'/'+TG_BOT+'?start='+j.c});
     }
+    if(TG_M){g.textContent='';g.parentNode.hidden=false;b.textContent='📤 Enviar en un chat';b.onclick=()=>TG_S(c);if(TG_I)TG_S(c);}
     if(!GD.open)GD.showModal();
   }
 
@@ -2457,7 +2462,7 @@
   const AH_1=()=>{location.href='cheagana://open#'+encodeURI(decodeURI(window.__RUTA));};
   function IA_1(){
     const u=navigator.userAgent;
-    if(MA||TG_D||GONE||!/Android/.test(u))return;
+    if(MA||TG_M||GONE||!/Android/.test(u))return;
     SA_1('🚀 Instala la app para generar de manera mas rapida',1);
     if(navigator.userAgentData&&!/; wv\)/.test(u))AH_1();
   }
@@ -2592,7 +2597,7 @@
       }
       if(nF===items.length)throw new Error('conversion');
       form.append('t',(localStorage.SK_NA||'').slice(0,64));
-      if(dg.length){const u=navigator.userAgent;form.append('g',(TG_D?'mini ':'')+(/iPhone|iPad|Mac OS/.test(u)?'apple':/Android/.test(u)?'android':'pc')+' '+((u.match(/Chrome\/\d+|Version\/[\d.]+/)||[''])[0])+' id='+(typeof ImageDecoder)[0]+' ve='+(typeof VideoEncoder)[0]+' | '+dg.join(' | '));}
+      if(dg.length){const u=navigator.userAgent;form.append('g',(TG_M?(TG_D?'mini ':'mini-sin-datos '):'')+(/iPhone|iPad|Mac OS/.test(u)?'apple':/Android/.test(u)?'android':'pc')+' '+((u.match(/Chrome\/\d+|Version\/[\d.]+/)||[''])[0])+' id='+(typeof ImageDecoder)[0]+' ve='+(typeof VideoEncoder)[0]+' | '+dg.join(' | '));}
       if(TG_D)form.append('d',TG_D);
       setProg(85);
       const j=await SEND_POST(form,{},op,'/api/tgst');if(GONE||SEND_OP!==op)return;
@@ -2747,7 +2752,7 @@
   TL_1().then(()=>window.TS0()).catch(()=>{});
 
   if(MA){document.querySelector('#SK_TB button[data-t=t]').hidden=true;$('SK_DA').hidden=true;if(WS_OK&&!AP.ff)FF_L1().catch(()=>{});}
-  if(TG_D){$('sk-cf').hidden=true;const b=$('sk-tg');b.textContent='Enviar ➤';b.classList.add('GL_C');b.removeAttribute('title');document.querySelector('#SK_TB button[data-t=t]').hidden=true;$('SK_DA').hidden=true;$('SK1').querySelector('.SK_H').textContent='🎨 Stickers para Telegram';TG_E('web_app_ready');TG_E('web_app_expand');}
+  if(TG_M){$('sk-cf').hidden=true;const b=$('sk-tg');b.textContent='Enviar ➤';b.classList.add('GL_C');b.removeAttribute('title');document.querySelector('#SK_TB button[data-t=t]').hidden=true;$('SK_DA').hidden=true;$('SK1').querySelector('.SK_H').textContent='🎨 Stickers para Telegram';TG_E('web_app_ready');TG_E('web_app_expand');}
   doFetch('');
   (async()=>{
     try{
