@@ -192,7 +192,7 @@
 
 <script>
 (function(){
-  const ADS=true,KY='gCkt49niqCB9S2nlTLshWVfj8DOHunjpQCc8dAhJaxWhWfeZfvKVMmhvA9LeGR4W';
+  const ADS=false,KY='gCkt49niqCB9S2nlTLshWVfj8DOHunjpQCc8dAhJaxWhWfeZfvKVMmhvA9LeGR4W';
   const MAX_SECONDS=10,MAX_FPS=15;
   const KL_PAGE_SIZE=50,KL_KEEP_PAGES=6;
   const MA=/CheAgana\//.test(navigator.userAgent);
@@ -2561,7 +2561,7 @@
     const items=P.slice(0,PK_MX),op={items,form:null};SEND_OP=op;
     PD_O('Procesando...');
     KH_1(items);
-    let nF=0,nX=0;
+    let nF=0,nX=0;const dg=[];
     try{
       const form=new FormData();op.form=form;
       for(let i=0;i<items.length;i++){
@@ -2571,16 +2571,17 @@
         delete it.o;delete it.fx;delete it.fxOv;
         try{
           let b=await EX_1(it,p=>{if(!GONE&&SEND_OP===op)setProg(Math.round(b0+(b1-b0)*p),lb);},PT);
-          if(it.fx)nX++;
-          if((await WI_1(b)).a)try{b=await TG_V1(b);}catch(e){if(GONE)throw e;b=await TG_F1(b);nX++;}
+          if(it.fx){nX++;dg.push(N3(i+1)+'fx');}
+          if((await WI_1(b)).a)try{b=await TG_V1(b);}catch(e){if(GONE)throw e;dg.push(N3(i+1)+'f:'+DG_1(e));b=await TG_F1(b);nX++;}
           if(GONE||SEND_OP!==op)return;
           const v=b.type==='video/webm';
           if(b.size>(v?TG_VS:TG_SS))throw new Error('pesado');
           form.append('f',b,N3(i+1)+(v?'.webm':b.type==='image/png'?'.png':'.webp'));
-        }catch(e){if(GONE||SEND_OP!==op)return;nF++;}
+        }catch(e){if(GONE||SEND_OP!==op)return;nF++;dg.push(N3(i+1)+'x:'+DG_1(e)+(it.isVid?' video':it.isAnim?' anim':' img'));}
       }
       if(nF===items.length)throw new Error('conversion');
       form.append('t',(localStorage.SK_NA||'').slice(0,64));
+      if(dg.length){const u=navigator.userAgent;form.append('g',(TG_D?'mini ':'')+(/iPhone|iPad|Mac OS/.test(u)?'apple':/Android/.test(u)?'android':'pc')+' '+((u.match(/Chrome\/\d+|Version\/[\d.]+/)||[''])[0])+' id='+(typeof ImageDecoder)[0]+' ve='+(typeof VideoEncoder)[0]+' | '+dg.join(' | '));}
       if(TG_D)form.append('d',TG_D);
       setProg(85);
       const j=await SEND_POST(form,{},op,'/api/tgst');if(GONE||SEND_OP!==op)return;
