@@ -64,7 +64,7 @@ async function TN_S1(){
 }
 async function TN_N1(a,ts,m,tx){
   const pr={};
-  TN_CB=o=>{if(o.d)TN_PG(m,pr,o.d);else if(o.g)m.textContent=`Duracion ${TN_T(o.g[1])} · Transcribiendo con la app ${o.g[1]?Math.round(o.g[0]/o.g[1]*100):0}%`;else if(o.t)tx.textContent+=ts?`[${TN_T(o.t[0])}] ${o.t[2]}\n`:o.t[2]+' '};
+  TN_CB=o=>{if(o.d)TN_PG(m,pr,o.d);else if(o.p)m.textContent=`Duracion ${TN_T(o.p[1])} · Transcribiendo con la app ${o.p[1]?Math.round(o.p[0]/o.p[1]*100):0}%`;else if(o.t)tx.textContent+=ts?`[${TN_T(o.t[0])}] ${o.t[2]}\n`:o.t[2]+' '};
   const s=await TN_S1(),b=new Int16Array(a.length);
   m.textContent=`Duracion ${TN_T(a.length/16000)} · Transcribiendo con la app...`;
   for(let i=0;i<a.length;i++)b[i]=Math.max(-1,Math.min(1,a[i]))*32767;
@@ -285,7 +285,7 @@ class W:
                 x=s.TX(t).strip()
                 if x:z=[round(o,2),round(o+m/16000,2),x];r.append(z);O(t=z)
                 k+=m
-            O(g=[round(min(k,n)/16000,1),round(n/16000,1)])
+            O(p=[round(min(k,n)/16000,1),round(n/16000,1)])
         return r,int((time.time()-tm)*1000)
 def SZ(p):
     return sum(os.path.getsize(os.path.join(a,f)) for a,_,l in os.walk(p) for f in l)
