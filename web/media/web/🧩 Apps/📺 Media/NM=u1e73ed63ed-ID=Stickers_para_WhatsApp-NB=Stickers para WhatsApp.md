@@ -47,8 +47,10 @@
 .SK_TI img{width:40px;height:40px;border-radius:8px;object-fit:fill;flex:none}
 .SK_TI b{flex:none;margin:0 4px}
 .SK_TE{flex:none;padding:8px 12px;border:1px solid var(--RD_BB);border-radius:10px;background:var(--RD_BT);white-space:nowrap}
-#SK_GW{display:inline-flex;align-items:center;gap:8px;margin-bottom:10px}
-#SK_GW::before{content:'';width:18px;height:18px;flex-shrink:0;background:var(--LK_C);-webkit-mask:var(--LK_I) center/contain no-repeat;mask:var(--LK_I) center/contain no-repeat}
+#SK_GW,#sk-cf,#sk-tg{display:inline-flex;align-items:center;gap:8px}
+#sk-cf,#sk-tg{flex:none;white-space:nowrap}
+#SK_GW{margin-bottom:10px}
+#SK_GW::before,#sk-cf::before,#sk-tg::before{content:'';width:18px;height:18px;flex-shrink:0;background:var(--LK_C);-webkit-mask:var(--LK_I) center/contain no-repeat;mask:var(--LK_I) center/contain no-repeat}
 #SK_WT{margin:0}
 #SK_EP{white-space:pre-line}
 .SK_DG{width:min(440px,calc(100vw - 32px));text-align:center}
@@ -139,10 +141,10 @@
 </section>
 <div id="SK_TR" class="SK_TR" hidden>
 <p id="SK_WT" class="SK_TX" role="status" hidden></p>
-<div id="SK_TP" class="SK_TP"><button type="button" id="SK_TV" class="SK_TI"></button><button type="button" id="sk-cf" class="RD_B1 GL_C">Enviar ➤</button></div>
+<div id="SK_TP" class="SK_TP"><button type="button" id="SK_TV" class="SK_TI"></button><button type="button" id="sk-tg" class="RD_B1 lk-tg" aria-label="Enviar a Telegram" title="Telegram"></button><button type="button" id="sk-cf" class="RD_B1 GL_C lk-wa">Enviar ➤</button></div>
 </div>
 <dialog id="SK_ER" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p id="SK_EP" role="alert"></p></dialog>
-<dialog id="SK_GD" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p>✅ Listo</p><a id="SK_GW" class="RD_B1 GL_C lk-wa" href="#" target="_blank" rel="noopener">Entrar al Grupo</a><p>y Envia esto:<br><button type="button" id="SK_GC" class="RD_B1"></button></p></dialog>
+<dialog id="SK_GD" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p>✅ Listo</p><a id="SK_GW" class="RD_B1 GL_C lk-wa" href="#" target="_blank" rel="noopener">Entrar al Grupo</a><p><span id="SK_GT">y Envia esto:</span><br><button type="button" id="SK_GC" class="RD_B1"></button></p></dialog>
 <dialog id="SK_AP" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><p id="SK_AT"></p><p id="SK_AX" class="SK_TX" hidden></p><p id="SK_AM" hidden>Primero instala la app Che😻Agana</p><div class="SK_DF"><a id="SK_AL" class="RD_B1" href="#web/paginas/ID=app-NB=Install.html" data-apk target="_blank" rel="noopener">⬇️ Descargar la app</a><button type="button" id="SK_AO" class="RD_B1 GL_C">📲 Abrir la app</button><button type="button" id="SK_AW" class="RD_B1" hidden>🌐 Continuar en la web</button></div></dialog>
 <dialog id="SK_CG" class="DX1 SK_DG"><button data-x="1" aria-label="Cerrar">✕</button><form method="dialog"><p><label for="SK_CA">Autor de tus packs</label></p><input type="text" id="SK_CA" maxlength="40" placeholder="✨CheAgana.com✨" autocomplete="off"><p class="SK_TX">Asi aparece en WhatsApp</p><div class="SK_DF"><button>✅ Guardar</button></div></form></dialog>
 <dialog id="SK_DG" class="DX1 SK_DG">
@@ -197,10 +199,12 @@
   const AK=window.__CFG.apk||{v:'',u:'#web/paginas/ID=app-NB=Install.html'},AP=JSON.parse(window.__APP?.cfg()||'{}');
   const MU=true;
   const VID_MAX=MA?Math.min(10,MAX_SECONDS):MAX_SECONDS,VID_FPS=MAX_FPS,AU_S=MA?9.9:VID_MAX,MAXFR=Math.ceil(VID_MAX*VID_FPS),THM=512;
-  const SK_MX=MA?30:6,GAP=8,PG_FALLBACK=6,TG_W=75;
+  const SK_MX=MA?30:6,PK_MX=50,GAP=8,PG_FALLBACK=6,TG_W=75;
+  const TG_BOT='CheAganaStickersBot',TG_VS=256*1024,TG_SS=500*1024,TG_MB='https://cdn.jsdelivr.net/npm/mediabunny@1.66.3/dist/bundles/mediabunny.min.mjs';
+  const TG_D=(()=>{let d=new URLSearchParams(String(window.__AN1||'')).get('tgWebAppData')||'';try{if(d)sessionStorage.TG_D=d;else d=sessionStorage.TG_D||'';}catch{}return /(^|&)hash=/.test(d)?d:'';})();
   const ITEM=innerWidth<480?86:120;
   const MAX_SZ=20*1024*1024,DIM=512,TARGET=900*1024,AU_MX=700*1024,LA=490*1024,LS=95*1024;
-  const PB={t:TARGET,st:TARGET,s:1,max:MAX_SECONDS},PA={t:LA,st:LS,s:0,max:Math.min(10,MAX_SECONDS)};
+  const PB={t:TARGET,st:TARGET,s:1,max:MAX_SECONDS},PA={t:LA,st:LS,s:0,max:Math.min(10,MAX_SECONDS)},PT={t:TARGET,st:TG_SS,s:1,max:2.96};
   const ID_OK=typeof ImageDecoder!=='undefined';
   const WS_OK=(()=>{try{return new WebAssembly.Module(new Uint8Array([0,97,115,109,1,0,0,0]))instanceof WebAssembly.Module;}catch{return false;}})();
   const SD_RX=/^[a-f0-9]{12}$/;
@@ -359,7 +363,7 @@
     $('SK_TP').hidden=!P.length;
     TR.hidden=!P.length&&$('SK_WT').hidden;
     const v=$('SK_TV');v.textContent='';
-    const b=document.createElement('b');b.textContent=P.length+'/'+SK_MX;v.append(b);
+    const b=document.createElement('b');b.textContent=P.length+'/'+PK_MX;v.append(b);
     const e=$('SK_P').hidden,n=innerWidth<480;
     (e&&n?[]:P.slice(n?-2:-4)).forEach(it=>v.append(TH_1(it)));
     if(e){const s=document.createElement('span');s.className='SK_TE';s.textContent='✏️ Editar';v.append(s);}
@@ -416,7 +420,7 @@
       TK_1().then(token=>{ac.signal.removeEventListener('abort',abort);resolve(token);},error=>{ac.signal.removeEventListener('abort',abort);reject(error);});
     });
   }
-  async function SEND_POST(body,headers={},op=null){
+  async function SEND_POST(body,headers={},op=null,url='/api/stickers'){
     const ac=new AbortController();SEND_NET.add(ac);
     const live=()=>!GONE&&!ac.signal.aborted&&(!op||SEND_OP===op);
     try{
@@ -426,7 +430,7 @@
       if(!live())throw SE_1('cancel','');
       if(op)setProg(88,'Subiendo...');
       let res;
-      try{res=await fetch('/api/stickers',{method:'POST',headers:{...headers,'x-ts':token},body,signal:ac.signal});}
+      try{res=await fetch(url,{method:'POST',headers:{...headers,'x-ts':token},body,signal:ac.signal});}
       catch(e){if(!live())throw SE_1('cancel','');throw SE_1('network','Se perdio la conexion durante el envio. No se pudo confirmar si el servidor lo recibio; no se reenvio automaticamente.');}
       if(!live())throw SE_1('cancel','');
       if(!res.ok)throw await SEND_HTTP(res);
@@ -444,12 +448,29 @@
     const b=$('SK_GC'),w=$('SK_GW'),c=()=>navigator.clipboard?.writeText(r.m)||Promise.reject();
     const GJ=()=>{try{const a=JSON.parse(localStorage.getItem('SK_GJ'));return Array.isArray(a)?a:[];}catch{return [];}};
     const u=GJ().find(x=>r.g.includes(x))||r.g[Math.random()*r.g.length|0];
+    w.className='RD_B1 GL_C lk-wa';w.textContent='Entrar al Grupo';$('SK_GT').textContent='y Envia esto:';$('SK_GT').parentNode.hidden=false;
     w.href=u;
     w.onclick=()=>{c().catch(()=>{});try{localStorage.setItem('SK_GJ',JSON.stringify([u,...GJ().filter(x=>x!==u)].slice(0,5)));}catch{}};
     b.textContent=r.m;
     b.onclick=()=>c().then(()=>{b.textContent='Copiado!';setTimeout(()=>{if(b.textContent==='Copiado!')b.textContent=r.m;},2000);}).catch(()=>{});
     if(!GD.open)GD.showModal();
     c().catch(()=>{});
+  }
+
+  function TG_E(t,d){if(!TG_D)return;try{const x=window.TelegramWebviewProxy;if(x)x.postEvent(t,JSON.stringify(d||{}));else if(window.external&&'notify' in window.external)window.external.notify(JSON.stringify({eventType:t,eventData:d}));else parent.postMessage(JSON.stringify({eventType:t,eventData:d}),'https://web.telegram.org');}catch{}}
+  function OK_T(j){
+    if(GONE)return;
+    SN_1();
+    const w=$('SK_GW'),b=$('SK_GC'),g=$('SK_GT');
+    w.className='RD_B1 GL_C lk-tg';w.onclick=null;
+    if(j.u){w.href='https://t.me/addstickers/'+j.u;w.textContent='Agregar pack';g.parentNode.hidden=true;TG_E('web_app_open_tg_link',{path_full:'/addstickers/'+j.u});}
+    else{
+      const m='/misticker@'+TG_BOT+' '+j.c;
+      w.href='https://t.me/'+TG_BOT+'?start='+j.c;w.textContent='Abrir en Telegram';g.textContent='o en un grupo con el bot envia:';g.parentNode.hidden=false;b.textContent=m;
+      b.onclick=()=>navigator.clipboard?.writeText(m).then(()=>{b.textContent='Copiado!';setTimeout(()=>{if(b.textContent==='Copiado!')b.textContent=m;},2000);}).catch(()=>{});
+      TG_E('web_app_open_tg_link',{path_full:'/'+TG_BOT+'?start='+j.c});
+    }
+    if(!GD.open)GD.showModal();
   }
 
   function KL_PAGES(items,layout){
@@ -710,7 +731,7 @@
     const b=e.target.closest('.sk-it');if(!b||!b._u)return;
     const it=PK_F(b._u);
     if(it){PK_RM(it);b.setAttribute('aria-pressed','false');return;}
-    if(P.length+IMP_PENDING>=SK_MX){ER_D1('Maximo '+SK_MX+' stickers por pack');return;}
+    if(P.length+IMP_PENDING>=PK_MX){ER_D1('Maximo '+PK_MX+' stickers por pack');return;}
     PK_AD({u:b._u,h:b._k.hq,pv:b._u,s:b._k.s,t:b._k.type,q:lastQ||''});b.setAttribute('aria-pressed','true');VL_1(b);
   };
 
@@ -973,7 +994,7 @@
       while(IMP_Q.length&&!GONE){
         const job=IMP_Q.shift(),f=job.f;job.f=null;let added=false,pin=null;
         try{
-          if(P.length>=SK_MX){ER_D1('Maximo '+SK_MX+' stickers por pack');continue;}
+          if(P.length>=PK_MX){ER_D1('Maximo '+PK_MX+' stickers por pack');continue;}
           pin=await PIN_FILE(f);
           const it=await MK_F(pin.f);
           if(GONE){it.ov=[];FR_1(it);continue;}
@@ -988,7 +1009,7 @@
     if(GONE||DG.open||PD.open||ED_W)return Promise.resolve([]);
     const waits=[];
     for(const f of list){
-      if(P.length+IMP_PENDING>=SK_MX){ER_D1('Maximo '+SK_MX+' stickers por pack');break;}
+      if(P.length+IMP_PENDING>=PK_MX){ER_D1('Maximo '+PK_MX+' stickers por pack');break;}
       const v=f.type.startsWith('video/');
       if(!v&&!f.type.startsWith('image/')){ER_D1('Archivo no compatible');continue;}
       if(!v&&f.size>MAX_SZ){ER_D1('Maximo 20MB por imagen');continue;}
@@ -2383,7 +2404,7 @@
     return new Blob([...p,...c,z],{type:'application/zip'});
   }
   const AP_M3='La app Che😻Agana necesita al menos 3 stickers compatibles';
-  async function AP_1(items){
+  async function AP_1(items,ex=0){
     const o=[],ab=[];let nA=0;
     const fits=async(b,k)=>!!b&&!!k&&k.w===DIM&&k.h===DIM&&b.size<=(k.a?LA:LS)&&(!k.a||await AN_META(b,'webp_anim').then(m=>m.ok&&m.du<=PA.max+1e-8).catch(()=>false));
     items.forEach(it=>{delete it.fx;delete it.fxOv;});
@@ -2403,7 +2424,7 @@
     const z=o.filter(x=>x?.b).map((x,i)=>({n:(x.a?'animados/':'estaticos/')+N3(i+1)+'.webp',b:x.b,au:x.au}));
     if(z.length<3){ER_D1(AP_M3);return;}
     const nX=items.filter(it=>it.fx).length,nXO=items.reduce((n,it)=>n+(it.fxOv||0),0);
-    await WV_1(z,items.length-z.length,[nX&&nX+' salieron fijos',nXO&&nXO+' capas perdieron la animacion',nA&&nA+' sin sonido'].filter(Boolean));
+    await WV_1(z,items.length-z.length+ex,[nX&&nX+' salieron fijos',nXO&&nXO+' capas perdieron la animacion',nA&&nA+' sin sonido'].filter(Boolean));
   }
   async function WV_1(z,om,tx,rt=0){
     const zb=await ZP_1(z.flatMap(x=>x.au?[x,{n:x.n.replace('.webp','.opus'),b:x.au}]:[x])),b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(zb);});
@@ -2436,7 +2457,7 @@
   const AH_1=()=>{location.href='cheagana://open#'+encodeURI(decodeURI(window.__RUTA));};
   function IA_1(){
     const u=navigator.userAgent;
-    if(MA||GONE||!/Android/.test(u))return;
+    if(MA||TG_D||GONE||!/Android/.test(u))return;
     SA_1('🚀 Instala la app para generar de manera mas rapida',1);
     if(navigator.userAgentData&&!/; wv\)/.test(u))AH_1();
   }
@@ -2457,11 +2478,11 @@
   $('sk-cf').onclick=async()=>{
     if(!P.length||PD.open||DG.open||SEND_OP||IMP_PENDING||KF_TASK.size||ED_W)return;
     SN_P();
-    const items=[...P];
+    const items=P.slice(0,SK_MX);
     PD_O('Procesando...');
     KH_1(items);
     let nA=0,nF=0,nX=0,nXO=0;
-    if(MA){if(!window.__CS){PD_C();SA_1('Abri esta pagina desde la app Che😻Agana para cargar los stickers a WhatsApp.');return;}window.__CS.postMessage('S:1');try{await AP_1(items);}catch(e){ER_D1('Error Stickers '+e.message);}finally{window.__CS.postMessage('S:0');if(!GONE)PD_C();}return;}
+    if(MA){if(!window.__CS){PD_C();SA_1('Abri esta pagina desde la app Che😻Agana para cargar los stickers a WhatsApp.');return;}window.__CS.postMessage('S:1');try{await AP_1(items,Math.max(0,P.length-SK_MX));}catch(e){ER_D1('Error Stickers '+e.message);}finally{window.__CS.postMessage('S:0');if(!GONE)PD_C();}return;}
     const op={items,form:null};SEND_OP=op;let form=null;
     try{
       if(!await DS_1()){if(!GONE)SA_1();return;}
@@ -2497,12 +2518,81 @@
       if(w){PD_C();try{jr=RS_1(await WT_1(sid,w,$('SK_WT')));}finally{if(!GONE){$('SK_WT').hidden=true;TR_R();}}}
       if(GONE)return;
       OK_1(jr);
+      if(P.length)ER_D1('WhatsApp: hasta '+SK_MX+' por envio. Quedan '+P.length+' en tu pack');
       if(nF)ER_D1(nF+' no se pudieron convertir');
       if(nA)ER_D1(nA+' sin sonido'+(JA?JH_T:''));
       if(nX)ER_D1(nX+' salieron fijos'+(JL?JH_T:''));
       if(nXO)ER_D1(nXO+' capas perdieron la animacion');
     }catch(e){if(GONE||e.sendCode==='cancel')return;if(SEND_REMOTE(e)){PD_C();SA_1();}else ER_D1(ER_1(e)||(e.message==='conversion'?'No se pudieron convertir los archivos. Tu pack se conserva.':'No se pudo completar el envio. Tu pack se conserva.'));}
     finally{form=null;SEND_DROP(op);if(!GONE)PD_C();}
+  };
+
+  async function TG_V1(b){
+    if(typeof ImageDecoder==='undefined'||typeof VideoEncoder==='undefined')throw new Error('webcodecs');
+    const M=await import(TG_MB),d=new ImageDecoder({data:await b.arrayBuffer(),type:'image/webp'});
+    try{
+      await d.completed;await d.tracks.ready;
+      const n=d.tracks.selectedTrack.frameCount,c=new OffscreenCanvas(DIM,DIM),x=c.getContext('2d');
+      for(const br of [6e5,35e4,2e5,1e5]){
+        if(GONE)throw new Error('salida');
+        const o=new M.Output({format:new M.WebMOutputFormat(),target:new M.BufferTarget()}),s=new M.CanvasSource(c,{codec:'vp9',bitrate:br,alpha:'keep'});
+        o.addVideoTrack(s,{frameRate:30});await o.start();
+        let t=0;
+        for(let i=0;i<n&&t<PT.max-.001;i++){
+          const f=(await d.decode({frameIndex:i})).image,u=Math.min(Math.max(f.duration||66667,33334)/1e6,PT.max-t);
+          x.clearRect(0,0,DIM,DIM);x.drawImage(f,0,0,DIM,DIM);f.close();
+          await s.add(t,u);t+=u;
+        }
+        await o.finalize();
+        if(o.target.buffer.byteLength<=TG_VS)return new Blob([o.target.buffer],{type:'video/webm'});
+      }
+      throw new Error('webm');
+    }finally{d.close();}
+  }
+  async function TG_F1(b){
+    const i=await IMG_L1(b),c=document.createElement('canvas');c.width=c.height=DIM;
+    c.getContext('2d').drawImage(i,0,0,DIM,DIM);
+    const o=await new Promise(r=>c.toBlob(r,'image/webp',.9));
+    if(!o||o.size>TG_SS)throw new Error('fijo');
+    return o;
+  }
+  $('sk-tg').onclick=async()=>{
+    if(!P.length||PD.open||DG.open||SEND_OP||IMP_PENDING||KF_TASK.size||ED_W)return;
+    SN_P();
+    const items=P.slice(0,PK_MX),op={items,form:null};SEND_OP=op;
+    PD_O('Procesando...');
+    KH_1(items);
+    let nF=0,nX=0;
+    try{
+      const form=new FormData();op.form=form;
+      for(let i=0;i<items.length;i++){
+        if(GONE||SEND_OP!==op)return;
+        const it=items[i],b0=Math.round(i/items.length*80),b1=Math.round((i+1)/items.length*80),lb='Procesando '+(i+1)+'/'+items.length;
+        setProg(b0,lb);
+        delete it.o;delete it.fx;delete it.fxOv;
+        try{
+          let b=await EX_1(it,p=>{if(!GONE&&SEND_OP===op)setProg(Math.round(b0+(b1-b0)*p),lb);},PT);
+          if(it.fx)nX++;
+          if((await WI_1(b)).a)try{b=await TG_V1(b);}catch(e){if(GONE)throw e;b=await TG_F1(b);nX++;}
+          if(GONE||SEND_OP!==op)return;
+          const v=b.type==='video/webm';
+          if(b.size>(v?TG_VS:TG_SS))throw new Error('pesado');
+          form.append('f',b,N3(i+1)+(v?'.webm':b.type==='image/png'?'.png':'.webp'));
+        }catch(e){if(GONE||SEND_OP!==op)return;nF++;}
+      }
+      if(nF===items.length)throw new Error('conversion');
+      form.append('t',(localStorage.SK_NA||'').slice(0,64));
+      if(TG_D)form.append('d',TG_D);
+      setProg(85);
+      const j=await SEND_POST(form,{},op,'/api/tgst');if(GONE||SEND_OP!==op)return;
+      op.form=null;
+      if(!/^[a-z0-9_]{1,64}$/i.test(j?.u||'')&&!SD_RX.test(j?.c||''))throw SE_1('response',j?.e==='limite'?'Demasiados packs seguidos. Espera un rato.':'Telegram no acepto el pack. Proba de nuevo.');
+      items.forEach(FR_1);P=P.filter(it=>!items.includes(it));UP_1();
+      PD_C();OK_T(j);
+      if(nF)ER_D1(nF+' no se pudieron convertir');
+      if(nX)ER_D1(nX+' salieron fijos');
+    }catch(e){if(GONE||e.sendCode==='cancel')return;ER_D1(ER_1(e)||(e.message==='conversion'?'No se pudieron convertir los archivos. Tu pack se conserva.':'No se pudo completar el envio. Tu pack se conserva.'));}
+    finally{SEND_DROP(op);if(!GONE)PD_C();}
   };
 
   async function TG_1(q){
@@ -2646,6 +2736,7 @@
   TL_1().then(()=>window.TS0()).catch(()=>{});
 
   if(MA){document.querySelector('#SK_TB button[data-t=t]').hidden=true;$('SK_DA').hidden=true;if(WS_OK&&!AP.ff)FF_L1().catch(()=>{});}
+  if(TG_D){$('sk-cf').hidden=true;const b=$('sk-tg');b.textContent='Enviar ➤';b.classList.add('GL_C');b.removeAttribute('title');document.querySelector('#SK_TB button[data-t=t]').hidden=true;$('SK_DA').hidden=true;$('SK1').querySelector('.SK_H').textContent='🎨 Stickers para Telegram';TG_E('web_app_ready');TG_E('web_app_expand');}
   doFetch('');
   (async()=>{
     try{
