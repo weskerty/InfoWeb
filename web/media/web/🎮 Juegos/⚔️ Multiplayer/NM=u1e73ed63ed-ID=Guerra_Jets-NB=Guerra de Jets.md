@@ -123,6 +123,33 @@ body.JT_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .JT_TO .JT_VE{bottom:14px}
 .JT_Tl::after{content:attr(data-n);position:absolute;right:4px;top:2px;font-size:15px;font-weight:800;color:#ffd24a;text-shadow:0 0 3px #000}
 .JT_TO .JT_AV{top:96px}
+.JT_RT{position:absolute;display:none;top:186px;right:8px;width:272px;height:152px;box-sizing:border-box;border:2px solid #ffb02e;border-radius:4px}
+.JT_RT.on{display:block}
+.JT_RT.ya{border-color:#ff2d1a;box-shadow:0 0 14px #ff2d1a}
+.JT_RT span{position:absolute;left:6px;bottom:4px;font-weight:800;font-size:15px}
+.JT_RT::after{content:'';position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border:2px solid #ff3a22;box-sizing:border-box;transform:rotate(45deg)}
+.JT_RT::before{content:'';position:absolute;left:50%;top:50%;width:var(--s,3px);height:var(--s,3px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#fff,#ffb347 45%,transparent 72%)}
+.JT_NA::before{content:'+';width:auto;height:auto;border:0;left:0;top:0;transform:translate(-50%,-50%);font-size:24px;line-height:1;opacity:.85}
+.JT_BT .JT_Tv{right:176px;bottom:104px;width:52px;height:52px;font-size:22px}
+.JT_TO .JT_BA{top:42px}
+.JT_TO .JT_VE{bottom:auto;top:80px;font-size:13px}
+.JT_TO .JT_AV{top:104px}
+.JT_TO .JT_H .JT_NO{top:calc(26px + var(--n,4)*20px)}
+.JT_TO :is(.JT_PA,.JT_BT .JT_B){margin-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+@media(max-height:430px){.JT_RT{top:8px;width:184px;height:104px}.JT_CM .JT_MI{visibility:hidden}}
+@media(orientation:portrait){
+.JT_JU .JT_RE{top:8px;max-width:94vw}
+.JT_JU :is(.JT_RA,.JT_MI){top:42px}
+.JT_RA{max-width:33vw}
+.JT_JU .JT_BA{top:42px;bottom:auto;left:calc(50% + 2px);flex-direction:column;gap:5px;padding:7px 8px}
+.JT_JU .JT_PI{width:52px}
+.JT_JU :is(.JT_BM,.JT_BC,.JT_BV,.JT_BJ){top:166px}
+.JT_JU .JT_VE{top:142px;font-size:11px}
+.JT_JU .JT_NO{top:216px;max-width:44vw}
+.JT_JU .JT_AV{top:30%}
+.JT_RT{top:216px;width:min(52vw,220px);height:124px}
+}
+.JT_F input[type=checkbox]{min-height:0;width:24px;height:24px}
 .JT_F input[type=range]{flex:1;min-width:0;max-width:190px}
 </style>
 <div id="JT_J" class="OS1"><div class="JT_K"><b>✈️ Guerra de Jets</b><p>Juego gratis de aviones F-16 en 3D sobre Asuncion para jugar online con hasta 8 personas o contra bots: metralla, misiles guiados, alarma de misil, alas que se rompen y chat de voz. Sin instalar nada, en celular y PC.</p></div></div>

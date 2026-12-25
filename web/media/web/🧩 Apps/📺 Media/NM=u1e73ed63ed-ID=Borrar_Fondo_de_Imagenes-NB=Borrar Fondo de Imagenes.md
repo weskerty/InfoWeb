@@ -108,13 +108,13 @@
 (function(){
 const $=i=>document.getElementById(i),ID='Borrar_Fondo_de_Imagenes',WA=window.__CFG?.waitAnim||'';
 const BF_M=[
-['onnx-community/ormbg-ONNX','ormbg','Apache-2.0','Rapido y bueno para casi todo.',{q8:42,fp16:84,fp32:168},'model.onnx','model.onnx'],
-['onnx-community/BiRefNet_lite-ONNX','BiRefNet lite','MIT','Bordes mas finos. Mas lento.',{fp16:109,fp32:214},'model.onnx','model_fp16.onnx'],
-['onnx-community/BEN2-ONNX','BEN2','MIT','Muy bueno con pelo y bordes finos.',{fp16:209},'model_fp16.onnx','model_fp16.onnx'],
-['onnx-community/MVANet-ONNX','MVANet','MIT','Detalles finos como rejas o ramas.',{q4f16:81,q8:135,fp16:202,fp32:402},'model.onnx','model_fp16.onnx'],
-['onnx-community/BiRefNet-ONNX','BiRefNet','MIT','La mejor calidad. Pesado: mejor en PC.',{fp16:467,fp32:928},'model_fp16.onnx','model_fp16.onnx'],
-['onnx-community/BiRefNet-portrait-ONNX','BiRefNet Retratos','MIT','Personas con la calidad de BiRefNet. Pesado: mejor en PC.',{fp16:467,fp32:928},'model_fp16.onnx','model_fp16.onnx'],
-['Xenova/modnet','MODNet','Apache-2.0','Solo personas. El mas liviano.',{q8:6,fp16:12,fp32:25},'model.onnx','model.onnx']
+['onnx-community/ormbg-ONNX','ormbg','Apache-2.0','Rapido y bueno para casi todo.',{q8:42,fp16:84,fp32:168},'model.onnx','model.onnx',1],
+['onnx-community/BiRefNet_lite-ONNX','BiRefNet lite','MIT','Bordes mas finos. Mas lento.',{fp16:109,fp32:214},'model.onnx','model_fp16.onnx',7],
+['onnx-community/BEN2-ONNX','BEN2','MIT','Muy bueno con pelo y bordes finos.',{fp16:209},'model_fp16.onnx','model_fp16.onnx',3],
+['onnx-community/MVANet-ONNX','MVANet','MIT','Detalles finos como rejas o ramas.',{q4f16:81,q8:135,fp16:202,fp32:402},'model.onnx','model_fp16.onnx',3],
+['onnx-community/BiRefNet-ONNX','BiRefNet','MIT','La mejor calidad. Pesado: mejor en PC.',{fp16:467,fp32:928},'model_fp16.onnx','model_fp16.onnx',8],
+['onnx-community/BiRefNet-portrait-ONNX','BiRefNet Retratos','MIT','Personas con la calidad de BiRefNet. Pesado: mejor en PC.',{fp16:467,fp32:928},'model_fp16.onnx','model_fp16.onnx',8],
+['Xenova/modnet','MODNet','Apache-2.0','Solo personas. El mas liviano.',{q8:6,fp16:12,fp32:25},'model.onnx','model.onnx',1]
 ];
 const BF_FD={'model.onnx':'fp32','model_fp16.onnx':'fp16','model_quantized.onnx':'q8'};
 const BF_SRC=`import{pipeline,RawImage}from'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/+esm';
@@ -134,13 +134,13 @@ const BF_SZ=n=>n<1048576?Math.round(n/1024)+' KB':(n/1048576).toFixed(n<1e8?1:0)
 const BF_MD=()=>BF_M.find(m=>m[0]===BF_MO)||BF_M[0];
 const BF_NV=()=>I0.n==='py'&&!BF_X0&&['auto','app'].includes($('BF_DV').value);
 const BF_WK=m=>m[0]==='apple'?I0.n==='vs':/ormbg|modnet/.test(m[0])?true:/MVANet/.test(m[0])?BF_GA:/BEN2/.test(m[0])?BF_GA&&BF_F16:false;
-const BF_OK=m=>m[0]==='apple'?I0.n==='vs':BF_NV()||BF_WK(m);
-const BF_WHY=()=>I0.a==='i'?'Solo en la app':I0.a==='a'?'Actualiza la app':'No anda en este equipo';
-const BF_FC=m=>I0.pc?m[5]:m[7]||m[5];
+const BF_RM=m=>I0.pc||m[7]*2<=(navigator.deviceMemory||4),BF_NM=m=>BF_NV()&&BF_RM(m);
+const BF_OK=m=>m[0]==='apple'?I0.n==='vs':BF_NM(m)||BF_WK(m);
+const BF_WHY=m=>I0.n==='py'&&!BF_RM(m)?'Falta memoria':I0.a==='i'?'Solo en la app':I0.a==='a'?'Actualiza la app':'No anda en este equipo';
 const BF_RD=(d,g)=>g?(BF_F16&&d.fp16?'fp16':d.fp32?'fp32':Object.keys(d)[0]):(d.q8?'q8':d.fp32?'fp32':Object.keys(d)[0]);
-const BF_EN=m=>m[0]==='apple'?'vs':BF_NV()?'app':$('BF_DV').value==='wasm'||!BF_GA||/BEN2/.test(m[0])&&!BF_F16?'wasm':'webgpu';
+const BF_EN=m=>m[0]==='apple'?'vs':BF_NM(m)?'app':$('BF_DV').value==='wasm'||!BF_GA||/BEN2/.test(m[0])&&!BF_F16?'wasm':'webgpu';
 const BF_DP=m=>{const e=BF_EN(m),v=$('BF_D').value;return m===BF_MD()&&v in m[4]?v:BF_RD(m[4],e==='webgpu')};
-const BF_MB=m=>{if(m[0]==='apple')return'Sin descarga';const e=BF_EN(m);return(e==='app'?m[4][BF_FD[I0.w?m[6]:BF_FC(m)]]:m[4][BF_DP(m)])+' MB'};
+const BF_MB=m=>{if(m[0]==='apple')return'Sin descarga';const e=BF_EN(m);return(e==='app'?m[4][BF_FD[I0.w?m[6]:m[5]]]:m[4][BF_DP(m)])+' MB'};
 function BF_SV(){try{localStorage.setItem('bf',JSON.stringify({m:BF_MO,dv:$('BF_DV').value,d:$('BF_D').value,mx:$('BF_MX').value,bg:BF_BV,cl:$('BF_CL').value,u:$('BF_U').value,sv:$('BF_SV').value,rc:$('BF_RC').checked,f:BF_FV,q:$('BF_Q').value}))}catch{}}
 function BF_DO(){
   const s=$('BF_DV'),v=s.value||BF_PR.dv||'auto',o=[['auto','Auto']];
@@ -154,7 +154,7 @@ function BF_ML(){
   if(!BF_OK(BF_MD()))BF_MO=(BF_M.find(BF_OK)||BF_M[0])[0];
   $('BF_MD').replaceChildren(...BF_M.map(m=>{
     const b=document.createElement('button'),n=document.createElement('b'),t=document.createElement('i'),s=document.createElement('small'),ok=BF_OK(m);
-    b.type='button';n.textContent=m[1];s.textContent=m[3];t.textContent=ok?BF_MB(m):BF_WHY();
+    b.type='button';n.textContent=m[1];s.textContent=m[3];t.textContent=ok?BF_MB(m):BF_WHY(m);
     b.append(n,t,s);b.disabled=!ok;b.setAttribute('aria-pressed',m[0]===BF_MO);
     b.onclick=()=>{if(BF_MO===m[0])return;BF_MO=m[0];BF_DS();BF_ML();BF_SV();BF_RE()};
     return b;
@@ -211,7 +211,7 @@ async function BF_AP(c,m,st){
   try{
     if(!BF_S||BF_S.k!==m[0]){
       BF_SX();st('Preparando motor...');
-      const k=m[0],s=await window.IA1(ID,'ia',{m:k,c:BF_FC(m),g:m[6]},o=>{
+      const k=m[0],s=await window.IA1(ID,'ia',{m:k,c:m[5],g:m[6]},o=>{
         if(o.d){const[n,l,t]=o.d;if(t&&t<1048576)return;BF_SC?.(t?`${n} ${Math.round(l/t*100)}% (${BF_SZ(t)}, una sola vez)`:n,t?l/t:null)}
         else if(o.p&&BF_S)BF_S.p=o.p;
       });
