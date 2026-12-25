@@ -2529,19 +2529,18 @@
 
   async function TG_V1(b){
     if(typeof ImageDecoder==='undefined'||typeof VideoEncoder==='undefined')throw new Error('webcodecs');
-    const M=await import(TG_MB),d=new ImageDecoder({data:await b.arrayBuffer(),type:'image/webp'});
+    const M=await import(TG_MB),d=new ImageDecoder({data:await b.arrayBuffer(),type:'image/webp',premultiplyAlpha:'none'});
     try{
       await d.completed;await d.tracks.ready;
-      const n=d.tracks.selectedTrack.frameCount,c=new OffscreenCanvas(DIM,DIM),x=c.getContext('2d');
+      const n=d.tracks.selectedTrack.frameCount;
       for(const br of [6e5,35e4,2e5,1e5]){
         if(GONE)throw new Error('salida');
-        const o=new M.Output({format:new M.WebMOutputFormat(),target:new M.BufferTarget()}),s=new M.CanvasSource(c,{codec:'vp9',bitrate:br,alpha:'keep'});
+        const o=new M.Output({format:new M.WebMOutputFormat(),target:new M.BufferTarget()}),s=new M.VideoSampleSource({codec:'vp9',bitrate:br,alpha:'keep'});
         o.addVideoTrack(s,{frameRate:30});await o.start();
         let t=0;
         for(let i=0;i<n&&t<PT.max-.001;i++){
-          const f=(await d.decode({frameIndex:i})).image,u=Math.min(Math.max(f.duration||66667,33334)/1e6,PT.max-t);
-          x.clearRect(0,0,DIM,DIM);x.drawImage(f,0,0,DIM,DIM);f.close();
-          await s.add(t,u);t+=u;
+          const f=(await d.decode({frameIndex:i})).image,u=Math.min(Math.max(f.duration||66667,33334)/1e6,PT.max-t),v=new M.VideoSample(f,{timestamp:t,duration:u});
+          await s.add(v);v.close();f.close();t+=u;
         }
         await o.finalize();
         if(o.target.buffer.byteLength<=TG_VS)return new Blob([o.target.buffer],{type:'video/webm'});
