@@ -63,7 +63,6 @@ body.JT_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .JT_PI i{background:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,0) 55%,rgba(0,0,0,.18)),var(--c1);transition:width .12s linear}
 .JT_BR.v{--c1:hsl(var(--h,125) 62% 46%)}
 .JT_BR.f{--c1:#f0a52c}
-.JT_BR.c{--c1:linear-gradient(90deg,#f2b13a,#e0452f) 0 0/112px 100%}
 .JT_BT :is(.JT_Ti,.JT_Td),.JT_FC{font-family:'Fluent Emoji Color',sans-serif}
 .JT_FC{font-size:20px;line-height:1;width:24px;text-align:center}
 .JT_BR.al .JT_PI{animation:JT_P .4s ease-in-out infinite alternate}
@@ -90,7 +89,6 @@ body.JT_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .JT_TO .JT_BA{bottom:auto;top:58px}
 .JT_TO .JT_FC{display:none}
 .JT_TO .JT_PI{width:64px}
-.JT_TO .JT_BR.c{--c1:linear-gradient(90deg,#f2b13a,#e0452f) 0 0/64px 100%}
 .JT_TO .JT_BA{gap:10px;padding:7px 12px}
 @media(orientation:portrait){
 .JT_JU .JT_RE{top:186px;max-width:88vw}
@@ -100,7 +98,6 @@ body.JT_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .JT_AV{top:36%}
 }
 @media(max-height:430px){.JT_NO{top:170px}.JT_MI{width:96px;height:96px}:is(.JT_BM,.JT_BC,.JT_BV,.JT_BJ){top:108px}}
-.JT_BR.c{--c1:linear-gradient(90deg,#f2b13a,#e0452f) 0 0/112px 100%}
 .JT_FC{width:auto;white-space:nowrap;font-size:17px;letter-spacing:1px}
 .JT_VE{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);font-weight:700;font-size:15px;white-space:nowrap}
 .JT_AV{top:17%}
@@ -127,8 +124,10 @@ body.JT_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .JT_RT.on{display:block}
 .JT_RT.ya{border-color:#ff2d1a;box-shadow:0 0 14px #ff2d1a}
 .JT_RT span{position:absolute;left:6px;bottom:4px;font-weight:800;font-size:15px}
-.JT_RT::after{content:'';position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border:2px solid #ff3a22;box-sizing:border-box;transform:rotate(45deg)}
-.JT_RT::before{content:'';position:absolute;left:50%;top:50%;width:var(--s,3px);height:var(--s,3px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#fff,#ffb347 45%,transparent 72%)}
+.JT_RT.mi{border-color:#5fd37a}
+.JT_RT::before,.JT_RT::after{content:'';position:absolute;inset:0;margin:auto;opacity:.75}
+.JT_RT::before{width:44%;height:1px;background:linear-gradient(90deg,#fff 34%,transparent 0 66%,#fff 0)}
+.JT_RT::after{height:60%;width:1px;background:linear-gradient(#fff 30%,transparent 0 70%,#fff 0)}
 .JT_NA::before{content:'+';width:auto;height:auto;border:0;left:0;top:0;transform:translate(-50%,-50%);font-size:24px;line-height:1;opacity:.85}
 .JT_BT .JT_Tv{right:176px;bottom:104px;width:52px;height:52px;font-size:22px}
 .JT_TO .JT_BA{top:42px}
