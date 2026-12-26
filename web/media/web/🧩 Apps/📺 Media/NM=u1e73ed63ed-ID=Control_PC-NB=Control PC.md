@@ -1,5 +1,5 @@
 <style>
-#CP1 .cp-c{margin:0 0 12px;padding:14px;border:1px solid var(--RD_L);border-radius:14px;background:var(--RD_C2)}
+#CP1 .cp-c{margin:0 0 12px}
 #CP1 .cp-c h3,#CP1 .cp-t h3{margin:0 0 8px;font-size:.98rem}
 #CP1 .cp-h{margin:6px 0;color:var(--RD_MF);font-size:.8rem;line-height:1.45}
 #CP1 .cp-h:empty,#CP1 .GA_ST:empty{display:none}
@@ -10,8 +10,8 @@
 .cp-hd span{color:var(--RD_MF);font-size:.85rem}
 .cp-md{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin:8px 0 0}
 #CP1 .cp-md .cp-c{margin:0}
-#CP1 .cp-md .GA_TB{margin:0}
-.cp-md .GA_TB button{flex:1 1 auto}
+#CP1 .cp-md .BS1{margin:0}
+.cp-md .BS1 button{flex:1 1 auto}
 .cp-own{display:block;width:130px;margin:8px 0 0;border-radius:10px;background:#000;transform:scaleX(-1)}
 .cp-vl{display:flex;align-items:center;gap:8px;margin:10px 0 0}
 .cp-vl input{flex:1;min-width:0}
@@ -26,11 +26,10 @@
 #cp-cv.cp-fs{gap:6px;padding:0 env(safe-area-inset-right) max(6px,env(safe-area-inset-bottom)) env(safe-area-inset-left)}
 #cp-cv.cp-fs .cp-vw{flex:1;min-height:0;border-radius:0}
 #cp-cv.cp-fs .cp-h{display:none}
-#cp-cv.cp-fs .GA_TB{margin:0 6px;line-height:1.4}
+#cp-cv.cp-fs .BS1{margin:0 6px;line-height:1.4}
 #cp-tx{flex:1 1 140px}
 .cp-tl{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
-.cp-t{padding:12px;border:1px solid var(--RD_L);border-radius:14px;background:var(--RD_C2)}
-.cp-t .GA_TB{margin:8px 0 0}
+.cp-t .BS1{margin:8px 0 0}
 .cp-sr{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin:0 0 8px;font-size:.84rem}
 .cp-sr span:last-child{color:var(--RD_F2)}
 #CP1 .cp-sr .GA_PB{grid-column:1/-1;margin:0}
@@ -44,24 +43,18 @@
 .cp-wg .cp-tl{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .cp-wg .cp-t button{min-height:56px}
 .cp-lg{display:grid;gap:6px;margin:12px 0}
-.cp-li{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--RD_L);border-radius:12px;background:var(--RD_C2);font-size:.85rem}
+.cp-li{display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:.85rem}
 .cp-li>span{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
 .cp-li small{display:block;color:var(--RD_MF)}
 .cp-li :is(button,.RD_B1){min-height:0;padding:4px 10px}
 #cp-te{flex:1 1 200px;min-height:44px;resize:vertical}
-.cp-fl{max-height:60vh;overflow-y:auto;border:1px solid var(--RD_L);border-radius:14px}
-.cp-fr{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 12px;border-bottom:1px solid var(--RD_L);cursor:pointer}
-.cp-fr:last-child{border-bottom:0}
-@media(hover:hover){.cp-fr:hover{background:var(--RD_M)}}
-.cp-fi{flex:none;width:28px;text-align:center;font-size:1.2rem}
-.cp-fn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cp-fm{flex:none;color:var(--RD_MF);font-size:.76rem}
+#cp-flst{max-height:60vh;overflow-y:auto}
 #CP1 .cp-cr{margin:8px 0;color:var(--RD_MF);font-size:.82rem;overflow-wrap:anywhere}
 .cp-ck{display:flex;align-items:center;gap:8px;margin:10px 0;color:var(--RD_F2);font-size:.86rem}
-.cp-de{display:grid;gap:6px;margin:0 0 8px;padding:10px;border:1px solid var(--RD_L);border-radius:12px;background:var(--RD_C2)}
+.cp-de{display:grid;gap:6px;margin:0 0 8px;padding:10px}
 .cp-de small{color:var(--RD_MF)}
 .cp-de small:empty{display:none}
-#CP1 .cp-de .GA_TB{margin:0}
+#CP1 .cp-de .BS1{margin:0}
 #cp-bw p{margin:0 0 -6px;color:var(--RD_F2);font-size:.82rem}
 @media(orientation:landscape) and (min-width:1000px){body:has(#CP1) .content{max-width:max(800px,min(1280px,calc(100vw - 48px)))}body:has(#CP1) .markdown-content{max-width:none}}
 </style>
@@ -81,36 +74,36 @@
 <section id="cp-ini">
 <div id="cp-off">
 <p class="GA_TX">Usa el telefono como parlante de la PC, manda microfono o camara, comparte la pantalla, pasa archivos y maneja la PC desde el telefono: musica, volumen, presentaciones y mouse. Directo entre los dos equipos, sin servidores en el medio.</p>
-<div class="cp-c" id="cp-wt" hidden>
+<div class="CJ1 cp-c" id="cp-wt" hidden>
 <h3 id="cp-wt-t"></h3>
 <p class="cp-h">Abre Control PC en ese equipo y se conectan solos</p>
-<div class="GA_TB" id="cp-wl"></div>
+<div class="BS1" id="cp-wl"></div>
 <button type="button" class="RD_B1" id="cp-ot">➕ Vincular otro equipo</button>
 </div>
-<div class="cp-c" id="cp-par" hidden>
+<div class="CJ1 cp-c" id="cp-par" hidden>
 <h3>Vincular equipos</h3>
 <div id="cp-qr"></div>
 <div id="cp-cd">...</div>
 <p class="cp-h" style="text-align:center">Abre Control PC en el otro equipo y escanea este codigo, o escribe el suyo aca</p>
-<div class="GA_TB">
+<div class="BS1">
 <input id="cp-in" placeholder="Codigo del otro equipo" autocomplete="off">
 <button type="button" class="RD_B1" id="cp-go">Unirse</button>
 <button type="button" class="RD_B1" id="cp-sc" title="Escanear con la camara">📷</button>
 </div>
-<div class="GA_TB" id="cp-pl2"></div>
+<div class="BS1" id="cp-pl2"></div>
 </div>
 </div>
 <div id="cp-on" hidden>
 <div class="cp-hd"><b id="cp-tt"></b><span id="cp-ob"></span><button type="button" class="RD_B1" id="cp-x">🔌 Desconectar</button></div>
 <p class="cp-h">Escuchar aqui o Ver aqui trae a este equipo lo del otro. Mandar el mio hace al reves. Tocalo de nuevo para dejar.</p>
 <div class="cp-md" id="cp-md">
-<div class="cp-c" data-k="sys"><h3>🔊 Audio</h3><div class="GA_TB"><button type="button" class="RD_B1" data-a="sys"></button><button type="button" class="RD_B1" data-m="sys"></button></div><p class="cp-h" data-s="sys"></p>
+<div class="CJ1 cp-c" data-k="sys"><h3>🔊 Audio</h3><div class="BS1"><button type="button" class="RD_B1" data-a="sys"></button><button type="button" class="RD_B1" data-m="sys"></button></div><p class="cp-h" data-s="sys"></p>
 <div class="cp-vl" id="cp-ar" hidden><span>🔊</span><input type="range" id="cp-vo" min="0" max="1" step="0.05" value="1" aria-label="Volumen"></div>
 <button type="button" class="RD_B1" id="cp-pl" hidden>🔊 Tocar para escuchar</button>
 </div>
-<div class="cp-c" data-k="scr"><h3>🖥️ Pantalla</h3><div class="GA_TB"><button type="button" class="RD_B1" data-a="scr"></button><button type="button" class="RD_B1" data-m="scr"></button></div><p class="cp-h" data-s="scr"></p></div>
-<div class="cp-c" data-k="cam"><h3>📷 Camara</h3><div class="GA_TB"><button type="button" class="RD_B1" data-a="cam"></button><button type="button" class="RD_B1" data-m="cam"></button></div><p class="cp-h" data-s="cam"></p><video id="cp-own" class="cp-own" playsinline autoplay muted hidden></video></div>
-<div class="cp-c" data-k="mic"><h3>🎤 Microfono</h3><div class="GA_TB"><button type="button" class="RD_B1" data-a="mic"></button><button type="button" class="RD_B1" data-m="mic"></button></div><p class="cp-h" data-s="mic"></p>
+<div class="CJ1 cp-c" data-k="scr"><h3>🖥️ Pantalla</h3><div class="BS1"><button type="button" class="RD_B1" data-a="scr"></button><button type="button" class="RD_B1" data-m="scr"></button></div><p class="cp-h" data-s="scr"></p></div>
+<div class="CJ1 cp-c" data-k="cam"><h3>📷 Camara</h3><div class="BS1"><button type="button" class="RD_B1" data-a="cam"></button><button type="button" class="RD_B1" data-m="cam"></button></div><p class="cp-h" data-s="cam"></p><video id="cp-own" class="cp-own" playsinline autoplay muted hidden></video></div>
+<div class="CJ1 cp-c" data-k="mic"><h3>🎤 Microfono</h3><div class="BS1"><button type="button" class="RD_B1" data-a="mic"></button><button type="button" class="RD_B1" data-m="mic"></button></div><p class="cp-h" data-s="mic"></p>
 <div id="cp-vb" hidden><button type="button" class="RD_B1" id="cp-vb-b">🎙️ Usar como microfono de esta PC</button><p class="cp-h" id="cp-vb-t"></p></div>
 </div>
 </div>
@@ -126,7 +119,7 @@
 <div id="cp-cv" hidden>
 <div class="cp-vw" id="cp-pv"><video id="cp-v" playsinline autoplay muted></video></div>
 <p class="cp-h" id="cp-ph"></p>
-<div class="GA_TB" id="cp-pad">
+<div class="BS1" id="cp-pad">
 <input id="cp-tx" placeholder="Escribir en la PC" autocomplete="off" autocapitalize="off" spellcheck="false">
 <button type="button" data-k="Enter">⏎</button>
 <button type="button" data-k="Backspace">⌫</button>
@@ -144,21 +137,21 @@
 <div id="cp-pw" hidden>
 <div class="cp-pb"><button type="button" class="RD_B1" id="cp-wg">⛶ Modo panel</button><button type="button" class="RD_B1" id="cp-wx" hidden>✕ Salir</button></div>
 <div class="cp-tl">
-<div class="cp-t"><h3 id="cp-hr"></h3><p id="cp-fe"></p></div>
-<div class="cp-t" data-c="st"><h3>📊 Estado</h3><div id="cp-st"></div></div>
-<div class="cp-t" data-c="mk vol mic"><h3>🎵 Musica y volumen</h3>
+<div class="CJ1 cp-t"><h3 id="cp-hr"></h3><p id="cp-fe"></p></div>
+<div class="CJ1 cp-t" data-c="st"><h3>📊 Estado</h3><div id="cp-st"></div></div>
+<div class="CJ1 cp-t" data-c="mk vol mic"><h3>🎵 Musica y volumen</h3>
 <div class="cp-k3" data-c="mk"><button type="button" data-q="pv">⏮</button><button type="button" data-q="pp">⏯</button><button type="button" data-q="nx">⏭</button></div>
 <div class="cp-vl" data-c="vol"><button type="button" id="cp-vm">🔊</button><input type="range" id="cp-vv" min="0" max="100" step="1" aria-label="Volumen de la PC"></div>
-<div class="GA_TB" data-c="mic"><button type="button" id="cp-mc">🎙️ Microfono de la PC</button></div>
+<div class="BS1" data-c="mic"><button type="button" id="cp-mc">🎙️ Microfono de la PC</button></div>
 </div>
-<div class="cp-t" data-c="kx"><h3>📽️ Presentacion</h3>
+<div class="CJ1 cp-t" data-c="kx"><h3>📽️ Presentacion</h3>
 <div class="cp-k2"><button type="button" class="RD_B1 cp-big" data-q="lt">◀</button><button type="button" class="RD_B1 cp-big" data-q="rt">▶</button></div>
-<div class="GA_TB"><button type="button" data-q="f5">▶️ Empezar</button><button type="button" data-q="bk">⬛ Negro</button><button type="button" data-q="esc">Salir</button></div>
+<div class="BS1"><button type="button" data-q="f5">▶️ Empezar</button><button type="button" data-q="bk">⬛ Negro</button><button type="button" data-q="esc">Salir</button></div>
 </div>
-<div class="cp-t" data-c="kx lk"><h3>⚡ Atajos</h3><div class="GA_TB"><button type="button" data-q="desk" data-c="kx">🖥️ Escritorio</button><button type="button" data-q="alt" data-c="kx">⇆ Cambiar ventana</button><button type="button" id="cp-lk" data-c="lk">🔒 Bloquear</button></div></div>
-<div class="cp-t" data-c="cb ou"><h3>📋 Portapapeles y enlaces</h3>
-<div class="GA_TB" data-c="cb"><button type="button" id="cp-cg">📥 Traer de la PC</button><button type="button" id="cp-cs">📤 Mandar el mio</button></div>
-<div class="GA_TB"><input id="cp-cbi" placeholder="Texto o enlace" autocomplete="off"><button type="button" id="cp-cbs" data-c="cb">📋 Copiar en la PC</button><button type="button" id="cp-cbo" data-c="ou">🌐 Abrir en la PC</button></div>
+<div class="CJ1 cp-t" data-c="kx lk"><h3>⚡ Atajos</h3><div class="BS1"><button type="button" data-q="desk" data-c="kx">🖥️ Escritorio</button><button type="button" data-q="alt" data-c="kx">⇆ Cambiar ventana</button><button type="button" id="cp-lk" data-c="lk">🔒 Bloquear</button></div></div>
+<div class="CJ1 cp-t" data-c="cb ou"><h3>📋 Portapapeles y enlaces</h3>
+<div class="BS1" data-c="cb"><button type="button" id="cp-cg">📥 Traer de la PC</button><button type="button" id="cp-cs">📤 Mandar el mio</button></div>
+<div class="BS1"><input id="cp-cbi" placeholder="Texto o enlace" autocomplete="off"><button type="button" id="cp-cbs" data-c="cb">📋 Copiar en la PC</button><button type="button" id="cp-cbo" data-c="ou">🌐 Abrir en la PC</button></div>
 <p class="cp-h" id="cp-cbt"></p>
 </div>
 </div>
@@ -167,16 +160,16 @@
 <section id="cp-fil" hidden>
 <h3>Mandar a <span class="cp-pn"></span></h3>
 <div class="DZ1" id="cp-dz" tabindex="0" role="button"><b>📁</b>Suelta archivos aca o toca para elegir<small>Tambien con Ctrl+V</small></div>
-<div class="GA_TB" style="margin-top:10px"><textarea id="cp-te" rows="2" placeholder="Texto o enlace"></textarea><button type="button" class="RD_B1" id="cp-ts">Enviar</button></div>
+<div class="BS1" style="margin-top:10px"><textarea id="cp-te" rows="2" placeholder="Texto o enlace"></textarea><button type="button" class="RD_B1" id="cp-ts">Enviar</button></div>
 <div class="cp-lg" id="cp-lg"></div>
 <div id="cp-fx" hidden>
 <h3>📂 Archivos de <span class="cp-pn"></span></h3>
 <div id="cp-f0"><p class="GA_TX" id="cp-f0t"></p><button type="button" class="RD_B1" id="cp-fq"></button></div>
 <div id="cp-f1" hidden>
-<div class="GA_TB" id="cp-fr"></div>
-<div class="GA_TB"><button type="button" id="cp-fup" title="Subir de carpeta">⬆️</button><span class="cp-cr" id="cp-fc"></span></div>
-<div class="cp-fl" id="cp-flst"></div>
-<div class="GA_TB" style="margin-top:10px"><button type="button" class="RD_B1" id="cp-fu">📤 Subir aca</button><button type="button" class="RD_B1" id="cp-fh">🔄 Actualizar</button></div>
+<div class="BS1" id="cp-fr"></div>
+<div class="BS1"><button type="button" id="cp-fup" title="Subir de carpeta">⬆️</button><span class="cp-cr" id="cp-fc"></span></div>
+<div class="GA_FL" id="cp-flst"></div>
+<div class="BS1" style="margin-top:10px"><button type="button" class="RD_B1" id="cp-fu">📤 Subir aca</button><button type="button" class="RD_B1" id="cp-fh">🔄 Actualizar</button></div>
 </div>
 </div>
 <input type="file" id="cp-fl" multiple hidden><input type="file" id="cp-fl2" multiple hidden>
@@ -185,16 +178,16 @@
 <div id="cp-mo" hidden>
 <h3 id="cp-moh"></h3>
 <p class="GA_TX" id="cp-ob2"></p>
-<div class="GA_TB"><button type="button" class="RD_B1" id="cp-rg">🔔 Hacer sonar</button></div>
+<div class="BS1"><button type="button" class="RD_B1" id="cp-rg">🔔 Hacer sonar</button></div>
 </div>
 <h3>Este equipo</h3>
-<div class="GA_TB"><input id="cp-me" maxlength="40" placeholder="Nombre de este equipo" aria-label="Nombre de este equipo"></div>
+<div class="BS1"><input id="cp-me" maxlength="40" placeholder="Nombre de este equipo" aria-label="Nombre de este equipo"></div>
 <label class="cp-ck" id="cp-pml" hidden><input type="checkbox" id="cp-pm"> Silenciar esta PC mientras su audio suena en el otro equipo</label>
 <h3>Equipos recordados</h3>
 <div id="cp-dl"></div>
 <details id="cp-cf">
 <summary>Ajustes de audio</summary>
-<div class="GA_TB" style="margin-top:8px">
+<div class="BS1" style="margin-top:8px">
 <label>Demora <select id="cp-sd"><option value="0">Minima</option><option value="150">Media</option><option value="400">Alta, sin cortes</option></select></label>
 <label>Calidad <select id="cp-sq"><option value="256000">Alta</option><option value="128000">Media</option><option value="48000">Baja, gasta menos</option></select></label>
 </div>
@@ -206,7 +199,7 @@
 <p id="cp-ask-t"></p>
 <p class="cp-h" id="cp-ask-h"></p>
 <label class="cp-ck" id="cp-ask-rl"><input type="checkbox" id="cp-ask-r"> Recordar para este equipo</label>
-<div class="GA_TB"><button type="button" class="RD_B1" id="cp-ask-y">Permitir</button><button type="button" class="RD_B1" id="cp-ask-n">No</button></div>
+<div class="BS1"><button type="button" class="RD_B1" id="cp-ask-y">Permitir</button><button type="button" class="RD_B1" id="cp-ask-n">No</button></div>
 </dialog>
 <dialog class="DX1" id="cp-ring"><button type="button" data-x="1">✕</button>
 <p>🔔 <b id="cp-rgt"></b></p>
@@ -310,12 +303,12 @@ function devUI(){
   dl.replaceChildren();
   if(!l.length){const p=document.createElement('p');p.className='cp-h';p.textContent='Todavia ninguno. Se recuerdan solos al vincular.';dl.append(p);}
   for(const e of l){
-    const r=document.createElement('div');r.className='cp-de';
+    const r=document.createElement('div');r.className='CJ1 cp-de';
     const n=document.createElement('input');n.value=dn(e);n.maxLength=40;n.setAttribute('aria-label','Nombre del equipo');
     n.onchange=()=>{const L=RL(),x=L.find(y=>y.s===e.s);if(x){x.n=n.value.trim().slice(0,40)||x.n;x.c=1;RW(L);}if(CN)hdUI();wtList();};
     const cur=CN&&e.s===RMS,pk=Object.keys(e.p||{}).filter(k=>e.p[k]);
     const s=document.createElement('small');s.textContent=[cur?'Conectado':'',pk.length?'Puede usar sin preguntar: '+pk.map(k=>k==='ar'?'archivos':'panel').join(', '):''].filter(Boolean).join(' · ');
-    const b=document.createElement('div');b.className='GA_TB';
+    const b=document.createElement('div');b.className='BS1';
     if(!cur)b.append(BT('Conectar',()=>conn(e)));
     if(pk.length)b.append(BT('Quitar permisos',()=>{const L=RL(),x=L.find(y=>y.s===e.s);if(x){x.p={};RW(L);}if(cur)G={};devUI();}));
     b.append(BT('Olvidar',()=>{RW(RL().filter(y=>y.s!==e.s));devUI();if(!CN&&RMS===e.s)home();}));
@@ -848,10 +841,10 @@ async function fsLs(p,c){
   L.replaceChildren();
   if(!r.e.length){const x=document.createElement('p');x.className='cp-h';x.style.padding='14px';x.textContent='Carpeta vacia';L.append(x);}
   for(const[n,d,s]of r.e){
-    const w=document.createElement('div');w.className='cp-fr';w.tabIndex=0;w.setAttribute('role','button');
-    const i=document.createElement('span');i.className='cp-fi';i.textContent=d?'📁':FI(n);
-    const a=document.createElement('span');a.className='cp-fn';a.textContent=n;
-    const m=document.createElement('span');m.className='cp-fm';m.textContent=d?'':SZ(s);
+    const w=document.createElement('div');w.className='GA_FR';w.tabIndex=0;w.setAttribute('role','button');
+    const i=document.createElement('span');i.className='GA_FI';i.textContent=d?'📁':FI(n);
+    const a=document.createElement('span');a.className='GA_FN';a.textContent=n;
+    const m=document.createElement('span');m.className='GA_FM';m.textContent=d?'':SZ(s);
     w.append(i,a,m);
     const f=()=>d?fsLs(r.p,n):mq({o:'get',p:r.p,c:n}).then(()=>msg('Bajando '+n),pe);
     w.onclick=f;w.onkeydown=e=>{if(e.key==='Enter')f();};
@@ -871,7 +864,7 @@ function log(o,ty,s,z2,b){
   let n=0;for(const x of LG)if(x.b&&++n>8)x.b=null;
   const e=$('cp-lg');e.replaceChildren();
   for(const x of LG){
-    const r=document.createElement('div');r.className='cp-li';
+    const r=document.createElement('div');r.className='CJ1 cp-li';
     const i=document.createElement('b');i.textContent=(x.o?'↗ ':'↙ ')+(x.ty==='f'?'📄':'💬');
     const s=document.createElement('span');s.textContent=x.s;
     if(x.ty==='f'){const m=document.createElement('small');m.textContent=SZ(x.z)+(x.o?' enviado':' recibido');s.append(m);}

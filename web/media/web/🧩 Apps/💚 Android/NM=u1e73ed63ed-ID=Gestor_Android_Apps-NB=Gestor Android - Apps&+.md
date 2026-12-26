@@ -24,16 +24,8 @@
 .GA_CR{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:0 0 8px;font-size:.88rem;color:var(--RD_MF)}
 .GA_CB{min-height:32px;padding:4px 8px;border:0;border-radius:8px;background:none;color:var(--RD_F2);font:inherit;cursor:pointer}
 @media(hover:hover){.GA_CB:hover{background:var(--RD_M)}}
-.GA_FL{border:1px solid var(--RD_L);border-radius:14px;overflow:hidden}
-.GA_FR{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border-bottom:1px solid var(--RD_L);cursor:pointer}
-.GA_FR:last-child{border-bottom:0}
-@media(hover:hover){.GA_FR:hover{background:var(--RD_M)}}
-.GA_FR.on{background:var(--RD_BS)}
 .GA_FL.dr{outline:2px dashed var(--ok);outline-offset:-4px}
 .GA_CK{width:20px;height:20px;margin:0;flex:none;accent-color:var(--ok)}
-.GA_FI{flex:none;width:28px;text-align:center;font-size:1.25rem}
-.GA_FN{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.GA_FM{flex:none;color:var(--RD_MF);font-size:.76rem;text-align:right}
 .GA1 .GA_FV{margin:0;padding:18px;text-align:center}
 .GA_FL>button{display:block;width:100%;border:0;border-radius:0}
 .GA_FA{position:sticky;bottom:8px;z-index:4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:10px;border:1px solid var(--RD_L);border-radius:16px;background:var(--RD_DG);box-shadow:0 8px 30px rgba(0,0,0,.4)}
@@ -41,7 +33,6 @@
 .GA_FA i{font-style:normal}
 @media(max-width:480px){.GA_FA i{display:none}.GA_FA button{flex:1 1 0;min-width:0;padding-inline:0}}
 .GA_SC{text-align:center}
-.GA_KB{justify-content:center}
 #adbScrHold{display:inline-block;max-width:100%;outline:none;touch-action:none}
 #adbScrHold canvas{display:block;max-width:100%;max-height:75vh;touch-action:none;border-radius:10px}
 #adbScrHold:focus-visible canvas{outline:2px solid var(--ok)}
@@ -88,11 +79,11 @@ body.low-perf #adbStOv{backdrop-filter:none;background:var(--rdm-bg)}
 </div>
 <div id="GA_D1" hidden>
 <div id="adbDev"><div class="adbPh" title="Actualizar captura"><img id="adbPhImg" alt="Pantalla del telefono"></div><dl id="adbDevI"></dl></div>
-<div class="GA_TB GA_AC"><button type="button" id="GA_DR">🔄 Actualizar</button><button type="button" id="GA_RBB">🔁 Reiniciar</button><button type="button" id="GA_DX">⏏️ Desconectar</button></div>
+<div class="BS1 GA_AC"><button type="button" id="GA_DR">🔄 Actualizar</button><button type="button" id="GA_RBB">🔁 Reiniciar</button><button type="button" id="GA_DX">⏏️ Desconectar</button></div>
 </div>
 </section>
 <section id="GA_apps" hidden>
-<div class="GA_TB"><input id="GA_AQ" type="search" placeholder="Filtrar apps" aria-label="Filtrar apps" autocomplete="off"><button type="button" id="adbApIns">📥 Instalar APK</button><button type="button" id="adbApScan">🔄 Escanear</button></div>
+<div class="BS1"><input id="GA_AQ" type="search" placeholder="Filtrar apps" aria-label="Filtrar apps" autocomplete="off"><button type="button" id="adbApIns">📥 Instalar APK</button><button type="button" id="adbApScan">🔄 Escanear</button></div>
 <div id="adbApList"></div>
 </section>
 <section id="GA_fl" hidden>
@@ -114,31 +105,31 @@ body.low-perf #adbStOv{backdrop-filter:none;background:var(--rdm-bg)}
 <div class="GA_BK" id="GA_RSL"></div>
 </section>
 <section id="GA_scr" class="GA_SC" hidden>
-<div class="GA_TB GA_KB"><button type="button" id="GA_SS">⏹️ Detener</button><button type="button" data-k="4">◀️ Atras</button><button type="button" data-k="3">🏠 Inicio</button><button type="button" data-k="187">🗂️ Recientes</button><button type="button" data-k="25" aria-label="Bajar volumen">🔉</button><button type="button" data-k="24" aria-label="Subir volumen">🔊</button><button type="button" data-k="26" aria-label="Boton de encendido">🔒</button></div>
+<div class="BS1 GA_AC"><button type="button" id="GA_SS">⏹️ Detener</button><button type="button" data-k="4">◀️ Atras</button><button type="button" data-k="3">🏠 Inicio</button><button type="button" data-k="187">🗂️ Recientes</button><button type="button" data-k="25" aria-label="Bajar volumen">🔉</button><button type="button" data-k="24" aria-label="Subir volumen">🔊</button><button type="button" data-k="26" aria-label="Boton de encendido">🔒</button></div>
 <p id="adbScrSt" class="GA_TX">Presiona Iniciar</p>
 <div id="adbScrHold" tabindex="0" aria-label="Pantalla del telefono"></div>
-<form class="GA_TB GA_KF" id="GA_KF"><input id="GA_KT" type="text" placeholder="Escribir en el telefono" aria-label="Texto para el telefono" autocomplete="off" enterkeyhint="send"><button>⌨️ Enviar</button></form>
+<form class="BS1 GA_KF" id="GA_KF"><input id="GA_KT" type="text" placeholder="Escribir en el telefono" aria-label="Texto para el telefono" autocomplete="off" enterkeyhint="send"><button>⌨️ Enviar</button></form>
 </section>
 <section id="GA_tda" hidden>
-<form class="GA_TB" id="GA_SF"><input id="adbSearchInp" type="search" placeholder="Buscar apps en F-Droid" aria-label="Buscar apps" autocomplete="off" enterkeyhint="search"><button aria-label="Buscar">🔍</button></form>
+<form class="BS1" id="GA_SF"><input id="adbSearchInp" type="search" placeholder="Buscar apps en F-Droid" aria-label="Buscar apps" autocomplete="off" enterkeyhint="search"><button aria-label="Buscar">🔍</button></form>
 <div id="adbStoreGrid"></div>
 <div id="adbStorePg" class="PG1"></div>
 </section>
 <section id="GA_sec" hidden>
-<div class="GA_TB"><button type="button" id="adbSecRe">🔄 Revisar de nuevo</button></div>
+<div class="BS1"><button type="button" id="adbSecRe">🔄 Revisar de nuevo</button></div>
 <div id="adbSecList"></div>
 </section>
 <section id="GA_cmd" hidden>
-<div class="GA_TB" id="adbCmdGrid"></div>
+<div class="BS1" id="adbCmdGrid"></div>
 <pre id="adbCmdLog" class="GA_LG"></pre>
-<form class="GA_TB" id="GA_CF"><input id="adbCmdInp" type="text" placeholder="comando adb shell..." aria-label="Comando" autocomplete="off" spellcheck="false"><button>Ejecutar</button></form>
+<form class="BS1" id="GA_CF"><input id="adbCmdInp" type="text" placeholder="comando adb shell..." aria-label="Comando" autocomplete="off" spellcheck="false"><button>Ejecutar</button></form>
 </section>
 <div id="adbStOv"><img id="adbStOvImg" alt=""><span>Iniciando...</span></div>
 </div>
 </div>
 <input type="file" id="adbFileApk" accept=".apk,.apks,.xapk,.apkm,.zip" multiple hidden>
 <dialog id="adbCfDlg" class="DX1"><button data-x="1" aria-label="Cerrar">✕</button><div id="adbCf"></div></dialog>
-<dialog id="GA_PV" class="DX1"><button data-x="1" aria-label="Cerrar">✕</button><div class="GA_CH"><h3 id="GA_PVN"></h3></div><p id="GA_PVI" class="GA_TX"></p><div id="GA_PVM" class="GA_PVM"></div><div class="GA_TB"><button type="button" id="GA_PVD">⬇️ Descargar</button><button type="button" id="GA_PVB">🗑️ Borrar</button></div></dialog>
+<dialog id="GA_PV" class="DX1"><button data-x="1" aria-label="Cerrar">✕</button><div class="GA_CH"><h3 id="GA_PVN"></h3></div><p id="GA_PVI" class="GA_TX"></p><div id="GA_PVM" class="GA_PVM"></div><div class="BS1"><button type="button" id="GA_PVD">⬇️ Descargar</button><button type="button" id="GA_PVB">🗑️ Borrar</button></div></dialog>
 <dialog id="GA_RB" class="DX1 GA_SD"><button data-x="1" aria-label="Cerrar">✕</button><h3>🔁 Reiniciar</h3><div class="GA_RBL"><button type="button" data-r="">📱 Android</button><button type="button" data-r="recovery">🛟 Recovery</button><button type="button" data-r="bootloader">⚙️ Bootloader</button><button type="button" data-r="-p">📴 Apagar</button></div></dialog>
 <dialog id="adbRepDlg" class="DX1">
 <button data-x="1" aria-label="Cerrar">✕</button>
@@ -424,7 +415,7 @@ hd.appendChild(ht);
 const st=stTx(it);if(st)mk("p",st,"font-size:.85em;opacity:.85");
 mk("p",it.description||"(sin descripcion en la base UAD)","white-space:pre-wrap");
 if(it.removal||it.list)mk("p","Lista UAD: "+[it.removal&&CN1[it.removal],it.list].filter(Boolean).join(" · "),"font-size:.8em;opacity:.6");
-const row=mk("div");row.className="GA_TB";
+const row=mk("div");row.className="BS1";
 const ms=document.createElement("p");ms.style.cssText="font-size:.85em;opacity:.85";
 const bt=(t,ok,f)=>{const b=document.createElement("button");b.textContent=t;b.disabled=!ok;b.addEventListener("click",async()=>{b.disabled=true;ms.textContent="";try{await f()}catch(e){ms.textContent="Error: "+e.message}b.disabled=false});row.appendChild(b)};
 bt("▶️ Abrir",it.on&&!it.dis,async()=>{const o=await runSh("monkey -p "+id+" -c android.intent.category.LAUNCHER 1");ms.textContent=/Events injected: 1/.test(o)?"Abierta en el telefono":o.trim().split("\n").pop()});

@@ -40,18 +40,18 @@
 <h3>🔓 Desbloquear bootloader</h3>
 <p class="GA_TX GF_W">Borra TODO el telefono y puede anular la garantia. Antes activa "Desbloqueo OEM" en Opciones de desarrollador.</p>
 <p class="GA_TX">Xiaomi exige su programa oficial. Motorola y Sony dan un codigo en su pagina web.</p>
-<div class="GA_TB"><input id="GF_UC" type="text" placeholder="Codigo, solo si tu marca lo pide" aria-label="Codigo de desbloqueo" autocomplete="off" spellcheck="false"><button type="button" id="GF_UL" data-w>🔓 Desbloquear</button></div>
+<div class="BS1"><input id="GF_UC" type="text" placeholder="Codigo, solo si tu marca lo pide" aria-label="Codigo de desbloqueo" autocomplete="off" spellcheck="false"><button type="button" id="GF_UL" data-w>🔓 Desbloquear</button></div>
 </div>
-<div class="GA_TB GA_AC"><button type="button" id="GF_RF" data-w>🔄 Actualizar</button><button type="button" id="GF_RBB" data-w>🔁 Reiniciar</button><button type="button" id="GF_DX" data-w>⏏️ Desconectar</button></div>
+<div class="BS1 GA_AC"><button type="button" id="GF_RF" data-w>🔄 Actualizar</button><button type="button" id="GF_RBB" data-w>🔁 Reiniciar</button><button type="button" id="GF_DX" data-w>⏏️ Desconectar</button></div>
 </div>
 </section>
 <section id="GF_gsi" hidden>
 <h3>1. Sistema (GSI)</h3>
 <p class="GA_TX">Descarga una GSI de <a href="https://github.com/TrebleDroid/treble_experimentations/releases" target="_blank" rel="noopener">TrebleDroid</a> o <a href="https://developer.android.com/topic/generic-system-image/releases" target="_blank" rel="noopener">Google</a> y elegi el archivo tal cual: .img, .zip, .xz o .gz. Tambien podes soltarlo aca.</p>
-<div class="GA_TB"><button type="button" id="GF_GB" data-w>📂 Elegir GSI</button><span class="GF_FN" id="GF_GN">Sin archivo</span></div>
+<div class="BS1"><button type="button" id="GF_GB" data-w>📂 Elegir GSI</button><span class="GF_FN" id="GF_GN">Sin archivo</span></div>
 <h3>2. vbmeta</h3>
 <p class="GA_TX">Del firmware original de tu telefono o el que trae el zip de la GSI. Se graba con la verificacion desactivada. Sin esto muchos telefonos no arrancan.</p>
-<div class="GA_TB"><button type="button" id="GF_VB" data-w>📂 Elegir vbmeta</button><span class="GF_FN" id="GF_VN">Sin archivo</span><button type="button" id="GF_VX" data-w hidden>✖️ Quitar</button></div>
+<div class="BS1"><button type="button" id="GF_VB" data-w>📂 Elegir vbmeta</button><span class="GF_FN" id="GF_VN">Sin archivo</span><button type="button" id="GF_VX" data-w hidden>✖️ Quitar</button></div>
 <h3>3. Opciones</h3>
 <div class="GA_BK">
 <label><span><b>Borrar datos del telefono</b><small>Necesario al cambiar de ROM. Irreversible.</small></span><input type="checkbox" id="GF_WP"></label>
@@ -62,10 +62,10 @@
 <section id="GF_prt" hidden>
 <h3>🧱 Flashear una particion</h3>
 <p class="GA_TX">Para boot, init_boot, recovery, vbmeta y otras. El archivo tiene que ser de tu modelo exacto.</p>
-<div class="GA_TB"><input id="GF_PN" type="text" list="GF_PNL" placeholder="Particion (ej. boot)" aria-label="Particion" autocomplete="off" autocapitalize="none" spellcheck="false"><datalist id="GF_PNL"></datalist><select id="GF_PS" aria-label="Slot" hidden><option value="">Slot activo</option><option value="a">Slot A</option><option value="b">Slot B</option><option value="ab">Ambos slots</option></select></div>
-<div class="GA_TB"><button type="button" id="GF_PB" data-w>📂 Elegir imagen</button><span class="GF_FN" id="GF_PF">Sin archivo</span></div>
+<div class="BS1"><input id="GF_PN" type="text" list="GF_PNL" placeholder="Particion (ej. boot)" aria-label="Particion" autocomplete="off" autocapitalize="none" spellcheck="false"><datalist id="GF_PNL"></datalist><select id="GF_PS" aria-label="Slot" hidden><option value="">Slot activo</option><option value="a">Slot A</option><option value="b">Slot B</option><option value="ab">Ambos slots</option></select></div>
+<div class="BS1"><button type="button" id="GF_PB" data-w>📂 Elegir imagen</button><span class="GF_FN" id="GF_PF">Sin archivo</span></div>
 <div class="GA_BK" id="GF_PVL" hidden><label><span><b>Desactivar verificacion</b><small>Necesario si vas a usar una GSI o un sistema modificado.</small></span><input type="checkbox" id="GF_PV" checked></label></div>
-<div class="GA_TB"><button type="button" id="GF_PG" class="RD_B1 GL_C" data-w>⚡ Flashear</button><button type="button" id="GF_PT" data-w>🧪 Probar sin instalar</button></div>
+<div class="BS1"><button type="button" id="GF_PG" class="RD_B1 GL_C" data-w>⚡ Flashear</button><button type="button" id="GF_PT" data-w>🧪 Probar sin instalar</button></div>
 <p class="GA_TX">Probar sin instalar arranca un boot o recovery una sola vez. No todos los telefonos lo permiten.</p>
 </section>
 <section id="GF_slt" hidden>
@@ -74,9 +74,9 @@
 <div class="GA_BK" id="GF_SL"></div>
 </section>
 <section id="GF_cmd" hidden>
-<div class="GA_TB" id="GF_CG"></div>
+<div class="BS1" id="GF_CG"></div>
 <pre id="GF_LG" class="GA_LG"></pre>
-<form class="GA_TB" id="GF_CF"><input id="GF_CI" type="text" placeholder="getvar all" aria-label="Comando fastboot" autocomplete="off" autocapitalize="none" spellcheck="false"><button data-w>Ejecutar</button><button type="button" id="GF_CC">📋 Copiar registro</button></form>
+<form class="BS1" id="GF_CF"><input id="GF_CI" type="text" placeholder="getvar all" aria-label="Comando fastboot" autocomplete="off" autocapitalize="none" spellcheck="false"><button data-w>Ejecutar</button><button type="button" id="GF_CC">📋 Copiar registro</button></form>
 </section>
 </div>
 </div>
@@ -84,7 +84,7 @@
 <input type="file" id="GF_VF" accept=".img" hidden>
 <input type="file" id="GF_PI" hidden>
 <dialog id="GF_RB" class="DX1 GA_SD"><button data-x="1" aria-label="Cerrar">✕</button><h3>🔁 Reiniciar</h3><div class="GA_RBL"><button type="button" data-r="">📱 Android</button><button type="button" data-r="recovery">🛟 Recovery</button><button type="button" data-r="bootloader">⚙️ Bootloader</button><button type="button" data-r="fastboot">⚡ Fastbootd</button></div></dialog>
-<dialog id="GF_PL" class="DX1"><button data-x="1" aria-label="Cerrar">✕</button><h3 id="GF_PLT"></h3><div id="GF_PLB"></div><div class="GA_TB"><button type="button" id="GF_PLO"></button><button type="button" id="GF_PLC">Cancelar</button></div></dialog>
+<dialog id="GF_PL" class="DX1"><button data-x="1" aria-label="Cerrar">✕</button><h3 id="GF_PLT"></h3><div id="GF_PLB"></div><div class="BS1"><button type="button" id="GF_PLO"></button><button type="button" id="GF_PLC">Cancelar</button></div></dialog>
 </div>
 
 <script>

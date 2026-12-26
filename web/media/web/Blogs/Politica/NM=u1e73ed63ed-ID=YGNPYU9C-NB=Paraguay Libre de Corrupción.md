@@ -7,14 +7,13 @@
 .dd-cta .RD_B1{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;font-size:1rem}
 #DD1 .dd-h{margin:40px 0 14px;font-size:clamp(1.45rem,4.4vw,1.8rem)}
 .dd-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
-.dd-c{padding:18px;border:1px solid var(--RD_L);border-radius:16px;background:var(--RD_C2)}
-#DD1 .dd-c h3{margin:0 0 8px;font-size:1.15rem;color:var(--RD_F)}
-#DD1 .dd-c p{margin:0 0 10px;font-size:1rem}
-#DD1 .dd-c p:last-child{margin:0}
+#DD1 .CJ1 h3{margin:0 0 8px;font-size:1.15rem;color:var(--RD_F)}
+#DD1 .CJ1 p{margin:0 0 10px;font-size:1rem}
+#DD1 .CJ1 p:last-child{margin:0}
 .dd-no{box-shadow:inset 0 3px 0 var(--err)}
 .dd-si{box-shadow:inset 0 3px 0 var(--ok)}
 #DD1 .dd-p{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0}
-#DD1 .dd-p li{padding:16px;border:1px solid var(--RD_L);border-radius:16px;background:var(--RD_C2);font-size:.92rem;line-height:1.45;color:var(--RD_MF)}
+#DD1 .dd-p li{font-size:.92rem;line-height:1.45;color:var(--RD_MF)}
 #DD1 .dd-p li::before{content:none}
 .dd-p i{display:block;margin:0 0 8px;font-style:normal;font-size:1.9rem;line-height:1}
 .dd-p b{display:block;margin:0 0 4px;color:var(--RD_F);font-size:1.05rem}
@@ -33,7 +32,7 @@
 #DD1 .dd-s details>:not(summary){margin-inline:16px}
 #DD1 .dd-s img{display:block;width:100%;height:auto;margin:16px 0 6px;border-radius:14px}
 #DD1 .dd-s small{display:block;margin:0 0 14px;color:var(--RD_MF)}
-#DD1 .dd-end{margin:40px 0 24px;padding:28px 18px;border:1px solid var(--RD_L);border-radius:18px;background:var(--RD_C2);text-align:center}
+#DD1 .dd-end{margin:40px 0 24px;padding:28px 18px;text-align:center}
 #DD1 .dd-end q{display:block;max-width:22em;margin:0 auto 14px;font:600 clamp(1.2rem,4vw,1.5rem)/1.35 var(--font-h);color:var(--RD_F);text-wrap:balance}
 #DD1 .dd-end p{max-width:36em;margin:0 auto 16px;font-size:1rem}
 #DD1 blockquote.red{font-size:.88rem}
@@ -49,10 +48,10 @@
 <div class="dd-cta"><a class="RD_B1 GL_C" href="https://chat.whatsapp.com/FUCooyRJivk6CTbhEEwvf4">💬 Quiero Participar</a><a class="RD_B1" href="#dd-como">Cómo funciona</a></div>
 </section>
 <div class="dd-2">
-<div class="dd-c dd-no"><h3>Hoy</h3>
+<div class="CJ1 dd-no"><h3>Hoy</h3>
 <p>Vivimos en una supuesta <a href="https://es.wikipedia.org/wiki/Democracia_representativa">Democracia Representativa</a>: delegamos la responsabilidad al elegir un representante. Una vez que ganan, toman decisiones que no reflejan lo que prometieron.</p>
 <p>La democracia dura un solo día. Después es una dictadura de años para lo que ellos quieran hacer, y las decisiones complejas quedan en manos de gente sin capacitación.</p></div>
-<div class="dd-c dd-si"><h3>La Propuesta</h3>
+<div class="CJ1 dd-si"><h3>La Propuesta</h3>
 <p>Un modelo de <a href="https://es.wikipedia.org/wiki/Democracia_directa">Democracia Directa</a>, similar al utilizado en distintos grados por países como <a href="https://es.wikipedia.org/wiki/Suiza">Suiza</a>.</p>
 <p>Si se necesita un hospital o una reforma, cualquier ciudadano puede presentar una propuesta para que la debata y la apruebe toda la ciudad o la nación. Cuanto más cerca estén las decisiones de las personas, más transparente y responsable será el sistema.</p></div>
 </div>
@@ -60,10 +59,10 @@
 <div class="contenedor-imagenes-animado" data-title="Corrupción" data-gallery-key="Ejemplos de Corrupcion" data-json-path="web/DemoDire/Ejemplos de Corrupcion/data.json" data-href="web/DemoDire/Ejemplos de Corrupcion/ListaEntera.html"></div>
 <h2 class="dd-h" id="dd-como">Cómo funciona</h2>
 <ol class="dd-p">
-<li><i>📜</i><b>Propones</b>Cualquier ciudadano presenta una propuesta con datos, costos y su lado negativo.</li>
-<li><i>💬</i><b>Se debate</b>Todos pueden criticar, mejorar o crear una versión alternativa.</li>
-<li><i>🗳️</i><b>Se vota</b>Todos votan. Quien tiene formación en el tema suma un punto extra.</li>
-<li><i>🔍</i><b>Se controla</b>El dinero y los avances quedan a la vista de todos.</li>
+<li class="CJ1"><i>📜</i><b>Propones</b>Cualquier ciudadano presenta una propuesta con datos, costos y su lado negativo.</li>
+<li class="CJ1"><i>💬</i><b>Se debate</b>Todos pueden criticar, mejorar o crear una versión alternativa.</li>
+<li class="CJ1"><i>🗳️</i><b>Se vota</b>Todos votan. Quien tiene formación en el tema suma un punto extra.</li>
+<li class="CJ1"><i>🔍</i><b>Se controla</b>El dinero y los avances quedan a la vista de todos.</li>
 </ol>
 <h2 class="dd-h">Algunas ideas de propuestas</h2>
 <div class="contenedor-imagenes-animado" data-title="💡 Propuestas Publicas" data-gallery-key="Propuestas" data-json-path="web/DemoDire/Propuestas/data.json" data-href="web/DemoDire/Propuestas/ListaEntera.html"></div>
@@ -139,13 +138,10 @@ Las personas categorizan sus propuestas. La IA comprueba si la clasificación es
 
 </details>
 
-### Municipal, nacional y más allá
+### Municipal y nacional
 
 - **Nivel 1, municipal:** afecta a toda la ciudad (50.000 a 500.000 personas). Ejemplo: reformas educativas, salud pública, infraestructura vial
 - **Nivel 2, nacional:** leyes que afectan a todo Paraguay. Ejemplo: reformas constitucionales, política exterior, presupuesto nacional
-- **Nivel 3, supranacional (futuro):** acuerdos y tratados con otros países, siguiendo el mismo modelo
-
-> Aunque el Nivel 2 parece ser suficiente para lo mismo, es un cambio a tratar. Todos pueden mejorar este sistema.
 
 **Las decisiones se toman al nivel más cercano posible al afectado.** Cada ciudad funciona como un sistema federado:
 
@@ -367,7 +363,7 @@ La primera democracia conocida empezó siendo directa. En el siglo V a.C. los ci
 </section>
 </div>
 </div>
-<div class="dd-end">
+<div class="CJ1 dd-end">
 <q>La soberanía pertenece a todos, pero el conocimiento debe guiar el rumbo.</q>
 <p>El objetivo hoy es construir una comunidad de personas que quieran un Paraguay mejor. Con el respaldo suficiente podremos llevar estas propuestas a las instituciones correspondientes. Únete y te avisaremos sobre las novedades.</p>
 <div class="dd-cta"><a class="RD_B1 GL_C" href="https://chat.whatsapp.com/FUCooyRJivk6CTbhEEwvf4">💬 Quiero Participar</a><a class="RD_B1" href="https://github.com/weskerty/InfoWeb/blob/main/web/media/web/Blogs/Politica/NM%3Du1e73ed63ed-ID%3DYGNPYU9C-NB%3DParaguay%20Libre%20de%20Corrupci%C3%B3n.md">✏️ Contribuye</a></div>
@@ -383,7 +379,7 @@ const V=v=>{N.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));R.query
 const k=window.__HS1?.DD;
 V(N.some(b=>b.dataset.v===k)?k:'proponer');
 R.classList.add('js');
-R.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;V(b.dataset.v);window.__HS2?.('DD',b.dataset.v);if(b.classList.contains('dd-nx'))document.getElementById('dd-l').scrollIntoView()});
+R.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;V(b.dataset.v);window.__HS2?.('DD',b.dataset.v);const l=document.getElementById('dd-l');if(l.getBoundingClientRect().top<76)l.scrollIntoView()});
 })();
 </script>
 
