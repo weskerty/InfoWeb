@@ -122,7 +122,7 @@ body:has(#QR_W1) .markdown-content{max-width:none}
 <button id="qg-ib" data-nf>🖼 Imagen o video</button>
 <button id="qg-rb" data-nf style="display:none">🗑 Quitar</button>
 <button id="qg-tb">🔍 Probar escaneo</button>
-<button id="qg-mp" style="display:none">🗺 Mapa</button>
+<button id="qg-mp" style="display:none"></button>
 </div>
 <div class="qg-dg" id="qg-dg"></div>
 <input type="file" id="qg-if" accept="image/*,video/*" hidden>
@@ -594,6 +594,11 @@ body:has(#QR_W1) .markdown-content{max-width:none}
     dg.textContent='';mp.style.display='none';
   }
 
+  function QD_MP(v){
+    qgo.style.display=v?'':'none';
+    mp.textContent=v?'🙈 Ocultar errores':'🗺 Ver errores';
+  }
+
   async function QD_RUN(){
     if(!QG_M){QS_T('Escribi algo primero');return;}
     const M=QG_M,n=M.n,q=M.q,W=Math.min(qgc.width,1024),cell=W/(n+q*2),txt=QG_TX(),tb=$('qg-tb');
@@ -653,8 +658,9 @@ body:has(#QR_W1) .markdown-content{max-width:none}
       if(r0)ln.push(QS_DT(r0));
       ln.push('Modulos mal: '+bad+'/'+n*n+' ('+(bad/n/n*100).toFixed(1)+'%) datos '+wd+' criticos '+wk);
       if(r0)ln.push('Margen: +'+(lo/tot*100).toFixed(1)+'% extra ('+lo+' modulos)');
+      if(bad)ln.push('Marcados sobre el QR: rojo = datos'+(wk?', naranja = criticos (los mas importantes)':''));
       dg.textContent=ln.join('\n');
-      mp.style.display='';qgo.style.display='';
+      mp.style.display=bad?'':'none';QD_MP(1);
     }catch(e){dg.textContent='Error: '+(e.message||e);}
     tb.disabled=false;
   }
@@ -1205,7 +1211,7 @@ body:has(#QR_W1) .markdown-content{max-width:none}
   $('qg-tb').onclick=QD_RUN;
   $('qg-mv').onclick=()=>QG_VX();
   $('qg-gf').onclick=()=>QG_VX(1);
-  mp.onclick=()=>{qgo.style.display=qgo.style.display==='none'?'':'none';};
+  mp.onclick=()=>QD_MP(qgo.style.display==='none');
 
   document.addEventListener('paste',QG_PV);
   const rw=$('QR_W1');
