@@ -111,16 +111,16 @@ body:has(#QR_W1) .markdown-content{max-width:none}
 <div class="qr-ac QG_O1">
 <button id="qg-pn">⬇️ PNG</button>
 <button id="qg-sv">⬇️ SVG</button>
-<button id="qg-mv" data-nf style="display:none">⬇️ MP4</button>
-<button id="qg-gf" data-nf style="display:none">⬇️ GIF</button>
+<button id="qg-mv" style="display:none">⬇️ MP4</button>
+<button id="qg-gf" style="display:none">⬇️ GIF</button>
 </div>
 </div>
 <div class="QG_C1">
 <div class="qg-row"><label for="qg-tt">Tipo</label><select id="qg-tt"></select></div>
 <div id="qg-fs"></div>
 <div class="qr-ac">
-<button id="qg-ib" data-nf>🖼 Imagen o video</button>
-<button id="qg-rb" data-nf style="display:none">🗑 Quitar</button>
+<button id="qg-ib">🖼 Imagen o video</button>
+<button id="qg-rb" style="display:none">🗑 Quitar</button>
 <button id="qg-tb">🔍 Probar escaneo</button>
 <button id="qg-mp" style="display:none"></button>
 </div>
@@ -132,15 +132,15 @@ body:has(#QR_W1) .markdown-content{max-width:none}
 <div class="qg-row" id="qf-il" hidden><label for="qf-in">Inicio</label><input type="range" id="qf-in" min="0" max="0" step="0.05" value="0"><span id="qf-in-l"></span></div>
 <div class="QF_V" id="qf-vw"></div>
 <div class="qr-dt" id="qf-ms" role="status">Todo viaja dentro del QR: cualquiera que lo escanee lo puede ver</div>
-<div class="qg-row"><label for="qf-sz">Tamano</label><select id="qf-sz"><option value="25">Comodo (1,2 KB)</option><option value="30">Denso (1,7 KB)</option><option value="40" selected>Maximo (2,9 KB)</option></select><small>Mas chico = lo lee cualquier camara, pero entra menos: baja la calidad o los segundos</small></div>
+<div class="qg-row"><label for="qf-sz">Tamano</label><select id="qf-sz"><option value="25">Comodo</option><option value="30">Denso</option><option value="40" selected>Maximo</option></select><small>Mas chico = lo lee cualquier camara, pero entra menos: baja la calidad o los segundos</small></div>
 </div>
 </div>
 <div class="QG_S1">
 <details open>
 <summary>🔳 Codigo</summary>
 <div class="qg-row" data-nf><label for="qg-k">Formato</label><select id="qg-k"><option value="qr">QR (lo lee cualquier camara)</option><option value="az">Aztec (mas correccion)</option></select></div>
-<div id="qg-gq" data-nf>
-<div class="qg-row"><label for="qg-v">Densidad</label><select id="qg-v"><option value="0">Automatica</option><option value="5">v5 chico</option><option value="7">v7</option><option value="10">v10</option><option value="14">v14</option><option value="18">v18 denso</option></select><small>Mayor = mas espacio para que se note la imagen, pero mas dificil de escanear con camaras simples. Automatica elige el minimo necesario para el texto</small></div>
+<div id="qg-gq">
+<div class="qg-row" data-nf><label for="qg-v">Densidad</label><select id="qg-v"><option value="0">Automatica</option><option value="5">v5 chico</option><option value="7">v7</option><option value="10">v10</option><option value="14">v14</option><option value="18">v18 denso</option></select><small>Mayor = mas espacio para que se note la imagen, pero mas dificil de escanear con camaras simples. Automatica elige el minimo necesario para el texto</small></div>
 <div class="qg-row"><label for="qg-e">Correccion</label><select id="qg-e"><option value="H">Alta (30%)</option><option value="Q">Media (25%)</option><option value="M">Baja (15%)</option><option value="L">Minima (7%)</option></select><small>Mayor = el QR sigue leyendose aunque este sucio o tapado, pero ocupa mas espacio</small></div>
 </div>
 <div id="qg-ga" data-nf style="display:none">
@@ -148,11 +148,11 @@ body:has(#QR_W1) .markdown-content{max-width:none}
 <div class="qg-row"><label for="qg-ae">Correccion</label><input type="range" id="qg-ae" min="10" max="95" value="50"><span id="qg-ae-l">50%</span><small>Parte del simbolo reservada a correccion. Llega a 95% (repara casi la mitad). Mas = simbolo mas grande, con mas modulos para la imagen</small></div>
 <div class="qg-row"><label for="qg-af">Forma</label><select id="qg-af"><option value="">Automatica</option><option value="compact">Compacto</option><option value="full">Completo</option></select><small>Compacto es mas chico pero admite pocos datos. Completo agrega la grilla de referencia</small></div>
 </div>
-<div class="qg-row" data-nf><label for="qg-qz">Margen</label><input type="range" id="qg-qz" min="0" max="4" value="1"><span id="qg-qz-l">1</span><small>Borde blanco alrededor, en bloques. Menor = imagen mas aprovechada. El estandar pide 4: con 0 o 1 puede fallar si se pega sobre un fondo oscuro o con dibujo</small></div>
-<div class="qg-row" data-nf><label for="qg-sh">Forma</label><select id="qg-sh"><option value="ci">Circulo</option><option value="rd">Redondeado</option><option value="sq">Cuadrado</option><option value="ht">Halftone</option></select><small>Cuadrado es lo mas parecido a un QR normal, mas facil de leer para camaras viejas. Halftone: la imagen cubre todo el QR y solo el centro de cada bloque lleva el dato (Fantasma = cuanto manda la imagen)</small></div>
+<div class="qg-row"><label for="qg-qz">Margen</label><input type="range" id="qg-qz" min="0" max="4" value="1"><span id="qg-qz-l">1</span><small>Borde blanco alrededor, en bloques. Menor = imagen mas aprovechada. El estandar pide 4: con 0 o 1 puede fallar si se pega sobre un fondo oscuro o con dibujo</small></div>
+<div class="qg-row"><label for="qg-sh">Forma</label><select id="qg-sh"><option value="ci">Circulo</option><option value="rd">Redondeado</option><option value="sq">Cuadrado</option><option value="ht">Halftone</option></select><small>Cuadrado es lo mas parecido a un QR normal, mas facil de leer para camaras viejas. Halftone: la imagen cubre todo el QR y solo el centro de cada bloque lleva el dato (Fantasma = cuanto manda la imagen)</small></div>
 <div class="qg-row"><label for="qg-px">Salida</label><select id="qg-px"><option value="512">512 px</option><option value="1024" selected>1024 px</option><option value="2048">2048 px</option></select><small>Mayor = mas resolucion en el archivo final, mas pesado</small></div>
 </details>
-<details class="QG_IM" data-nf>
+<details class="QG_IM">
 <summary>🎨 Puntos y color</summary>
 <div class="qg-row"><label for="qg-mn">Punto min</label><input type="range" id="qg-mn" min="10" max="80" value="35"><span id="qg-mn-l">35%</span><small>Mayor = los puntos claros de la imagen se ven mas grandes</small></div>
 <div class="qg-row"><label for="qg-mx">Punto max</label><input type="range" id="qg-mx" min="60" max="110" value="100"><span id="qg-mx-l">100%</span><small>Mayor = los puntos oscuros se agrandan y pueden tocar al vecino, complicando la lectura</small></div>
@@ -163,7 +163,7 @@ body:has(#QR_W1) .markdown-content{max-width:none}
 <div class="qg-row"><label for="qg-co">Color</label><select id="qg-co"><option value="1">De la imagen</option><option value="0">Monocromo</option></select><small>Monocromo ignora los colores de la imagen, solo usa negro</small></div>
 <div class="qg-row"><label for="qg-sd">Detalle img</label><input type="range" id="qg-sd" min="1" max="4" value="1"><span id="qg-sd-l">1x</span><small>Mayor = se nota mas la imagen dentro de cada bloque, sin agrandar el QR</small></div>
 </details>
-<details class="QG_IM" data-nf>
+<details class="QG_IM">
 <summary>🖼 Ajustar imagen</summary>
 <div class="qg-row"><label for="qg-ix">Posicion X</label><input type="range" id="qg-ix" min="-100" max="100" value="0"><span id="qg-ix-l">0%</span><small>Mueve la imagen a la izquierda o derecha</small></div>
 <div class="qg-row"><label for="qg-iy">Posicion Y</label><input type="range" id="qg-iy" min="-100" max="100" value="0"><span id="qg-iy-l">0%</span><small>Mueve la imagen hacia arriba o abajo</small></div>
@@ -410,9 +410,8 @@ body:has(#QR_W1) .markdown-content{max-width:none}
       ir:+$('qg-ir').value*Math.PI/180,iw:+$('qg-iw').value/100,ih:+$('qg-ih').value/100,
       tm:$('qg-tm').value==='1',qz:+$('qg-qz').value};
     if($('qg-tt').value==='ar'){
-      const N=QG_M?QG_M.n+8:0;
-      Object.assign(P,{fi:1,k:'qr',sh:'sq',qz:4});
-      if(N)P.px=Math.max(3,Math.round(P.px/N))*N;
+      Object.assign(P,{fi:1,k:'qr'});
+      if(QG_M)P.px=QF_PX(P,QG_M.n,P.px);
     }
     return P;
   }
@@ -449,8 +448,8 @@ body:has(#QR_W1) .markdown-content{max-width:none}
         z.make();return z;
       }catch{return null;}
     };
-    let q=P.fi?tr(0,'L'):tr(P.ver,P.ecc)||tr(0,P.ecc);
-    if(P.fi&&q){const v=(q.getModuleCount()-17)/4;q=tr(v,'H')||tr(v,'Q')||tr(v,'M')||q;}
+    let q=P.fi?tr(0,P.ecc):tr(P.ver,P.ecc)||tr(0,P.ecc);
+    if(P.fi&&q){const v=(q.getModuleCount()-17)/4;for(const e of'HQM'){if(e===P.ecc)break;const z=tr(v,e);if(z){q=z;break;}}}
     if(!q)return null;
     const n=q.getModuleCount(),al=QG_A1(n);
     return{n,q:P.qz,dk:(r,c)=>q.isDark(r,c),cr:(r,c)=>QG_K1(r,c,n),tm:(r,c)=>QG_K2(r,c,n,al)};
@@ -551,7 +550,7 @@ body:has(#QR_W1) .markdown-content{max-width:none}
     }
   }
 
-  function QG_RD(sp,P,M,im=P.fi?null:QG_I){
+  function QG_RD(sp,P,M,im=QG_I){
     if(P.sh==='ht')return QG_HT(sp,P,M,im);
     const n=M.n,q=M.q,cell=P.px/(n+q*2),maxR=cell/2,sd=P.sd||1;
     const grid=im?QG_G1(im,n*sd,P):null,gridM=im?(sd>1?QG_G1(im,n,P):grid):null;
@@ -601,7 +600,7 @@ body:has(#QR_W1) .markdown-content{max-width:none}
 
   async function QD_RUN(){
     if(!QG_M){QS_T('Escribi algo primero');return;}
-    const M=QG_M,n=M.n,q=M.q,W=Math.min(qgc.width,1024),cell=W/(n+q*2),txt=QG_TX(),tb=$('qg-tb');
+    const M=QG_M,n=M.n,q=M.q,W=QF.a?qgc.width/Math.ceil(qgc.width/1500):Math.min(qgc.width,1024),cell=W/(n+q*2),txt=QG_TX(),tb=$('qg-tb');
     tb.disabled=true;dg.textContent='Analizando...';
     try{
       const wc=document.createElement('canvas');wc.width=wc.height=W;
@@ -666,11 +665,35 @@ body:has(#QR_W1) .markdown-content{max-width:none}
   }
 
   const QF_U=QG_HOME+'/A/QR#',QF_R=/^https:\/\/cheagana\.com\/A\/QR#(\d{20,8000})$/i,QF_N=/^\d{20,8000}$/;
-  const QF_DG={25:2989,30:4090,40:7020},QF={n:0,t:'',u:new Map()};
-  const QF_CP=()=>Math.floor((QF_DG[$('qf-sz').value]*Math.log2(10)-1)/8)-2;
+  const QF_DG={25:{L:2989,M:2326,Q:1650,H:1218},30:{L:4090,M:3221,Q:2290,H:1714},40:{L:7020,M:5527,Q:3924,H:2988}},QF={n:0,t:'',u:new Map(),o:{sh:'sq',qz:'4',e:'L',gh:'30'}};
+  const QF_CP=(v=$('qf-sz').value)=>Math.floor((QF_DG[v][$('qg-e').value]*Math.log2(10)-1)/8)-2;
   const QF_SG=()=>Math.floor((QF_CP()-2)/45)*.06;
   const QF_KB=n=>n<1000?n+' bytes':(n/1000).toFixed(1).replace('.',',')+' KB';
   const QF_J=(...a)=>{const o=new Uint8Array(a.reduce((n,b)=>n+b.length,0));let i=0;for(const b of a){o.set(b,i);i+=b.length;}return o;};
+
+  function QF_PX(P,n,px){
+    const N=n+P.qz*2,k=P.sh==='ht'?6:2;
+    return Math.max(k,Math.round(px/N/k)*k)*N;
+  }
+
+  function QF_HI(on){
+    const e=$('qg-e');
+    if(!QF.a)return;
+    if(on&&/[LM]/.test(e.value)){QF.h=e.value;e.value='H';}
+    else if(!on&&QF.h){e.value=QF.h;QF.h='';}
+    else return;
+    QF_SW();QF_GO();
+  }
+
+  function QF_SW(){
+    const a=$('qg-tt').value==='ar';
+    if(a!==!!QF.a){
+      QF.a=a;
+      for(const k in QF.o){const e=$('qg-'+k),v=e.value;e.value=QF.o[k];QF.o[k]=v;}
+      QF_HI(!!QG_I);
+    }
+    if(a)for(const o of $('qf-sz').options)o.textContent=o.textContent.split(' ')[0]+' ('+QF_KB(QF_CP(o.value))+')';
+  }
 
   function QF_E(b){
     const c=QG_CR(b);
@@ -835,7 +858,7 @@ body:has(#QR_W1) .markdown-content{max-width:none}
     const g=++QF.n,f=QF.f,cap=QF_CP(),ms=$('qf-ms');
     if(!f)return;
     let b=null,er='';
-    ms.textContent='Preparando...';
+    QF.t='';ms.textContent='Preparando...';
     try{
       const k=QF.k;
       if(k==='a')b=await QF_AU(cap);
@@ -851,7 +874,7 @@ body:has(#QR_W1) .markdown-content{max-width:none}
     if(g!==QF.n||QF.x)return;
     if(!b)$('qf-vw').replaceChildren();
     QF.t=b?QF_U+QF_E(b):'';
-    ms.textContent=er||'✅ Listo: '+QF_KB(b.length)+' de '+QF_KB(cap)+(QF.k==='v'?'. De un video entra un solo cuadro':'')+(QF.k==='a'&&!$('qf-il').hidden?'. Entran '+QF_SG().toFixed(1).replace('.',',')+' segundos: elegi desde donde':'');
+    ms.textContent=er||'✅ Listo: '+QF_KB(b.length)+' de '+QF_KB(cap)+(QG_I&&QF.h?'. Con imagen sube la correccion para que se lea y entra menos':'')+(QF.k==='v'?'. De un video entra un solo cuadro':'')+(QF.k==='a'&&!$('qf-il').hidden?'. Entran '+QF_SG().toFixed(1).replace('.',',')+' segundos: elegi desde donde':'');
     QG_U1();
   }
 
@@ -960,7 +983,7 @@ body:has(#QR_W1) .markdown-content{max-width:none}
 
   function QG_TT(){
     for(const k in QG_TY)$('qg-f-'+k).hidden=k!==$('qg-tt').value;
-    QG_U1();
+    QF_SW();QG_U1();
   }
 
   function QG_PF(k,v){
@@ -1011,7 +1034,7 @@ body:has(#QR_W1) .markdown-content{max-width:none}
     if(QG_IU)URL.revokeObjectURL(QG_IU);
     QG_IU=URL.createObjectURL(f);
     if(QG_AD){QG_AD.close();QG_AD=null;}
-    const ok=el=>{QG_I=el;QG_VF=vd?f:null;$('qg-rb').style.display='';$('qg-mv').style.display=vd?'':'none';$('qg-gf').style.display='none';QG_U1();};
+    const ok=el=>{QG_I=el;QG_VF=vd?f:null;$('qg-rb').style.display='';$('qg-mv').style.display=vd?'':'none';$('qg-gf').style.display='none';QF_HI(1);QG_U1();};
     if(vd){
       const v=document.createElement('video');
       v.muted=true;v.playsInline=true;v.preload='auto';
@@ -1073,7 +1096,7 @@ body:has(#QR_W1) .markdown-content{max-width:none}
     QS_ST('Cargando conversor...','act');
     try{
       const MB=await import(gf?GFL:MBL);
-      const P=QG_PR(),M=QG_M,px=Math.min(P.px,gf?512:1024),Q={...P,px};
+      const P=QG_PR(),M=QG_M,px=P.fi?QF_PX(P,M.n,Math.min(P.px,gf?512:1200)):Math.min(P.px,gf?512:1024),Q={...P,px};
       const c=document.createElement('canvas');c.width=c.height=px;
       const x=c.getContext('2d',{willReadFrequently:true});
       const sp=(cx,cy,rad,col,s)=>QG_D1(x,cx,cy,rad,s||Q.sh,col),pv=qgc.getContext('2d');
@@ -1195,7 +1218,7 @@ body:has(#QR_W1) .markdown-content{max-width:none}
   $('qg-ib').onclick=()=>$('qg-if').click();
   $('qg-if').onchange=e=>{const f=e.target.files[0];e.target.value='';QG_IM1(f);};
   $('qg-rb').onclick=()=>{
-    QG_I=null;QG_VF=null;
+    QG_I=null;QG_VF=null;QF_HI();
     if(QG_AD){QG_AD.close();QG_AD=null;}
     if(QG_IU){URL.revokeObjectURL(QG_IU);QG_IU=null;}
     $('qg-rb').style.display='none';$('qg-mv').style.display='none';$('qg-gf').style.display='none';QG_U1();
@@ -1222,6 +1245,7 @@ body:has(#QR_W1) .markdown-content{max-width:none}
   $('qf-ad').onclick=()=>$('qf-fi').click();
   $('qf-fi').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)QF_AD(f);};
   $('qf-sz').onchange=()=>QF_GO();
+  $('qg-e').onchange=()=>{QF.h='';if(QF.a){QF_SW();QF_GO();}};
   $('qf-in').oninput=()=>{QF_IL();clearTimeout(QF.w);QF.w=setTimeout(QF_GO,250);};
 
   const cont=document.getElementById('content');
