@@ -19,6 +19,7 @@ body.NS_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .NS_CA p{margin:0}
 .NS_CA :is(button,input,select){min-height:44px;margin:0}
 .NS_CA input{width:100%;min-width:0;box-sizing:border-box;user-select:text;-webkit-user-select:text}
+.NS_CA input[type=checkbox]{width:52px;min-height:30px}
 .NS_GR{font-size:20px;font-weight:700;min-height:56px!important}
 .NS_L{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:6px}
 .NS_Q{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px}
