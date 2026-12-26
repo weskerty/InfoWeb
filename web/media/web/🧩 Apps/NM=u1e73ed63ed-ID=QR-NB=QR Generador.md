@@ -1,12 +1,24 @@
-<div class="QR_W1">
+<div class="QR_W1" id="QR_W1">
 <style>
 .QR_W1{text-align:center}
-.QR_I1{font-size:2.6rem;line-height:1.2}
-.qr-st{min-height:1.4em;margin:4px 0 20px;font:700 1.35rem/1.3 var(--font-h);color:var(--RD_F);transition:color .2s}
+.QR_W1 [hidden]{display:none!important}
+.QR_H1{margin:0 0 6px}
+.markdown-content .QR_PP{max-width:640px;margin:0 auto 12px;color:var(--RD_MF);font-size:.88rem;line-height:1.45}
+.QR_TB{display:flex;gap:8px;max-width:360px;margin:0 auto 12px}
+.QR_TB>button{flex:1}
+.QR_L{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.QR_S{min-width:0}
+.QR_DZ{min-height:220px;gap:6px}
+.QR_DZ b{font-size:2.8rem;font-weight:400;line-height:1.2}
+.QR_DZ small{color:var(--RD_MF)}
+.QR_P{display:grid;gap:8px;align-content:start}
+.QR_P>*{width:100%;margin:0}
+.qr-st{margin:4px 0 12px;font:700 1.35rem/1.3 var(--font-h);color:var(--RD_F);transition:color .2s}
+.qr-st:empty{display:none}
 .qr-st.act{color:var(--RD_MF)}
 .qr-st.ok{color:var(--ok)}
 .qr-ac{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
-.qr-area{max-width:360px;margin:0 auto;border:1px solid var(--RD_L);border-radius:16px;overflow:hidden;background:var(--RD_M)}
+.qr-area{max-width:min(100%,max(240px,min(560px,calc(100vh - 230px))));margin:0 auto;border:1px solid var(--RD_L);border-radius:16px;overflow:hidden;background:var(--RD_M)}
 #qr-reader{position:relative;aspect-ratio:1}
 #qr-reader video{display:block;width:100%!important;height:100%;object-fit:cover}
 #qr-reader img{display:none!important}
@@ -35,29 +47,50 @@
 .qg-row select,#qg-fs input{grid-column:2/-1}
 .qg-row span{color:var(--RD_MF);font-size:.82rem;text-align:right;font-variant-numeric:tabular-nums}
 .qg-row small{grid-column:1/-1;color:var(--RD_MF);font-size:.78rem;line-height:1.4}
-#qg:not(.QG_HI) .QG_IM{display:none}
-@media(min-width:760px){
-.QG_L1{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start}
-.QG_V1{display:flex;flex-direction:column;gap:14px;position:sticky;top:16px}
+#qg:not(.QG_HI) .QG_IM,.QG_FI [data-nf]{display:none!important}
+.QG_C1>.qg-row:first-child{margin-top:0}
+.QG_S1>details:first-of-type{margin-top:0}
+#qg-fs #qf-in{grid-column:2}
+.QF_B{margin:12px 0 0}
+.QF_V{margin:10px 0 0;text-align:center}
+.QF_V:empty{display:none}
+.QF_V img{display:block;max-width:100%;max-height:60vh;margin:0 auto;border-radius:10px}
+#qf-vw img{max-height:200px}
+#qr-fv img{min-width:min(100%,300px)}
+.QF_V audio{display:block;width:100%;max-width:420px;margin:0 auto}
+.QF_V .qr-rt{display:block;white-space:pre-wrap}
+@media(min-width:700px){
+.QG_L1{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,44%,440px);gap:14px 24px;align-items:start}
+.QG_V1{display:flex;flex-direction:column;gap:14px;grid-row:1/3;position:sticky;top:16px}
+.QG_C1,.QG_S1{grid-column:2}
 .qg-wr{position:relative;top:auto}
-.QG_F1{width:100%;box-shadow:none}
+.QG_F1{width:min(100%,max(220px,calc(100vh - 290px)));box-shadow:none}
+}
+@media(orientation:landscape) and (min-width:700px){
+.QR_L{grid-template-columns:minmax(0,1fr) clamp(220px,28%,300px);align-items:start}
+body:has(#QR_W1) .content{max-width:max(800px,min(1280px,calc(100vw - 48px)))}
+body:has(#QR_W1) .markdown-content{max-width:none}
+}
+@media(orientation:landscape) and (min-width:1100px){
+.QR_DZ{min-height:max(260px,min(480px,calc(100vh - 330px)))}
+.QG_L1{grid-template-columns:minmax(0,1fr) clamp(280px,29%,350px) clamp(280px,29%,350px)}
+.QG_V1{grid-row:1}
+.QG_S1{grid-column:3}
 }
 </style>
-<div class="QR_I1" aria-hidden="true">🔍</div>
-<div class="qr-st" id="qr-st" role="status">Lector QR</div>
-<div id="qr-idle">
-<div class="BOTON-M1">
-<button class="BOTON-M2" id="qr-cb" title="Camara"><div class="BOTON-M3"><div class="BOTON-M4">📷</div><p class="BOTON-M5">Camara</p></div></button>
-<button class="BOTON-M2" id="qr-fb" title="Subir"><div class="BOTON-M3"><div class="BOTON-M4">📤</div><p class="BOTON-M5">Subir</p></div></button>
-<button class="BOTON-M2" id="qg-ab" title="Crear"><div class="BOTON-M3"><div class="BOTON-M4">✨</div><p class="BOTON-M5">Crear</p></div></button>
-</div>
-<input type="file" id="qr-in" accept="image/*" hidden>
-</div>
+<h2 class="NB_TT QR_H1">🔍 Lector QR</h2>
+<p class="QR_PP">Lee y crea codigos QR. Un QR tambien puede llevar adentro una nota de voz, una foto o un archivo chico, sin subir nada.</p>
+<div class="QR_TB"><button type="button" id="qg-bk" aria-pressed="true">🔍 Leer</button><button type="button" id="qg-ab" aria-pressed="false">✨ Crear</button></div>
+<div class="qr-st" id="qr-st" role="status"></div>
+<div class="QR_L" id="qr-lv">
+<div class="QR_S">
+<label class="DZ1 QR_DZ" id="qr-idle"><b aria-hidden="true">🔍</b>Toca, arrastra o pega una imagen con un codigo<small>QR, Aztec, Data Matrix, PDF417 y barras</small><input type="file" id="qr-in" accept="image/*" hidden></label>
 <div id="qr-sa" style="display:none">
 <div class="qr-area"><div id="qr-reader"></div></div>
 <div class="qr-ac"><button id="qr-cc">Cancelar</button></div>
 </div>
 <div id="qr-ra" style="display:none">
+<div class="QF_V" id="qr-fv"></div>
 <code class="qr-rt" id="qr-rt"></code>
 <div class="qr-dt" id="qr-dt"></div>
 <div class="qr-ac">
@@ -66,45 +99,61 @@
 <button id="qr-ns">🔄 Nuevo</button>
 </div>
 </div>
+</div>
+<div class="QR_P">
+<button type="button" class="RD_B1" id="qr-cb">📷 Camara</button>
+<button type="button" class="RD_B1" id="qr-fb">📤 Subir imagen</button>
+</div>
+</div>
 <div id="qg" class="QG_L1" style="display:none">
-<button class="_nb l" id="qg-bk" aria-label="Volver" title="Volver">🔙</button>
 <div class="QG_V1">
 <div class="qg-wr"><div class="QG_F1"><canvas class="qg-cv" id="qg-cv" width="320" height="320"></canvas><canvas class="qg-ov" id="qg-ov"></canvas></div></div>
 <div class="qr-ac QG_O1">
 <button id="qg-pn">⬇️ PNG</button>
 <button id="qg-sv">⬇️ SVG</button>
-<button id="qg-mv" style="display:none">⬇️ MP4</button>
-<button id="qg-gf" style="display:none">⬇️ GIF</button>
+<button id="qg-mv" data-nf style="display:none">⬇️ MP4</button>
+<button id="qg-gf" data-nf style="display:none">⬇️ GIF</button>
 </div>
 </div>
 <div class="QG_C1">
 <div class="qg-row"><label for="qg-tt">Tipo</label><select id="qg-tt"></select></div>
 <div id="qg-fs"></div>
-<div class="qg-row"><label for="qg-k">Formato</label><select id="qg-k"><option value="qr">QR (lo lee cualquier camara)</option><option value="az">Aztec (mas correccion)</option></select></div>
 <div class="qr-ac">
-<button id="qg-ib">🖼 Imagen o video</button>
-<button id="qg-rb" style="display:none">🗑 Quitar</button>
+<button id="qg-ib" data-nf>🖼 Imagen o video</button>
+<button id="qg-rb" data-nf style="display:none">🗑 Quitar</button>
 <button id="qg-tb">🔍 Probar escaneo</button>
 <button id="qg-mp" style="display:none">🗺 Mapa</button>
 </div>
 <div class="qg-dg" id="qg-dg"></div>
 <input type="file" id="qg-if" accept="image/*,video/*" hidden>
-<details>
+<div id="qf">
+<div class="qr-ac QF_B"><button type="button" id="qf-rc">🎤 Grabar voz</button><button type="button" id="qf-ad">📎 Foto, audio o archivo</button></div>
+<input type="file" id="qf-fi" hidden>
+<div class="qg-row" id="qf-il" hidden><label for="qf-in">Inicio</label><input type="range" id="qf-in" min="0" max="0" step="0.05" value="0"><span id="qf-in-l"></span></div>
+<div class="QF_V" id="qf-vw"></div>
+<div class="PB1" id="qf-pb" hidden><i></i></div>
+<div class="qr-dt" id="qf-ms" role="status">Todo viaja dentro del QR: cualquiera que lo escanee lo puede ver</div>
+<div class="qg-row"><label for="qf-sz">Tamano</label><select id="qf-sz"><option value="25">Comodo (1,2 KB)</option><option value="30">Denso (1,7 KB)</option><option value="40" selected>Maximo (2,9 KB)</option></select><small>Mas chico = lo lee cualquier camara, pero entra menos: baja la calidad o los segundos</small></div>
+</div>
+</div>
+<div class="QG_S1">
+<details open>
 <summary>🔳 Codigo</summary>
-<div id="qg-gq">
+<div class="qg-row" data-nf><label for="qg-k">Formato</label><select id="qg-k"><option value="qr">QR (lo lee cualquier camara)</option><option value="az">Aztec (mas correccion)</option></select></div>
+<div id="qg-gq" data-nf>
 <div class="qg-row"><label for="qg-v">Densidad</label><select id="qg-v"><option value="0">Automatica</option><option value="5">v5 chico</option><option value="7">v7</option><option value="10">v10</option><option value="14">v14</option><option value="18">v18 denso</option></select><small>Mayor = mas espacio para que se note la imagen, pero mas dificil de escanear con camaras simples. Automatica elige el minimo necesario para el texto</small></div>
 <div class="qg-row"><label for="qg-e">Correccion</label><select id="qg-e"><option value="H">Alta (30%)</option><option value="Q">Media (25%)</option><option value="M">Baja (15%)</option><option value="L">Minima (7%)</option></select><small>Mayor = el QR sigue leyendose aunque este sucio o tapado, pero ocupa mas espacio</small></div>
 </div>
-<div id="qg-ga" style="display:none">
+<div id="qg-ga" data-nf style="display:none">
 <div class="qg-row"><small>Aztec: el nucleo central (diana) siempre queda solido y sin margen. La camara nativa del iPhone no lo lee, hace falta una app lectora</small></div>
 <div class="qg-row"><label for="qg-ae">Correccion</label><input type="range" id="qg-ae" min="10" max="95" value="50"><span id="qg-ae-l">50%</span><small>Parte del simbolo reservada a correccion. Llega a 95% (repara casi la mitad). Mas = simbolo mas grande, con mas modulos para la imagen</small></div>
 <div class="qg-row"><label for="qg-af">Forma</label><select id="qg-af"><option value="">Automatica</option><option value="compact">Compacto</option><option value="full">Completo</option></select><small>Compacto es mas chico pero admite pocos datos. Completo agrega la grilla de referencia</small></div>
 </div>
-<div class="qg-row"><label for="qg-qz">Margen</label><input type="range" id="qg-qz" min="0" max="4" value="1"><span id="qg-qz-l">1</span><small>Borde blanco alrededor, en bloques. Menor = imagen mas aprovechada. El estandar pide 4: con 0 o 1 puede fallar si se pega sobre un fondo oscuro o con dibujo</small></div>
-<div class="qg-row"><label for="qg-sh">Forma</label><select id="qg-sh"><option value="ci">Circulo</option><option value="rd">Redondeado</option><option value="sq">Cuadrado</option><option value="ht">Halftone</option></select><small>Cuadrado es lo mas parecido a un QR normal, mas facil de leer para camaras viejas. Halftone: la imagen cubre todo el QR y solo el centro de cada bloque lleva el dato (Fantasma = cuanto manda la imagen)</small></div>
+<div class="qg-row" data-nf><label for="qg-qz">Margen</label><input type="range" id="qg-qz" min="0" max="4" value="1"><span id="qg-qz-l">1</span><small>Borde blanco alrededor, en bloques. Menor = imagen mas aprovechada. El estandar pide 4: con 0 o 1 puede fallar si se pega sobre un fondo oscuro o con dibujo</small></div>
+<div class="qg-row" data-nf><label for="qg-sh">Forma</label><select id="qg-sh"><option value="ci">Circulo</option><option value="rd">Redondeado</option><option value="sq">Cuadrado</option><option value="ht">Halftone</option></select><small>Cuadrado es lo mas parecido a un QR normal, mas facil de leer para camaras viejas. Halftone: la imagen cubre todo el QR y solo el centro de cada bloque lleva el dato (Fantasma = cuanto manda la imagen)</small></div>
 <div class="qg-row"><label for="qg-px">Salida</label><select id="qg-px"><option value="512">512 px</option><option value="1024" selected>1024 px</option><option value="2048">2048 px</option></select><small>Mayor = mas resolucion en el archivo final, mas pesado</small></div>
 </details>
-<details class="QG_IM">
+<details class="QG_IM" data-nf>
 <summary>🎨 Puntos y color</summary>
 <div class="qg-row"><label for="qg-mn">Punto min</label><input type="range" id="qg-mn" min="10" max="80" value="35"><span id="qg-mn-l">35%</span><small>Mayor = los puntos claros de la imagen se ven mas grandes</small></div>
 <div class="qg-row"><label for="qg-mx">Punto max</label><input type="range" id="qg-mx" min="60" max="110" value="100"><span id="qg-mx-l">100%</span><small>Mayor = los puntos oscuros se agrandan y pueden tocar al vecino, complicando la lectura</small></div>
@@ -115,7 +164,7 @@
 <div class="qg-row"><label for="qg-co">Color</label><select id="qg-co"><option value="1">De la imagen</option><option value="0">Monocromo</option></select><small>Monocromo ignora los colores de la imagen, solo usa negro</small></div>
 <div class="qg-row"><label for="qg-sd">Detalle img</label><input type="range" id="qg-sd" min="1" max="4" value="1"><span id="qg-sd-l">1x</span><small>Mayor = se nota mas la imagen dentro de cada bloque, sin agrandar el QR</small></div>
 </details>
-<details class="QG_IM">
+<details class="QG_IM" data-nf>
 <summary>🖼 Ajustar imagen</summary>
 <div class="qg-row"><label for="qg-ix">Posicion X</label><input type="range" id="qg-ix" min="-100" max="100" value="0"><span id="qg-ix-l">0%</span><small>Mueve la imagen a la izquierda o derecha</small></div>
 <div class="qg-row"><label for="qg-iy">Posicion Y</label><input type="range" id="qg-iy" min="-100" max="100" value="0"><span id="qg-iy-l">0%</span><small>Mueve la imagen hacia arriba o abajo</small></div>
@@ -155,7 +204,7 @@
   const st=$('qr-st'),sa=$('qr-sa'),ra=$('qr-ra'),idle=$('qr-idle');
   const rt=$('qr-rt'),rl=$('qr-rl'),dt=$('qr-dt'),cb=$('qr-cb'),fb=$('qr-fb');
   const inEl=$('qr-in'),cm=$('qr-cm'),ci=$('qr-ci'),cif=$('qr-cif'),tk=$('qr-tk');
-  const qg=$('qg'),qgc=$('qg-cv'),qgo=$('qg-ov'),dg=$('qg-dg'),mp=$('qg-mp');
+  const lv=$('qr-lv'),fv=$('qr-fv'),qg=$('qg'),qgc=$('qg-cv'),qgo=$('qg-ov'),dg=$('qg-dg'),mp=$('qg-mp');
 
   function QS_T(m){tk.textContent=m;tk.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>tk.classList.remove('show'),2500);}
 
@@ -184,9 +233,11 @@
 
   function QS_SR(r){
     const{text,url}=QS_SZ(r.text);
-    _res=text;
+    const m=QF_R.exec(text);
+    if(m){QF_OP(m[1],QS_DT(r));return;}
+    _res=text;fv.replaceChildren();
     idle.style.display='none';sa.style.display='none';ra.style.display='';
-    rt.textContent=text;dt.textContent=QS_DT(r);
+    rt.style.display='';rt.textContent=text;dt.textContent=QS_DT(r);
     if(url){rl.href=url;rl.style.display='';}
     else{rl.style.display='none';rl.removeAttribute('href');}
     QS_ST('Resultado','ok');
@@ -257,7 +308,7 @@
       QS_KK();
       sa.style.display='none';idle.style.display='';
       cb.disabled=false;fb.disabled=false;
-      QS_T('Error camara: '+(e.name||e.message||e));QS_ST('Lector QR');
+      QS_T('Error camara: '+(e.name||e.message||e));QS_ST('');
     }
   }
 
@@ -269,7 +320,7 @@
       if(r){QS_SR(r);return;}
       QS_T('No se encontro codigo');
     }catch(e){QS_T('Error: '+(e.message||e));}
-    QS_ST('Lector QR');
+    QS_ST('');
     idle.style.display='';
     cb.disabled=false;fb.disabled=false;
   }
@@ -316,7 +367,7 @@
   $('qr-ccl').onclick=()=>{
     QS_CX();
     _pf=null;cb.disabled=false;fb.disabled=false;
-    if(!_res&&sa.style.display==='none'){idle.style.display='';QS_ST('Lector QR');}
+    if(!_res&&sa.style.display==='none'){idle.style.display='';QS_ST('');}
   };
 
   cm.oncancel=e=>{e.preventDefault();$('qr-ccl').onclick();};
@@ -325,7 +376,7 @@
     QS_KK();
     sa.style.display='none';idle.style.display='';
     cb.disabled=false;fb.disabled=false;
-    QS_ST('Lector QR');
+    QS_ST('');
   };
 
   cb.onclick=QS_SC;
@@ -333,6 +384,7 @@
     if(QG_PD){const f=QG_PD;QG_PD=null;QS_HF(f);return;}
     inEl.click();
   };
+  idle.onclick=e=>{if(QG_PD){e.preventDefault();fb.onclick();}};
   inEl.onchange=e=>{if(e.target.files[0])QS_HF(e.target.files[0]);inEl.value='';};
 
   $('qr-cp').onclick=async()=>{
@@ -345,12 +397,12 @@
     QS_KK();
     sa.style.display='none';ra.style.display='none';idle.style.display='';
     rl.style.display='none';rl.removeAttribute('href');
-    rt.textContent='';dt.textContent='';_res='';
-    QS_ST('Lector QR');cb.disabled=false;fb.disabled=false;
+    fv.replaceChildren();rt.textContent='';dt.textContent='';_res='';
+    QS_ST('');cb.disabled=false;fb.disabled=false;
   };
 
   function QG_PR(){
-    return{k:$('qg-k').value,ae:+$('qg-ae').value,af:$('qg-af').value,
+    const P={k:$('qg-k').value,ae:+$('qg-ae').value,af:$('qg-af').value,
       ver:+$('qg-v').value,ecc:$('qg-e').value,sh:$('qg-sh').value,
       mn:+$('qg-mn').value/100,mx:+$('qg-mx').value/100,gh:+$('qg-gh').value/100,
       th:+$('qg-th').value/100,sat:+$('qg-sa').value/100,
@@ -358,6 +410,12 @@
       ix:+$('qg-ix').value/100,iy:+$('qg-iy').value/100,iz:+$('qg-iz').value/100,
       ir:+$('qg-ir').value*Math.PI/180,iw:+$('qg-iw').value/100,ih:+$('qg-ih').value/100,
       tm:$('qg-tm').value==='1',qz:+$('qg-qz').value};
+    if($('qg-tt').value==='ar'){
+      const N=QG_M?QG_M.n+8:0;
+      Object.assign(P,{fi:1,k:'qr',sh:'sq',qz:4});
+      if(N)P.px=Math.max(3,Math.round(P.px/N))*N;
+    }
+    return P;
   }
 
   function QG_A1(n){
@@ -385,10 +443,15 @@
   }
 
   function QG_MQ(txt,P){
-    let q=null;
-    for(const v of[P.ver,0]){
-      try{const z=qrcode(v,P.ecc);z.addData(txt);z.make();q=z;break;}catch{}
-    }
+    const m=QF_R.exec(txt),tr=(v,e)=>{
+      try{
+        const z=qrcode(v,e);
+        if(m){z.addData(QF_U,'Byte');z.addData(m[1],'Numeric');}else z.addData(txt);
+        z.make();return z;
+      }catch{return null;}
+    };
+    let q=P.fi?tr(0,'L'):tr(P.ver,P.ecc)||tr(0,P.ecc);
+    if(P.fi&&q){const v=(q.getModuleCount()-17)/4;q=tr(v,'H')||tr(v,'Q')||tr(v,'M')||q;}
     if(!q)return null;
     const n=q.getModuleCount(),al=QG_A1(n);
     return{n,q:P.qz,dk:(r,c)=>q.isDark(r,c),cr:(r,c)=>QG_K1(r,c,n),tm:(r,c)=>QG_K2(r,c,n,al)};
@@ -489,7 +552,7 @@
     }
   }
 
-  function QG_RD(sp,P,M,im=QG_I){
+  function QG_RD(sp,P,M,im=P.fi?null:QG_I){
     if(P.sh==='ht')return QG_HT(sp,P,M,im);
     const n=M.n,q=M.q,cell=P.px/(n+q*2),maxR=cell/2,sd=P.sd||1;
     const grid=im?QG_G1(im,n*sd,P):null,gridM=im?(sd>1?QG_G1(im,n,P):grid):null;
@@ -500,7 +563,7 @@
         const p=gridM?QG_P1(gridM,c,r):null,has=!!p&&p.a>60;
         const L=has?(.299*p.r+.587*p.g+.114*p.b)/255:0;
         const cc=has?QG_MD(p,L,P):{r:17,g:17,b:17};
-        sp(cx,cy,maxR*(has?Math.min(1.02,P.mn+(P.mx-P.mn)*(1-L)):.98),QG_RG(cc));
+        sp(cx,cy,maxR*(has?Math.min(1.02,P.mn+(P.mx-P.mn)*(1-L)):P.fi?1:.98),QG_RG(cc));
       }else if(!crit&&(!M.tm(r,c)||P.tm)&&P.gh>0&&grid)QG_GH(sp,c,r,cell,q,sd,grid,P);
     }
   }
@@ -597,6 +660,274 @@
     tb.disabled=false;
   }
 
+  const QF_U=QG_HOME+'/A/QR#',QF_R=/^https:\/\/cheagana\.com\/A\/QR#(\d{20,8000})$/i,QF_N=/^\d{20,8000}$/;
+  const QF_DG={25:2989,30:4090,40:7020},QF={n:0,t:'',u:new Map()};
+  const QF_CP=()=>Math.floor((QF_DG[$('qf-sz').value]*Math.log2(10)-1)/8)-2;
+  const QF_SG=()=>Math.floor((QF_CP()-2)/45)*.06;
+  const QF_KB=n=>n<1000?n+' bytes':(n/1000).toFixed(1).replace('.',',')+' KB';
+  const QF_J=(...a)=>{const o=new Uint8Array(a.reduce((n,b)=>n+b.length,0));let i=0;for(const b of a){o.set(b,i);i+=b.length;}return o;};
+
+  function QF_E(b){
+    const c=QG_CR(b);
+    return BigInt('0x1'+[...b,c>>8&255,c&255].map(v=>v.toString(16).padStart(2,'0')).join('')).toString();
+  }
+
+  function QF_DC(d){
+    const h=BigInt(d).toString(16),b=Uint8Array.from(h.slice(1).match(/../g)||[],x=>parseInt(x,16)),n=b.length-2,r=b.subarray(0,Math.max(0,n));
+    if(h[0]!=='1'||h.length%2!==1||n<2||(QG_CR(r)&65535)!==(b[n]<<8|b[n+1]))throw new Error('QR danado o incompleto');
+    return r;
+  }
+
+  async function QF_Z(b,un){
+    const r=new Blob([b]).stream().pipeThrough(un?new DecompressionStream('deflate-raw'):new CompressionStream('deflate-raw')).getReader(),o=[];
+    let n=0;
+    for(;;){
+      const{done,value}=await r.read();
+      if(done)return QF_J(...o);
+      if((n+=value.length)>8e6){r.cancel();throw new Error('Archivo demasiado grande');}
+      o.push(value);
+    }
+  }
+
+  function QF_PG(sq,gr,ty,ps){
+    const n=ps.length,o=QF_J(new Uint8Array(27),ps.map(p=>p.length),...ps),v=new DataView(o.buffer);
+    let c=0;
+    o.set([79,103,103,83,0,ty]);o[26]=n;
+    v.setUint32(6,gr,true);v.setUint32(14,1,true);v.setUint32(18,sq,true);
+    for(const b of o){c^=b<<24;for(let k=0;k<8;k++)c=c<<1^(c<0?0x04c11db7:0);}
+    v.setUint32(22,c>>>0,true);
+    return o;
+  }
+
+  function QF_OG(d){
+    const ps=[];
+    for(let i=1,n;i<d.length;i+=n){n=d[0]||d[i++];if(!n||n>254||i+n>d.length)throw new Error('Audio danado');ps.push(d.subarray(i,i+n));}
+    if(!ps.length||ps.length>255)throw new Error('Audio danado');
+    const g=ps.reduce((a,p)=>{
+      const k=p[0]>>3,c=p[0]&3;
+      return a+48*(k<12?[10,20,40,60][k&3]:k<16?[10,20][k&1]:[2.5,5,10,20][k&3])*(c===3?p[1]&63:c?2:1);
+    },0),h=new Uint8Array(19),v=new DataView(h.buffer),e=new TextEncoder();
+    h.set(e.encode('OpusHead'));h[8]=h[9]=1;v.setUint16(10,312,true);v.setUint32(12,48000,true);
+    return new Blob([QF_PG(0,0,2,[h]),QF_PG(1,0,0,[QF_J(e.encode('OpusTags'),new Uint8Array(8))]),QF_PG(2,g,4,ps)],{type:'audio/ogg'});
+  }
+
+  function QF_UG(u){
+    const o=[];
+    for(let i=0,k=0;i+27<=u.length;k++){
+      let q=i+27+u[i+26],n=0;
+      for(let j=0;j<u[i+26];j++){const l=u[i+27+j];n+=l;if(l<255){if(k>1)o.push(u.slice(q,q+n));q+=n;n=0;}}
+      i=q+n;
+    }
+    return o;
+  }
+
+  async function QF_FF(a,d,o){
+    const ap=window.__APP&&JSON.parse(window.__APP.cfg()).ff;
+    if(ap)await window.__AP1;else await QS_LS('web/js/lib/FFmpeg.js');
+    const f=ap?window.FF2():await window.FF1();
+    try{
+      await f.writeFile('i.bin',d);
+      if(await f.exec([...a,o])!==0)throw new Error('Error Audio');
+      return await f.readFile(o);
+    }finally{f.terminate();}
+  }
+
+  async function QF_EN(p,rate){
+    const c={codec:'opus',sampleRate:48000,numberOfChannels:1,bitrate:rate,bitrateMode:'constant',opus:{frameDuration:60000,application:'voip',signal:'voice'}},o=[];
+    if(window.AudioEncoder&&(await AudioEncoder.isConfigSupported(c).catch(()=>({}))).supported)try{
+      let er;
+      const e=new AudioEncoder({output:k=>{const d=new Uint8Array(k.byteLength);k.copyTo(d);o.push(d);},error:x=>{er=x;}});
+      e.configure(c);
+      const a=new AudioData({format:'f32-planar',sampleRate:48000,numberOfFrames:p.length,numberOfChannels:1,timestamp:0,data:p});
+      e.encode(a);a.close();
+      await e.flush();e.close();
+      if(!er&&o.length)return o;
+    }catch{}
+    $('qf-ms').textContent='Cargando conversor...';QF.r=3;
+    return QF_UG(await QF_FF(['-f','f32le','-ar','48000','-ac','1','-i','i.bin','-c:a','libopus','-b:a',''+rate,'-vbr','off','-application','voip'],new Uint8Array(p.buffer,p.byteOffset,p.byteLength),'o.ogg'));
+  }
+
+  async function QF_PC(f){
+    const c=new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,48000);
+    let b;
+    try{b=await c.decodeAudioData(await f.arrayBuffer());}catch{throw new Error('Audio no compatible');}
+    const p=new Float32Array(b.length),n=b.numberOfChannels;
+    for(let k=0;k<n;k++){const d=b.getChannelData(k);for(let i=0;i<p.length;i++)p[i]+=d[i]/n;}
+    let m=0;for(const v of p)m=Math.max(m,Math.abs(v));
+    if(m<.002)throw new Error('No se escucha nada en el audio');
+    let i=0,j=p.length;
+    while(Math.abs(p[i])<m*.06)i++;
+    while(Math.abs(p[j-1])<m*.06)j--;
+    return p.subarray(Math.max(0,i-2400),Math.min(p.length,j+4800));
+  }
+
+  async function QF_AU(cap){
+    if(!QF.p){
+      const f=QF.f,p=await QF_PC(f);
+      if(f!==QF.f)return null;
+      QF.p=p;
+    }
+    const L=QF.p.length/48000,mx=QF_SG();
+    QF_SL(L-mx);
+    const s=+$('qf-in').value,w=Math.min(L-s,mx-.0065),n=Math.ceil((w+.0065)/.06),z=Math.max(45,Math.min(240,Math.floor((cap-2)/n)));
+    const p=QF.p.slice(Math.round(s*48000),Math.round((s+w)*48000));
+    let m=0;for(const v of p)m=Math.max(m,Math.abs(v));
+    if(m)for(let i=0;i<p.length;i++)p[i]*=.9/m;
+    const o=(await QF_EN(p,Math.floor(z*8/.06))).slice(0,n*(QF.r||1));
+    if(o.every(k=>k.length===o[0].length)&&o[0].length<255&&2+o.length*o[0].length<=cap)return QF_J([1,o[0].length],...o);
+    let t=2;const r=[];
+    for(const k of o){if(k.length>254||(t+=k.length+1)>cap)break;r.push([k.length],k);}
+    if(!r.length)throw new Error('Error Audio');
+    return QF_J([1,0],...r);
+  }
+
+  async function QF_IM(im,cap){
+    const w=im.videoWidth||im.width,h=im.videoHeight||im.height,c=document.createElement('canvas'),x=c.getContext('2d');
+    const en=q=>new Promise(r=>c.toBlob(r,'image/webp',q)).then(b=>b?.type==='image/webp'?b:new Promise(r=>c.toBlob(r,'image/jpeg',q)));
+    for(const m of[480,400,320,240,200,160,128,96,64]){
+      const k=Math.min(1,m/Math.max(w,h));
+      c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
+      x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';
+      x.drawImage(im,0,0,c.width,c.height);
+      let b=await en(.1),lo=.1,hi=.95;
+      if(b.type==='image/jpeg')b=await en(lo=.3);
+      if(b.size>=cap)continue;
+      for(let i=0;i<6;i++){const q=(lo+hi)/2,t=await en(q);if(t.size<cap){b=t;lo=q;}else hi=q;}
+      return QF_J([2],new Uint8Array(await b.arrayBuffer()));
+    }
+    throw new Error('Error Imagen');
+  }
+
+  async function QF_VI(cap){
+    let v=QF.v;
+    if(!v){
+      const u=URL.createObjectURL(QF.f);
+      v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=u;QF.u.set(v,u);
+      await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=()=>no(new Error('Video no compatible'));setTimeout(()=>no(new Error('Video no compatible')),15000);});
+      QF.v=v;
+    }
+    QF_SL(Math.max(0,v.duration-.1));
+    const t=+$('qf-in').value;
+    if(Math.abs(v.currentTime-t)>.01)await new Promise(r=>{v.onseeked=r;v.currentTime=t;setTimeout(r,5000);});
+    return QF_IM(v,cap);
+  }
+
+  async function QF_AR(cap){
+    if(QF.f.size>8e6)throw new Error('No entra: pesa '+QF_KB(QF.f.size)+' y el maximo es '+QF_KB(cap));
+    const e=/\.\w{1,8}$/.exec(QF.f.name)?.[0]||'',nm=new TextEncoder().encode([...QF.f.name.slice(0,QF.f.name.length-e.length)].slice(0,30).join('')+e);
+    const d=new Uint8Array(await QF.f.arrayBuffer()),z=await QF_Z(d),s=z.length<d.length,b=QF_J([s?128:0,nm.length],nm,s?z:d);
+    if(b.length>cap)throw new Error('No entra: ocupa '+QF_KB(b.length)+' y el maximo es '+QF_KB(cap));
+    return b;
+  }
+
+  function QF_IL(){$('qf-in-l').textContent=(+$('qf-in').value).toFixed(1).replace('.',',')+'s';}
+
+  function QF_SL(m){
+    $('qf-il').hidden=!(m>.05);$('qf-in').max=Math.max(0,m);QF_IL();
+  }
+
+  async function QF_GO(){
+    const g=++QF.n,f=QF.f,cap=QF_CP(),ms=$('qf-ms'),pb=$('qf-pb');
+    if(!f)return;
+    let b=null,er='';
+    ms.textContent='Preparando...';
+    try{
+      const k=QF.k;
+      if(k==='a')b=await QF_AU(cap);
+      else if(k==='v')b=await QF_VI(cap);
+      else if(k==='i'){
+        if(f.size<cap&&/\/(png|gif|webp|avif)$/.test(f.type))b=QF_J([2],new Uint8Array(await f.arrayBuffer()));
+        else b=await QF_IM(await createImageBitmap(f).catch(()=>{throw new Error('Imagen no compatible');}),cap);
+      }else b=await QF_AR(cap);
+      if(g!==QF.n||QF.x)return;
+      if(!b)throw new Error('Error Archivo');
+      await QF_SH($('qf-vw'),b);
+    }catch(e){er=e.message||'Error Archivo';b=null;}
+    if(g!==QF.n||QF.x)return;
+    if(!b)$('qf-vw').replaceChildren();
+    QF.t=b?QF_U+QF_E(b):'';
+    pb.hidden=!b;
+    if(b)pb.firstElementChild.style.width=Math.min(100,b.length/cap*100)+'%';
+    ms.textContent=er||QF_KB(b.length)+' de '+QF_KB(cap)+(QF.k==='v'?'. De un video entra un solo cuadro':'')+(QF.k==='a'&&!$('qf-il').hidden?'. Entran '+QF_SG().toFixed(1).replace('.',',')+' segundos: elegi desde donde':'');
+    QG_U1();
+  }
+
+  function QF_AD(f,k){
+    const t=f.type;
+    if(QF.v){URL.revokeObjectURL(QF.u.get(QF.v));QF.u.delete(QF.v);}
+    Object.assign(QF,{f,p:null,v:null,k:k||(/^audio\//.test(t)?'a':/^video\//.test(t)?'v':/^image\/(?!svg)/.test(t)?'i':'f')});
+    if(QF.k==='a'&&f.size>64e6){QF.f=null;$('qf-ms').textContent='Audio demasiado grande';return;}
+    $('qf-in').value=0;$('qf-il').hidden=true;
+    QF_GO();
+  }
+
+  async function QF_RC(){
+    const b=$('qf-rc');
+    if(QF.m){QF.m.stop();return;}
+    if(QF.b)return;
+    let s;
+    QF.b=1;
+    try{s=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){QS_T('Error microfono: '+(e.name||e.message||e));return;}finally{QF.b=0;}
+    if(QF.x||qg.style.display==='none'){s.getTracks().forEach(t=>t.stop());return;}
+    const m=new MediaRecorder(s),ch=[],t0=Date.now(),mx=QF_SG()+.4;
+    const tk=()=>{const r=mx-(Date.now()-t0)/1000;if(r<=0)m.stop();else b.textContent='⏹️ Detener '+r.toFixed(1).replace('.',',')+'s';};
+    QF.m=m;
+    m.ondataavailable=e=>{if(e.data.size)ch.push(e.data);};
+    const iv=setInterval(()=>{if(m.state==='recording')tk();},100);
+    m.onstop=()=>{
+      clearInterval(iv);QF.m=null;s.getTracks().forEach(t=>t.stop());
+      b.textContent='🎤 Grabar voz';
+      if(!QF.x&&ch.length)QF_AD(new File(ch,'voz',{type:m.mimeType}),'a');
+    };
+    m.start();tk();
+  }
+
+  async function QF_SH(el,b,dl){
+    const t=b[0]&127,d=b.slice(1),nd=[];
+    let bl,nm,tx='';
+    if(t===1){
+      bl=QF_OG(d);nm='voz.ogg';tx='Audio';
+      if(!document.createElement('audio').canPlayType('audio/ogg; codecs=opus')){
+        bl=new Blob([await QF_FF(['-i','i.bin'],new Uint8Array(await bl.arrayBuffer()),'o.wav')],{type:'audio/wav'});nm='voz.wav';
+      }
+    }else if(t===2){
+      const a=String.fromCharCode(...d.subarray(0,12)),x=/^RIFF/.test(a)?'webp':/PNG/.test(a)?'png':/^GIF/.test(a)?'gif':/avi/.test(a)?'avif':'jpg';
+      bl=new Blob([d],{type:'image/'+(x==='jpg'?'jpeg':x)});nm='foto.'+x;tx='Foto';
+    }else if(t===0){
+      const n=d[0],v=b[0]&128?await QF_Z(d.slice(1+n),1):d.slice(1+n);
+      nm=new TextDecoder().decode(d.subarray(1,1+n))||'archivo';tx=nm;
+      bl=new Blob([v],{type:'application/octet-stream'});
+      if(/\.(txt|csv|md|json|vcf|ics|srt|log)$/i.test(nm)){const c=document.createElement('code');c.className='qr-rt';c.textContent=new TextDecoder().decode(v.subarray(0,2e5));nd.push(c);}
+    }else throw new Error('Este QR es de una version mas nueva: recarga la pagina');
+    if(QF.x)return;
+    if(QF.u.has(el))URL.revokeObjectURL(QF.u.get(el));
+    if(t){
+      const u=URL.createObjectURL(bl),e=document.createElement(t===1?'audio':'img');
+      QF.u.set(el,u);
+      if(t===1)e.controls=true;else{e.alt=tx;e.onerror=()=>{e.replaceWith('Imagen danada');};}
+      e.src=u;nd.push(e);
+    }
+    const c=document.createElement('div');c.className='qr-dt';c.textContent=tx+' - '+QF_KB(bl.size);nd.push(c);
+    if(dl){
+      const r=document.createElement('div'),g=document.createElement('button');
+      r.className='qr-ac';g.textContent='⬇️ Guardar';g.onclick=()=>QG_DL(bl,nm);r.append(g);nd.push(r);
+      if(!t)c.textContent+='. Abrilo solo si confias en quien hizo el QR';
+    }
+    el.replaceChildren(...nd);
+  }
+
+  async function QF_OP(d,i=''){
+    QS_KK();
+    if(qg.style.display!=='none')QG_OFF();
+    _res=QF_U+d;
+    idle.style.display='none';sa.style.display='none';ra.style.display='';
+    rl.style.display='none';rl.removeAttribute('href');rt.style.display='none';
+    fv.replaceChildren();dt.textContent=i;cb.disabled=false;fb.disabled=false;
+    QS_ST('Abriendo...','act');
+    try{await QF_SH(fv,QF_DC(d),1);if(!QF.x)QS_ST('Contenido del QR','ok');}
+    catch(e){QS_ST(e.message||'Error QR');}
+  }
+
   const QG_ES=s=>s.replace(/[\\;,:"]/g,'\\$&');
   const QG_EV=s=>s.replace(/[\\;,]/g,'\\$&');
   const QG_NU=s=>s.replace(/\D/g,'').replace(/^00/,'').replace(/^0(?!800)(?=\d{7})|^(?=9\d{8}$)/,'595');
@@ -606,6 +937,7 @@
   const QG_TY={
     en:['Enlace',[['Enlace','type="url" placeholder="https://..."']],u=>u&&(/^[a-z][a-z\d+-]*:|\s/i.test(u)?u:'https://'+u)],
     tx:['Texto',[['Texto','']],t=>t],
+    ar:['Voz, foto o archivo',[],()=>QF.t],
     wi:['WiFi',[['Red','placeholder="Nombre del WiFi" autocapitalize="none"'],['Clave','placeholder="Vacia si no tiene" autocapitalize="none"']],(r,c)=>r&&`WIFI:T:${c?'WPA':'nopass'};S:${QG_ES(r)};${c?`P:${QG_ES(c)};`:''};`],
     wa:['WhatsApp',[QG_NF],n=>(n=QG_NU(n))&&'https://wa.me/'+n],
     te:['Telefono',[QG_NF],n=>(n=QG_TL(n))&&'tel:'+n],
@@ -615,6 +947,8 @@
   };
   $('qg-tt').innerHTML=Object.entries(QG_TY).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
   $('qg-fs').innerHTML=Object.entries(QG_TY).map(([k,v])=>`<div id="qg-f-${k}"${k==='en'?'':' hidden'}>${v[1].map(([l,a,d],i)=>`<div class="qg-row"><label for="qg-f-${k}${i}">${l}</label><input id="qg-f-${k}${i}" autocomplete="off" ${a}>${d?`<small>${d}</small>`:''}</div>`).join('')}</div>`).join('');
+
+  $('qg-f-ar').append($('qf'));
 
   function QG_TX(){
     const k=$('qg-tt').value;
@@ -647,18 +981,18 @@
       $('qg-ir-l').textContent=$('qg-ir').value+'°';
       QD_CL();
       const P=QG_PR(),az=P.k==='az';
-      qg.classList.toggle('QG_HI',!!QG_I);
+      qg.classList.toggle('QG_HI',!!QG_I);qg.classList.toggle('QG_FI',!!P.fi);
       $('qg-gq').style.display=az?'none':'';$('qg-ga').style.display=az?'':'none';
-      if(!t){QG_M=null;const x=qgc.getContext('2d');qgc.width=qgc.height=320;x.clearRect(0,0,320,320);QS_ST('Crear QR');return;}
+      if(!t){QG_M=null;const x=qgc.getContext('2d');qgc.width=qgc.height=320;x.clearRect(0,0,320,320);QS_ST('');return;}
       if(az&&!window.bwipjs){
         QS_ST('Cargando Aztec...','act');
-        try{await QS_LS(BWL);}catch{QS_T('No se pudo cargar Aztec');QS_ST('Crear QR');return;}
+        try{await QS_LS(BWL);}catch{QS_T('No se pudo cargar Aztec');QS_ST('');return;}
         if(k!==QG_K)return;
       }
       QG_M=az?QG_MA(t,P):QG_MQ(t,P);
       if(!QG_M){QS_ST('Texto muy largo','');QS_T(az?'No entra, baja la correccion':'No entra en ese tamano, subi la densidad');return;}
       QG_R1();
-      QS_ST('Crear QR','ok');
+      QS_ST('');
     },90);
   }
 
@@ -783,11 +1117,11 @@
         r=[new Blob([out.target.buffer],{type:'video/mp4'}),'qr.mp4','video/mp4'];
       }
       dg.textContent=nm+': lee '+ok+' de '+t+' cuadros muestreados';
-      QS_ST('Crear QR','ok');
+      QS_ST('');
       await QG_OUT(...r);
     }catch(e){
       QG_VC=null;
-      if(e&&e.name!=='ConversionCanceledError'&&e.name!=='AbortError'){QS_T('Error '+nm+': '+(e.message||e));QS_ST('Crear QR');}
+      if(e&&e.name!=='ConversionCanceledError'&&e.name!=='AbortError'){QS_T('Error '+nm+': '+(e.message||e));QS_ST('');}
     }
     QG_R1();
     b.disabled=false;
@@ -797,10 +1131,11 @@
     QS_KK();
     QS_ST('Cargando...','act');
     try{await QG_LQ();}
-    catch{QS_T('No se pudo cargar el generador');QS_ST('Lector QR');return;}
-    idle.style.display='none';sa.style.display='none';ra.style.display='none';
-    qg.style.display='';
-    QS_ST('Crear QR');
+    catch{QS_T('No se pudo cargar el generador');QS_ST('');return;}
+    if(sa.style.display!=='none'){sa.style.display='none';idle.style.display='';}
+    cb.disabled=false;fb.disabled=false;
+    lv.style.display='none';qg.style.display='';QG_TB(1);
+    QS_ST('');
     if(QG_PD){const f=QG_PD;QG_PD=null;if(!QG_TX())QG_PF('en',QG_HOME);QG_IM1(f);}
     QG_U1();
   }
@@ -819,15 +1154,26 @@
       const f=its[i].getAsFile();
       if(!f)continue;
       e.preventDefault();
-      if(qg.style.display!=='none')QG_IM1(f);
-      else{QG_PD=null;QS_HF(f);}
+      QG_FL(f);
       return;
     }
   }
 
+  function QG_TB(c){
+    $('qg-bk').setAttribute('aria-pressed',!c);$('qg-ab').setAttribute('aria-pressed',!!c);
+  }
+
+  function QG_FL(f){
+    if(!f)return;
+    if(qg.style.display==='none'){QG_PD=null;QS_HF(f);}
+    else if($('qg-tt').value==='ar')QF_AD(f);
+    else QG_IM1(f);
+  }
+
   function QG_OFF(){
-    qg.style.display='none';idle.style.display='';
-    QS_ST('Lector QR');
+    qg.style.display='none';lv.style.display='';QG_TB(0);
+    if(QF.m)QF.m.stop();
+    QS_ST(_res?'Resultado':'',_res?'ok':'');
     cb.disabled=false;fb.disabled=false;
   }
 
@@ -865,9 +1211,24 @@
   mp.onclick=()=>{qgo.style.display=qgo.style.display==='none'?'':'none';};
 
   document.addEventListener('paste',QG_PV);
+  const rw=$('QR_W1');
+  rw.ondragover=e=>{e.preventDefault();idle.classList.add('on');};
+  rw.ondragleave=e=>{if(!rw.contains(e.relatedTarget))idle.classList.remove('on');};
+  rw.ondrop=e=>{e.preventDefault();idle.classList.remove('on');QG_FL(e.dataTransfer.files[0]);};
+  $('qf-rc').onclick=QF_RC;
+  $('qf-ad').onclick=()=>$('qf-fi').click();
+  $('qf-fi').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)QF_AD(f);};
+  $('qf-sz').onchange=()=>QF_GO();
+  $('qf-in').oninput=()=>{QF_IL();clearTimeout(QF.w);QF.w=setTimeout(QF_GO,250);};
 
   const cont=document.getElementById('content');
+  const QF_CS=e=>{if(QF_N.test(e.detail?.a||''))QF_OP(e.detail.a);};
+  cont?.addEventListener('contentState',QF_CS);
   if(cont)cont.addEventListener('contentUnload',()=>{
+    QF.x=1;clearTimeout(QF.w);
+    if(QF.m)QF.m.stop();
+    QF.u.forEach(u=>URL.revokeObjectURL(u));
+    cont.removeEventListener('contentState',QF_CS);
     QS_KK();QS_CX();
     if(QG_VC)QG_VC.cancel().catch(()=>{});
     if(QG_AD){QG_AD.close();QG_AD=null;}
@@ -876,7 +1237,8 @@
     clearTimeout(_tt);clearTimeout(QG_TO);
   },{once:true});
 
-  (async()=>{
+  if(QF_N.test(window.__AN1||''))QF_OP(window.__AN1);
+  else(async()=>{
     try{
       const C={cacheName:'share-pending'},r=await caches.match('/__share_data',C);
       if(!r||Date.now()>+r.headers.get('X-Expires'))return;
