@@ -1,4 +1,3 @@
-<link rel="stylesheet" href="web/js/lib/Gestor.css">
 <style>
 #CP1 .cp-c{margin:0 0 12px;padding:14px;border:1px solid var(--RD_L);border-radius:14px;background:var(--RD_C2)}
 #CP1 .cp-c h3,#CP1 .cp-t h3{margin:0 0 8px;font-size:.98rem}

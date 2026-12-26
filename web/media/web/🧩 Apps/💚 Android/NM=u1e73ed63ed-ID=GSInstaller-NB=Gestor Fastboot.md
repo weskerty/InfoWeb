@@ -1,4 +1,3 @@
-<link rel="stylesheet" href="web/js/lib/Gestor.css">
 <style>
 .GF_DL{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px;font-size:.88rem}
 .GF_DL dt{color:var(--RD_MF)}

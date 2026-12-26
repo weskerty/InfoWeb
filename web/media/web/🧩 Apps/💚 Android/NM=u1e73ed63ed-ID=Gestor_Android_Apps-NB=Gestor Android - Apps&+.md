@@ -1,4 +1,3 @@
-<link rel="stylesheet" href="web/js/lib/Gestor.css">
 <style>
 #adbDev{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;justify-content:center;margin:0 0 14px}
 .adbPh{width:130px;flex-shrink:0;border:3px solid rgba(255,255,255,.35);border-radius:20px;padding:8px 4px 12px;background:#000;cursor:pointer}
@@ -46,7 +45,7 @@
 #adbScrHold{display:inline-block;max-width:100%;outline:none;touch-action:none}
 #adbScrHold canvas{display:block;max-width:100%;max-height:75vh;touch-action:none;border-radius:10px}
 #adbScrHold:focus-visible canvas{outline:2px solid var(--ok)}
-.GA_TB.GA_KF{margin-top:12px}
+.GA_KF{margin-top:12px}
 .GA_PVM{text-align:center}
 .GA_PVM :is(img,video){display:block;max-width:100%;max-height:60vh;margin:0 auto 12px;border-radius:10px}
 .GA_PVM audio{width:100%;margin:0 0 12px}
