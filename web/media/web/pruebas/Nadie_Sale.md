@@ -79,6 +79,7 @@ body.NS_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .NS_US.no{opacity:.75}
 .NS_US i{position:absolute;left:0;bottom:0;height:3px;width:calc(var(--v,0)*100%);background:#f2c13a}
 .NS_VI{position:absolute;inset:0;opacity:0;background:radial-gradient(transparent 45%,rgba(150,0,0,.85))}
+.NS_BL{position:absolute;inset:0;opacity:0;background:radial-gradient(#fff,#a050ff 60%,#30085a)}
 .NS_VI.ar{opacity:1!important;background:repeating-linear-gradient(0deg,rgba(8,8,8,.96) 0 9%,transparent 9% 13%),radial-gradient(transparent 30%,#000 80%)}
 .NS_HA{position:absolute;right:8px;top:62px;display:none;gap:8px}
 .NS_AS .NS_HA{display:flex}
