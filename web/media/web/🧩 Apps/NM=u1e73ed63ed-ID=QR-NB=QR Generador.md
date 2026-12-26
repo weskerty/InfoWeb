@@ -131,7 +131,6 @@ body:has(#QR_W1) .markdown-content{max-width:none}
 <input type="file" id="qf-fi" hidden>
 <div class="qg-row" id="qf-il" hidden><label for="qf-in">Inicio</label><input type="range" id="qf-in" min="0" max="0" step="0.05" value="0"><span id="qf-in-l"></span></div>
 <div class="QF_V" id="qf-vw"></div>
-<div class="PB1" id="qf-pb" hidden><i></i></div>
 <div class="qr-dt" id="qf-ms" role="status">Todo viaja dentro del QR: cualquiera que lo escanee lo puede ver</div>
 <div class="qg-row"><label for="qf-sz">Tamano</label><select id="qf-sz"><option value="25">Comodo (1,2 KB)</option><option value="30">Denso (1,7 KB)</option><option value="40" selected>Maximo (2,9 KB)</option></select><small>Mas chico = lo lee cualquier camara, pero entra menos: baja la calidad o los segundos</small></div>
 </div>
@@ -827,7 +826,7 @@ body:has(#QR_W1) .markdown-content{max-width:none}
   }
 
   async function QF_GO(){
-    const g=++QF.n,f=QF.f,cap=QF_CP(),ms=$('qf-ms'),pb=$('qf-pb');
+    const g=++QF.n,f=QF.f,cap=QF_CP(),ms=$('qf-ms');
     if(!f)return;
     let b=null,er='';
     ms.textContent='Preparando...';
@@ -846,9 +845,7 @@ body:has(#QR_W1) .markdown-content{max-width:none}
     if(g!==QF.n||QF.x)return;
     if(!b)$('qf-vw').replaceChildren();
     QF.t=b?QF_U+QF_E(b):'';
-    pb.hidden=!b;
-    if(b)pb.firstElementChild.style.width=Math.min(100,b.length/cap*100)+'%';
-    ms.textContent=er||QF_KB(b.length)+' de '+QF_KB(cap)+(QF.k==='v'?'. De un video entra un solo cuadro':'')+(QF.k==='a'&&!$('qf-il').hidden?'. Entran '+QF_SG().toFixed(1).replace('.',',')+' segundos: elegi desde donde':'');
+    ms.textContent=er||'✅ Listo: '+QF_KB(b.length)+' de '+QF_KB(cap)+(QF.k==='v'?'. De un video entra un solo cuadro':'')+(QF.k==='a'&&!$('qf-il').hidden?'. Entran '+QF_SG().toFixed(1).replace('.',',')+' segundos: elegi desde donde':'');
     QG_U1();
   }
 
