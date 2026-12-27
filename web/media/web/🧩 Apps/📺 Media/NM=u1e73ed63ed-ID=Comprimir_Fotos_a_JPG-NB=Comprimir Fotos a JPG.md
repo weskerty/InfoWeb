@@ -105,3 +105,5 @@ document.addEventListener('contentUnload',()=>{CJ_G++;CJ_U.forEach(u=>URL.revoke
 </script>
 
 </div>
+
+<div id="ads"></div>

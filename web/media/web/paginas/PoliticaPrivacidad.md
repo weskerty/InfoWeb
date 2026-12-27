@@ -12,11 +12,11 @@ CheAgana, contacto en:
 
 [🖥 Que son las Cookies ↗️](https://es.wikipedia.org/wiki/Cookie_(inform%C3%A1tica))
 
-CheAgana no Te rastrea por su cuenta, pero Google si puede hacerlo con los anuncios de los articulos del Blog (ver Publicidad, abajo).
+CheAgana no Te rastrea por su cuenta, pero Google si puede hacerlo con los anuncios de los articulos del Blog y de algunas apps web (ver Publicidad, abajo).
 
 - **Preferencias:** modo lista, modo oscuro, favoritos y la eleccion de comentarios se guardan solo en tu navegador. No se envian a ningun servidor.
 
-Las cookies de terceros pueden venir de los anuncios de Google, en los articulos del Blog, y de los comentarios de Disqus, si abris la caja de comentarios (ver abajo).
+Las cookies de terceros pueden venir de los anuncios de Google, en los articulos del Blog y en algunas apps web, y de los comentarios de Disqus, si abris la caja de comentarios (ver abajo).
 
 Protegerte de del rastreo depende de vos: pasa a leer este Blog: [Vivir sin Publicidad](<#web/Blogs/Tutoriales/NM=u1e73ed63ed-ID=N1XUQLBN-NB=Vivir sin Publicidad.html>)
 
@@ -55,7 +55,7 @@ En la app viene apagado. Si lo activas en [Configuracion](web/paginas/config.htm
 <details>
   <summary style="font-size: 1.5em; font-weight: bold;">📢 Publicidad</summary>
 
-Los articulos del Blog muestran anuncios de Google AdSense. La tienda, las apps, los juegos y nuestras apps instaladas no llevan anuncios.
+Los articulos del Blog y algunas apps web (Stickers, QR, Transcribir y otras) muestran anuncios de Google AdSense, con el rotulo "Anuncios". La tienda, los juegos y nuestras apps instaladas no llevan anuncios.
 
 - Proveedores externos, incluido Google, usan cookies para mostrar anuncios segun tus visitas anteriores a esta web o a otras.
 - Las cookies de publicidad permiten a Google y a sus socios mostrarte anuncios segun tus visitas a esta web y a otras paginas de Internet.

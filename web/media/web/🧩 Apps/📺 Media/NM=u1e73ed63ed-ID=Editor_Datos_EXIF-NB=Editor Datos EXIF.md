@@ -558,3 +558,5 @@
 <br>
 <a href="web/paginas/apps.html" class="back-button">← Volver a Aplicaciones</a>
 </div>
+
+<div id="ads"></div>

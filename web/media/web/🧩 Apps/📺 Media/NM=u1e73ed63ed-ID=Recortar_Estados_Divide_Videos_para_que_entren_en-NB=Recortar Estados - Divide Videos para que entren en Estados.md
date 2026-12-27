@@ -559,3 +559,5 @@ lg('init ok');
 })();
 </script>
 </div>
+
+<div id="ads"></div>

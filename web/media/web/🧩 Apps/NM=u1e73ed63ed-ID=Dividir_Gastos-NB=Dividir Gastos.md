@@ -196,3 +196,5 @@ DG_R();DG_L(1);
 </script>
 
 </div>
+
+<div id="ads"></div>

@@ -208,3 +208,5 @@ document.addEventListener('contentUnload',()=>{MO_U.forEach(u=>URL.revokeObjectU
 </script>
 
 </div>
+
+<div id="ads"></div>

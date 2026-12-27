@@ -1294,3 +1294,5 @@ body:has(#QR_W1) .markdown-content{max-width:none}
 </br>
 
 <div id="sh" data-t="Mira, genere un QR animado aqui"></div>
+
+<div id="ads"></div>
