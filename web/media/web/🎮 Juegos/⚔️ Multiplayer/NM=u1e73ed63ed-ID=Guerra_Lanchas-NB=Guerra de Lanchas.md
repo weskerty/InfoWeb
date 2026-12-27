@@ -10,7 +10,6 @@ body.LN_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .LN_K,.LN_M{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px;text-align:center}
 .LN_K{background:linear-gradient(#17465c,#08202c)}
 .LN_K b{font-size:28px}
-.LN_G{animation:LN_P 1.2s ease-in-out infinite alternate}
 @keyframes LN_P{to{opacity:.35}}
 .LN_M{display:none;z-index:5;background:rgba(0,10,20,.28)}
 .LN_M.on{display:flex}
@@ -111,11 +110,11 @@ body.BG1 #LN_J{background:none}
 body.BG1 .LN_C{visibility:hidden}
 body.BG1 .LN_K{background:rgba(0,0,0,.35);text-shadow:0 1px 4px #000}
 </style>
-<div id="LN_J" class="OS1"><div class="LN_K"><b>🚤 Guerra de Lanchas</b><p>Juego gratis de lanchas en 3D para jugar online con hasta 8 personas: metralla, canones, barriles explosivos, tormentas, olas gigantes y chat de voz por cercania. Sin instalar nada, en celular y PC.</p></div></div>
+<div id="LN_J" class="OS1"><div class="LN_K"><b>🚤 Guerra de Lanchas</b><div class="PB1 CG1"><i></i></div><p>Juego gratis de lanchas en 3D para jugar online con hasta 8 personas: metralla, canones, barriles explosivos, tormentas, olas gigantes y chat de voz por cercania. Sin instalar nada, en celular y PC.</p></div></div>
 
 <script>
 !function(){
-const j=document.getElementById('LN_J');window.__BG1?.('web/adjuntos/Guerra_Lanchas/fondo.avif');
+const j=document.getElementById('LN_J');window.__BG1?.('web/adjuntos/Guerra_Lanchas/fondo.avif');const t=performance.now();import('/web/js/lib/Carga.js').then(m=>m.CG1(j,2500,t)).catch(()=>{});
 import('/web/adjuntos/Guerra_Lanchas/Lanchas.js').then(m=>{if(j.isConnected)return m.LN1(j)}).then(f=>{window.__LN=f&&f.z}).catch(()=>{j.textContent='Error Guerra de Lanchas'});
 }();
 </script>

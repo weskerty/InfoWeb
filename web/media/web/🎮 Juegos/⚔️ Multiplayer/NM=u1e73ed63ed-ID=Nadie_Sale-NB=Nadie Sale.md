@@ -10,7 +10,6 @@ body.NS_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .NS_K,.NS_M{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px;text-align:center}
 .NS_K{background:radial-gradient(#1b2530,#04060a)}
 .NS_K b{font-size:28px}
-.NS_G{animation:NS_P 1.2s ease-in-out infinite alternate}
 @keyframes NS_P{to{opacity:.35}}
 .NS_M{display:none;z-index:5;background:rgba(0,0,0,.4)}
 .NS_M.on{display:flex}
@@ -152,11 +151,11 @@ body.BG1 #NS_J{background:none}
 body.BG1 .NS_C{visibility:hidden}
 body.BG1 .NS_K{background:rgba(0,0,0,.35);text-shadow:0 1px 4px #000}
 </style>
-<div id="NS_J" class="OS1"><div class="NS_K"><b>🔦 Nadie Sale</b><p>Juego gratis de terror en primera persona para jugar online con hasta 8 personas: misiones, monstruos, robots, un asesino infiltrado y chat de voz por cercania. Sin instalar nada, en celular y PC.</p></div></div>
+<div id="NS_J" class="OS1"><div class="NS_K"><b>🔦 Nadie Sale</b><div class="PB1 CG1"><i></i></div><p>Juego gratis de terror en primera persona para jugar online con hasta 8 personas: misiones, monstruos, robots, un asesino infiltrado y chat de voz por cercania. Sin instalar nada, en celular y PC.</p></div></div>
 
 <script>
 !function(){
-const j=document.getElementById('NS_J');window.__BG1?.('web/adjuntos/Nadie_Sale/fondo.avif');
+const j=document.getElementById('NS_J');window.__BG1?.('web/adjuntos/Nadie_Sale/fondo.avif');const t=performance.now();import('/web/js/lib/Carga.js').then(m=>m.CG1(j,11300,t)).catch(()=>{});
 import('/web/adjuntos/Nadie_Sale/Nadie.js').then(m=>{if(j.isConnected)return m.NS1(j)}).then(f=>{window.__NS=f&&f.z}).catch(()=>{j.textContent='Error Nadie Sale'});
 }();
 </script>

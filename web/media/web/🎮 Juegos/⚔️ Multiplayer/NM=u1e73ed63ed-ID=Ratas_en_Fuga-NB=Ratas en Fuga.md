@@ -10,7 +10,6 @@ body.RF_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .RF_K,.RF_M{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px;text-align:center;box-sizing:border-box}
 .RF_K{background:radial-gradient(#1d2a33,#050403);z-index:6}
 .RF_K b{font-size:30px}
-.RF_G{animation:RF_P 1.2s ease-in-out infinite alternate}
 @keyframes RF_P{to{opacity:.35}}
 .RF_M{display:none;z-index:5}
 .RF_JU .RF_M{background:rgba(0,0,0,.45)}
@@ -117,11 +116,11 @@ body.BG1 #RF_J{background:none}
 body.BG1 .RF_C{visibility:hidden}
 body.BG1 .RF_K{background:rgba(0,0,0,.35);text-shadow:0 1px 4px #000}
 </style>
-<div id="RF_J" class="OS1"><div class="RF_K"><b>🐀 Ratas en Fuga</b><p>Juego online y gratis de ratas que se escapan. Guialas cavando, tendiendo puentes y frenando, solo o de a dos, o se vos la rata en 3D con hasta 8 personas y chat de voz. Mas de 200 niveles, sin instalar nada, en celular y PC.</p><p style="font-size:12px;opacity:.7">Niveles y musica: Lix, de Simon Naarmann y sus autores (CC0), adaptados</p></div></div>
+<div id="RF_J" class="OS1"><div class="RF_K"><b>🐀 Ratas en Fuga</b><div class="PB1 CG1"><i></i></div><p>Juego online y gratis de ratas que se escapan. Guialas cavando, tendiendo puentes y frenando, solo o de a dos, o se vos la rata en 3D con hasta 8 personas y chat de voz. Mas de 200 niveles, sin instalar nada, en celular y PC.</p><p style="font-size:12px;opacity:.7">Niveles y musica: Lix, de Simon Naarmann y sus autores (CC0), adaptados</p></div></div>
 
 <script>
 !function(){
-const j=document.getElementById('RF_J');window.__BG1?.('web/adjuntos/Ratas_en_Fuga/fondo.avif');
+const j=document.getElementById('RF_J');window.__BG1?.('web/adjuntos/Ratas_en_Fuga/fondo.avif');const t=performance.now();import('/web/js/lib/Carga.js').then(m=>m.CG1(j,1350,t)).catch(()=>{});
 import('/web/adjuntos/Ratas_en_Fuga/Ratas.js').then(m=>{if(j.isConnected)return m.RF1(j)}).then(f=>{window.__RF=f&&f.z}).catch(()=>{j.textContent='Error Ratas en Fuga'});
 }();
 </script>

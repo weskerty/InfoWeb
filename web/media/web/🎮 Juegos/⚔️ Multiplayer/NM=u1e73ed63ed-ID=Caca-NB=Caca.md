@@ -10,7 +10,6 @@ body.CA_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .CA_K,.CA_M{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px;text-align:center;box-sizing:border-box}
 .CA_K{background:radial-gradient(#33241a,#050403);z-index:6}
 .CA_K b{font-size:30px}
-.CA_G{animation:CA_P 1.2s ease-in-out infinite alternate}
 @keyframes CA_P{to{opacity:.35}}
 .CA_M{display:none;z-index:5}
 .CA_JU .CA_M{background:rgba(0,0,0,.45)}
@@ -95,11 +94,11 @@ body.BG1 #CA_J{background:none}
 body.BG1 .CA_C{visibility:hidden}
 body.BG1 .CA_K{background:rgba(0,0,0,.35);text-shadow:0 1px 4px #000}
 </style>
-<div id="CA_J" class="OS1"><div class="CA_K"><b>💩 Caca</b><p>Juego de plataformas online y gratis: te tiraron por el inodoro y hay que escapar de la cloaca. Pegate a las paredes, resbala por los huecos, endurecete y aplasta ratas en 21 niveles, o jugale a otros en versus: sumo, duelo, futbol, carrera y mas, hasta 8 personas con chat de voz. Sin instalar nada, en celular y PC.</p><p style="font-size:12px;opacity:.7">Mapas del mundo 2 y arenas: FreeGish (CC BY-SA 3.0), adaptados</p></div></div>
+<div id="CA_J" class="OS1"><div class="CA_K"><b>💩 Caca</b><div class="PB1 CG1"><i></i></div><p>Juego de plataformas online y gratis: te tiraron por el inodoro y hay que escapar de la cloaca. Pegate a las paredes, resbala por los huecos, endurecete y aplasta ratas en 21 niveles, o jugale a otros en versus: sumo, duelo, futbol, carrera y mas, hasta 8 personas con chat de voz. Sin instalar nada, en celular y PC.</p><p style="font-size:12px;opacity:.7">Mapas del mundo 2 y arenas: FreeGish (CC BY-SA 3.0), adaptados</p></div></div>
 
 <script>
 !function(){
-const j=document.getElementById('CA_J');window.__BG1?.('web/adjuntos/Caca/fondo.avif');
+const j=document.getElementById('CA_J');window.__BG1?.('web/adjuntos/Caca/fondo.avif');const t=performance.now();import('/web/js/lib/Carga.js').then(m=>m.CG1(j,2250,t)).catch(()=>{});
 import('/web/adjuntos/Caca/Caca.js').then(m=>{if(j.isConnected)return m.CA1(j)}).then(f=>{window.__CA=f&&f.z}).catch(()=>{j.textContent='Error Caca'});
 }();
 </script>
