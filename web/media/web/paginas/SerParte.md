@@ -59,7 +59,7 @@ Envoltorios de plastico solo si vas a reciclar el 100% de tus residuos vendidos.
 :::
 
 ::: details 🧩 Apps y Juegos
-Solo proyectos de codigo libre
+Solo proyectos de codigo abierto o publico, con una licencia que permita publicarlos aca
 
 Necesario comunicarse al [WhatsApp](https://wa.me/595972184435) para solicitar.
 :::
