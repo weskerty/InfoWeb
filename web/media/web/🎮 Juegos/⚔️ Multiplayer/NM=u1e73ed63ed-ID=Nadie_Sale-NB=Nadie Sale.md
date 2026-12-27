@@ -148,12 +148,15 @@ body.NS_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .NS_ZO{font-size:20px}
 .NS_BT .NS_Tb{right:112px;bottom:186px}
 }
+body.BG1 #NS_J{background:none}
+body.BG1 .NS_C{visibility:hidden}
+body.BG1 .NS_K{background:rgba(0,0,0,.35);text-shadow:0 1px 4px #000}
 </style>
 <div id="NS_J" class="OS1"><div class="NS_K"><b>🔦 Nadie Sale</b><p>Juego gratis de terror en primera persona para jugar online con hasta 8 personas: misiones, monstruos, robots, un asesino infiltrado y chat de voz por cercania. Sin instalar nada, en celular y PC.</p></div></div>
 
 <script>
 !function(){
-const j=document.getElementById('NS_J');
+const j=document.getElementById('NS_J');window.__BG1?.('web/adjuntos/Nadie_Sale/fondo.avif');
 import('/web/adjuntos/Nadie_Sale/Nadie.js').then(m=>{if(j.isConnected)return m.NS1(j)}).then(f=>{window.__NS=f&&f.z}).catch(()=>{j.textContent='Error Nadie Sale'});
 }();
 </script>

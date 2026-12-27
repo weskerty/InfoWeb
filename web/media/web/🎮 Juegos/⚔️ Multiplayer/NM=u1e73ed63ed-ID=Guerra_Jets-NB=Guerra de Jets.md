@@ -150,12 +150,15 @@ body.JT_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 }
 .JT_F input[type=checkbox]{min-height:0;width:24px;height:24px}
 .JT_F input[type=range]{flex:1;min-width:0;max-width:190px}
+body.BG1 #JT_J{background:none}
+body.BG1 .JT_C{visibility:hidden}
+body.BG1 .JT_K{background:rgba(0,0,0,.35);text-shadow:0 1px 4px #000}
 </style>
 <div id="JT_J" class="OS1"><div class="JT_K"><b>✈️ Guerra de Jets</b><p>Juego gratis de aviones F-16 en 3D sobre Asuncion para jugar online con hasta 8 personas o contra bots: metralla, misiles guiados, alarma de misil, alas que se rompen y chat de voz. Sin instalar nada, en celular y PC.</p></div></div>
 
 <script>
 !function(){
-const j=document.getElementById('JT_J');
+const j=document.getElementById('JT_J');window.__BG1?.('web/adjuntos/Guerra_Jets/fondo.avif');
 import('/web/adjuntos/Guerra_Jets/Jets.js').then(m=>{if(j.isConnected)return m.JT1(j)}).then(f=>{window.__JT=f&&f.z}).catch(()=>{j.textContent='Error Guerra de Jets'});
 }();
 </script>

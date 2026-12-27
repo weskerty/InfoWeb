@@ -74,12 +74,15 @@ body.LA_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .LA_M .LA_CA{width:min(560px,100%);padding:12px}
 .LA_LV{grid-template-columns:repeat(9,1fr)}
 }
+body.BG1 #LA_J{background:none}
+body.BG1 .LA_C{visibility:hidden}
+body.BG1 .LA_K{background:rgba(0,0,0,.35);text-shadow:0 1px 4px #000}
 </style>
 <div id="LA_J" class="OS1"><div class="LA_K"><b class="LA_G">💞 Laberinto de Amor</b><p>Juego online y gratis para dos: cada uno es un emoji perdido en un laberinto y hay que encontrarse para formar el corazon. 100 niveles cada vez mas dificiles, con llaves, botones, fuego y corazones rotos. Con chat de voz, sin instalar nada, en celular y PC.</p></div></div>
 
 <script>
 !function(){
-const j=document.getElementById('LA_J');
+const j=document.getElementById('LA_J');window.__BG1?.('web/adjuntos/Laberinto_de_Amor/fondo.avif');
 import('/web/adjuntos/Laberinto_de_Amor/Amor.js').then(m=>{if(j.isConnected)return m.LA1(j)}).then(f=>{window.__LA=f&&f.z}).catch(()=>{j.textContent='Error Laberinto de Amor'});
 }();
 </script>

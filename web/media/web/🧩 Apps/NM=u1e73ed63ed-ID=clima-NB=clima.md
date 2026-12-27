@@ -150,9 +150,6 @@
   }
 
   const BGP='web/adjuntos/clima/';
-  const bgEl=document.getElementById('bg');
-  let _bgPrev=null,_bgSet=!1;
-
   function bgFile(id,icon){
     if(id>=200&&id<600)return'lluvia';
     if(id>=600&&id<800)return'nublado';
@@ -162,19 +159,8 @@
   }
 
   function setBg(id,icon){
-    if(!bgEl)return;
     const f=bgFile(id,icon);
-    if(!f)return;
-    if(!_bgSet){_bgPrev=bgEl.getAttribute('style');_bgSet=!0;}
-    bgEl.style.backgroundImage=`url('${BGP}${f}.avif')`;
-    bgEl.style.backgroundSize='cover';
-    bgEl.style.backgroundPosition='center';
-  }
-
-  function restoreBg(){
-    if(!_bgSet||!bgEl)return;
-    bgEl.setAttribute('style',_bgPrev||'');
-    _bgSet=!1;
+    f&&window.__BG1?.(BGP+f+'.avif');
   }
 
   function render(dW,dF){
@@ -300,7 +286,6 @@
     if(_sac){_sac.abort();_sac=null;}
     if(_rac){_rac.abort();_rac=null;}
     if(_cdRaf){cancelAnimationFrame(_cdRaf);_cdRaf=null;}
-    restoreBg();
   },{once:true});
 
   geoLocate();
