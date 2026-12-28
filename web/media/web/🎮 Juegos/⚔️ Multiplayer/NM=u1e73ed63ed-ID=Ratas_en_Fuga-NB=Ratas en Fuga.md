@@ -100,6 +100,8 @@ body.RF_ON :is(.NB1,.NB_HD,.cb-bl){display:none!important}
 .RF_TB>*{flex:1;min-width:0;padding-inline:6px}
 .RF_LV{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:46vh;overflow:auto;touch-action:pan-y}
 .RF_LV button{font-size:13px;padding:6px 8px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.RF_H .RF_PR{left:50%;bottom:102px;transform:translateX(-50%);width:auto;padding:0 16px;border-radius:22px;font-size:15px;white-space:nowrap}
+.RF_TO.RF_R1 .RF_PR{bottom:212px}
 .RF_HI{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);white-space:nowrap;text-shadow:0 0 4px #000,0 1px 3px #000}
 .RF_BL{position:absolute;right:8px;top:62px;display:flex;flex-direction:column;gap:6px}
 .RF_BL .RF_B{position:static}
