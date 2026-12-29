@@ -15,6 +15,8 @@
 .DT1 .BMD1-CN h3{font-size:.85rem}
 .DT1 .BMD1-CN p{font-size:.78rem}
 .DT1 .BMD1-CN p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#DT_GX{max-height:35vh;overflow:auto;overflow-wrap:anywhere}
+#DT_GX p{margin:4px 0}
 .DT_A{display:flex;gap:4px;padding-right:6px}
 .DT_A button{min-width:42px;min-height:46px;padding:0}
 .DT_T{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:0 0 12px}
@@ -52,7 +54,7 @@
 <div id="DT_L"></div>
 <p class="DT_N">Se guarda en Descargas y sigue aunque minimices la app. Escucha tu musica en <a href="#web/🧩 Apps/📺 Media/NM=u1e73ed63ed-ID=Musica-NB=Musica.html">🎧 Musica</a>.<span id="DT_AK"> ¿Tu telefono la cierra igual? Desde una PC, toca Anti-Kill en <a href="#web/🧩 Apps/💚 Android/NM=u1e73ed63ed-ID=Gestor_Android_Apps-NB=Gestor Android - Apps&amp;+.html">Gestor Android</a>.</span></p>
 </div>
-<dialog class="DX1" id="DT_G"><button data-x="1" aria-label="Cerrar">✕</button><div class="DT_M" id="DT_GM"></div><h3 id="DT_GT"></h3><p class="DT_N" id="DT_GI"></p><div class="DT_T" id="DT_GB"></div></dialog>
+<dialog class="DX1" id="DT_G"><button data-x="1" aria-label="Cerrar">✕</button><div class="DT_M" id="DT_GM"></div><h3 id="DT_GT"></h3><p class="DT_N" id="DT_GI"></p><div class="DT_N" id="DT_GX"></div><div class="DT_T" id="DT_GB"></div></dialog>
 <dialog class="DX1" id="DT_K"><button data-x="1" aria-label="Cerrar">✕</button><form method="dialog"><p><label for="DT_KT">🍪 Cookies</label></p><textarea id="DT_KT" rows="6" placeholder="Pega aqui tu cookies.txt (formato Netscape)" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="DT_KE" role="status"></p><p class="DT_N">Para bajar lo que solo ves con tu cuenta. Se guardan solo en este equipo. Son tu sesion abierta: usa una cuenta secundaria.</p><p class="DT_N" id="DT_KF" hidden><label><input type="checkbox"> 🦊 Usar la sesion de Firefox de esta PC (en vez de las cookies)</label></p><p class="DT_N" id="DT_KV" hidden>O entra a tu cuenta en el Navegador de la app y toca 🔑. <button type="button">🌐 Abrir Navegador</button></p><div class="DT_T"><button>✅ Guardar</button><button type="button" id="DT_KB">🗑️ Borrar</button></div></form><p class="DT_N"><label><input type="checkbox" id="DT_KX"> 🔞 Mostrar contenido para adultos en torrents y eMule</label></p><details id="DT_EM" hidden><summary>🐴 eMule</summary><div id="DT_EI"></div><p id="DT_EE" role="status"></p><input type="file" id="DT_EF" accept=".zip,application/zip" hidden></details></dialog>
 </div>
 
@@ -179,7 +181,25 @@ function IN(s){
   else if(o.length)/[?&]list=/.test(o[0])&&!yi(o[0])?LI(o[0]):GD({u:o[0]});
 }
 
-const DG=$('DT_G');
+const DG=$('DT_G'),VT=['','❌ Falso','👎 Malo','😐 Regular','👍 Bueno','⭐ Excelente'];
+async function GX(e,t){
+  const X=$('DT_GX'),h=/^ed2k/i.test(e.u)&&e.u.split('|')[4],A=(x,l)=>l.length?[el('b',{textContent:x}),...l.map(y=>el('p',{textContent:y}))]:[];
+  const P=(w,l=[])=>{if(VI===t&&!GONE)X.replaceChildren(...A('Tambien figura como',e.o||[]),...l,...(w?[el('p',{textContent:w})]:[]))};
+  const K=(l,w)=>P(w,A('Votos y comentarios',l.map(x=>[VT[x.r]||'',x.c,x.n&&x.n!==e.t?'('+x.n+')':''].filter(Boolean).join(' · ')).filter(Boolean)));
+  let L=[];
+  P(h?'Buscando votos y comentarios...':'Leyendo los archivos...');
+  try{
+    const c=t.c=await run(h?{o:'k',h}:{o:'t',u:e.u},o=>{if(o.k)K(L=o.k,'Buscando mas...')});
+    if(VI!==t)return c.cortar();
+    const r=await c.r;
+    if(h)K(r,r.length?'':'Sin votos ni comentarios');
+    else P('',A(r.n+' · '+r.c+(r.c===1?' archivo':' archivos'),r.f.map(x=>x[0]+' · '+gb(x[1])).concat(r.c>r.f.length?['y '+(r.c-r.f.length)+' mas']:[])));
+  }catch(x){
+    if(VI!==t||GONE)return;
+    if(x.message==='Nombre no permitido'){$('DT_GB').replaceChildren();return P('⚠️ '+x.message)}
+    if(h)K(L);else P();
+  }
+}
 async function GD(e){
   e.t||=nm(e.u);
   const t={},M=$('DT_GM');VI?.c?.cortar();VI=t;
@@ -195,7 +215,8 @@ async function GD(e){
   const ps=()=>im(e)?[el('img',{referrerPolicy:'no-referrer',alt:'',src:im(e)})]:[];
   tx();bt();M.hidden=!!e.z;M.replaceChildren(...(im(e)?ps():[el('img',{class:'wait-anim',src:WA,alt:''})]));$('DT_GI').textContent+=e.z?/\.(exe|msi|bat|scr|apk|zip|rar|7z|iso)$/i.test(e.t)?' · ⚠️ Puede traer virus':'':($('DT_GI').textContent?' · ':'')+'Cargando...';
   if(!DG.open){DG.showModal();document.body.style.overflow='hidden';t.k=Math.random();window.__HS3?.('DT',t.k)}
-  if(e.z)return;
+  $('DT_GX').replaceChildren();
+  if(e.z)return GX(e,t);
   try{
     const c=t.c=await run({o:'i',u:e.u},o=>{if(o.x&&VI===t)$('DT_GI').textContent=XS[o.x]||''});
     if(VI!==t)return c.cortar();
@@ -314,7 +335,7 @@ document.addEventListener('compartido',SE);
 </script>
 
 <script type="text/python" id="dla">
-import sys, os, re, io, json, time, glob, base64, random, fcntl, signal, hashlib, socket, struct, threading, unicodedata, zipfile, urllib.request as ur, subprocess as sp
+import sys, os, re, io, json, time, glob, base64, random, fcntl, shutil, signal, hashlib, socket, struct, threading, unicodedata, zipfile, urllib.request as ur, subprocess as sp
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote, unquote, urlsplit
 from cap import PC
@@ -502,6 +523,11 @@ def XV(n, q):
     return XL(n) in (0, q.get('x') and 1)
 
 
+def XB(L):
+    if any(XL(n) == 2 for n in L):
+        raise Exception('Nombre no permitido')
+
+
 class AM:
     u = ''
     t = ''
@@ -622,10 +648,54 @@ def AE(n, z, h):
     return {'u': f"ed2k://|file|{quote(n, safe='()[]!,;')}|{z}|{h}|/", 't': n, 'z': z}
 
 
+def AN(n, L):
+    return list(dict.fromkeys(x for x in (y if isinstance(y, str) else y.get('name') or '' for y in L or []) if x and x != n))
+
+
+def AF(h):
+    try:
+        if AM.n:
+            return [x['fileName'] for x in AQ('GET', f'/downloads/{h}/comments')]
+        return [x['filename'] for x in AQ('GET', f'/downloads/{h}/filenames')['filenames']]
+    except (OSError, ValueError, KeyError):
+        return []
+
+
+def AK(q):
+    AL(20)
+    h = q['h'].lower()
+    if not re.fullmatch('[0-9a-f]{32}', h):
+        return []
+    c = lambda L: [{'n': x.get('filename') or x.get('fileName') or '', 'r': x['rating'], 'c': (x.get('comment') or x.get('text') or '')[:200]} for x in L]
+    if AM.n:
+        L = c(AQ('POST', f'/files/{h}/notes', {}))
+    else:
+        AQ('POST', f'/search/results/{h}/comments', {})
+        t = time.time()
+        L = []
+        while time.time() - t < 50:
+            time.sleep(2)
+            d = AQ('GET', f'/search/results/{h}/comments')
+            if len(d['comments']) > len(L):
+                L = c(d['comments'])
+                XB(x['n'] for x in L)
+                TX(k=L[:20])
+            if not d['kad_comment_lookup_running']:
+                break
+    XB(x['n'] for x in L)
+    return L[:20]
+
+
 def AS(q):
     if XL(q['q']) == 2:
         return []
     AL(60)
+    if not AM.n:
+        try:
+            for x in AQ('GET', '/search')['searches']:
+                AQ('DELETE', f"/search/{x['search_id']}")
+        except (OSError, KeyError):
+            pass
     i = AQ('POST', '/searches', {'query': q['q'][:120], 'scope': 'global'})['id'] if AM.n else AQ('POST', '/search', {'query': q['q'][:120], 'type': 'all'})['search_id']
     t = time.time()
     o = []
@@ -633,10 +703,10 @@ def AS(q):
         time.sleep(2 if o or time.time() - t > 8 else 10)
         if AM.n:
             d = AQ('GET', f'/searches/{i}')
-            d = {'results': [{'name': x['name'], 'size_bytes': x['size'], 'hash': x['hash'].lower(), 'sources': {'total': x['sources']}, 'media': {'duration_seconds': (x.get('media') or {}).get('length')}} for x in d['results'] if not x.get('spam')], 'progress': {'state': 'running' if d['running'] else 'done'}}
+            d = {'results': [{'name': x['name'], 'size_bytes': x['size'], 'hash': x['hash'].lower(), 'sources': {'total': x['sources']}, 'alternate_names': x.get('names'), 'media': {'duration_seconds': (x.get('media') or {}).get('length')}} for x in d['results'] if not x.get('spam')], 'progress': {'state': 'running' if d['running'] else 'done'}}
         else:
             d = AQ('GET', f'/search/{i}/results?limit=1000')
-        L = [{**AE(x['name'], x['size_bytes'], x['hash']), 's': x['sources']['total'], 'd': (x.get('media') or {}).get('duration_seconds')} for x in d['results'] if x['sources']['total'] >= (3 if AM.n else 40) and not re.match(r'\[\w+ emule-qt\.org\]', x['name']) and XV(x['name'], q)]
+        L = [{**AE(x['name'], x['size_bytes'], x['hash']), 's': x['sources']['total'], 'd': (x.get('media') or {}).get('duration_seconds'), 'o': AN(x['name'], x.get('alternate_names'))[:5]} for x in d['results'] if x['sources']['total'] >= (3 if AM.n else 40) and not re.match(r'\[\w+ emule-qt\.org\]', x['name']) and XV(x['name'], q) and not any(XL(y) == 2 for y in AN(x['name'], x.get('alternate_names')))]
         K = [x['u'] for x in o]
         L = sorted(L, key=lambda x: (K.index(x['u']) if x['u'] in K else 99, -x['s']))[:q.get('n') or 5]
         if L != o:
@@ -644,7 +714,8 @@ def AS(q):
             TX(f='em', l=o)
         if d['progress']['state'] != 'running' or time.time() - t > 45:
             break
-    AQ('DELETE', f'/searches/{i}' if AM.n else f'/search/{i}')
+    if AM.n:
+        AQ('DELETE', f'/searches/{i}')
     return o
 
 
@@ -679,6 +750,10 @@ def AD(q):
                     time.sleep(2)
                 AM.h = h
                 c = v = 1
+            if any(XL(x) == 2 for x in AF(h)):
+                AM.h = ''
+                AQ('DELETE', '/downloads/' + h)
+                raise Exception('Nombre no permitido')
             d = AQ('GET', '/downloads/' + h)
             if AM.n:
                 d = {'status': 'completed' if d['status'] == 'complete' else d['status'], 'completed_bytes': d['completed'], 'speed_bytes_per_second': d['bytesPerSecond'], 'sources': {'total': d['sources']}}
@@ -822,25 +897,33 @@ def BC(b, i=0):
 
 
 def TI(q):
-    os.makedirs('bt', exist_ok=True)
-    BT(q['u'], '--bt-metadata-only=true', '--bt-save-metadata=true', '--bt-stop-timeout=40').communicate()
-    F = glob.glob('bt/*.torrent')
-    if not F:
-        raise Exception('sin fuentes')
-    with open(F[0], 'rb') as f:
-        d = BC(f.read())[0][b'info']
+    if re.match('https?://', q['u'], re.I):
+        with ur.urlopen(q['u'], timeout=20) as f:
+            b = f.read(20 << 20)
+    else:
+        os.makedirs('bt', exist_ok=True)
+        BT(q['u'], '--bt-metadata-only=true', '--bt-save-metadata=true', '--bt-stop-timeout=40').communicate()
+        F = glob.glob('bt/*.torrent')
+        if not F:
+            raise Exception('sin fuentes')
+        with open(F[0], 'rb') as f:
+            b = f.read()
+    d = BC(b)[0][b'info']
     S = lambda x: x.decode('utf-8', 'replace')
     n = S(d.get(b'name.utf-8') or d[b'name'])
-    if XL(n) == 2:
-        raise Exception('Nombre no permitido')
     L = [['/'.join(map(S, x.get(b'path.utf-8') or x[b'path'])), x[b'length']] for x in d[b'files'] if b'p' not in x.get(b'attr', b'')] if b'files' in d else [[n, d[b'length']]]
+    XB([n, *(x[0] for x in L)])
     return {'n': n[:200], 'z': sum(x[1] for x in L), 'c': len(L), 'f': sorted(L, key=lambda x: -x[1])[:5]}
+
+
+def TF():
+    return [os.path.join(a, x) for a, _, c in os.walk('bt') for x in c if not x.endswith('.aria2')]
 
 
 def TD(q):
     TX(x='bt')
     p = BT(q['u'], '--seed-time=0', '--follow-torrent=mem', '--bt-stop-timeout=900')
-    n, w = '', 0
+    n, w, k = '', 0, 0
     for l in p.stdout:
         m = re.match(r'\[#\w+ (\d+)B/(\d+)B(?:.*?DL:(\d+)B)?', l)
         f = re.match(r'FILE: bt/([^/\n]+)', l)
@@ -848,14 +931,17 @@ def TD(q):
             w = [int(x or 0) for x in m.groups()]
         elif f:
             n = re.sub(r' \(\d+more\)$', '', f[1])
-            if XL(n) == 2:
+            k += 1
+            if k < 9 and any(XL(x) == 2 for x in [n, *map(os.path.basename, TF())]):
                 p.kill()
+                p.wait()
+                shutil.rmtree('bt', True)
                 raise Exception('Nombre no permitido')
             if w and w[1]:
                 TX(w=[n, *w])
     if p.wait():
         raise Exception({3: 'no existe', 7: 'sin fuentes', 9: 'sin espacio'}.get(p.returncode) or 'aria2c ' + str(p.returncode))
-    F = sorted((os.path.join(a, x) for a, _, c in os.walk('bt') for x in c if not x.endswith('.aria2')), key=os.path.getsize, reverse=True)
+    F = sorted(TF(), key=os.path.getsize, reverse=True)
     for i, f in enumerate(F[:100]):
         o = f'0{i}'
         os.replace(f, o)
@@ -1136,7 +1222,7 @@ def main():
     threading.Thread(target=WA, daemon=True).start()
     v = None
     u = q.get('u') or ''
-    f = YB if q['o'] == 'b' else AS if q['o'] == 'm' else UB if q['o'] == 'q' else AP if q['o'] == 'a' else TI if q['o'] == 't' else AD if u.startswith('ed2k:') else TD if u.startswith('magnet:?') or urlsplit(u).path.endswith('.torrent') else None
+    f = YB if q['o'] == 'b' else AS if q['o'] == 'm' else UB if q['o'] == 'q' else AK if q['o'] == 'k' else AP if q['o'] == 'a' else TI if q['o'] == 't' else AD if u.startswith('ed2k:') else TD if u.startswith('magnet:?') or urlsplit(u).path.endswith('.torrent') else None
     if f:
         try:
             if f is TD:
