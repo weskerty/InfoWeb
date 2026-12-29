@@ -53,7 +53,7 @@
 <p class="DT_N">Se guarda en Descargas y sigue aunque minimices la app. Escucha tu musica en <a href="#web/🧩 Apps/📺 Media/NM=u1e73ed63ed-ID=Musica-NB=Musica.html">🎧 Musica</a>.<span id="DT_AK"> ¿Tu telefono la cierra igual? Desde una PC, toca Anti-Kill en <a href="#web/🧩 Apps/💚 Android/NM=u1e73ed63ed-ID=Gestor_Android_Apps-NB=Gestor Android - Apps&amp;+.html">Gestor Android</a>.</span></p>
 </div>
 <dialog class="DX1" id="DT_G"><button data-x="1" aria-label="Cerrar">✕</button><div class="DT_M" id="DT_GM"></div><h3 id="DT_GT"></h3><p class="DT_N" id="DT_GI"></p><div class="DT_T" id="DT_GB"></div></dialog>
-<dialog class="DX1" id="DT_K"><button data-x="1" aria-label="Cerrar">✕</button><form method="dialog"><p><label for="DT_KT">🍪 Cookies</label></p><textarea id="DT_KT" rows="6" placeholder="Pega aqui tu cookies.txt (formato Netscape)" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="DT_KE" role="status"></p><p class="DT_N">Para bajar lo que solo ves con tu cuenta. Se guardan solo en este equipo. Son tu sesion abierta: usa una cuenta secundaria.</p><p class="DT_N" id="DT_KF" hidden><label><input type="checkbox"> 🦊 Usar la sesion de Firefox de esta PC (en vez de las cookies)</label></p><p class="DT_N" id="DT_KV" hidden>O entra a tu cuenta en el Navegador de la app y toca 🔑. <button type="button">🌐 Abrir Navegador</button></p><div class="DT_T"><button>✅ Guardar</button><button type="button" id="DT_KB">🗑️ Borrar</button></div></form><details id="DT_EM" hidden><summary>🐴 eMule</summary><div id="DT_EI"></div><p id="DT_EE" role="status"></p><input type="file" id="DT_EF" accept=".zip,application/zip" hidden></details></dialog>
+<dialog class="DX1" id="DT_K"><button data-x="1" aria-label="Cerrar">✕</button><form method="dialog"><p><label for="DT_KT">🍪 Cookies</label></p><textarea id="DT_KT" rows="6" placeholder="Pega aqui tu cookies.txt (formato Netscape)" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="DT_KE" role="status"></p><p class="DT_N">Para bajar lo que solo ves con tu cuenta. Se guardan solo en este equipo. Son tu sesion abierta: usa una cuenta secundaria.</p><p class="DT_N" id="DT_KF" hidden><label><input type="checkbox"> 🦊 Usar la sesion de Firefox de esta PC (en vez de las cookies)</label></p><p class="DT_N" id="DT_KV" hidden>O entra a tu cuenta en el Navegador de la app y toca 🔑. <button type="button">🌐 Abrir Navegador</button></p><div class="DT_T"><button>✅ Guardar</button><button type="button" id="DT_KB">🗑️ Borrar</button></div></form><p class="DT_N"><label><input type="checkbox" id="DT_KX"> 🔞 Mostrar contenido para adultos en torrents y eMule</label></p><details id="DT_EM" hidden><summary>🐴 eMule</summary><div id="DT_EI"></div><p id="DT_EE" role="status"></p><input type="file" id="DT_EF" accept=".zip,application/zip" hidden></details></dialog>
 </div>
 
 <script>
@@ -69,7 +69,7 @@ if(!AP.rt){
   return;
 }
 const G=window.DLA1??={J:new Map(),n:0,v:null,d(){}},WA=window.__CFG?.waitAnim||'';
-const PF={yt:'▶️ YouTube',ym:'🎧 YT Music',sc:'☁️ SoundCloud',dm:'🎬 Dailymotion',em:'🌐 aMule'};
+const PF={yt:'▶️ YouTube',ym:'🎧 YT Music',sc:'☁️ SoundCloud',dm:'🎬 Dailymotion',em:'🌐 aMule',bt:'🧲 Torrents',ia:'🏛️ Internet Archive'};
 const LX=/(?:https?:\/\/|magnet:\?)[^\s<>"]+|ed2k:\/\/\|file\|[^|\n]+\|\d+\|[0-9a-f]{32}\|[^\s<>"]*/gi,P2=u=>/^(magnet:|ed2k:)|^[^?#]+\.torrent([?#]|$)/i.test(u);
 const XS={es:'En espera',am:'Conectando con aMule',wf:'Esperando Wi-Fi',bt:'Buscando fuentes',yt:'Preparando, solo la primera vez',aria2c:'Probando de otra forma',ExtractAudio:'Convirtiendo a mp3',Merger:'Uniendo video y audio'};
 const DR=/\.(mp4|mkv|webm|mov|avi|ts|m4v|mp3|m4a|aac|ogg|opus|wav|flac|m3u8|mpd|zip|rar|7z|apk|xapk|pdf|epub|docx?|xlsx?|pptx?|iso|exe|jpe?g|png|gif|webp)$/i;
@@ -83,7 +83,7 @@ const im=e=>yi(e.u)?'https://i.ytimg.com/vi/'+yi(e.u)+'/mqdefault.jpg':/^https:/
 const dr=u=>{try{return DR.test(decodeURIComponent(new URL(u).pathname))}catch{return false}};
 const nm=u=>{try{if(P2(u)&&!/^http/.test(u))return decodeURIComponent(/^ed2k/i.test(u)?u.split('|')[2]:new URLSearchParams(u.slice(8)).get('dn')||'Torrent');return!yi(u)&&decodeURIComponent(new URL(u).pathname.split('/').filter(Boolean).pop()||'').replace(/[-_]+/g,' ')||u}catch{return u}};
 const gb=b=>b<1e9?mb(b):(b/1e9).toFixed(1)+' GB';
-const sub=e=>e.z?[gb(e.z),e.s+' fuentes',e.d?tm(e.d):''].filter(Boolean).join(' · '):[e.l?'🔴 En vivo':e.d?tm(e.d):'',e.a,e.v?Intl.NumberFormat('es',{notation:'compact'}).format(e.v)+' vistas':''].filter(Boolean).join(' · ');
+const sub=e=>e.z?[gb(e.z),e.s==null?'':e.s+(/^magnet/.test(e.u)?' semillas':' fuentes'),e.d?tm(e.d):''].filter(Boolean).join(' · '):[e.l?'🔴 En vivo':e.d?tm(e.d):'',e.a,e.v?Intl.NumberFormat('es',{notation:'compact'}).format(e.v)+' vistas':''].filter(Boolean).join(' · ');
 const run=async(q,l)=>{await window.__AP1;let r,m='';const c=window.CA1('DLA','dla',q,o=>{if('r' in o)r=o.r;else if(o.e)m=o.e;else l?.(o)});c.r=c.fin.then(x=>{if(r===undefined)throw new Error(/--cookies|sign in|log ?in\b/i.test(m)?'Pide iniciar sesion. Agrega tus cookies en ⚙️':m||(x==='137'?'cancelado':'codigo '+x));return r});c.r.catch(()=>{});return c};
 
 const lk=t=>el('a',{href:'#',textContent:t,onclick:e=>{e.preventDefault();e.stopPropagation();window.IN1('intent:#Intent;action=android.intent.action.VIEW_DOWNLOADS;end').catch(()=>alert('Error Descargas'))}});
@@ -146,14 +146,14 @@ async function SS(q){
   ER();G.v=v;LD();WT('Buscando...');
   const AG=(f,l)=>{if(ok()){v.s[f]=l;LD()}};
   const PY=async o=>{const c=await run(o,x=>{if(x.f)AG(x.f,x.l);else if(x.x&&ok())WT(XS[x.x])});if(!ok())return c.cortar();SB.push(c);await c.r};
-  const PS=PY({o:'s',q,n:5}),P=[PS,(async()=>{
+  const PS=PY({o:'s',q,n:5}),P=[PS,PY({o:'q',q,n:5,x:+!!localStorage.DTX}),(async()=>{
       const r=await fetch('https://api.dailymotion.com/videos?limit=5&fields=url,title,duration,thumbnail_240_url,owner.screenname,views_total&search='+encodeURIComponent(q));
       if(!r.ok)throw new Error(r.status);
       const l=(await r.json()).list.map(x=>({u:x.url,t:x.title,d:x.duration,i:x.thumbnail_240_url,a:x['owner.screenname'],v:x.views_total}));
       await PS.catch(()=>{});AG('dm',l);
     })()
   ].map(p=>p.catch(x=>E.push(x.message)));
-  const M=AP.am&&!AMO()?window.__AP1.then(()=>window.EM1('u')).then(r=>{if(r==='1'&&ok())return PY({o:'m',q,n:5})}).catch(()=>{}):0;
+  const M=AP.am&&!AMO()?window.__AP1.then(()=>window.EM1('u')).then(r=>{if(r==='1'&&ok())return PY({o:'m',q,n:5,x:+!!localStorage.DTX})}).catch(()=>{}):0;
   await Promise.all(P);
   if(M&&ok()){WT('Buscando en aMule...');await M}
   if(!ok())return;
@@ -220,6 +220,7 @@ const KC=async(o={})=>{
 {
   const b=el('button',{class:'_nb r',textContent:'⚙️',ariaLabel:'Ajustes',onclick:()=>{KT.value='';KD.showModal();KC()}});
   KD.querySelector('[data-x]').onclick=()=>KD.close();
+  $('DT_KX').checked=!!localStorage.DTX;$('DT_KX').onchange=e=>{if(e.target.checked)localStorage.DTX=1;else delete localStorage.DTX};
   KD.querySelector('form').onsubmit=e=>{e.preventDefault();const v=KT.value.trim();if(v)KC({c:v})};
   $('DT_KB').onclick=()=>KC({c:''});
   if(AP.pc){$('DT_KF').hidden=false;$('DT_KF').querySelector('input').onchange=e=>KC({b:e.target.checked?'firefox':''})}
@@ -313,7 +314,7 @@ document.addEventListener('compartido',SE);
 </script>
 
 <script type="text/python" id="dla">
-import sys, os, re, io, json, time, glob, base64, random, fcntl, signal, hashlib, threading, zipfile, urllib.request as ur, subprocess as sp
+import sys, os, re, io, json, time, glob, base64, random, fcntl, signal, hashlib, socket, struct, threading, unicodedata, zipfile, urllib.request as ur, subprocess as sp
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote, unquote, urlsplit
 from cap import PC
@@ -476,6 +477,31 @@ def XO(n):
     return bool(XX.search(n) or XN.search(n) and XE.search(n))
 
 
+X1 = re.compile(r'(?<![a-z])(porn(?!ograph|ograf)\w*|hentai|milfs?|blow ?jobs?|hand ?jobs?|cum ?shots?|creampies?|gang ?bang\w*|squirting|pussy|pussies|dildos?|bukkake|deep ?throat\w*|onlyfans|cam ?girls?|upskirts?|sex ?tapes?|masturba\w*|foll(ar|ada|adas|ando|ame)|sborr\w*|pompin\w*|fotze\w*|buceta\w*|novinha\w*|transando|zoo ?(ph|f)il\w*|bestiality|brazzers|bangbros|xvideos|xnxx)(?![a-z])|\d\d \d\d \d\d .*\bxxx\b|\w xxx (\d{3,4}p|dvdrip|web ?rip|hdrip|web dl|mp4)\b')
+X2 = re.compile(r'(?<![a-z])(sex|sexo|sesso|xxx|anal|fuck\w*|cum|cumming|orgy|orgia\w*|orgasm\w*|tits|titties|boobs?|dick|cock|sluts?|whores?|nudes?|naked|desnud[ao]s?|tetas?|tetonas?|culos?|culonas?|cogiendo|cogida|putas?|putitas?|vergas?|pollas?|mamadas?|chupando|lesbian\w*|amateurs?|incest\w*|erotic\w*|voyeur\w*|bdsm|bondage|cazzo|troia|scopa(re|ta)|salopes?|baise|chatte|ficken|violadas?|raped?|omegle|stickam)(?![a-z])')
+X3 = re.compile(r'(?<![a-z])(pthc|hussyfan|r a?ygold|raygold|kinder ?porn\w*|child ?porn\w*|preteen ?porn\w*)(?![a-z])')
+X4 = re.compile(r'(?<![a-z])(nin[ao]s?|child|children|kids?|pre ?teens?|bambin[aoei]|toddlers?|lolit\w*|underage|jail ?bait|menores|menor de edad|pa?edo\w*)(?![a-z])')
+X5 = re.compile(r'(?<![a-z])(nen[ae]s?|chic[ao]s?|chiquit[ao]s?|adolescentes?|colegial\w*|herman[ao]s?|hij[ao]s?|sobrin[ao]s?|girls?|boys?|teens?|school ?girls?|ragazz\w*|menin[ao]s?|garot[ao]s?|filles?)(?![a-z])')
+X6 = re.compile(r'(?<!\d)([1-9]|1[0-7]) ?(yo|y o|yrs?|years?|an(o|it)s?|anni|ans)(?![a-z])|(?<![a-z])de ([1-9]|1[0-7])(?! ?\d)')
+X7 = re.compile(r'(?<!\d)([1-9]|1[0-7]) ?(yo|y o|yrs? old|years? old)(?![a-z])')
+
+
+def XL(n):
+    n = ' '.join(re.findall(r'[^\W_]+', ''.join(c for c in unicodedata.normalize('NFKD', n.lower()) if not unicodedata.combining(c))))
+    n = re.sub(r'(?<![^ ])[a-z]( [a-z]){2,}(?![^ ])', lambda m: m[0].replace(' ', ''), n)
+    a, b = X1.search(n), len({m[0] for m in X2.finditer(n)})
+    m, g = X4.search(n), X4.search(n) or X5.search(n)
+    if X3.search(n) or (a or b > 1) and (m or X7.search(n)) or g and X6.search(n) and (a or b and 'educa' not in n):
+        return 2
+    if g and X7.search(n):
+        return 3
+    return int(bool(a or b > 1))
+
+
+def XV(n, q):
+    return XL(n) in (0, q.get('x') and 1)
+
+
 class AM:
     u = ''
     t = ''
@@ -585,10 +611,10 @@ def EI(q):
         F = [(x['name'], x['size_bytes'], x['uploaded_bytes_total']) for x in AQ('GET', '/shared')['shared']]
         U = [(x['name'] or '', x.get('upload_file_name') or '', x['upload_speed_bytes_per_second']) for x in AQ('GET', '/clients?activity=uploading')['clients']]
     o['n'] = sorted(o['n'], key=lambda x: (x['a'] != o['a'], -(x['u'] or 0)))[:40]
-    F = sorted((x for x in F if not XO(x[0])), key=lambda x: x[0].lower())
+    F = sorted(F, key=lambda x: x[0].lower())
     o['sf'] = len(F)
     o['sh'] = [{'n': x[0], 'z': x[1], 't': x[2]} for x in F[:200]]
-    o['up'] = [{'n': x[0], 'f': x[1], 'v': x[2]} for x in U if not XO(x[1])]
+    o['up'] = [{'n': x[0], 'f': x[1], 'v': x[2]} for x in U]
     return o
 
 
@@ -597,7 +623,7 @@ def AE(n, z, h):
 
 
 def AS(q):
-    if XO(q['q']):
+    if XL(q['q']) == 2:
         return []
     AL(60)
     i = AQ('POST', '/searches', {'query': q['q'][:120], 'scope': 'global'})['id'] if AM.n else AQ('POST', '/search', {'query': q['q'][:120], 'type': 'all'})['search_id']
@@ -610,7 +636,7 @@ def AS(q):
             d = {'results': [{'name': x['name'], 'size_bytes': x['size'], 'hash': x['hash'].lower(), 'sources': {'total': x['sources']}, 'media': {'duration_seconds': (x.get('media') or {}).get('length')}} for x in d['results'] if not x.get('spam')], 'progress': {'state': 'running' if d['running'] else 'done'}}
         else:
             d = AQ('GET', f'/search/{i}/results?limit=1000')
-        L = [{**AE(x['name'], x['size_bytes'], x['hash']), 's': x['sources']['total'], 'd': (x.get('media') or {}).get('duration_seconds')} for x in d['results'] if x['sources']['total'] >= (3 if AM.n else 40) and not re.match(r'\[\w+ emule-qt\.org\]', x['name']) and not XO(x['name'])]
+        L = [{**AE(x['name'], x['size_bytes'], x['hash']), 's': x['sources']['total'], 'd': (x.get('media') or {}).get('duration_seconds')} for x in d['results'] if x['sources']['total'] >= (3 if AM.n else 40) and not re.match(r'\[\w+ emule-qt\.org\]', x['name']) and XV(x['name'], q)]
         K = [x['u'] for x in o]
         L = sorted(L, key=lambda x: (K.index(x['u']) if x['u'] in K else 99, -x['s']))[:q.get('n') or 5]
         if L != o:
@@ -632,7 +658,7 @@ def AP(q):
 def AD(q):
     n, z, h = re.match(r'ed2k://\|file\|([^|]+)\|(\d+)\|([0-9a-f]{32})\|', q['u'], re.I).groups()
     n, z, h = unquote(n), int(z), h.lower()
-    if XO(n):
+    if XL(n) == 2:
         raise Exception('Nombre no permitido')
     TX(w=[n, 0, 0, 0, False, 1])
     TX(x='wf' if q.get('w') else 'am')
@@ -673,6 +699,101 @@ def AD(q):
         time.sleep(2)
 
 
+UT = (('tracker.opentrackr.org', 1337), ('open.demonii.com', 1337), ('open.stealth.si', 80), ('exodus.desync.com', 6969), ('tracker.torrent.eu.org', 451))
+
+
+def UJ(u, d=None):
+    r = ur.Request(u, data=d and json.dumps(d).encode(), headers={'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json'})
+    with ur.urlopen(r, timeout=8) as f:
+        return json.load(f)
+
+
+def UW(s):
+    return re.findall(r'\w+', ''.join(c for c in unicodedata.normalize('NFKD', s.lower()) if not unicodedata.combining(c)))
+
+
+def UK(q):
+    d = UJ('https://api.knaben.org/v1', {'search_type': '100%', 'search_field': 'title', 'query': q, 'order_by': 'seeders', 'order_direction': 'desc', 'from': 0, 'size': 100, 'hide_unsafe': False, 'hide_xxx': False})
+    return [(x['hash'], x['title'], x['bytes'], x['seeders']) for x in d['hits']]
+
+
+def UC(q):
+    return [(x['infohash'], x['name'], x['size_bytes'], x['seeders']) for x in UJ('https://torrents-csv.com/service/search?size=50&q=' + quote(q))['torrents']]
+
+
+def US(q):
+    return [(x['infohash'], x['title'], x['size'], x['seeders']) for x in UJ('https://bitsearch.to/api/v1/search?sort=seeders&limit=50&q=' + quote(q))['results']]
+
+
+def UA(q):
+    d = UJ('https://archive.org/advancedsearch.php?output=json&rows=20&sort[]=downloads+desc&fl[]=identifier&fl[]=title&fl[]=item_size&q=' + quote(f'title:({" AND ".join(UW(q["q"]))}) AND format:"Archive BitTorrent" AND NOT access-restricted-item:true'))
+    L = [{'u': 'https://archive.org/download/{0}/{0}_archive.torrent'.format(x['identifier']), 't': str(x['title'])[:200], 'z': int(x['item_size'])} for x in d['response']['docs'] if x.get('title') and x.get('item_size') and XV(str(x['title']), q)][:q['n']]
+    if L:
+        TX(f='ia', l=L)
+    return L
+
+
+def UV(t, H):
+    o = {}
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.settimeout(2)
+            s.connect(t)
+
+            def X(a, b):
+                k = os.urandom(4)
+                for _ in range(2):
+                    s.send(a + k + b)
+                    try:
+                        r = s.recv(4096)
+                        if r[4:8] == k:
+                            return r
+                    except TimeoutError:
+                        pass
+                raise OSError
+            c = X(struct.pack('>QI', 0x41727101980, 0), b'')[8:16]
+            for i in range(0, len(H), 70):
+                r = X(c + struct.pack('>I', 2), b''.join(map(bytes.fromhex, H[i:i + 70])))
+                if r[:4] == b'\0\0\0\2':
+                    o.update(zip(H[i:i + 70], (x[0] for x in struct.iter_unpack('>III', r[8:]))))
+    except (OSError, struct.error):
+        pass
+    return o
+
+
+def UB(q):
+    if XL(q['q']) == 2 or not UW(q['q']):
+        return []
+    W = set(UW(q['q']))
+    D, E = {}, []
+    with ThreadPoolExecutor(9) as p:
+        a = p.submit(UA, q)
+        for f in [p.submit(f, q['q']) for f in (UK, UC, US)]:
+            try:
+                for h, t, z, s in f.result():
+                    h = (h or '').lower()
+                    if re.fullmatch('[0-9a-f]{40}', h) and z and W <= set(UW(t)) and XV(t, q) and (h not in D or D[h]['s'] < (s or 0)):
+                        D[h] = {'t': t[:200], 'z': z, 's': s or 0}
+            except Exception as e:
+                E.append(e)
+        H = list(D)
+        V = [x for x in p.map(lambda t: UV(t, H), UT) if x] if H else []
+        for h, x in D.items():
+            if V:
+                x['s'] = max(v.get(h, 0) for v in V)
+            x['u'] = f"magnet:?xt=urn:btih:{h}&dn={quote(x['t'])}" + ''.join('&tr=' + quote(f'udp://{a}:{b}/announce', '') for a, b in UT)
+        L = sorted((x for x in D.values() if x['s']), key=lambda x: -x['s'])[:q['n']]
+        if L:
+            TX(f='bt', l=L)
+        try:
+            L += a.result()
+        except Exception as e:
+            E.append(e)
+    if len(E) == 4:
+        raise E[0]
+    return L
+
+
 def BT(u, *a):
     if not re.match(r'magnet:\?|https?://', u, re.I):
         raise Exception('enlace')
@@ -710,7 +831,7 @@ def TI(q):
         d = BC(f.read())[0][b'info']
     S = lambda x: x.decode('utf-8', 'replace')
     n = S(d.get(b'name.utf-8') or d[b'name'])
-    if XO(n):
+    if XL(n) == 2:
         raise Exception('Nombre no permitido')
     L = [['/'.join(map(S, x.get(b'path.utf-8') or x[b'path'])), x[b'length']] for x in d[b'files'] if b'p' not in x.get(b'attr', b'')] if b'files' in d else [[n, d[b'length']]]
     return {'n': n[:200], 'z': sum(x[1] for x in L), 'c': len(L), 'f': sorted(L, key=lambda x: -x[1])[:5]}
@@ -727,7 +848,7 @@ def TD(q):
             w = [int(x or 0) for x in m.groups()]
         elif f:
             n = re.sub(r' \(\d+more\)$', '', f[1])
-            if XO(n):
+            if XL(n) == 2:
                 p.kill()
                 raise Exception('Nombre no permitido')
             if w and w[1]:
@@ -1015,7 +1136,7 @@ def main():
     threading.Thread(target=WA, daemon=True).start()
     v = None
     u = q.get('u') or ''
-    f = YB if q['o'] == 'b' else AS if q['o'] == 'm' else AP if q['o'] == 'a' else TI if q['o'] == 't' else AD if u.startswith('ed2k:') else TD if u.startswith('magnet:?') or urlsplit(u).path.endswith('.torrent') else None
+    f = YB if q['o'] == 'b' else AS if q['o'] == 'm' else UB if q['o'] == 'q' else AP if q['o'] == 'a' else TI if q['o'] == 't' else AD if u.startswith('ed2k:') else TD if u.startswith('magnet:?') or urlsplit(u).path.endswith('.torrent') else None
     if f:
         try:
             if f is TD:
