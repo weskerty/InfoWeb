@@ -55,7 +55,7 @@
 <p class="DT_N">Se guarda en Descargas y sigue aunque minimices la app. Escucha tu musica en <a href="#web/🧩 Apps/📺 Media/NM=u1e73ed63ed-ID=Musica-NB=Musica.html">🎧 Musica</a>.<span id="DT_AK"> ¿Tu telefono la cierra igual? Desde una PC, toca Anti-Kill en <a href="#web/🧩 Apps/💚 Android/NM=u1e73ed63ed-ID=Gestor_Android_Apps-NB=Gestor Android - Apps&amp;+.html">Gestor Android</a>.</span></p>
 </div>
 <dialog class="DX1" id="DT_G"><button data-x="1" aria-label="Cerrar">✕</button><div class="DT_M" id="DT_GM"></div><h3 id="DT_GT"></h3><p class="DT_N" id="DT_GI"></p><div class="DT_N" id="DT_GX"></div><div class="DT_T" id="DT_GB"></div></dialog>
-<dialog class="DX1" id="DT_K"><button data-x="1" aria-label="Cerrar">✕</button><form method="dialog"><p><label for="DT_KT">🍪 Cookies</label></p><textarea id="DT_KT" rows="6" placeholder="Pega aqui tu cookies.txt (formato Netscape)" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="DT_KE" role="status"></p><p class="DT_N">Para bajar lo que solo ves con tu cuenta. Se guardan solo en este equipo. Son tu sesion abierta: usa una cuenta secundaria.</p><p class="DT_N" id="DT_KF" hidden><label><input type="checkbox"> 🦊 Usar la sesion de Firefox de esta PC (en vez de las cookies)</label></p><p class="DT_N" id="DT_KV" hidden>O entra a tu cuenta en el Navegador de la app y toca 🔑. <button type="button">🌐 Abrir Navegador</button></p><div class="DT_T"><button>✅ Guardar</button><button type="button" id="DT_KB">🗑️ Borrar</button></div></form><p class="DT_N"><label><input type="checkbox" id="DT_KX"> 🔞 Mostrar contenido para adultos en torrents y eMule</label></p><details id="DT_EM" hidden><summary>🐴 eMule</summary><div id="DT_EI"></div><p id="DT_EE" role="status"></p><input type="file" id="DT_EF" accept=".zip,application/zip" hidden></details></dialog>
+<dialog class="DX1" id="DT_K"><button data-x="1" aria-label="Cerrar">✕</button><form method="dialog"><p><label for="DT_KT">🍪 Cookies</label></p><textarea id="DT_KT" rows="6" placeholder="Pega aqui tu cookies.txt (formato Netscape)" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="DT_KE" role="status"></p><p class="DT_N">Para bajar lo que solo ves con tu cuenta. Se guardan solo en este equipo. Son tu sesion abierta: usa una cuenta secundaria.</p><p class="DT_N" id="DT_KF" hidden><label><input type="checkbox"> 🦊 Usar la sesion de Firefox de esta PC (en vez de las cookies)</label></p><p class="DT_N" id="DT_KV" hidden>O entra a tu cuenta en el Navegador de la app y toca 🔑. <button type="button">🌐 Abrir Navegador</button></p><div class="DT_T"><button>✅ Guardar</button><button type="button" id="DT_KB">🗑️ Borrar</button></div></form><p class="DT_N"><label><input type="checkbox" id="DT_KX"> 🔞 Mostrar contenido para adultos</label></p><details id="DT_EM" hidden><summary>🐴 eMule</summary><div id="DT_EI"></div><p id="DT_EE" role="status"></p><input type="file" id="DT_EF" accept=".zip,application/zip" hidden></details></dialog>
 </div>
 
 <script>
@@ -71,7 +71,7 @@ if(!AP.rt){
   return;
 }
 const G=window.DLA1??={J:new Map(),n:0,v:null,d(){}},WA=window.__CFG?.waitAnim||'';
-const PF={yt:'▶️ YouTube',ym:'🎧 YT Music',sc:'☁️ SoundCloud',dm:'🎬 Dailymotion',em:'🌐 aMule',bt:'🧲 Torrents',ia:'🏛️ Internet Archive'};
+const PF={yt:'▶️ YouTube',ym:'🎧 YT Music',sc:'☁️ SoundCloud',dm:'🎬 Dailymotion',em:'🌐 aMule',ia:'🏛️ Internet Archive',bt:'🧲 Torrents'};
 const LX=/(?:https?:\/\/|magnet:\?)[^\s<>"]+|ed2k:\/\/\|file\|[^|\n]+\|\d+\|[0-9a-f]{32}\|[^\s<>"]*/gi,P2=u=>/^(magnet:|ed2k:)|^[^?#]+\.torrent([?#]|$)/i.test(u);
 const XS={es:'En espera',am:'Conectando con aMule',wf:'Esperando Wi-Fi',bt:'Buscando fuentes',yt:'Preparando, solo la primera vez',aria2c:'Probando de otra forma',ExtractAudio:'Convirtiendo a mp3',Merger:'Uniendo video y audio'};
 const DR=/\.(mp4|mkv|webm|mov|avi|ts|m4v|mp3|m4a|aac|ogg|opus|wav|flac|m3u8|mpd|zip|rar|7z|apk|xapk|pdf|epub|docx?|xlsx?|pptx?|iso|exe|jpe?g|png|gif|webp)$/i;
@@ -138,7 +138,7 @@ function LD(){
     if(v.u)h.append(el('button',{type:'button',textContent:'🎧 Bajar la lista en mp3'+(v.e.length>100?' (100)':''),onclick:()=>BJ({u:v.u,k:'a',l:100},v.h)}));
     else for(const [t,k] of [['🎧 Todo','a'],['🎬 Todo','v']])h.append(el('button',{type:'button',textContent:t,onclick:()=>v.e.forEach(e=>DW(e,k))}));
   }
-  $('DT_L').replaceChildren(...(v?.s?Object.entries(v.s).flatMap(([f,l])=>l.length?[el('h3',{class:'DT_P',textContent:PF[f]}),...l.map(RW)]:[]):(v?.e||[]).map(RW)));
+  $('DT_L').replaceChildren(...(v?.s?Object.keys(PF).flatMap(f=>v.s[f]?.length?[el('h3',{class:'DT_P',textContent:PF[f]}),...v.s[f].map(RW)]:[]):(v?.e||[]).map(RW)));
 }
 function ER(m){$('DT_E').hidden=!m;$('DT_E').textContent=m?'⚠️ '+m:''}
 function WT(m){$('DT_W').hidden=!m;$('DT_WT').textContent=m||''}
