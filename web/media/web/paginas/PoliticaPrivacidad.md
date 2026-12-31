@@ -55,7 +55,7 @@ En la app viene apagado. Si lo activas en [Configuracion](web/paginas/config.htm
 <details>
   <summary style="font-size: 1.5em; font-weight: bold;">📢 Publicidad</summary>
 
-Los articulos del Blog, algunas apps web (Stickers, QR, Transcribir y otras) y los menus de algunos juegos muestran anuncios de Google AdSense, con el rotulo "Anuncios". La tienda y nuestra app Che Agana no llevan anuncios.
+Los articulos del Blog, algunas apps web (Stickers, QR, Transcribir y otras) y los menus de algunos juegos (varios estan en git.cheagana.com, parte de esta web) muestran anuncios de Google AdSense, con el rotulo "Anuncios". La tienda y nuestra app Che Agana no llevan anuncios.
 
 Los juegos que publicamos en Google Play tambien muestran anuncios de Google, con AdSense y AdMob: en los menus, al pasar de nivel, y los que elegis ver para recibir un premio en el juego. Para eso Google puede usar el identificador de publicidad del telefono, que podes borrar en los ajustes de Android.
 
