@@ -62,7 +62,7 @@ const UH=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16)),TG=(v,k)=>(v.tags.
 const KT=(a,o,b,p)=>window.GeoUtils?GeoUtils.haversine(a,o,b,p):0,KE=k=>k<1?Math.round(k*100)*10+' m':k.toFixed(1)+' km',KM=k=>k<1.5?'a 1 km o menos':'a '+(k<20?Math.round(k):Math.round(k/5)*5)+' km';
 
 function EL0(){
-  const E={AV:new Map(),MS:new Map(),NO:new Map(),LQ:new Map(),my:null,LL:null,VJ:null,BS:null,gp:null,gx:0,gm:0,ms:'',f:null},SN=new Audio('/web/recursos/notificaciones/cat.mp3'),VI=new Set(),RJ=new Set();
+  const E={AV:new Map(),MS:new Map(),NO:new Map(),LQ:new Map(),my:null,LL:null,VJ:null,BS:null,gp:null,gx:0,gm:0,LR:0,ms:'',f:null},SN=new Audio('/web/recursos/notificaciones/cat.mp3'),VI=new Set(),RJ=new Set();
   let Q=null,KC=null,SK=null,ti=0,wi=null,WL=null,CH=null,TM=0,TP=0,GT=0,LT=0,LS=[0,0],TC=0,SU=false;
   E.go=()=>Q||(Q=Promise.all([import('/web/js/lib/Salas.js'),import('/web/js/lib/Zonas.js'),import('/web/js/lib/Chat.js'),import('/web/js/lib/MediaUP.js')]).then(async([S,Z,C])=>{
     await S.SL_T0;Object.assign(E,{S,Z,C,N:await S.SL_N1()});
@@ -98,8 +98,8 @@ function EL0(){
   E.su=r=>{
     const n=!!E.f||!!E.my&&E.my.m==='b'&&!E.VJ;
     if(n===SU&&!r)return;SU=n;
-    if(!n)return E.P.x('el-v');
-    E.P.s('el-v',E.S.SL_PV,()=>{const f={kinds:[30078],'#t':[ET],since:E.S.SL_NW()-TL,limit:500};return[f,...E.gp?[{...f,'#g':E.Z.ZB1(E.Z.GE1(...E.gp,4))}]:[]];},IV,UP);
+    if(!n){E.LR=0;return E.P.x('el-v');}
+    E.P.s('el-v',E.S.SL_PV,()=>{const f={kinds:[30078],'#t':[ET],since:E.S.SL_NW()-TL,limit:500};return[f,...E.gp?[{...f,'#g':E.Z.ZB1(E.Z.GE1(...E.gp,4))}]:[]];},IV,(u,c)=>{if(!c&&!E.LR)E.LR=Date.now();UP();});
   };
   const PU=m=>{
     const y=E.my;if(!y||y.m!=='l'||y.a==null)return;
@@ -127,7 +127,7 @@ function EL0(){
       if(t-b.t<(b.k?35e3:9e3)){if(!b.k&&t-b.u>3e3)LA(b);return;}
       SE(b.p,'c',y.i);E.NO.set(b.p,t+(b.k?18e4:6e4));E.BS=null;
     }
-    if(t<y.w)return;
+    if(t<Math.min(y.w,(E.LR||1/0)+3e3))return;
     const n=E.li(y.s).filter(n=>!(E.NO.get(n.p)>t)).map(n=>({...n,d:KT(y.a,y.o,n.a,n.o)})).sort((a,b)=>a.z-b.z||a.d-b.d||b.t-a.t)[0];
     if(n){E.BS={...n,t};E.LQ.set(n.p,n);LA(E.BS);}
     if(n||b)UP();
@@ -201,10 +201,10 @@ function EL0(){
   };
   E.on=y=>{
     SK=UH(E.S.SL_KE());KC=E.C.CI1(E.N,SK);E.me=KC.PK;
-    E.my={...y,...y.m==='l'&&E.gp?{a:E.gp[0],o:E.gp[1]}:{},i:E.C.HX(E.C.RB(6)),t:E.S.SL_NW(),w:Date.now()+3e3,f:Date.now()+(y.m==='b'?36e5:432e5)};
+    E.my={...y,...y.m==='l'&&E.gp?{a:E.gp[0],o:E.gp[1]}:{},i:E.C.HX(E.C.RB(6)),t:E.S.SL_NW(),w:Date.now()+6e3,f:Date.now()+(y.m==='b'?36e5:432e5)};
     E.NO.clear();E.LQ.clear();E.MS.clear();E.ms='';E.ru=decodeURI(window.__RUTA||'');
     E.P.s('el-yo',E.S.SL_PV,()=>[{kinds:[1059],'#p':[KC.PK],since:E.S.SL_NW()-172800,limit:60},{kinds:[21059],'#p':[KC.PK],since:E.S.SL_NW()-60}],IN);
-    PU();WK();E.su();clearInterval(ti);ti=setInterval(TI,1000);
+    PU();WK();E.su();clearInterval(ti);ti=setInterval(TI,1000);if(y.m==='b')TI();
     if(y.m==='l'&&navigator.geolocation)wi=navigator.geolocation.watchPosition(p=>E.ps(p.coords),()=>{},{enableHighAccuracy:true,maximumAge:2000});
     document.addEventListener('visibilitychange',VS);window.addEventListener('pagehide',PH);
   };
