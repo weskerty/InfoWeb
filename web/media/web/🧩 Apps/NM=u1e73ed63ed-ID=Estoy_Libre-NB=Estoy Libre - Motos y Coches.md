@@ -23,7 +23,7 @@
 .EL_B{display:flex;gap:6px;margin-top:10px}
 .EL_B{flex-wrap:wrap}
 .EL_B :is(button,a):first-child,#EL_Y .EL_B>*{flex:1}
-#EL_Y{scroll-margin-top:76px;margin-bottom:12px;text-align:center;font-size:1.05rem}
+#EL_Y{margin-bottom:12px;text-align:center;font-size:1.05rem}
 #EL_Y.al{outline:3px solid var(--RD_VD,#16a34a)}
 #EL_Y button{max-width:100%;overflow-wrap:anywhere}
 #EL_D{background:var(--RD_PP,rgb(22,22,30));width:min(420px,calc(100vw - 32px))}
@@ -58,7 +58,7 @@ const UH=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16)),TG=(v,k)=>(v.tags.
 const KT=(a,o,b,p)=>window.GeoUtils?GeoUtils.haversine(a,o,b,p):0,KM=k=>k<1.5?'a 1 km o menos':'a '+(k<20?Math.round(k):Math.round(k/5)*5)+' km';
 
 function EL0(){
-  const E={AV:new Map(),MS:new Map(),NO:new Map(),LQ:new Map(),my:null,LL:null,VJ:null,BS:null,gp:null,gx:0,ms:'',f:null},SN=new Audio('/web/recursos/notificaciones/cat.mp3'),VI=new Set(),RJ=new Set();
+  const E={AV:new Map(),MS:new Map(),NO:new Map(),LQ:new Map(),my:null,LL:null,VJ:null,BS:null,gp:null,gx:0,gm:0,ms:'',f:null},SN=new Audio('/web/recursos/notificaciones/cat.mp3'),VI=new Set(),RJ=new Set();
   let Q=null,KC=null,SK=null,ti=0,wi=null,WL=null,CH=null,TM=0,TP=0,GT=0,SU=false;
   E.go=()=>Q||(Q=Promise.all([import('/web/js/lib/Salas.js'),import('/web/js/lib/Zonas.js'),import('/web/js/lib/Chat.js'),import('/web/js/lib/MediaUP.js')]).then(async([S,Z,C])=>{
     await S.SL_T0;Object.assign(E,{S,Z,C,N:await S.SL_N1()});
@@ -82,12 +82,12 @@ function EL0(){
   const UP=()=>E.f?E.f():CP();
   const IV=v=>{
     const t=E.S.SL_NW(),o=E.AV.get(v.pubkey);
-    if(v.kind!==30078||TG(v,'d')!==ET||!IH.test(v.pubkey)||v.content.length>600||v.created_at<t-TL||v.created_at>t+120||+TG(v,'expiration')<=t||o&&o.t>=v.created_at||v.pubkey===E.me||E.AV.size>3000&&!o||!E.N.verifyEvent(v))return;
+    if(v.kind!==30078||TG(v,'d')!==ET||!IH.test(v.pubkey)||v.content.length>600||v.created_at<t-TL||v.created_at>t+120||+TG(v,'expiration')<=t||o&&o.t>=v.created_at||E.AV.size>3000&&!o||!E.N.verifyEvent(v))return;
     let c;try{c=JSON.parse(v.content);}catch(e){return;}
     const g=(v.tags.find(t=>t[0]==='g'&&GH.test(t[1]||''))||[])[1];
     if(!c||!/^[lx]$/.test(c.m)||!g||!Object.hasOwn(SV,c.s))return;
     const[a,b]=E.Z.GD1(g),h=i=>parseInt(v.pubkey.slice(i,i+4),16)/65535-.5;
-    E.AV.set(v.pubkey,{p:v.pubkey,t:v.created_at,m:c.m,s:c.s,x:TX(c.x,80),n:TX(TG(v,'n'),24)||'anon',a,o:b,ma:a+h(0)*.003,mo:b+h(4)*.006});
+    E.AV.set(v.pubkey,{p:v.pubkey,t:v.created_at,m:c.m,s:c.s,x:TX(c.x,80),z:c.z?1:0,n:TX(TG(v,'n'),24)||'anon',a,o:b,ma:a+h(0)*.003,mo:b+h(4)*.006});
     UP();
   };
   E.li=s=>{const t=E.S.SL_NW()-TL,bl=E.S.SL_BL();return[...E.AV.values()].filter(n=>n.m==='l'&&n.t>=t&&n.p!==E.me&&!bl.has(n.p)&&(!s||n.s===s));};
@@ -100,15 +100,15 @@ function EL0(){
   const PU=m=>{
     const y=E.my;if(!y||y.m!=='l')return;
     const g=E.Z.GE1(y.a,y.o,6);
-    TM=Math.max(E.S.SL_NW(),TM+1);TP=Date.now();y.g=g;
-    const v=E.N.finalizeEvent({kind:30078,created_at:TM,tags:[['d',ET],['t',ET],...Array.from(g,(_,i)=>['g',g.slice(0,6-i)]),['n',y.n],['expiration',String(TM+TL)]],content:JSON.stringify({m:m||'l',s:y.s,x:y.x})},SK);
+    TM=Math.max(E.S.SL_NW(),TM+1);TP=Date.now();y.g=g;y.z=E.gx?0:1;
+    const v=E.N.finalizeEvent({kind:30078,created_at:TM,tags:[['d',ET],['t',ET],...Array.from(g,(_,i)=>['g',g.slice(0,6-i)]),['n',y.n],['expiration',String(TM+TL)]],content:JSON.stringify({m:m||'l',s:y.s,x:y.x,z:y.z})},SK);
     E.P.p(v,E.S.SL_PV,m?null:r=>{if(E.my===y){y.r=r;UP();}});
   };
   const SE=(p,k,i,o)=>{
     const v={kind:20007,created_at:E.S.SL_NW(),tags:[['p',p]],content:JSON.stringify({k,i,...o}),pubkey:KC.PK};
     v.id=E.N.getEventHash(v);E.P.p(KC.GW1(v,p,21059),E.S.SL_PV,()=>{});
   };
-  const LA=b=>{const y=E.my;SE(b.p,'q',y.i,{s:y.s,x:y.x,n:y.n,g:E.Z.GE1(y.a,y.o,6)});b.u=Date.now();};
+  const LA=b=>{const y=E.my;SE(b.p,'q',y.i,{s:y.s,x:y.x,n:y.n,z:E.gx?0:1,g:E.Z.GE1(y.a,y.o,6)});b.u=Date.now();};
   const TI=()=>{
     const y=E.my,t=Date.now(),b=E.BS;if(!y||E.VJ)return;
     if(t>y.f)return E.off();
@@ -122,7 +122,7 @@ function EL0(){
       SE(b.p,'c',y.i);E.NO.set(b.p,t+(b.k?18e4:6e4));E.BS=null;
     }
     if(t<y.w)return;
-    const n=E.li(y.s).filter(n=>!(E.NO.get(n.p)>t)).map(n=>({...n,d:KT(y.a,y.o,n.a,n.o)})).sort((a,b)=>a.d-b.d||b.t-a.t)[0];
+    const n=E.li(y.s).filter(n=>!(E.NO.get(n.p)>t)).map(n=>({...n,d:KT(y.a,y.o,n.a,n.o)})).sort((a,b)=>a.z-b.z||a.d-b.d||b.t-a.t)[0];
     if(n){E.BS={...n,t};E.LQ.set(n.p,n);LA(E.BS);}
     if(n||b)UP();
   };
@@ -136,7 +136,7 @@ function EL0(){
         if(RJ.has(i)||d.s!==y.s||!GH.test(d.g))return SE(p,'n',i);
         if(l)return SE(p,l.p===p&&l.i===i?'k':'o',i);
         const[a,o]=E.Z.GD1(d.g);
-        E.LL={p,i,n:TX(d.n,24)||'anon',x:TX(d.x,80),s:y.s,a,o,t:Date.now(),d:KT(y.a,y.o,a,o)};E.ms='';SE(p,'k',i);GA(50);
+        E.LL={p,i,n:TX(d.n,24)||'anon',x:TX(d.x,80),s:y.s,a,o,z:d.z?1:0,t:Date.now(),d:KT(y.a,y.o,a,o)};E.ms='';SE(p,'k',i);GA(50);
       }else if(d.k==='c'&&l&&l.p===p&&l.i===i){E.LL=null;GA(0);E.ms=l.n+' cancelo';}
       else if(d.k==='c'&&w&&w.p===p&&w.i===i){E.VJ=null;E.ms=w.n+' cancelo';GA(1);PU();}
       else return;
@@ -172,14 +172,21 @@ function EL0(){
     if(!E.LL)GA(1);UP();
   }
   E.pr=()=>{SN.muted=true;SN.play().then(()=>{SN.pause();SN.currentTime=0;SN.muted=false;},()=>{SN.muted=false;});};
-  E.mv=(a,o)=>{const y=E.my;if(!y)return;y.a=a;y.o=o;if(!E.VJ&&E.Z.GE1(a,o,6)!==y.g&&Date.now()-TP>(y.g?6e4:0))PU();};
+  E.mv=f=>{const y=E.my;if(!y)return;[y.a,y.o]=E.gp;if(!E.VJ&&(y.z!==(E.gx?0:1)||E.Z.GE1(y.a,y.o,6)!==y.g&&(f||Date.now()-TP>6e4)))PU();};
+  E.gu=(a,o,x,f)=>{const p=!E.gp;E.gp=[a,o];E.gx=x;if(p&&E.P)E.su(1);E.mv(f);UP();};
+  E.ps=c=>{
+    const g=E.gx?E.gp:LJ('el_g',null);
+    if(c&&c.accuracy<(E.gm?200:2000))return E.gu(c.latitude,c.longitude,1);
+    if(g&&(!c||KT(...g,c.latitude,c.longitude)<100)){if(!E.gx)E.gu(...g,1);}
+    else if(c)E.gu(c.latitude,c.longitude,0);
+  };
   E.on=y=>{
     SK=UH(E.S.SL_KE());KC=E.C.CI1(E.N,SK);E.me=KC.PK;
-    E.my={...y,a:E.gp[0],o:E.gp[1],i:E.C.HX(E.C.RB(6)),t:E.S.SL_NW(),w:Date.now()+3e3,f:Date.now()+(y.m==='b'?36e5:432e5)};
+    const c=E.gp||[-25.3,-57.5];E.my={...y,a:c[0],o:c[1],i:E.C.HX(E.C.RB(6)),t:E.S.SL_NW(),w:Date.now()+3e3,f:Date.now()+(y.m==='b'?36e5:432e5)};
     E.NO.clear();E.LQ.clear();E.MS.clear();E.ms='';E.ru=decodeURI(window.__RUTA||'');
     E.P.s('el-yo',E.S.SL_PV,()=>[{kinds:[1059],'#p':[KC.PK],since:E.S.SL_NW()-172800,limit:60},{kinds:[21059],'#p':[KC.PK],since:E.S.SL_NW()-60}],IN);
     PU();WK();E.su();clearInterval(ti);ti=setInterval(TI,1000);
-    if(y.m==='l'&&navigator.geolocation)wi=navigator.geolocation.watchPosition(p=>{if(p.coords.accuracy<2000)E.mv(p.coords.latitude,p.coords.longitude);},()=>{},{maximumAge:30000});
+    if(navigator.geolocation)wi=navigator.geolocation.watchPosition(p=>E.ps(p.coords),()=>{},{enableHighAccuracy:true,maximumAge:30000});
     document.addEventListener('visibilitychange',VS);window.addEventListener('pagehide',PH);
   };
   E.off=()=>{
@@ -194,7 +201,7 @@ function EL0(){
 }
 
 const E=window.__EL||(window.__EL=EL0()),D=$('content');
-let FI=0,map=null,CG=null,MM=null,MW=null,TD=0,SEL='',KP='',KG='',KY='',KF='',MT=0,MD='l',SS='moto',PD=null,CZ=null,QZ=null,UW=null,FV=LJ('el_f',{}),T0=Date.now();
+let FI=0,map=null,CG=null,MM=null,MW=null,TD=0,SEL='',KP='',KG='',KY='',KF='',MT=0,AK=0,MD='l',SS='moto',CZ=null,QZ=null,UW=null,FV=LJ('el_f',{}),T0=Date.now();
 const SY=x=>{$('EL_N').textContent=x;},PN=(h,s,w)=>L.divIcon({html:`<div style="font:${s}px/1 var(--font)">${h}</div>`,className:'',iconSize:[s,s],iconAnchor:w});
 const IC=(l,n)=>{const e=mk('div','EL_I',SV[l[0].s][0]);if(n)e.append(mk('b','',n));return L.divIcon({html:e,className:'',iconSize:[38,38],iconAnchor:[19,19]});};
 async function CHT(p,n){
@@ -210,27 +217,32 @@ const BQ=n=>{
   E.S.SL_BA(n.p);if(E.S.SL_MK()&&confirm('Ocultar para todos?'))E.S.SL_MP(E.P,E.N,[n.p],r=>SY(r===1?'Oculto para todos':'Error al ocultar'));
   DR();return 1;
 };
-const DI=n=>E.gp?KT(...E.gp,n.a,n.o):null,NM=n=>n.n+' #'+n.p.slice(-4);
+const DI=n=>E.gp?KT(...E.gp,n.a,n.o):null,DT=n=>n.z||!E.gx||n.d==null?'distancia sin confirmar':KM(n.d),NM=n=>n.n+' #'+n.p.slice(-4);
 function CA(n){
-  const c=mk('div','EL_C'+(SEL===n.p?' on':'')),h=mk('div','EL_H'),i=mk('img'),t=mk('div'),b=mk('div','EL_B'),f=BN('⭐',()=>ES(n.p,n.n)),q=BN('🚫',()=>BQ(n)),d=DI(n);
+  const c=mk('div','EL_C'+(SEL===n.p?' on':'')),h=mk('div','EL_H'),i=mk('img'),t=mk('div'),b=mk('div','EL_B'),f=BN('⭐',()=>ES(n.p,n.n)),q=BN('🚫',()=>BQ(n));
   c.dataset.p=n.p;i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.src=E.S.SL_AV(n.p);i.onerror=()=>{i.style.visibility='hidden';};
-  t.append(mk('b','',n.n),' #'+n.p.slice(-4),mk('small','',SV[n.s].join(' ')+(d===null?'':' · '+KM(d))));h.append(i,t);
+  t.append(mk('b','',n.n),' #'+n.p.slice(-4),mk('small','',SV[n.s].join(' ')+' · '+DT(n)));h.append(i,t);
   f.setAttribute('aria-pressed',!!FV[n.p]);f.title='Mis contactos';q.title='Ocultar';
   b.append(BN('💬 Escribir',()=>CHT(n.p,n.n)),f,q);
   c.append(h,...n.x?[mk('p','EL_T',n.x)]:[],b);return c;
 }
 function YO(){
-  const y=E.my,e=$('EL_Y'),l=E.LL,w=E.VJ,b=E.BS,K=JSON.stringify([!!PD,y&&[y.m,y.r],E.ms,l&&l.i,w&&w.i+w.p,b&&b.p+b.k,[...E.MS]]);
+  const y=E.my,e=$('EL_Y'),l=E.LL,w=E.VJ,b=E.BS,O=y&&y.m==='b'&&!b&&!w?[E.li(y.s).length,E.li(y.s==='moto'?'coche':'moto').length,E.AV.get(E.me)?.m,E.LQ.size]:0,K=JSON.stringify([E.gx,O,y&&[y.m,y.r,y.s],E.ms,l&&l.i,w&&w.i+w.p,b&&b.p+b.k,[...E.MS]]);
   if(K===KY)return;KY=K;
-  e.hidden=!y&&!PD;$('EL_A').hidden=!e.hidden;e.classList.toggle('al',!!l||!!w||!!PD);
+  e.hidden=!y;$('EL_A').hidden=!e.hidden;e.classList.toggle('al',!!l||!!w);
   const R=(...x)=>{const d=mk('div','EL_B');d.append(...x);return d;},T=x=>mk('div','EL_T',x),H=x=>mk('b','',x);
   const VE=n=>{const a=mk('a','RD_B1','🗺️ Ver donde es');a.href=GeoUtils.MU1('',n.a,n.o);a.target='_blank';a.rel='noopener';return a;};
   const C=[];
-  if(PD)C.push(H('📍 Toca en el mapa donde estas'),T('Este equipo no dio una ubicacion exacta'),R(BN('Cancelar',()=>{PD=null;D1();})));
-  else if(l)C.push(H('🔔 '+NM(l)+' pide '+SV[l.s].join(' ').toLowerCase()),T(KM(l.d)+(l.x?' · '+l.x:'')),R(BN('✅ Aceptar',E.si),BN('✖️ Rechazar',E.no)),R(VE(l),BN('🚫 No me llames mas',()=>{if(BQ(l))E.no();})));
-  else if(w)C.push(H('✅ '+NM(w)+(y.m==='l'?' te espera':' acepto')),T(SV[w.s].join(' ')+' · '+KM(w.d)+(w.x?' · '+w.x:'')),T(y.m==='l'?'Arregla el precio y pedile su ubicacion por chat':'Arregla el precio por chat y mandale tu ubicacion con 📍'),R(BN('💬 Abrir chat',()=>CHT(w.p,w.n)),...y.m==='l'?[VE(w)]:[]),R(BN('🏁 Terminado',()=>E.ya()),BN('✖️ Cancelar',()=>{if(confirm('Cancelar el viaje?'))E.ya(1);})));
-  else if(y&&y.m==='b')C.push(H(b?'📞 Llamando a '+NM(b):'🔎 Buscando '+SV[y.s].join(' ').toLowerCase()),T(b?KM(b.d)+(b.k?' · le esta sonando':''):'Cuando haya uno libre lo llamamos. Deja la pagina abierta'),R(BN('⏹️ Cancelar',()=>E.off())));
+  if(l)C.push(H('🔔 '+NM(l)+' pide '+SV[l.s].join(' ').toLowerCase()),T(DT(l)+(l.x?' · '+l.x:'')),R(BN('✅ Aceptar',E.si),BN('✖️ Rechazar',E.no)),R(...l.z?[]:[VE(l)],BN('🚫 No me llames mas',()=>{if(BQ(l))E.no();})));
+  else if(w)C.push(H('✅ '+NM(w)+(y.m==='l'?' te espera':' acepto')),T(SV[w.s].join(' ')+' · '+DT(w)+(w.x?' · '+w.x:'')),T(y.m==='l'?'Arregla el precio y pedile su ubicacion por chat':'Arregla el precio por chat y mandale tu ubicacion con 📍'),R(BN('💬 Abrir chat',()=>CHT(w.p,w.n)),...y.m==='l'&&!w.z?[VE(w)]:[]),R(BN('🏁 Terminado',()=>E.ya()),BN('✖️ Cancelar',()=>{if(confirm('Cancelar el viaje?'))E.ya(1);})));
+  else if(y&&y.m==='b'){
+    C.push(H(b?'📞 Llamando a '+NM(b):'🔎 Buscando '+SV[y.s].join(' ').toLowerCase()),T(b?DT(b)+(b.k?' · le esta sonando':''):O[0]?O[3]?'No contesto ninguno, seguimos llamando':'Eligiendo el mas cercano':'No hay '+y.s+' libre. Deja la pagina abierta: llamamos apenas aparezca'));
+    if(O&&O[2]==='l')C.push(T('⚠️ Estas libre en otro equipo con esta misma cuenta: uno no puede pedirse a si mismo'));
+    const q=y.s==='moto'?'coche':'moto';if(O&&!O[0]&&O[1])C.push(R(BN('Hay '+O[1]+' '+q+' libre: pedir '+q+' '+SV[q][0],()=>{y.s=q;D1();})));
+    C.push(R(BN('⏹️ Cancelar',()=>E.off())));
+  }
   else if(y)C.push(H('🟢 Estas libre'),T(SV[y.s].join(' ')+(y.x?' · '+y.x:'')+(y.r===1?' · te suena el gato si te piden':y.r===2?' · ⚠️ sin conexion, reintentando':' · 🕓')),R(BN('⏹️ Terminar',()=>E.off())));
+  if(y&&!w&&!E.gx)C.push(T('📍 Tu ubicacion no es exacta: toca el mapa donde estas'));
   if(E.ms&&y)C.splice(0,0,T('ℹ️ '+E.ms));
   for(const[p,m]of E.MS)C.push(R(BN('💬 '+m.n+': '+m.x,()=>CHT(p,m.n))));
   e.replaceChildren(...C);
@@ -239,9 +251,9 @@ function YO(){
 function DR(){if(!TD&&!FI)TD=setTimeout(()=>{TD=0;D1();},200);}
 function D1(){
   if(FI||!E.S)return;
-  const l=E.li().map(n=>({...n,d:DI(n)})).sort((a,b)=>(a.d??0)-(b.d??0)||b.t-a.t);
+  const l=E.li().map(n=>({...n,d:DI(n)})).sort((a,b)=>a.z-b.z||(a.d??0)-(b.d??0)||b.t-a.t);
   document.querySelectorAll('#EL_A [data-p]').forEach(b=>{const k=b.dataset.p;b.textContent=SV[k][0]+' Pedir '+k+' ('+l.filter(n=>n.s===k).length+')';});
-  SY(!E.S.SL_PV.some(E.P.o)?'Conectando...':l.length?l.length+(l.length>1?' libres ahora':' libre ahora')+(E.gp?', del mas cercano al mas lejano':''):Date.now()-T0<4000?'Buscando...':'Nadie libre ahora. Pedi igual: te avisamos apenas haya uno.');
+  SY(!E.S.SL_PV.some(E.P.o)?'Conectando...':l.length?l.length+(l.length>1?' libres ahora':' libre ahora')+(E.gx?', del mas cercano al mas lejano':''):Date.now()-T0<4000?'Buscando...':'Nadie libre ahora. Pedi igual: te avisamos apenas haya uno.');if(AK&&!E.gx)$('EL_N').textContent+=' 📍 Toca el mapa donde estas.';
   const W=l.slice(0,40),G=JSON.stringify([W,SEL,FV]);if(G!==KG){KG=G;$('EL_G').replaceChildren(...W.map(CA));}
   const k=Object.entries(FV),F=JSON.stringify([k,l]);
   if(F!==KF){KF=F;$('EL_F').hidden=!k.length;$('EL_FL').replaceChildren(...k.map(([p,n])=>{const a=l.find(y=>y.p===p),r=mk('div','EL_B');r.append(BN((a?'🟢 ':'⚪ ')+TX(n,24)+(a?' · '+SV[a.s].join(' '):''),()=>CHT(p,TX(n,24))),BN('✕',()=>ES(p)));return r;}));}
@@ -260,22 +272,17 @@ function D1(){
   const X=[...E.gp?[E.gp]:[],...w?[[w.a,w.o]]:l.slice(0,E.gp?3:40).map(n=>[n.ma,n.mo])];
   if(X.length&&(!MT||w))map.fitBounds(X,{padding:[45,45],maxZoom:13,animate:false});
 }
-function GU(a,o,x){const p=!E.gp;E.gp=[a,o];E.gx=x;if(p)E.su(1);DR();}
-function SM(c){c=c.wrap();LW('el_g',[c.lat,c.lng]);GU(c.lat,c.lng,1);E.mv(c.lat,c.lng);if(PD){const y=PD;PD=null;E.on(y);DR();}}
-async function UB(q){
-  const g=LJ('el_g',null),p=await new Promise(r=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>r(p.coords),()=>r(null),{enableHighAccuracy:true,maximumAge:60000,timeout:12000}):r(null));
-  if(FI)return;
-  if(p)try{localStorage.setItem('UBI','1');}catch(e){}
-  if(p&&p.accuracy<2000)GU(p.latitude,p.longitude,1);
-  else if(g&&(!p||KT(...g,p.latitude,p.longitude)<100))GU(...g,1);
-  else if(p)GU(p.latitude,p.longitude,0);
-  if(q){MT=0;KP='';if(!E.gx)SY(E.gp?'Ubicacion aproximada: arrastra el 📍 a tu lugar':'Sin acceso a la ubicacion: toca el mapa en tu lugar');else DR();}
+const SM=c=>{c=c.wrap();LW('el_g',[c.lat,c.lng]);E.gm=1;E.gu(c.lat,c.lng,1,1);};
+function UB(q){
+  const f=c=>{if(FI)return;if(c)try{localStorage.setItem('UBI','1');}catch(e){}E.ps(c);if(!E.gx)AK=1;DR();};
+  if(q){MT=0;KP='';}
+  if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>f(p.coords),()=>f(null),{enableHighAccuracy:true,maximumAge:60000,timeout:12000});else f(null);
 }
 function AM(){
   map=L.map('EL_M',{scrollWheelZoom:false,minZoom:3,worldCopyJump:true});
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:17}).addTo(map);
   CG=L.markerClusterGroup({showCoverageOnHover:false,iconCreateFunction:c=>{const l=c.getAllChildMarkers().map(m=>m.options.n);return IC(l,l.length);}}).addTo(map);
-  map.on('click',e=>{if(PD||!E.gx)SM(e.latlng);});
+  map.on('click',e=>{if(!E.gx)SM(e.latlng);});
   $('EL_M').addEventListener('pointerdown',()=>{MT=1;});
   map.setView(E.gp||[-25.3,-57.5],E.gp?12:9);
 }
@@ -295,16 +302,14 @@ function DA(m,s){
   $('EL_D').showModal();QZ=CZ?.(DX);
 }
 $('EL_OK').onclick=async()=>{
-  const n=TX($('EL_NK').value,24),b=$('EL_OK'),o=b.textContent;if(!n)return $('EL_NK').focus();
-  E.pr();b.disabled=true;b.textContent='Buscando ubicacion...';
+  const n=TX($('EL_NK').value,24),b=$('EL_OK'),y={m:MD,s:SS,x:TX($('EL_DX').value,80),n};if(!n)return $('EL_NK').focus();
+  E.pr();b.disabled=true;
   try{
-    await E.go();if(!E.gx)await UB();if(FI)return;
-    const y={m:MD,s:SS,x:TX($('EL_DX').value,80),n};
+    await E.go();if(FI)return;
     localStorage.setItem('cw_n',n);if(MD==='l')LW('el_u',{s:y.s,x:y.x});
-    DX();if(E.gx)E.on(y);else PD=y;
-    D1();if(PD)setTimeout(()=>$('EL_Y')?.scrollIntoView(),350);
+    DX();E.on(y);if(!E.gx)UB();D1();
   }catch(e){SY('Error de conexion');DX();}
-  finally{b.disabled=false;b.textContent=o;}
+  finally{b.disabled=false;}
 };
 $('EL_CX').onclick=DX;$('EL_D').addEventListener('close',()=>{QZ?.();QZ=null;});
 $('EL_L').onclick=()=>DA('l');$('EL_U').onclick=()=>UB(1);
@@ -317,7 +322,7 @@ import('/web/js/lib/Atras.js').then(m=>{CZ=m.CZ1;});
 Promise.all([E.go(),LD()]).then(()=>{
   if(FI)return;
   UW=E.S.SL_MW(E.P,E.N,DR);AM();E.su();D1();
-  if(localStorage.getItem('UBI')==='1'||localStorage.getItem('el_g'))UB();
+  E.ps(null);if(localStorage.getItem('UBI')==='1')UB();
 }).catch(()=>{if(!FI)SY('Error de conexion');});
 }();
 </script>
