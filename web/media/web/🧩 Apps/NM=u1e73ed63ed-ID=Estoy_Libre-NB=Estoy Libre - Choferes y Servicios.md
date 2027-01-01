@@ -209,7 +209,7 @@ function DA(m){
   MD=m;const l=m==='l',n=localStorage.getItem('cw_n')||'',u=LJ('el_u',{});
   $('EL_DT').textContent=l?'🟢 Estoy libre':'📣 Necesito algo';$('EL_DN').hidden=!!n;$('EL_NK').value=n;
   if(u.s&&l)SS[1].value=u.s;$('EL_DX').value=l&&u.x||'';$('EL_DX').placeholder=l?'Ej: hasta Luque y San Lorenzo':'Ej: viaje del centro a Luque';
-  $('EL_DI').textContent=(l?'Todos ven tu nombre y tu zona, a 1 km. Mientras estes libre deja la pagina abierta':'Todos ven tu nombre y tu zona, a 5 km, durante 1 hora. Deja la pagina abierta')+': si la cerras, se borra. Te escriben por Secret Chat.';
+  $('EL_DI').textContent=(l?'Todos ven tu nombre y tu zona, a 1 km. Mientras estes libre deja la pagina abierta y la pantalla prendida':'Todos ven tu nombre y tu zona, a 5 km, durante 1 hora. Deja la pagina abierta y la pantalla prendida')+': si la cerras se borra, y con la pantalla apagada desapareces a los 10 minutos. Te escriben por Secret Chat.';
   $('EL_D').showModal();QZ=CZ?.(DX);
 }
 $('EL_OK').onclick=async()=>{
