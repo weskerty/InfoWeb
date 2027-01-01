@@ -96,7 +96,7 @@ body.low-perf .cw-flash .cw-msg-b{animation:none}
 .cw-sp-add{width:64px;height:64px;border:1px dashed rgba(var(--W1),.3);background:none;border-radius:var(--cw-r-sm);color:var(--RD_F);font-size:1.5rem;cursor:pointer;flex-shrink:0}
 #cw-ib{display:flex;align-items:flex-end;gap:6px;padding:8px 10px}
 #cw-rt{flex:1;align-self:center;font-size:.95rem}
-#cw-ib:not(.rec) :is(#cw-rx,#cw-rt),#cw-ib.rec :is(#cw-be,#cw-mi,label){display:none}
+#cw-ib:not(.rec) :is(#cw-rx,#cw-rt),#cw-ib.rec :is(#cw-be,#cw-mi,#cw-ub,label),#cw-ib:has(#cw-mi:not(:placeholder-shown)) #cw-ub{display:none}
 .cw-sp-add[aria-pressed=true]{background:rgba(255,80,80,.35)}
 #cw-mi{flex:1;min-width:0;margin:0;padding:9px 13px;background:rgba(var(--W1),.06);border:1px solid rgba(var(--W1),.15);border-radius:18px;color:var(--RD_F);font-size:.9rem;outline:none;resize:vertical;max-height:50vh;line-height:1.4}
 .cw-ibtn{width:38px;height:38px;border-radius:50%;font-size:1rem;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:0}
@@ -233,6 +233,7 @@ body:has(#cw-chat.on) :is(.NB1,.NB_HD,.cb-bl){display:none}
         <div id="cw-rt"></div>
         <button class="RD_B1 cw-ibtn" id="cw-be" title="Stickers">🏷️</button>
         <textarea id="cw-mi" rows="1" placeholder="Mensaje..." maxlength="4000"></textarea>
+        <button class="RD_B1 cw-ibtn" id="cw-ub" title="Mandar mi ubicacion">📍</button>
         <label class="RD_B1 cw-ibtn" title="Foto o archivo">📎<input type="file" id="cw-fl" style="display:none"></label>
         <button class="RD_B1 cw-ibtn send" id="cw-sn" title="Enviar o grabar audio">➤</button>
       </div>
@@ -1296,6 +1297,17 @@ $('cw-sn').onclick=()=>{if(MR)GR2(1);else if($('cw-mi').value.trim()||!self.Medi
 $('cw-mi').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();SM1();}});
 $('cw-mi').addEventListener('input',function(){this.style.minHeight='';this.style.minHeight=Math.min(this.scrollHeight+this.offsetHeight-this.clientHeight,110)+'px';MB1();});
 
+$('cw-ub').onclick=()=>{
+  const c=CU,X=()=>showToast('Sin acceso a la ubicacion');
+  if(!navigator.geolocation)return X();
+  showToast('Buscando ubicacion...');
+  navigator.geolocation.getCurrentPosition(p=>{
+    if(FI||CU!==c)return;
+    const i=$('cw-mi');i.value='📍 https://maps.google.com/?q='+p.coords.latitude.toFixed(5)+','+p.coords.longitude.toFixed(5);
+    i.dispatchEvent(new Event('input'));showToast('Toca ➤ para mandarla');
+  },X,{enableHighAccuracy:true,maximumAge:30000,timeout:15000});
+};
+
 async function IR1(f){
   if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.type!=='image/jpeg'&&f.size<6e5)return f;
   try{
@@ -1424,6 +1436,7 @@ async function EN1(c){
   if(WD<2)UB1('ac');$('cw-si').value='';
   $('cw-ch-nm').textContent=c.n;
   $('cw-ch-inv').style.display=/[pbm]/.test(c.k)?'none':'';$('cw-bp').style.display=PV1(c)?'none':'';$('cw-mb').style.display=c.k==='z'?'':'none';
+  $('cw-ub').style.display=/[ps]/.test(c.k)?'':'none';
   $('cw-bi').style.display=c.k==='s'&&self.LanguageModel?'':'none';
   $('cw-cb').style.display=c.k==='p'&&c.f!=='b'&&self.RTCPeerConnection&&navigator.mediaDevices?'':'none';
   $('cw-lobby').classList.add('hid');$('cw-chat').classList.add('on');
