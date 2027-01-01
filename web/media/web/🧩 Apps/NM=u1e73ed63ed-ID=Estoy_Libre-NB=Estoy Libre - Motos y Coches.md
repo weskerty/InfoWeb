@@ -1,3 +1,5 @@
+<meta name="description" content="Pedi moto o coche - Alternativa a Taxi/Bolt/Uber. Gratis, sin cuenta y sin comision">
+
 <style>
 #EL *{box-sizing:border-box}
 .EL_R{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-bottom:10px}
