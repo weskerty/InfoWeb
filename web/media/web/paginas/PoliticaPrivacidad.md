@@ -85,6 +85,8 @@ Tu numero no se muestra ni se comparte con otros usuarios de Estoy Libre. En la 
 
 Si expulsamos una cuenta, queda afuera de todo, y su codigo, sin el numero, va en una lista publica que las apps leen para no mostrarla.
 
+Podes cerrar tu cuenta en todos los telefonos desde [Tu cuenta](#web/paginas/Cuenta.html). Eso, cambiar la contrasena o cambiar el numero anula los sellos anteriores: tu codigo al azar, sin el numero, queda 30 dias en esa misma lista con la fecha.
+
 Para borrar tu cuenta, escribinos por WhatsApp desde ese numero.
 
 </details>
