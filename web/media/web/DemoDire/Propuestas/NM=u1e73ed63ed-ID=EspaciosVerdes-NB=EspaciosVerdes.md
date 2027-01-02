@@ -1,5 +1,5 @@
 <div style="text-align:center;">
-<img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/People%20with%20activities/Man%20Mountain%20Biking%20Medium%20Skin%20Tone.png" alt="Man Technologist Medium-Dark Skin Tone" width="180px" />
+<img src="web/recursos/emojis/MountainBiking.avif" alt="Ciclista" width="180px" />
 </div>
 
  <!-- <div class="vocaroo-container">

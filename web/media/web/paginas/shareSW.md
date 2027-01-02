@@ -9,7 +9,7 @@ h1.NB_TT{display:flex;flex-direction:column;align-items:center;gap:6px}
 </style>
 <div style="text-align:center;">
 
-<h1 class="NB_TT"><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Alien%20Monster.png" alt="" width="50" height="50" />Comparte a APP</h1>
+<h1 class="NB_TT"><img src="web/recursos/emojis/AlienMonster.avif" alt="" width="50" height="50" />Comparte a APP</h1>
 
 
 <section class="GL_P1 AP_S1"><h2>🧩 Apps</h2><div class="grid-gallery GL_AP" data-json-path="web/🧩 Apps/data.json" data-gallery-key="🧩 Apps" data-title=""></div></section>

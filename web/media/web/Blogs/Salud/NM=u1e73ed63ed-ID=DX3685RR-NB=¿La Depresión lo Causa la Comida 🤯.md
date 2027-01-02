@@ -104,10 +104,8 @@ No es determinismo. Es contexto. Y el contexto importa más de lo que nos han en
 *¿Tienes dudas o experiencias propias con esto? Los comentarios están abiertos mas Abajo*
 
 
-<div style="text-align:center;position:relative;padding-top:0;margin-top:0">
-<style>
-._ic{display:block;margin:0 auto 8px}
-<img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Hand%20gestures/Backhand%20Index%20Pointing%20Down.png" width="90px">
-</style>
+<div style="text-align:center">
+<img src="web/recursos/emojis/PointingDown.avif" alt="Mano que senala hacia abajo" width="90px">
+</div>
 
 <!--FE=2026-04-16T21:52:22.000Z-->
