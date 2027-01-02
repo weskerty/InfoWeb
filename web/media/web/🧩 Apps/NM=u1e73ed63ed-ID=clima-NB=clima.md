@@ -292,6 +292,8 @@
 })();
 </script>
 
+<p><small>Datos del clima: <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeather</a> · Records: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></small></p>
+
 <br>
 <a href="web/paginas/apps.html" class="back-button">← Volver a Aplicaciones</a>
 </div>
