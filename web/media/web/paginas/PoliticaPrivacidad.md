@@ -72,6 +72,26 @@ Tambien podes leer este Blog: [Vivir sin Publicidad](<#web/Blogs/Tutoriales/NM=u
 
 ---
 
+<details><summary style="font-size: 1.5em; font-weight: bold;">👤 Tu cuenta</summary>
+
+Una sola cuenta sirve para vender, publicar eventos y usar [Estoy Libre](https://git.cheagana.com/EstoyLibre/). Nuestro servidor guarda:
+
+- Tu numero de telefono y tu contrasena cifrada: no podemos leerla.
+- Un alias y un codigo al azar, que es lo unico que ven los demas en lugar de tu numero.
+- La llave de cada telefono donde entraste a Estoy Libre, hasta 5. Con eso firma el sello "✓ Verificado", que dura 30 dias. No guarda tus viajes, ni con quien, ni por donde.
+- En el registro tecnico, tu numero y tu IP al crear la cuenta o si falla el ingreso, para frenar abusos.
+
+Tu numero no se muestra ni se comparte con otros usuarios de Estoy Libre. En la tienda y los eventos aparece solo si vendes o publicas con el.
+
+Si expulsamos una cuenta, queda afuera de todo, y su codigo, sin el numero, va en una lista publica que las apps leen para no mostrarla.
+
+Para borrar tu cuenta, escribinos por WhatsApp desde ese numero.
+
+</details>
+</br>
+
+---
+
 <details><summary style="font-size: 1.5em; font-weight: bold;"> Tienda y Vendedores </summary>
 
 Esta pagina web funciona como un Shopping, Se incluyen otros vendedores que prioricen el cuidado Ambiental. Estos vendedores pueden no respetar estas reglas, se les insta y controla para garantizar el cumplimiento; quienes no lo hagan serán **excluidos del catálogo**.
@@ -96,7 +116,7 @@ Las [apps de Che Agana](<#web/paginas/ID=app-NB=Install.html>) abren esta misma 
 - **Programas adentro:** convierten y arman archivos (videos, audio, stickers) en tu equipo. No se suben a ningun servidor nuestro.
 - **Archivos:** lo que bajas queda en tu carpeta **Descargas/CheAgana**. La app nunca abre ni ejecuta sola un programa bajado; en Windows lo marca como "bajado de internet" para que Windows te avise antes de abrirlo.
 - **Secret Chat de fondo:** si usas el chat, la app lo sigue atendiendo minimizada para avisarte de mensajes nuevos (Android: notificacion fija "Chat abierto"; Windows y Linux: icono junto al reloj, arranca con el equipo). Los mensajes pasan por servidores publicos de Nostr, no por nuestros: los privados y las salas con clave van cifrados, las zonas son publicas. Esos servidores ven tu IP.
-- **Estoy Libre** ([git.cheagana.com/EstoyLibre](https://git.cheagana.com/EstoyLibre/)): si te pones libre, cualquiera ve tu nombre, el detalle que escribas, si tenes moto o coche y tu zona (cerca de 1 km), nunca el punto exacto; se borra al terminar o cerrar la pagina y vence solo a los 10 minutos. Si pedis, nada se publica: cada chofer que la app llama recibe cifrado tu nombre, tu nota, los kilometros del viaje y las zonas de salida y destino. Cuando uno acepta, y solo entre ustedes dos, el chofer recibe los puntos exactos de salida y destino y vos ves su vehiculo, su chapa y su ubicacion en vivo. Si los dos se guardan con ⭐, el cliente ve el lugar exacto del chofer mientras este libre. Los mensajes, audios y fotos van cifrados y quedan en servidores publicos de Nostr y Blossom; la ubicacion en vivo no se guarda. En las llamadas la otra persona puede ver tu IP. Lo que escribis en el buscador de calles y los puntos que marcas van, sin tu nombre, a OpenStreetMap y a los servidores de rutas de [FOSSGIS](https://routing.openstreetmap.de/about.html) y [OSRM](https://project-osrm.org/), que dan el nombre de la calle y miden el viaje; tambien ven tu IP. La camara se usa para leer el QR del codigo: la imagen no sale de tu telefono.
+- **Estoy Libre** ([git.cheagana.com/EstoyLibre](https://git.cheagana.com/EstoyLibre/)): para pedir o ponerte libre entras con tu cuenta (ver **Tu cuenta**, arriba). Si te pones libre, cualquiera ve que hay una moto o un coche libre en una zona de 1 km y el sello de verificado, con un codigo al azar: ni tu nombre, ni tu numero, ni el punto exacto. Se borra al terminar o cerrar la pagina y vence solo a los 10 minutos. Si pedis, nada se publica: cada chofer que la app llama recibe cifrado tu nombre, tu nota, tu sello, los kilometros del viaje y las zonas de salida y destino. Cuando uno acepta, y solo entre ustedes dos, el chofer recibe los puntos exactos de salida y destino y vos ves su nombre, su vehiculo, su chapa y su ubicacion en vivo. Los mensajes, audios y fotos van cifrados y quedan en servidores publicos de Nostr y Blossom; la ubicacion en vivo no se guarda. En las llamadas la otra persona puede ver tu IP. El viaje se mide en tu telefono con un mapa de calles que la app baja de Cloudflare o GitHub y guarda ahi (unos 100 MB). Solo si no lo tiene, o fuera de Latinoamerica, los puntos van sin tu nombre a los servidores de rutas de [FOSSGIS](https://routing.openstreetmap.de/about.html) y [OSRM](https://project-osrm.org/). Lo que escribis en el buscador de calles y los puntos que marcas van, sin tu nombre, a OpenStreetMap, que da el nombre de la calle; tambien ve tu IP. Si denuncias a alguien, se abre WhatsApp con su codigo de cuenta y los datos del viaje, y vos decidis si lo mandas. La lista de bloqueados queda en tu telefono. La camara se usa para leer el QR del codigo: la imagen no sale de tu telefono.
 - **Cerca (Bluetooth):** chat sin internet con gente cerca. Los equipos cercanos ven tu apodo y un identificador, y el tuyo puede llevar mensajes de otros (los privados van cerrados: nadie mas los lee). Al entrar pide tu ubicacion para unir la sala por zona (cerca de 1 km); si la negas, sigue solo por Bluetooth.
 - **Archivos entre personas:** algunos se pasan directo de equipo a equipo (por ejemplo archivos grandes del chat): la otra persona ve tu IP.
 - **Control PC:** solo entre tus equipos vinculados con un codigo. Ver la pantalla o controlar la PC se permite en el momento, en la PC.
